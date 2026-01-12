@@ -173,6 +173,34 @@ class Lazy_Segment_Tree {
     /// @return 残要素における区間積
     inline M all_product() {return product(0, n);}
 
+    template<typename Func>
+    int max_right(int l, const Func &cond) {
+        assert(cond(unit));
+        if (l == n) return n;
+
+        l += n;
+        propagate_above(l);
+        M sm = unit;
+        do {
+            while (l % 2 == 0) l >>= 1;
+
+            if (!cond(op(sm, evaluate_at(l)))) {
+                while (l < n) {
+                    push(l);
+                    l = l << 1;
+                    if (cond(op(sm, evaluate_at(l)))) {
+                        sm = op(sm, evaluate_at(l));
+                        l++;
+                    }
+                }
+                return l - n;
+            }
+            sm = op(sm, evaluate_at(l));
+            l++;
+        } while ((l & -l) != l);
+        return n;
+    }
+
     void refresh() {
         for (int m = 1; m < 2 * n; m++){
             data[m] = evaluate_at(m);
