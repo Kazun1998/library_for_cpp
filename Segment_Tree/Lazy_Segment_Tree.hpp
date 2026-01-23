@@ -189,7 +189,7 @@ class Lazy_Segment_Tree {
             if (!cond(op(sm, evaluate_at(l)))) {
                 while (l < n) {
                     push(l);
-                    l = l << 1;
+                    l <<= 1;
                     if (cond(op(sm, evaluate_at(l)))) {
                         sm = op(sm, evaluate_at(l));
                         l++;
