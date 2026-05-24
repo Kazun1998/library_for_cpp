@@ -15,5 +15,15 @@ namespace geometry {
         public:
         Affine(const R axx, const R axy, const R ayx, const R ayy, const R vx, const R vy):
             axx(axx), axy(axy), ayx(ayx), ayy(ayy), vx(vx), vy(vy) {}
+
+        Affine operator*(const Affine& other) const {
+            R bxx = axx * other.axx + axy * other.ayx;
+            R bxy = axx * other.axy + axy * other.ayy;
+            R byx = ayx * other.axx + ayy * other.ayx;
+            R byy = ayx * other.axy + ayy * other.ayy;
+            R wx = axx * other.vx  + axy * other.vy + vx;
+            R wy = ayx * other.vx  + ayy * other.vy + vy;
+            return Affine(bxx, bxy, byx, byy, wx, wy);
+        }
     };
 }
