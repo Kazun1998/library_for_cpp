@@ -34,9 +34,8 @@ namespace geometry {
         /// @param dy 移動の y 成分
         static constexpr Affine translation(const R dx, const R dy) { return Affine(1, 0, 0, 1, dx, dy); }
 
-        /// @brief 
-        /// @param theta 
-        /// @return 
+        /// @brief 原点中心に theta (rad) だけ反時計回りに回転させる
+        /// @param theta 回転角
         static constexpr Affine rotation(const R theta) {
             R c = cos(theta), s = sin(theta);
             return Affine(c, -s, s, c, 0, 0);
