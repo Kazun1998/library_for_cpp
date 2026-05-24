@@ -25,5 +25,8 @@ namespace geometry {
             R wy = ayx * other.vx  + ayy * other.vy + vy;
             return Affine(bxx, bxy, byx, byy, wx, wy);
         }
+
+        /// @brief 恒等変換
+        static constexpr Affine identity() { return Affine(1, 0, 0, 1, 0, 0); }
     };
 }
