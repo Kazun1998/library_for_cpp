@@ -40,5 +40,17 @@ namespace geometry {
             R c = cos(theta), s = sin(theta);
             return Affine(c, -s, s, c, 0, 0);
         }
+
+        /// @brief (px, py) 中心に theta (rad) だけ反時計回りに回転させる
+        /// @param px 中心点の x 座標
+        /// @param py 中心点の y 座標
+        /// @param theta 回転角
+        static constexpr Affine rotation(const R px, const R py, const R theta) {
+            // 1. 点 (px, py) を原点に移動させる平行移動: translation(-px, -py)
+            // 2. 原点中心に theta だけ反時計回りに回転移動: rotation(theta)
+            // 3. 原点を点 (px, py) に移動させる平行移動: translation(px, py) 
+
+            return translation(px, py) * rotation(theta) * translation(-px, -py);
+        }
     };
 }
