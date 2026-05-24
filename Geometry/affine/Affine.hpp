@@ -33,5 +33,13 @@ namespace geometry {
         /// @param dx 移動の x 成分
         /// @param dy 移動の y 成分
         static constexpr Affine translation(const R dx, const R dy) { return Affine(1, 0, 0, 1, dx, dy); }
+
+        /// @brief 
+        /// @param theta 
+        /// @return 
+        static constexpr Affine rotation(const R theta) {
+            R c = cos(theta), s = sin(theta);
+            return Affine(c, -s, s, c, 0, 0);
+        }
     };
 }
