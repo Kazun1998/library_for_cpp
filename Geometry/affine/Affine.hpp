@@ -29,7 +29,7 @@ namespace geometry {
         /// @brief 恒等変換
         static constexpr Affine identity() { return Affine(1, 0, 0, 1, 0, 0); }
 
-        /// @brief (dx, dy) だけ平行移動させる平行移動
+        /// @brief (dx, dy) だけの平行移動
         /// @param dx 移動の x 成分
         /// @param dy 移動の y 成分
         static constexpr Affine translation(const R dx, const R dy) { return Affine(1, 0, 0, 1, dx, dy); }
