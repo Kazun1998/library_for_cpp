@@ -16,6 +16,10 @@ namespace geometry {
         constexpr Affine(const R axx, const R axy, const R ayx, const R ayy, const R vx, const R vy):
             axx(axx), axy(axy), ayx(ayx), ayy(ayy), vx(vx), vy(vy) {}
 
+        constexpr pair<R, R> apply(const R x, const R y) const {
+            return {axx * x + axy * y + vx, ayx * x + ayy * y + vy};
+        }
+
         constexpr Affine operator*(const Affine& other) const {
             R bxx = axx * other.axx + axy * other.ayx;
             R bxy = axx * other.axy + axy * other.ayy;
