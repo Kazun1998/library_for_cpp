@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../base.hpp"
+#include <utility>
 
 namespace geometry {
     template<typename R>
@@ -8,15 +9,14 @@ namespace geometry {
         private:
         // 行列部は A = [[axx, axy], [ayx, ayy]]
         R axx, axy, ayx, ayy;
-
         // ベクトル部は v = [vx, vy]
         R vx, vy;
 
         public:
-        Affine(const R axx, const R axy, const R ayx, const R ayy, const R vx, const R vy):
+        constexpr Affine(const R axx, const R axy, const R ayx, const R ayy, const R vx, const R vy):
             axx(axx), axy(axy), ayx(ayx), ayy(ayy), vx(vx), vy(vy) {}
 
-        Affine operator*(const Affine& other) const {
+        constexpr Affine operator*(const Affine& other) const {
             R bxx = axx * other.axx + axy * other.ayx;
             R bxy = axx * other.axy + axy * other.ayy;
             R byx = ayx * other.axx + ayy * other.ayx;
