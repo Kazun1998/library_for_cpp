@@ -52,5 +52,12 @@ namespace geometry {
 
             return translation(px, py) * rotation(theta) * translation(-px, -py);
         }
+
+        /// @brief 点 (px, py) に関する対称移動
+        /// @param px 中心点の x 座標
+        /// @param py 中心点の y 座標
+        static constexpr Affine reflection(const R px, const R py) {
+            return Affine(-1, 0, 0, -1, 2 * px, 2 * py);
+        }
     };
 }
