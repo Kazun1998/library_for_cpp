@@ -2,6 +2,7 @@
 
 #include "Affine.hpp"
 #include "../object/Line.hpp"
+#include "Point_Affine.hpp"
 
 namespace geometry {
     /// @brief 直線 ax + by + c = 0 に関する対称移動
@@ -27,5 +28,12 @@ namespace geometry {
         R vx = (1 - c2) * L.A.x - s2 * L.A.y;
         R vy = -s2 * L.A.x + (1 + c2) * L.A.y;
         return Affine<R>(c2, s2, s2, -c2, vx, vy);
+    }
+
+    /// @brief 直線 L にアフィン変換 A を作用させる
+    /// @return 変換後の直線
+    template<typename R>
+    Line<R> Action(const Affine<R>& A, const Line<R>& L) {
+        return Line<R>(Action(A, L.A), Action(A, L.B));
     }
 }
