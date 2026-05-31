@@ -32,6 +32,17 @@ namespace geometry {
         return Affine<R>::rotation(A.x, A.y, theta);
     }
 
+    /// @brief 2 点 A0, B0 を A1, B1 に映すアフィン変換 (平行移動 + 回転)
+    /// @param A0, B0 始点
+    /// @param A1, B1 終点
+    /// @note |A0B0| = |A1B1| である必要があります。
+    /// 長さが異なる場合、A0 を A1 に映し、方向のみを一致させる変換を返します。
+    template<typename R>
+    Affine<R> Translation_Rotation(const Point<R>& A0, const Point<R>& B0, const Point<R>& A1, const Point<R>& B1) {
+        R theta = atan2(B1.y - A1.y, B1.x - A1.x) - atan2(B0.y - A0.y, B0.x - A0.x);
+        return Translation(A0, A1) * Rotation(A0, theta);
+    }
+
     /// @brief 点 P にアフィン変換 A を作用させる
     /// @return 変換後の点
     template<typename R>
