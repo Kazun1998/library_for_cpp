@@ -74,10 +74,9 @@ class Wavelet_Matrix {
         return res;
     }
 
-    /// @brief 圧縮した値 id について, [0, k) における個数を求める.
-    int rank_id(const int k, const int id) const {
-        // 各段で, id の値を持つ要素が並ぶ区間 [l, r) を追跡する. 最初は [0, k).
-        int l = 0, r = k;
+    /// @brief 圧縮した値 id について, [l, r) における個数を求める.
+    int rank_id(int l, int r, const int id) const {
+        // 各段で, id の値を持つ要素が並ぶ区間 [l, r) を追跡する.
         for (int lv = 0; lv < height; ++lv) {
             const auto &bit_vector = bit_vectors[lv];
             const bool bit = (id >> (height - 1 - lv)) & 1;
@@ -186,8 +185,18 @@ class Wavelet_Matrix {
     int rank(const int k, const T &c) const {
         assert(0 <= k && k <= n);
 
+        return rank(0, k, c);
+    }
+
+    /// @brief [l, r) における c の個数を求める.
+    /// @param l 左端 (閉区間)
+    /// @param r 右端 (開区間)
+    /// @param c 検索する値
+    int rank(const int l, const int r, const T &c) const {
+        assert(0 <= l && l <= r && r <= n);
+
         const int id = get_id(c);
-        return id == -1 ? 0 : rank_id(k, id);
+        return id == -1 ? 0 : rank_id(l, r, id);
     }
 
     /// @brief k 回目 (0-indexed) に c が現れる場所を求める.
