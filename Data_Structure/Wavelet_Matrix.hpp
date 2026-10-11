@@ -240,6 +240,20 @@ class Wavelet_Matrix {
         return count_less_id(l, r, id);
     }
 
+    /// @brief [l, r) の要素のうち, lower 以上 upper 未満であるものの個数を求める.
+    /// @param l 左端 (閉区間)
+    /// @param r 右端 (開区間)
+    /// @param lower 値の下限 (この値を含む)
+    /// @param upper 値の上限 (この値は含まない)
+    /// @note lower >= upper の場合は 0 を返す.
+    int range_freq(const int l, const int r, const T &lower, const T &upper) const {
+        assert(0 <= l && l <= r && r <= n);
+
+        if (!(lower < upper)) { return 0; }
+
+        return count_less(l, r, upper) - count_less(l, r, lower);
+    }
+
     /// @brief 列全体における c の個数を求める.
     /// @param c 検索する値
     int count(const T &c) const { return rank(0, n, c); }
