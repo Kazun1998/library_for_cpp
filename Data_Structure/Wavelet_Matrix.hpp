@@ -292,6 +292,12 @@ class Wavelet_Matrix {
         return dictionary[quantile_id(l, r, k)];
     }
 
+    /// @brief [l, r) の要素のうち, k 番目 (0-indexed) に小さい値を求める. (quantile と同じ)
+    /// @param l 左端 (閉区間)
+    /// @param r 右端 (開区間)
+    /// @param k 小さい方からの順位 (0-indexed)
+    T kth_min(const int l, const int r, const int k) const { return quantile(l, r, k); }
+
     /// @brief [l, r) の要素のうち, k 番目 (0-indexed) に大きい値を求める.
     /// @param l 左端 (閉区間)
     /// @param r 右端 (開区間)
