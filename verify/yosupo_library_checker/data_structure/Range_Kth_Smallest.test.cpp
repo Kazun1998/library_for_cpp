@@ -6,7 +6,7 @@
 vector<int> verify() {
     int N, Q; cin >> N >> Q;
     auto a = input_vector<int>(N);
-    auto W = Wavelet_Matrix<int>(a, 30);
+    auto W = Wavelet_Matrix<int>(a);
 
     vector<int> ans(Q);
     for (int q = 0; q < Q; ++q) {
