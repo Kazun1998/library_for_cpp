@@ -291,4 +291,15 @@ class Wavelet_Matrix {
 
         return dictionary[quantile_id(l, r, k)];
     }
+
+    /// @brief [l, r) の要素のうち, k 番目 (0-indexed) に大きい値を求める.
+    /// @param l 左端 (閉区間)
+    /// @param r 右端 (開区間)
+    /// @param k 大きい方からの順位 (0-indexed)
+    T kth_max(const int l, const int r, const int k) const {
+        assert(0 <= l && l < r && r <= n);
+        assert(0 <= k && k < r - l);
+
+        return quantile(l, r, (r - l) - 1 - k);
+    }
 };
