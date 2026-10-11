@@ -214,6 +214,18 @@ class Wavelet_Matrix {
         return id == -1 ? -1 : select_id(k, id);
     }
 
+    /// @brief 位置 l 以降 ([l, n)) で k 回目 (0-indexed) に c が現れる場所を求める.
+    /// @param k 回数 (0-indexed)
+    /// @param c 検索する値
+    /// @param l 左端 (閉区間)
+    /// @return k 回目の c が存在しない場合の返り値は -1 とする.
+    int select(const int k, const T &c, const int l) const {
+        assert(0 <= k);
+        assert(0 <= l && l <= n);
+
+        return select(rank(0, l, c) + k, c);
+    }
+
     /// @brief [l, r) の要素のうち, k 番目 (0-indexed) に小さい値を求める.
     /// @param l 左端 (閉区間)
     /// @param r 右端 (開区間)
