@@ -149,6 +149,31 @@ class Wavelet_Matrix {
         return res;
     }
 
+    /// @brief [l, r) の要素のうち, 圧縮した値が id 未満であるものの個数を求める.
+    /// @param id 圧縮した値 (0 <= id < dictionary.size())
+    int count_less_id(int l, int r, const int id) const {
+        int res = 0;
+        for (int lv = 0; lv < height; ++lv) {
+            const auto &bit_vector = bit_vectors[lv];
+            const bool bit = (id >> (height - 1 - lv)) & 1;
+
+            const int zero_l = bit_vector.rank(l, false);
+            const int zero_r = bit_vector.rank(r, false);
+
+            if (bit) {
+                // この段のビットが 0 の要素は, (上位ビットが id と一致している限り) id より小さい.
+                res += zero_r - zero_l;
+                l = zeros[lv] + (l - zero_l);
+                r = zeros[lv] + (r - zero_r);
+            } else {
+                l = zero_l;
+                r = zero_r;
+            }
+        }
+
+        return res;
+    }
+
     public:
     /// @brief data からウェーブレット行列を構築する.
     /// @param data 列
@@ -197,6 +222,22 @@ class Wavelet_Matrix {
 
         const int id = get_id(c);
         return id == -1 ? 0 : rank_id(l, r, id);
+    }
+
+    /// @brief [l, r) の要素のうち, x 未満であるものの個数を求める.
+    /// @param l 左端 (閉区間)
+    /// @param r 右端 (開区間)
+    /// @param x 上限 (この値は含まない)
+    int count_less(const int l, const int r, const T &x) const {
+        assert(0 <= l && l <= r && r <= n);
+
+        // x 未満の値は, 辞書の先頭から id 個
+        const int id = int(lower_bound(dictionary.begin(), dictionary.end(), x) - dictionary.begin());
+
+        if (id == 0) { return 0; }
+        if (id == int(dictionary.size())) { return r - l; }
+
+        return count_less_id(l, r, id);
     }
 
     /// @brief 列全体における c の個数を求める.
