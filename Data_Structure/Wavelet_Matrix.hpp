@@ -199,6 +199,10 @@ class Wavelet_Matrix {
         return id == -1 ? 0 : rank_id(l, r, id);
     }
 
+    /// @brief 列全体における c の個数を求める.
+    /// @param c 検索する値
+    int count(const T &c) const { return rank(0, n, c); }
+
     /// @brief k 回目 (0-indexed) に c が現れる場所を求める.
     /// @param k 回数 (0-indexed)
     /// @param c 検索する値
