@@ -7,6 +7,15 @@
 // 計算量: build_up O(n / 64), access / rank / count O(1), select / previous / next O(log n)
 class Succinct_Bit_Vector {
     private:
+    /// @brief 1 バケットあたりのビット数 の log_2 (= 6)
+    static constexpr int BUCKET_SHIFT = 6;
+
+    /// @brief 1 バケットあたりのビット数 (= 64)
+    static constexpr int BUCKET_SIZE = 1 << BUCKET_SHIFT;
+
+    /// @brief バケット内オフセットを取り出すためのマスク (= 63)
+    static constexpr int OFFSET_MASK = BUCKET_SIZE - 1;
+
     /// @brief ビット列の長さ
     int n;
 
@@ -23,7 +32,7 @@ class Succinct_Bit_Vector {
     /// @param i 全体の要素番号
     /// @return {バケット番号, バケット内オフセット}
     static pair<int, int> split_bucket_and_offset(const int i) {
-        return { i >> 6, i & 63 };
+        return { i >> BUCKET_SHIFT, i & OFFSET_MASK };
     }
 
     /// @brief 下から offset ビット目だけが 1 であるマスクを求める
@@ -33,14 +42,14 @@ class Succinct_Bit_Vector {
     }
 
     /// @brief 下から offset ビット未満 (0, 1, ..., offset - 1 ビット目) が全て 1 であるマスクを求める
-    /// @param offset バケット内オフセット (0 <= offset < 64)
+    /// @param offset バケット内オフセット (0 <= offset < BUCKET_SIZE)
     static uint64_t lower_bits_mask(const int offset) {
         return single_bit_mask(offset) - 1;
     }
 
     public:
     /// @brief 長さ size の 0 だけのビット列を構築する.
-    explicit Succinct_Bit_Vector(int size = 0): n(size), bits(size / 64 + 1, 0), acc(size / 64 + 2, 0), built(true) {
+    explicit Succinct_Bit_Vector(int size = 0): n(size), bits((size >> BUCKET_SHIFT) + 1, 0), acc((size >> BUCKET_SHIFT) + 2, 0), built(true) {
         assert(0 <= size);
     }
 
