@@ -302,4 +302,22 @@ class Wavelet_Matrix {
 
         return quantile(l, r, (r - l) - 1 - k);
     }
+
+    /// @brief [l, r) の要素のうち, 最小の値を求める.
+    /// @param l 左端 (閉区間)
+    /// @param r 右端 (開区間)
+    T minimum(const int l, const int r) const {
+        assert(0 <= l && l < r && r <= n);
+
+        return quantile(l, r, 0);
+    }
+
+    /// @brief [l, r) の要素のうち, 最大の値を求める.
+    /// @param l 左端 (閉区間)
+    /// @param r 右端 (開区間)
+    T maximum(const int l, const int r) const {
+        assert(0 <= l && l < r && r <= n);
+
+        return quantile(l, r, r - l - 1);
+    }
 };
