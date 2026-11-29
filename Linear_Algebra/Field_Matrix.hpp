@@ -213,9 +213,6 @@ class Field_Matrix{
         return B;
     }
 
-    //
-    bool is_valid(){return (row > 0) && (col > 0);}
-
     // 入力
     friend istream &operator>>(istream &is, Field_Matrix &A) {
         for (int i = 0; i < A.row; i++){
