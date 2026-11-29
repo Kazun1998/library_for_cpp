@@ -468,9 +468,9 @@ Field_Matrix(const vector<vector<F>> &ele)
 * `Field_Matrix()`: 何も初期化しない (`row`, `col` は不定).
 * `Field_Matrix(row, col)`: $row \times col$ の零行列を生成する.
 * `Field_Matrix(row)`: $row$ 次の零行列を生成する.
-* `Field_Matrix(ele)`: 2 次元配列 `ele` から行列を生成する.
+* `Field_Matrix(ele)`: 2 次元配列 `ele` から行列を生成する. `ele` が空のときは $0 \times 0$ 行列とする. ($0 \times n$ 行列は `Field_Matrix(0, n)` で生成する.)
 * **制約**
-  * `Field_Matrix(ele)` では `ele` が空でなく, すべての行の長さが `ele[0]` の長さ以上である.
+  * `Field_Matrix(ele)` では, すべての行の長さが等しい. 満たさない場合は `assert` で失敗する.
 * **計算量**: 行列の成分数を $mn$ として, $O(mn)$ 時間.
 
 ### Zero_Matrix / Identity_Matrix
@@ -484,17 +484,15 @@ static Field_Matrix Identity_Matrix(int size)
 * `Identity_Matrix`: `size` 次の単位行列 $I_{size}$ を生成する.
 * **計算量**: $O(row \cdot col)$ 時間, $O(size^2)$ 時間.
 
-### size / is_square / is_valid
+### size / is_square
 
 ```cpp
-pair<int, int> size()
+pair<int, int> size() const
 bool is_square() const
-bool is_valid()
 ```
 
 * `size`: $(m, n)$ を返す.
 * `is_square`: 正方行列 ($m = n$) か判定する.
-* `is_valid`: $m > 0$ かつ $n > 0$ か判定する.
 * **計算量**: $O(1)$ 時間.
 
 ### operator[]
@@ -553,7 +551,7 @@ friend Field_Matrix operator*(const F &scaler, const Field_Matrix &rhs)
 ### inverse
 
 ```cpp
-Field_Matrix inverse()
+Field_Matrix inverse() const
 ```
 
 * 逆行列 $A^{-1}$ を求める.
@@ -565,7 +563,7 @@ Field_Matrix inverse()
 ### is_regular
 
 ```cpp
-bool is_regular()
+bool is_regular() const
 ```
 
 * 正方行列 $A$ が正則かどうかを判定する. 元の行列は変更しない.
@@ -575,7 +573,7 @@ bool is_regular()
 ### transpose
 
 ```cpp
-Field_Matrix transpose()
+Field_Matrix transpose() const
 ```
 
 * 転置行列 $A^\top$ を求める.
