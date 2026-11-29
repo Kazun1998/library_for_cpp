@@ -218,7 +218,7 @@ class Field_Matrix{
     friend istream &operator>>(istream &is, Field_Matrix &A) {
         for (int i = 0; i < A.row; i++){
             for (int j = 0; j < A.col; j++){
-                cin >> A[i][j];
+                is >> A[i][j];
             }
         }
         return is;
@@ -228,9 +228,9 @@ class Field_Matrix{
     friend ostream &operator<<(ostream &os, const Field_Matrix &A){
         for (int i = 0; i < A.row; i++){
             for (int j = 0; j < A.col; j++){
-                cout << (j ? " ": "") << A[i][j];
+                os << (j ? " ": "") << A[i][j];
             }
-            if (i < A.row - 1) cout << "\n";
+            if (i < A.row - 1) os << "\n";
         }
         return os;
     }
