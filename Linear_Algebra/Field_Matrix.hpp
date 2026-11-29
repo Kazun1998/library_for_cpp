@@ -26,8 +26,10 @@ class Field_Matrix{
 
     Field_Matrix(int row): Field_Matrix(row, row){}
 
-    Field_Matrix(const vector<vector<F>> &ele): Field_Matrix(ele.size(), ele[0].size()){
+    // ele が空のときは 0 x 0 行列とする. (0 x n 行列は Field_Matrix(0, n) で生成する.)
+    Field_Matrix(const vector<vector<F>> &ele): Field_Matrix(ele.size(), ele.empty() ? 0 : ele[0].size()){
         for (int i = 0; i < row; i++){
+            assert ((int)ele[i].size() == col);
             copy(ele[i].begin(), ele[i].end(), mat[i].begin());
         }
     }
