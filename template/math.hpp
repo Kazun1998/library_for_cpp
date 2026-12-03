@@ -119,8 +119,8 @@ constexpr ll intpow(ll x, ll y) { return binary_power(x, y, 1ll); }
 constexpr ll pow(ll x, ll y) { return intpow(x, y); }
 
 // x の y 乗を z で割った余り (0 以上 z 未満) を求める (y >= 0, 1 <= z < 2^64).
-template<std::integral X, std::integral U, std::integral Z>
-constexpr std::common_type_t<X, Z> modpow(X x, U y, Z z) {
+template<std::integral X, std::integral Y, std::integral Z>
+constexpr std::common_type_t<X, Z> modpow(X x, Y y, Z z) {
     assert(z > 0);
 
     const uint64_t m = z;
