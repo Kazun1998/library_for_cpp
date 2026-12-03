@@ -118,13 +118,24 @@ constexpr ll intpow(ll x, ll y) { return binary_power(x, y, 1ll); }
 
 constexpr ll pow(ll x, ll y) { return intpow(x, y); }
 
-// x の y 乗を z で割った余りを求める.
-template<typename T, integral U>
-T modpow(T x, U y, T z) {
-    return binary_power(x, y, T(1), [&z](T a, const T &b) -> T {
-        (a *= b) %= z;
-        return a;
-    });
+// x の y 乗を z で割った余り (0 以上 z 未満) を求める (y >= 0, 1 <= z < 2^64).
+template<std::integral X, std::integral U, std::integral Z>
+constexpr std::common_type_t<X, Z> modpow(X x, U y, Z z) {
+    assert(z > 0);
+
+    const uint64_t m = z;
+    // 符号の有無が混在しても正しく計算できるように, __int128_t で余りを取る.
+    __int128_t r = static_cast<__int128_t>(x) % static_cast<__int128_t>(m);
+    if (r < 0) { r += m; }
+
+    const uint64_t a = r, one = uint64_t(1) % m;
+
+    // m <= 2^32 ならば積が 64 bit に収まるので, 遅い 128 bit の剰余を避ける.
+    if (m <= (uint64_t(1) << 32)) {
+        return binary_power(a, y, one, [m](uint64_t s, uint64_t t) -> uint64_t { return s * t % m; });
+    }
+
+    return binary_power(a, y, one, [m](uint64_t s, uint64_t t) -> uint64_t { return static_cast<__uint128_t>(s) * t % m; });
 }
 
 template<typename T>
