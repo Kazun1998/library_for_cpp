@@ -94,31 +94,37 @@ bool is_non_positive(const T &x) { return x <= 0; }
 
 // 指数に関する関数
 
-// x の y 乗を求める.
-constexpr ll intpow(ll x, ll y) {
-    ll a = 1;
-    while (y) {
-        if (y & 1) { a *= x; }
-        x *= x;
-        y >>= 1;
+// 繰り返し二乗法により, res に x の n 乗を掛けた値を求める (n <= 0 のときは res).
+// mul は積, square は二乗を求める関数.
+template<typename T, std::integral U, typename Mul, typename Square>
+constexpr T binary_power(T x, U n, T res, Mul mul, Square square) {
+    while (n > 0) {
+        if (n & 1) { res = mul(res, x); }
+        n >>= 1;
+        // 使わない二乗は計算しない (オーバーフローを避ける).
+        if (n > 0) { x = square(x); }
     }
-    return a;
+    return res;
 }
+
+// 二乗を mul(x, x) で求める版.
+template<typename T, std::integral U, typename Mul = std::multiplies<>>
+constexpr T binary_power(T x, U n, T res, Mul mul = {}) {
+    return binary_power(x, n, res, mul, [&mul](const T &a) -> T { return mul(a, a); });
+}
+
+// x の y 乗を求める.
+constexpr ll intpow(ll x, ll y) { return binary_power(x, y, 1ll); }
 
 constexpr ll pow(ll x, ll y) { return intpow(x, y); }
 
 // x の y 乗を z で割った余りを求める.
 template<typename T, integral U>
 T modpow(T x, U y, T z) {
-    T a = 1;
-    while (y) {
-        if (y & 1) { (a *= x) %= z; }
-
-        (x *= x) %= z;
-        y >>= 1;
-    }
-
-    return a;
+    return binary_power(x, y, T(1), [&z](T a, const T &b) -> T {
+        (a *= b) %= z;
+        return a;
+    });
 }
 
 template<typename T>
