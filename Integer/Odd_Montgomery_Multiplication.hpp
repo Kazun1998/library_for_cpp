@@ -57,13 +57,7 @@ struct Odd_Montgomery_Multiplication {
     /// @param b 指数
     /// @return a^b mod N
     u64 modpow(u64 a, u64 b) const {
-        u64 res = form(1);
-        u64 mont_a = form(a);
-        while (b > 0) {
-            if (b & 1) res = multiply(res, mont_a);
-            mont_a = multiply(mont_a, mont_a);
-            b >>= 1;
-        }
-        return reduce(res);
+        auto mul = [this](u64 x, u64 y) { return multiply(x, y); };
+        return reduce(binary_power(form(a), b, form(1), mul));
     }
 };

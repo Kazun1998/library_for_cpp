@@ -2,8 +2,7 @@
 
 // Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Fraction.hpp
 
-#include <concepts>
-#include <numeric>
+#include "../template/template.hpp"
 
 template<std::integral T>
 class Fraction {
@@ -85,11 +84,5 @@ constexpr Fraction<T> abs(const Fraction<T> &f) {
 template<std::integral T>
 constexpr Fraction<T> pow(const Fraction<T> &f, long long n) {
     if (n < 0) return pow(f.inv(), -n);
-    Fraction<T> res(1), e(f);
-    while (n > 0) {
-        if (n & 1) res *= e;
-        e *= e;
-        n >>= 1;
-    }
-    return res;
+    return binary_power(f, n, Fraction<T>(1));
 }

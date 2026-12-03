@@ -105,12 +105,6 @@ template<int id>
 dynamic_modint<id> pow(dynamic_modint<id> x, long long n) {
     if (n < 0) { return pow(x, -n).inverse(); }
 
-    auto res = dynamic_modint<id>(1);
-    for (; n; n >>= 1) {
-        if (n & 1) { res *= x; }
-        x *= x;
-    }
-
-    return res;
+    return binary_power(x, n, dynamic_modint<id>(1));
 }
 

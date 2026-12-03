@@ -11,15 +11,7 @@ namespace modulo {
         auto helper_mod = [](const ll a, const ll m) -> ll { return a < 2 * m ? a : safe_mod(a, m) + m; };
         auto helper_mul = [&helper_mod](const ll a, const ll b, const ll m) -> ll { return helper_mod(a * b, m); };
         auto helper_power = [&helper_mul](ll a, ll k, const ll m) -> ll {
-            ll res = 1;
-            while (k) {
-                if (k & 1) { res = helper_mul(res, a, m); }
-
-                a = helper_mul(a, a, m);
-                k >>= 1;
-            }
-
-            return res;
+            return binary_power(a, k, 1ll, [&helper_mul, m](ll x, ll y) { return helper_mul(x, y, m); });
         };
 
         // 再帰ラムダ (C++23 の型推論を利用)

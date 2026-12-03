@@ -94,31 +94,48 @@ bool is_non_positive(const T &x) { return x <= 0; }
 
 // 指数に関する関数
 
-// x の y 乗を求める.
-constexpr ll intpow(ll x, ll y) {
-    ll a = 1;
-    while (y) {
-        if (y & 1) { a *= x; }
-        x *= x;
-        y >>= 1;
+// 繰り返し二乗法により, res に x の n 乗を掛けた値を求める (n <= 0 のときは res).
+// mul は積, square は二乗を求める関数.
+template<typename T, std::integral U, typename Mul, typename Square>
+constexpr T binary_power(T x, U n, T res, Mul mul, Square square) {
+    while (n > 0) {
+        if (n & 1) { res = mul(res, x); }
+        n >>= 1;
+        // 使わない二乗は計算しない (オーバーフローを避ける).
+        if (n > 0) { x = square(x); }
     }
-    return a;
+    return res;
 }
+
+// 二乗を mul(x, x) で求める版.
+template<typename T, std::integral U, typename Mul = std::multiplies<>>
+constexpr T binary_power(T x, U n, T res, Mul mul = {}) {
+    return binary_power(x, n, res, mul, [&mul](const T &a) -> T { return mul(a, a); });
+}
+
+// x の y 乗を求める.
+constexpr ll intpow(ll x, ll y) { return binary_power(x, y, 1ll); }
 
 constexpr ll pow(ll x, ll y) { return intpow(x, y); }
 
-// x の y 乗を z で割った余りを求める.
-template<typename T, integral U>
-T modpow(T x, U y, T z) {
-    T a = 1;
-    while (y) {
-        if (y & 1) { (a *= x) %= z; }
+// x の y 乗を z で割った余り (0 以上 z 未満) を求める (y >= 0, 1 <= z < 2^64).
+template<std::integral X, std::integral Y, std::integral Z>
+constexpr std::common_type_t<X, Z> modpow(X x, Y y, Z z) {
+    assert(z > 0);
 
-        (x *= x) %= z;
-        y >>= 1;
+    const uint64_t m = z;
+    // 符号の有無が混在しても正しく計算できるように, __int128_t で余りを取る.
+    __int128_t r = static_cast<__int128_t>(x) % static_cast<__int128_t>(m);
+    if (r < 0) { r += m; }
+
+    const uint64_t a = r, one = uint64_t(1) % m;
+
+    // m <= 2^32 ならば積が 64 bit に収まるので, 遅い 128 bit の剰余を避ける.
+    if (m <= (uint64_t(1) << 32)) {
+        return binary_power(a, y, one, [m](uint64_t s, uint64_t t) -> uint64_t { return s * t % m; });
     }
 
-    return a;
+    return binary_power(a, y, one, [m](uint64_t s, uint64_t t) -> uint64_t { return static_cast<__uint128_t>(s) * t % m; });
 }
 
 template<typename T>
