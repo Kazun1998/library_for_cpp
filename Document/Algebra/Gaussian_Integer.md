@@ -5,7 +5,7 @@ documentation_of: //Algebra/Gaussian_Integer.hpp
 
 ## Outline
 
-Gauss 整数 $a + bi$ ($a, b \in \mathbb{Z}$) に対して, 四則演算 (加法・減法・乗法と, 余り付きの除法), 共役, ノルムの計算を行う. また, 2 つの Gauss 整数 $\alpha, \beta$ の最大公約数を求める.
+Gauss 整数 $a + bi$ ($a, b \in \mathbb{Z}$) に対して, 四則演算 (加法・減法・乗法と, 余り付きの除法), 共役, ノルム, 非負整数乗の計算を行う. また, 2 つの Gauss 整数 $\alpha, \beta$ の最大公約数を求める.
 
 除法は商の実部と虚部を四捨五入することで行い, 余りのノルムは割る数のノルムの半分以下になる. 最大公約数は Euclid の互除法で求め, 計算量は $\beta \neq 0$ のとき $O(\log N(\beta))$ である (ただし, $N(\beta)$ は $\beta$ のノルム).
 
@@ -608,6 +608,22 @@ friend ostream &operator<<(ostream &os, const Gaussian_Integer &x)
 * **計算量**
   * $O(1)$ 時間.
 
+### pow
+
+```cpp
+template<typename R>
+constexpr Gaussian_Integer<R> pow(const Gaussian_Integer<R> &alpha, long long n)
+```
+
+* 繰り返し二乗法により, $\alpha^n$ を求める.
+  * $n = 0$ のときは, $\alpha = 0$ の場合も含めて $1$ を返す.
+* **制約**
+  * $n \geq 0$ (満たさないときは `assert` に失敗する).
+* **注意**
+  * 計算途中の値が `R` の範囲に収まらない場合, オーバーフローする. $\lvert \alpha \rvert^n$ が `R` の最大値以下ならば, オーバーフローしない.
+* **計算量**
+  * Gauss 整数の乗法を $O(\log n)$ 回行うので, $n \geq 1$ のとき $O(\log n)$ 時間.
+
 ### gcd
 
 ```cpp
@@ -627,5 +643,6 @@ Gaussian_Integer<R> gcd(Gaussian_Integer<R> alpha, Gaussian_Integer<R> beta)
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/03| pow の実装 |
 |2026/11/27| Gauss 整数のドキュメントの作成 |
 |2025/08/23| Gaussian_Integer クラスの実装 |
