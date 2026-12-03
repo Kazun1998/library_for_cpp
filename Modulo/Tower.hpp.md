@@ -1,44 +1,44 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Integer/Euler_Totient.hpp
     title: "Euler's Totient \u95A2\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Integer/Prime.hpp
     title: Integer/Prime.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Modulo/Modulo.hpp
     title: Modulo/Modulo.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
     title: verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Tower.hpp
@@ -115,32 +115,53 @@ data:
     \ T>\nbool is_non_negative(const T &x) { return x >= 0; }\n\n// \u975E\u6B63\u304B\
     \u3069\u3046\u304B\u5224\u5B9A\u3059\u308B.\ntemplate<typename T>\nbool is_non_positive(const\
     \ T &x) { return x <= 0; }\n\n// \u6307\u6570\u306B\u95A2\u3059\u308B\u95A2\u6570\
-    \n\n// x \u306E y \u4E57\u3092\u6C42\u3081\u308B.\nconstexpr ll intpow(ll x, ll\
-    \ y) {\n    ll a = 1;\n    while (y) {\n        if (y & 1) { a *= x; }\n     \
-    \   x *= x;\n        y >>= 1;\n    }\n    return a;\n}\n\nconstexpr ll pow(ll\
-    \ x, ll y) { return intpow(x, y); }\n\n// x \u306E y \u4E57\u3092 z \u3067\u5272\
-    \u3063\u305F\u4F59\u308A\u3092\u6C42\u3081\u308B.\ntemplate<typename T, integral\
-    \ U>\nT modpow(T x, U y, T z) {\n    T a = 1;\n    while (y) {\n        if (y\
-    \ & 1) { (a *= x) %= z; }\n\n        (x *= x) %= z;\n        y >>= 1;\n    }\n\
-    \n    return a;\n}\n\ntemplate<typename T>\nT sum(const vector<T> &X) {\n    T\
-    \ y = T(0);\n    for (auto &&x: X) { y += x; }\n    return y;\n}\n\ntemplate<typename\
-    \ T>\nT gcd(const T x, const T y) {\n    return y == 0 ? x : gcd(y, x % y);\n\
-    }\n\n// a x + b y = gcd(a, b) \u3092\u6E80\u305F\u3059\u6574\u6570\u306E\u7D44\
-    \ (a, b) \u306B\u5BFE\u3057\u3066, (x, y, gcd(a, b)) \u3092\u6C42\u3081\u308B\
-    .\ntemplate<integral T>\ntuple<T, T, T> Extended_Euclid(T a, T b) {\n    T s =\
-    \ 1, t = 0, u = 0, v = 1;\n    while (b) {\n        auto [q, r] = divmod(a, b);\n\
-    \        a = b;\n        b = r;\n        tie(s, t) = make_pair(t, s - q * t);\n\
-    \        tie(u, v) = make_pair(v, u - q * v);\n    }\n\n    return make_tuple(s,\
-    \ u, a);\n}\n\n// floor(sqrt(N)) \u3092\u6C42\u3081\u308B (N < 0 \u306E\u3068\u304D\
-    \u306F, 0 \u3068\u3059\u308B).\nll isqrt(const ll &N) { \n    if (N <= 0) { return\
-    \ 0; }\n\n    ll x = sqrtl(N);\n    while ((x + 1) * (x + 1) <= N) { x++; }\n\
-    \    while (x * x > N) { x--; }\n\n    return x;\n}\n\n// floor(sqrt(N)) \u3092\
-    \u6C42\u3081\u308B (N < 0 \u306E\u3068\u304D\u306F, 0 \u3068\u3059\u308B).\nll\
-    \ floor_sqrt(const ll &N) { return isqrt(N); }\n\n// ceil(sqrt(N)) \u3092\u6C42\
-    \u3081\u308B (N < 0 \u306E\u3068\u304D\u306F, 0 \u3068\u3059\u308B).\nll ceil_sqrt(const\
-    \ ll &N) {\n    ll x = isqrt(N);\n    return x * x == N ? x : x + 1;\n}\n#line\
-    \ 66 \"template/template.hpp\"\n\n// inout\n#line 2 \"template/inout.hpp\"\n\n\
-    // Source: https://github.com/Kazun1998/library_for_cpp/blob/main/template/inout.hpp\n\
+    \n\n// \u7E70\u308A\u8FD4\u3057\u4E8C\u4E57\u6CD5\u306B\u3088\u308A, res \u306B\
+    \ x \u306E n \u4E57\u3092\u639B\u3051\u305F\u5024\u3092\u6C42\u3081\u308B (n <=\
+    \ 0 \u306E\u3068\u304D\u306F res).\n// mul \u306F\u7A4D, square \u306F\u4E8C\u4E57\
+    \u3092\u6C42\u3081\u308B\u95A2\u6570.\ntemplate<typename T, std::integral U, typename\
+    \ Mul, typename Square>\nconstexpr T binary_power(T x, U n, T res, Mul mul, Square\
+    \ square) {\n    while (n > 0) {\n        if (n & 1) { res = mul(res, x); }\n\
+    \        n >>= 1;\n        // \u4F7F\u308F\u306A\u3044\u4E8C\u4E57\u306F\u8A08\
+    \u7B97\u3057\u306A\u3044 (\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3092\u907F\
+    \u3051\u308B).\n        if (n > 0) { x = square(x); }\n    }\n    return res;\n\
+    }\n\n// \u4E8C\u4E57\u3092 mul(x, x) \u3067\u6C42\u3081\u308B\u7248.\ntemplate<typename\
+    \ T, std::integral U, typename Mul = std::multiplies<>>\nconstexpr T binary_power(T\
+    \ x, U n, T res, Mul mul = {}) {\n    return binary_power(x, n, res, mul, [&mul](const\
+    \ T &a) -> T { return mul(a, a); });\n}\n\n// x \u306E y \u4E57\u3092\u6C42\u3081\
+    \u308B.\nconstexpr ll intpow(ll x, ll y) { return binary_power(x, y, 1ll); }\n\
+    \nconstexpr ll pow(ll x, ll y) { return intpow(x, y); }\n\n// x \u306E y \u4E57\
+    \u3092 z \u3067\u5272\u3063\u305F\u4F59\u308A (0 \u4EE5\u4E0A z \u672A\u6E80)\
+    \ \u3092\u6C42\u3081\u308B (y >= 0, 1 <= z < 2^64).\ntemplate<std::integral X,\
+    \ std::integral Y, std::integral Z>\nconstexpr std::common_type_t<X, Z> modpow(X\
+    \ x, Y y, Z z) {\n    assert(z > 0);\n\n    const uint64_t m = z;\n    // \u7B26\
+    \u53F7\u306E\u6709\u7121\u304C\u6DF7\u5728\u3057\u3066\u3082\u6B63\u3057\u304F\
+    \u8A08\u7B97\u3067\u304D\u308B\u3088\u3046\u306B, __int128_t \u3067\u4F59\u308A\
+    \u3092\u53D6\u308B.\n    __int128_t r = static_cast<__int128_t>(x) % static_cast<__int128_t>(m);\n\
+    \    if (r < 0) { r += m; }\n\n    const uint64_t a = r, one = uint64_t(1) % m;\n\
+    \n    // m <= 2^32 \u306A\u3089\u3070\u7A4D\u304C 64 bit \u306B\u53CE\u307E\u308B\
+    \u306E\u3067, \u9045\u3044 128 bit \u306E\u5270\u4F59\u3092\u907F\u3051\u308B\
+    .\n    if (m <= (uint64_t(1) << 32)) {\n        return binary_power(a, y, one,\
+    \ [m](uint64_t s, uint64_t t) -> uint64_t { return s * t % m; });\n    }\n\n \
+    \   return binary_power(a, y, one, [m](uint64_t s, uint64_t t) -> uint64_t { return\
+    \ static_cast<__uint128_t>(s) * t % m; });\n}\n\ntemplate<typename T>\nT sum(const\
+    \ vector<T> &X) {\n    T y = T(0);\n    for (auto &&x: X) { y += x; }\n    return\
+    \ y;\n}\n\ntemplate<typename T>\nT gcd(const T x, const T y) {\n    return y ==\
+    \ 0 ? x : gcd(y, x % y);\n}\n\n// a x + b y = gcd(a, b) \u3092\u6E80\u305F\u3059\
+    \u6574\u6570\u306E\u7D44 (a, b) \u306B\u5BFE\u3057\u3066, (x, y, gcd(a, b)) \u3092\
+    \u6C42\u3081\u308B.\ntemplate<integral T>\ntuple<T, T, T> Extended_Euclid(T a,\
+    \ T b) {\n    T s = 1, t = 0, u = 0, v = 1;\n    while (b) {\n        auto [q,\
+    \ r] = divmod(a, b);\n        a = b;\n        b = r;\n        tie(s, t) = make_pair(t,\
+    \ s - q * t);\n        tie(u, v) = make_pair(v, u - q * v);\n    }\n\n    return\
+    \ make_tuple(s, u, a);\n}\n\n// floor(sqrt(N)) \u3092\u6C42\u3081\u308B (N < 0\
+    \ \u306E\u3068\u304D\u306F, 0 \u3068\u3059\u308B).\nll isqrt(const ll &N) { \n\
+    \    if (N <= 0) { return 0; }\n\n    ll x = sqrtl(N);\n    while ((x + 1) * (x\
+    \ + 1) <= N) { x++; }\n    while (x * x > N) { x--; }\n\n    return x;\n}\n\n\
+    // floor(sqrt(N)) \u3092\u6C42\u3081\u308B (N < 0 \u306E\u3068\u304D\u306F, 0\
+    \ \u3068\u3059\u308B).\nll floor_sqrt(const ll &N) { return isqrt(N); }\n\n//\
+    \ ceil(sqrt(N)) \u3092\u6C42\u3081\u308B (N < 0 \u306E\u3068\u304D\u306F, 0 \u3068\
+    \u3059\u308B).\nll ceil_sqrt(const ll &N) {\n    ll x = isqrt(N);\n    return\
+    \ x * x == N ? x : x + 1;\n}\n#line 66 \"template/template.hpp\"\n\n// inout\n\
+    #line 2 \"template/inout.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/template/inout.hpp\n\
     \n// \u5165\u51FA\u529B\n#line 8 \"template/inout.hpp\"\n\ntemplate<class... T>\n\
     void input(T&... a){ (cin >> ... >> a); }\n\nvoid print(){ cout << \"\\n\"; }\n\
     \ntemplate<class T, class... Ts>\nvoid print(const T& a, const Ts&... b){\n  \
@@ -273,9 +294,8 @@ data:
     \  // \u51FA\u529B\n        friend ostream &operator<<(ostream &os, const Modulo\
     \ &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n    };\n\n    Modulo\
     \ pow(Modulo x, long long n) {\n        if (n < 0) { return pow(x, -n).inverse();\
-    \ }\n\n        auto res = Modulo(1, x.n);\n        for (; n; n >>= 1) {\n    \
-    \        if (n & 1) { res *= x; }\n            x *= x;\n        }\n\n        return\
-    \ res;\n    }\n}\n#line 2 \"Integer/Euler_Totient.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Euler_Totient.hpp\n\
+    \ }\n\n        return binary_power(x, n, Modulo(1, x.n));\n    }\n}\n#line 2 \"\
+    Integer/Euler_Totient.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Euler_Totient.hpp\n\
     \n#line 2 \"Integer/Prime.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Prime.hpp\n\
     \n#line 6 \"Integer/Prime.hpp\"\n\nnamespace prime {\n  class Pseudo_Prime_Generator\
     \ {\n    public:\n    struct Iterator {\n      long long prime = 1, step = 0;\n\
@@ -323,31 +343,29 @@ data:
     \ a < 2 * m ? a : safe_mod(a, m) + m; };\n        auto helper_mul = [&helper_mod](const\
     \ ll a, const ll b, const ll m) -> ll { return helper_mod(a * b, m); };\n    \
     \    auto helper_power = [&helper_mul](ll a, ll k, const ll m) -> ll {\n     \
-    \       ll res = 1;\n            while (k) {\n                if (k & 1) { res\
-    \ = helper_mul(res, a, m); }\n\n                a = helper_mul(a, a, m);\n   \
-    \             k >>= 1;\n            }\n\n            return res;\n        };\n\
-    \n        // \u518D\u5E30\u30E9\u30E0\u30C0 (C++23 \u306E\u578B\u63A8\u8AD6\u3092\
-    \u5229\u7528)\n        auto solve = [&](auto self, size_t idx, ll current_m) ->\
-    \ ll {\n            // \u57FA\u5E95\u6761\u4EF61: \u6CD5\u304C1\u306B\u306A\u308C\
-    \u3070\u3001\u62E1\u5F35\u30AA\u30A4\u30E9\u30FC\u306E\u6027\u8CEA\u4E0A\u3001\
-    \u4EE5\u964D\u306E\u5024\u306F\u5E38\u306B\u300Cmod 1 + 1 = 1\u300D\u6271\u3044\
-    \n            if (current_m == 1) return 1;\n            \n            // \u57FA\
-    \u5E95\u6761\u4EF62: \u30BF\u30EF\u30FC\u306E\u6700\u4E0A\u6BB5\u306B\u5230\u9054\
-    \n            if (idx == tower.size() - 1) return helper_mod(tower[idx], current_m);\n\
-    \n            // \u518D\u5E30\u30B9\u30C6\u30C3\u30D7:\n            // \u4E00\u3064\
-    \u4E0A\u306E\u968E\u5C64\uFF08\u6307\u6570\u90E8\u5206\uFF09\u3092\u3001phi(current_m)\
-    \ \u3092\u6CD5\u3068\u3057\u3066\u8A08\u7B97\n            ll phi = Euler_Totient(current_m);\n\
-    \            ll exponent = self(self, idx + 1, phi);\n            \n         \
-    \   // \u73FE\u5728\u306E\u5E95\u3092\u8A08\u7B97\u3057\u305F\u6307\u6570\u3067\
-    \u7D2F\u4E57\u3059\u308B\n            return helper_power(tower[idx], exponent,\
-    \ current_m);\n        };\n\n        if (tower.empty()) return Modulo(0, m); //\
-    \ \u30AC\u30FC\u30C9\u53E5\n        \n        // \u6700\u7D42\u7684\u306A\u7D50\
-    \u679C\u306F\u901A\u5E38\u306E mod m \u3067\u8FD4\u3059\n        return Modulo(solve(solve,\
-    \ 0, m), m);\n    }\n\n    Modulo Tetoration(ll a, ll k, ll m) {\n        // \u7279\
-    \u5225\u30B1\u30FC\u30B9\n        if (k == 0) return Modulo(1, m);\n        if\
-    \ (a == 0) return (k % 2 == 0) ? Modulo(1, m) : Modulo(0, m);\n\n        k = min<ll>(k,\
-    \ ceil_log2(m) + 1);\n        return Power_Tower(vector<ll>(k, a), m);\n    }\n\
-    }\n"
+    \       return binary_power(a, k, 1ll, [&helper_mul, m](ll x, ll y) { return helper_mul(x,\
+    \ y, m); });\n        };\n\n        // \u518D\u5E30\u30E9\u30E0\u30C0 (C++23 \u306E\
+    \u578B\u63A8\u8AD6\u3092\u5229\u7528)\n        auto solve = [&](auto self, size_t\
+    \ idx, ll current_m) -> ll {\n            // \u57FA\u5E95\u6761\u4EF61: \u6CD5\
+    \u304C1\u306B\u306A\u308C\u3070\u3001\u62E1\u5F35\u30AA\u30A4\u30E9\u30FC\u306E\
+    \u6027\u8CEA\u4E0A\u3001\u4EE5\u964D\u306E\u5024\u306F\u5E38\u306B\u300Cmod 1\
+    \ + 1 = 1\u300D\u6271\u3044\n            if (current_m == 1) return 1;\n     \
+    \       \n            // \u57FA\u5E95\u6761\u4EF62: \u30BF\u30EF\u30FC\u306E\u6700\
+    \u4E0A\u6BB5\u306B\u5230\u9054\n            if (idx == tower.size() - 1) return\
+    \ helper_mod(tower[idx], current_m);\n\n            // \u518D\u5E30\u30B9\u30C6\
+    \u30C3\u30D7:\n            // \u4E00\u3064\u4E0A\u306E\u968E\u5C64\uFF08\u6307\
+    \u6570\u90E8\u5206\uFF09\u3092\u3001phi(current_m) \u3092\u6CD5\u3068\u3057\u3066\
+    \u8A08\u7B97\n            ll phi = Euler_Totient(current_m);\n            ll exponent\
+    \ = self(self, idx + 1, phi);\n            \n            // \u73FE\u5728\u306E\
+    \u5E95\u3092\u8A08\u7B97\u3057\u305F\u6307\u6570\u3067\u7D2F\u4E57\u3059\u308B\
+    \n            return helper_power(tower[idx], exponent, current_m);\n        };\n\
+    \n        if (tower.empty()) return Modulo(0, m); // \u30AC\u30FC\u30C9\u53E5\n\
+    \        \n        // \u6700\u7D42\u7684\u306A\u7D50\u679C\u306F\u901A\u5E38\u306E\
+    \ mod m \u3067\u8FD4\u3059\n        return Modulo(solve(solve, 0, m), m);\n  \
+    \  }\n\n    Modulo Tetoration(ll a, ll k, ll m) {\n        // \u7279\u5225\u30B1\
+    \u30FC\u30B9\n        if (k == 0) return Modulo(1, m);\n        if (a == 0) return\
+    \ (k % 2 == 0) ? Modulo(1, m) : Modulo(0, m);\n\n        k = min<ll>(k, ceil_log2(m)\
+    \ + 1);\n        return Power_Tower(vector<ll>(k, a), m);\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Tower.hpp\n\
     \n#include \"../template/template.hpp\"\n#include \"Modulo.hpp\"\n#include \"\
     ../Integer/Euler_Totient.hpp\"\n\nnamespace modulo {\n    Modulo Power_Tower(vector<ll>\
@@ -355,31 +373,29 @@ data:
     \ return a < 2 * m ? a : safe_mod(a, m) + m; };\n        auto helper_mul = [&helper_mod](const\
     \ ll a, const ll b, const ll m) -> ll { return helper_mod(a * b, m); };\n    \
     \    auto helper_power = [&helper_mul](ll a, ll k, const ll m) -> ll {\n     \
-    \       ll res = 1;\n            while (k) {\n                if (k & 1) { res\
-    \ = helper_mul(res, a, m); }\n\n                a = helper_mul(a, a, m);\n   \
-    \             k >>= 1;\n            }\n\n            return res;\n        };\n\
-    \n        // \u518D\u5E30\u30E9\u30E0\u30C0 (C++23 \u306E\u578B\u63A8\u8AD6\u3092\
-    \u5229\u7528)\n        auto solve = [&](auto self, size_t idx, ll current_m) ->\
-    \ ll {\n            // \u57FA\u5E95\u6761\u4EF61: \u6CD5\u304C1\u306B\u306A\u308C\
-    \u3070\u3001\u62E1\u5F35\u30AA\u30A4\u30E9\u30FC\u306E\u6027\u8CEA\u4E0A\u3001\
-    \u4EE5\u964D\u306E\u5024\u306F\u5E38\u306B\u300Cmod 1 + 1 = 1\u300D\u6271\u3044\
-    \n            if (current_m == 1) return 1;\n            \n            // \u57FA\
-    \u5E95\u6761\u4EF62: \u30BF\u30EF\u30FC\u306E\u6700\u4E0A\u6BB5\u306B\u5230\u9054\
-    \n            if (idx == tower.size() - 1) return helper_mod(tower[idx], current_m);\n\
-    \n            // \u518D\u5E30\u30B9\u30C6\u30C3\u30D7:\n            // \u4E00\u3064\
-    \u4E0A\u306E\u968E\u5C64\uFF08\u6307\u6570\u90E8\u5206\uFF09\u3092\u3001phi(current_m)\
-    \ \u3092\u6CD5\u3068\u3057\u3066\u8A08\u7B97\n            ll phi = Euler_Totient(current_m);\n\
-    \            ll exponent = self(self, idx + 1, phi);\n            \n         \
-    \   // \u73FE\u5728\u306E\u5E95\u3092\u8A08\u7B97\u3057\u305F\u6307\u6570\u3067\
-    \u7D2F\u4E57\u3059\u308B\n            return helper_power(tower[idx], exponent,\
-    \ current_m);\n        };\n\n        if (tower.empty()) return Modulo(0, m); //\
-    \ \u30AC\u30FC\u30C9\u53E5\n        \n        // \u6700\u7D42\u7684\u306A\u7D50\
-    \u679C\u306F\u901A\u5E38\u306E mod m \u3067\u8FD4\u3059\n        return Modulo(solve(solve,\
-    \ 0, m), m);\n    }\n\n    Modulo Tetoration(ll a, ll k, ll m) {\n        // \u7279\
-    \u5225\u30B1\u30FC\u30B9\n        if (k == 0) return Modulo(1, m);\n        if\
-    \ (a == 0) return (k % 2 == 0) ? Modulo(1, m) : Modulo(0, m);\n\n        k = min<ll>(k,\
-    \ ceil_log2(m) + 1);\n        return Power_Tower(vector<ll>(k, a), m);\n    }\n\
-    }\n"
+    \       return binary_power(a, k, 1ll, [&helper_mul, m](ll x, ll y) { return helper_mul(x,\
+    \ y, m); });\n        };\n\n        // \u518D\u5E30\u30E9\u30E0\u30C0 (C++23 \u306E\
+    \u578B\u63A8\u8AD6\u3092\u5229\u7528)\n        auto solve = [&](auto self, size_t\
+    \ idx, ll current_m) -> ll {\n            // \u57FA\u5E95\u6761\u4EF61: \u6CD5\
+    \u304C1\u306B\u306A\u308C\u3070\u3001\u62E1\u5F35\u30AA\u30A4\u30E9\u30FC\u306E\
+    \u6027\u8CEA\u4E0A\u3001\u4EE5\u964D\u306E\u5024\u306F\u5E38\u306B\u300Cmod 1\
+    \ + 1 = 1\u300D\u6271\u3044\n            if (current_m == 1) return 1;\n     \
+    \       \n            // \u57FA\u5E95\u6761\u4EF62: \u30BF\u30EF\u30FC\u306E\u6700\
+    \u4E0A\u6BB5\u306B\u5230\u9054\n            if (idx == tower.size() - 1) return\
+    \ helper_mod(tower[idx], current_m);\n\n            // \u518D\u5E30\u30B9\u30C6\
+    \u30C3\u30D7:\n            // \u4E00\u3064\u4E0A\u306E\u968E\u5C64\uFF08\u6307\
+    \u6570\u90E8\u5206\uFF09\u3092\u3001phi(current_m) \u3092\u6CD5\u3068\u3057\u3066\
+    \u8A08\u7B97\n            ll phi = Euler_Totient(current_m);\n            ll exponent\
+    \ = self(self, idx + 1, phi);\n            \n            // \u73FE\u5728\u306E\
+    \u5E95\u3092\u8A08\u7B97\u3057\u305F\u6307\u6570\u3067\u7D2F\u4E57\u3059\u308B\
+    \n            return helper_power(tower[idx], exponent, current_m);\n        };\n\
+    \n        if (tower.empty()) return Modulo(0, m); // \u30AC\u30FC\u30C9\u53E5\n\
+    \        \n        // \u6700\u7D42\u7684\u306A\u7D50\u679C\u306F\u901A\u5E38\u306E\
+    \ mod m \u3067\u8FD4\u3059\n        return Modulo(solve(solve, 0, m), m);\n  \
+    \  }\n\n    Modulo Tetoration(ll a, ll k, ll m) {\n        // \u7279\u5225\u30B1\
+    \u30FC\u30B9\n        if (k == 0) return Modulo(1, m);\n        if (a == 0) return\
+    \ (k % 2 == 0) ? Modulo(1, m) : Modulo(0, m);\n\n        k = min<ll>(k, ceil_log2(m)\
+    \ + 1);\n        return Power_Tower(vector<ll>(k, a), m);\n    }\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -394,8 +410,8 @@ data:
   isVerificationFile: false
   path: Modulo/Tower.hpp
   requiredBy: []
-  timestamp: '2026-10-17 00:11:50+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-04 00:00:35+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
 documentation_of: Modulo/Tower.hpp

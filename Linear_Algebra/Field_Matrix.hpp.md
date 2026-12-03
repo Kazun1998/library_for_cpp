@@ -1,74 +1,74 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Graph/Graph/Count_Spanning_Trees.hpp
     title: "\u5168\u57DF\u6728\u306E\u8A08\u4E0A"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Linear_Algebra/Field_Vector.hpp
     title: "\u6570\u30D9\u30AF\u30C8\u30EB"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Linear_Algebra/Field_Vector_Space.hpp
     title: "\u30D9\u30AF\u30C8\u30EB\u7A7A\u9593"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Linear_Algebra/Matrix_Subspace.hpp
     title: "\u884C\u5217\u304C\u4F5C\u308B\u7A7A\u9593"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Linear_Algebra/Matrix_Vectors.hpp
     title: Linear_Algebra/Matrix_Vectors.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Linear_Algebra/Rank.hpp
     title: Linear_Algebra/Rank.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: Linear_Algebra/Reduction.hpp
     title: Linear_Algebra/Reduction.hpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
     title: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/yosupo_library_checker/linear_algebra/Determinant.test.cpp
     title: verify/yosupo_library_checker/linear_algebra/Determinant.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/yosupo_library_checker/linear_algebra/Inverse.test.cpp
     title: verify/yosupo_library_checker/linear_algebra/Inverse.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/yosupo_library_checker/linear_algebra/Matrix_Product.test.cpp
     title: verify/yosupo_library_checker/linear_algebra/Matrix_Product.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/yosupo_library_checker/linear_algebra/Power_Matrix.test.cpp
     title: verify/yosupo_library_checker/linear_algebra/Power_Matrix.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/yosupo_library_checker/linear_algebra/Rank.test.cpp
     title: verify/yosupo_library_checker/linear_algebra/Rank.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/yosupo_library_checker/linear_algebra/System_of_Linear_Equations.test.cpp
     title: verify/yosupo_library_checker/linear_algebra/System_of_Linear_Equations.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     document_title: "\u8907\u6570\u306E\u884C\u5217\u3092\u4E26\u3079\u3066\u4E00\u3064\
       \u306E\u5927\u304D\u306A\u884C\u5217\uFF08\u30D6\u30ED\u30C3\u30AF\u884C\u5217\
@@ -148,32 +148,53 @@ data:
     \ T>\nbool is_non_negative(const T &x) { return x >= 0; }\n\n// \u975E\u6B63\u304B\
     \u3069\u3046\u304B\u5224\u5B9A\u3059\u308B.\ntemplate<typename T>\nbool is_non_positive(const\
     \ T &x) { return x <= 0; }\n\n// \u6307\u6570\u306B\u95A2\u3059\u308B\u95A2\u6570\
-    \n\n// x \u306E y \u4E57\u3092\u6C42\u3081\u308B.\nconstexpr ll intpow(ll x, ll\
-    \ y) {\n    ll a = 1;\n    while (y) {\n        if (y & 1) { a *= x; }\n     \
-    \   x *= x;\n        y >>= 1;\n    }\n    return a;\n}\n\nconstexpr ll pow(ll\
-    \ x, ll y) { return intpow(x, y); }\n\n// x \u306E y \u4E57\u3092 z \u3067\u5272\
-    \u3063\u305F\u4F59\u308A\u3092\u6C42\u3081\u308B.\ntemplate<typename T, integral\
-    \ U>\nT modpow(T x, U y, T z) {\n    T a = 1;\n    while (y) {\n        if (y\
-    \ & 1) { (a *= x) %= z; }\n\n        (x *= x) %= z;\n        y >>= 1;\n    }\n\
-    \n    return a;\n}\n\ntemplate<typename T>\nT sum(const vector<T> &X) {\n    T\
-    \ y = T(0);\n    for (auto &&x: X) { y += x; }\n    return y;\n}\n\ntemplate<typename\
-    \ T>\nT gcd(const T x, const T y) {\n    return y == 0 ? x : gcd(y, x % y);\n\
-    }\n\n// a x + b y = gcd(a, b) \u3092\u6E80\u305F\u3059\u6574\u6570\u306E\u7D44\
-    \ (a, b) \u306B\u5BFE\u3057\u3066, (x, y, gcd(a, b)) \u3092\u6C42\u3081\u308B\
-    .\ntemplate<integral T>\ntuple<T, T, T> Extended_Euclid(T a, T b) {\n    T s =\
-    \ 1, t = 0, u = 0, v = 1;\n    while (b) {\n        auto [q, r] = divmod(a, b);\n\
-    \        a = b;\n        b = r;\n        tie(s, t) = make_pair(t, s - q * t);\n\
-    \        tie(u, v) = make_pair(v, u - q * v);\n    }\n\n    return make_tuple(s,\
-    \ u, a);\n}\n\n// floor(sqrt(N)) \u3092\u6C42\u3081\u308B (N < 0 \u306E\u3068\u304D\
-    \u306F, 0 \u3068\u3059\u308B).\nll isqrt(const ll &N) { \n    if (N <= 0) { return\
-    \ 0; }\n\n    ll x = sqrtl(N);\n    while ((x + 1) * (x + 1) <= N) { x++; }\n\
-    \    while (x * x > N) { x--; }\n\n    return x;\n}\n\n// floor(sqrt(N)) \u3092\
-    \u6C42\u3081\u308B (N < 0 \u306E\u3068\u304D\u306F, 0 \u3068\u3059\u308B).\nll\
-    \ floor_sqrt(const ll &N) { return isqrt(N); }\n\n// ceil(sqrt(N)) \u3092\u6C42\
-    \u3081\u308B (N < 0 \u306E\u3068\u304D\u306F, 0 \u3068\u3059\u308B).\nll ceil_sqrt(const\
-    \ ll &N) {\n    ll x = isqrt(N);\n    return x * x == N ? x : x + 1;\n}\n#line\
-    \ 66 \"template/template.hpp\"\n\n// inout\n#line 2 \"template/inout.hpp\"\n\n\
-    // Source: https://github.com/Kazun1998/library_for_cpp/blob/main/template/inout.hpp\n\
+    \n\n// \u7E70\u308A\u8FD4\u3057\u4E8C\u4E57\u6CD5\u306B\u3088\u308A, res \u306B\
+    \ x \u306E n \u4E57\u3092\u639B\u3051\u305F\u5024\u3092\u6C42\u3081\u308B (n <=\
+    \ 0 \u306E\u3068\u304D\u306F res).\n// mul \u306F\u7A4D, square \u306F\u4E8C\u4E57\
+    \u3092\u6C42\u3081\u308B\u95A2\u6570.\ntemplate<typename T, std::integral U, typename\
+    \ Mul, typename Square>\nconstexpr T binary_power(T x, U n, T res, Mul mul, Square\
+    \ square) {\n    while (n > 0) {\n        if (n & 1) { res = mul(res, x); }\n\
+    \        n >>= 1;\n        // \u4F7F\u308F\u306A\u3044\u4E8C\u4E57\u306F\u8A08\
+    \u7B97\u3057\u306A\u3044 (\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3092\u907F\
+    \u3051\u308B).\n        if (n > 0) { x = square(x); }\n    }\n    return res;\n\
+    }\n\n// \u4E8C\u4E57\u3092 mul(x, x) \u3067\u6C42\u3081\u308B\u7248.\ntemplate<typename\
+    \ T, std::integral U, typename Mul = std::multiplies<>>\nconstexpr T binary_power(T\
+    \ x, U n, T res, Mul mul = {}) {\n    return binary_power(x, n, res, mul, [&mul](const\
+    \ T &a) -> T { return mul(a, a); });\n}\n\n// x \u306E y \u4E57\u3092\u6C42\u3081\
+    \u308B.\nconstexpr ll intpow(ll x, ll y) { return binary_power(x, y, 1ll); }\n\
+    \nconstexpr ll pow(ll x, ll y) { return intpow(x, y); }\n\n// x \u306E y \u4E57\
+    \u3092 z \u3067\u5272\u3063\u305F\u4F59\u308A (0 \u4EE5\u4E0A z \u672A\u6E80)\
+    \ \u3092\u6C42\u3081\u308B (y >= 0, 1 <= z < 2^64).\ntemplate<std::integral X,\
+    \ std::integral Y, std::integral Z>\nconstexpr std::common_type_t<X, Z> modpow(X\
+    \ x, Y y, Z z) {\n    assert(z > 0);\n\n    const uint64_t m = z;\n    // \u7B26\
+    \u53F7\u306E\u6709\u7121\u304C\u6DF7\u5728\u3057\u3066\u3082\u6B63\u3057\u304F\
+    \u8A08\u7B97\u3067\u304D\u308B\u3088\u3046\u306B, __int128_t \u3067\u4F59\u308A\
+    \u3092\u53D6\u308B.\n    __int128_t r = static_cast<__int128_t>(x) % static_cast<__int128_t>(m);\n\
+    \    if (r < 0) { r += m; }\n\n    const uint64_t a = r, one = uint64_t(1) % m;\n\
+    \n    // m <= 2^32 \u306A\u3089\u3070\u7A4D\u304C 64 bit \u306B\u53CE\u307E\u308B\
+    \u306E\u3067, \u9045\u3044 128 bit \u306E\u5270\u4F59\u3092\u907F\u3051\u308B\
+    .\n    if (m <= (uint64_t(1) << 32)) {\n        return binary_power(a, y, one,\
+    \ [m](uint64_t s, uint64_t t) -> uint64_t { return s * t % m; });\n    }\n\n \
+    \   return binary_power(a, y, one, [m](uint64_t s, uint64_t t) -> uint64_t { return\
+    \ static_cast<__uint128_t>(s) * t % m; });\n}\n\ntemplate<typename T>\nT sum(const\
+    \ vector<T> &X) {\n    T y = T(0);\n    for (auto &&x: X) { y += x; }\n    return\
+    \ y;\n}\n\ntemplate<typename T>\nT gcd(const T x, const T y) {\n    return y ==\
+    \ 0 ? x : gcd(y, x % y);\n}\n\n// a x + b y = gcd(a, b) \u3092\u6E80\u305F\u3059\
+    \u6574\u6570\u306E\u7D44 (a, b) \u306B\u5BFE\u3057\u3066, (x, y, gcd(a, b)) \u3092\
+    \u6C42\u3081\u308B.\ntemplate<integral T>\ntuple<T, T, T> Extended_Euclid(T a,\
+    \ T b) {\n    T s = 1, t = 0, u = 0, v = 1;\n    while (b) {\n        auto [q,\
+    \ r] = divmod(a, b);\n        a = b;\n        b = r;\n        tie(s, t) = make_pair(t,\
+    \ s - q * t);\n        tie(u, v) = make_pair(v, u - q * v);\n    }\n\n    return\
+    \ make_tuple(s, u, a);\n}\n\n// floor(sqrt(N)) \u3092\u6C42\u3081\u308B (N < 0\
+    \ \u306E\u3068\u304D\u306F, 0 \u3068\u3059\u308B).\nll isqrt(const ll &N) { \n\
+    \    if (N <= 0) { return 0; }\n\n    ll x = sqrtl(N);\n    while ((x + 1) * (x\
+    \ + 1) <= N) { x++; }\n    while (x * x > N) { x--; }\n\n    return x;\n}\n\n\
+    // floor(sqrt(N)) \u3092\u6C42\u3081\u308B (N < 0 \u306E\u3068\u304D\u306F, 0\
+    \ \u3068\u3059\u308B).\nll floor_sqrt(const ll &N) { return isqrt(N); }\n\n//\
+    \ ceil(sqrt(N)) \u3092\u6C42\u3081\u308B (N < 0 \u306E\u3068\u304D\u306F, 0 \u3068\
+    \u3059\u308B).\nll ceil_sqrt(const ll &N) {\n    ll x = isqrt(N);\n    return\
+    \ x * x == N ? x : x + 1;\n}\n#line 66 \"template/template.hpp\"\n\n// inout\n\
+    #line 2 \"template/inout.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/template/inout.hpp\n\
     \n// \u5165\u51FA\u529B\n#line 8 \"template/inout.hpp\"\n\ntemplate<class... T>\n\
     void input(T&... a){ (cin >> ... >> a); }\n\nvoid print(){ cout << \"\\n\"; }\n\
     \ntemplate<class T, class... Ts>\nvoid print(const T& a, const Ts&... b){\n  \
@@ -329,31 +350,29 @@ data:
     \          cout << (j ? \" \": \"\") << A[i][j];\n            }\n            if\
     \ (i < A.row - 1) cout << \"\\n\";\n        }\n        return os;\n    }\n};\n\
     \ntemplate<typename F>\nField_Matrix<F> power(Field_Matrix<F> A, int64_t n){\n\
-    \    assert (A.is_square());\n\n    if (n == 0) { return Field_Matrix<F>::Identity_Matrix(A.row);\
-    \ }\n    if (n < 0) { return power(A.inverse(), -n); }\n\n    if (n % 2 == 0){\n\
-    \        Field_Matrix<F> B = power(A, n / 2);\n        return B * B;\n    } else\
-    \ {\n        Field_Matrix<F> B = power(A, (n - 1) / 2);\n        return A * B\
-    \ * B;\n    }\n}\n\n// \u884C\u5217 A \u306E\u884C\u5217\u5F0F\u3092\u6C42\u3081\
-    \u308B\ntemplate<typename F>\nF Determinant(const Field_Matrix<F> &A){\n    assert\
-    \ (A.is_square());\n\n    int n = A.row;\n    F det(1);\n    Field_Matrix<F> B(A);\n\
-    \n    for (int j = 0; j < n; j ++){\n        if (B[j][j] == 0){\n            int\
-    \ i = j + 1;\n            for (; i < n; i++) {\n                if (B[i][j] !=\
-    \ 0) { break; }\n            } \n\n            if (i == n) { return F(0); }\n\n\
-    \            swap(B[i], B[j]);\n            det = -det;\n        }\n\n       \
-    \ F a_inv = B[j][j].inverse();\n        for (int i = j + 1; i < n; i++){\n   \
-    \         F c = -a_inv * B[i][j];\n            for (int k = 0; k < n; k++) { B[i][k]\
-    \ += c * B[j][k]; }\n        }\n\n        det *= B[j][j];\n    }\n\n    return\
-    \ det;\n}\n\n// \u30C8\u30EC\u30FC\u30B9\ntemplate<typename F>\nF Trace(const\
-    \ Field_Matrix<F> &A) {\n    assert (A.is_square());\n    F tr = F(0);\n    for\
-    \ (int i = 0; i < A.row; i++) tr += A[i, i];\n    return tr;\n}\n\n// \u7B2C (i,\
-    \ i) \u8981\u7D20\u304C a[i] \u3067\u3042\u308B\u5BFE\u89D2\u884C\u5217\u3092\u751F\
-    \u6210\u3059\u308B.\ntemplate<typename F>\nField_Matrix<F> Diagonal_Matrix(vector<F>\
-    \ a) {\n    int n = a.size();\n    vector<vector<F>> X(n, vector<F>(n));\n\n \
-    \   for (int i = 0; i < n; i++) { X[i][i] = a[i]; }\n\n    return X;\n}\n\n/**\n\
-    \ * @brief \u8907\u6570\u306E\u884C\u5217\u3092\u4E26\u3079\u3066\u4E00\u3064\u306E\
-    \u5927\u304D\u306A\u884C\u5217\uFF08\u30D6\u30ED\u30C3\u30AF\u884C\u5217\uFF09\
-    \u3092\u4F5C\u308B\u4FBF\u5229\u95A2\u6570\n * @tparam F \u4F53\u306E\u578B\n\
-    \ * @param blocks \u884C\u5217\u306E2\u6B21\u5143\u914D\u5217\n * @return Field_Matrix<F>\
+    \    assert (A.is_square());\n\n    if (n < 0) { return power(A.inverse(), -n);\
+    \ }\n\n    return binary_power(A, n, Field_Matrix<F>::Identity_Matrix(A.row));\n\
+    }\n\n// \u884C\u5217 A \u306E\u884C\u5217\u5F0F\u3092\u6C42\u3081\u308B\ntemplate<typename\
+    \ F>\nF Determinant(const Field_Matrix<F> &A){\n    assert (A.is_square());\n\n\
+    \    int n = A.row;\n    F det(1);\n    Field_Matrix<F> B(A);\n\n    for (int\
+    \ j = 0; j < n; j ++){\n        if (B[j][j] == 0){\n            int i = j + 1;\n\
+    \            for (; i < n; i++) {\n                if (B[i][j] != 0) { break;\
+    \ }\n            } \n\n            if (i == n) { return F(0); }\n\n          \
+    \  swap(B[i], B[j]);\n            det = -det;\n        }\n\n        F a_inv =\
+    \ B[j][j].inverse();\n        for (int i = j + 1; i < n; i++){\n            F\
+    \ c = -a_inv * B[i][j];\n            for (int k = 0; k < n; k++) { B[i][k] +=\
+    \ c * B[j][k]; }\n        }\n\n        det *= B[j][j];\n    }\n\n    return det;\n\
+    }\n\n// \u30C8\u30EC\u30FC\u30B9\ntemplate<typename F>\nF Trace(const Field_Matrix<F>\
+    \ &A) {\n    assert (A.is_square());\n    F tr = F(0);\n    for (int i = 0; i\
+    \ < A.row; i++) tr += A[i, i];\n    return tr;\n}\n\n// \u7B2C (i, i) \u8981\u7D20\
+    \u304C a[i] \u3067\u3042\u308B\u5BFE\u89D2\u884C\u5217\u3092\u751F\u6210\u3059\
+    \u308B.\ntemplate<typename F>\nField_Matrix<F> Diagonal_Matrix(vector<F> a) {\n\
+    \    int n = a.size();\n    vector<vector<F>> X(n, vector<F>(n));\n\n    for (int\
+    \ i = 0; i < n; i++) { X[i][i] = a[i]; }\n\n    return X;\n}\n\n/**\n * @brief\
+    \ \u8907\u6570\u306E\u884C\u5217\u3092\u4E26\u3079\u3066\u4E00\u3064\u306E\u5927\
+    \u304D\u306A\u884C\u5217\uFF08\u30D6\u30ED\u30C3\u30AF\u884C\u5217\uFF09\u3092\
+    \u4F5C\u308B\u4FBF\u5229\u95A2\u6570\n * @tparam F \u4F53\u306E\u578B\n * @param\
+    \ blocks \u884C\u5217\u306E2\u6B21\u5143\u914D\u5217\n * @return Field_Matrix<F>\
     \ \u7D50\u5408\u3055\u308C\u305F\u884C\u5217\n */\ntemplate<typename F>\nField_Matrix<F>\
     \ Block_Matrix(const vector<vector<Field_Matrix<F>>> &blocks) {\n    if (blocks.empty()\
     \ || blocks[0].empty()) return Field_Matrix<F>(0, 0);\n    int total_row = 0;\n\
@@ -456,31 +475,29 @@ data:
     \          cout << (j ? \" \": \"\") << A[i][j];\n            }\n            if\
     \ (i < A.row - 1) cout << \"\\n\";\n        }\n        return os;\n    }\n};\n\
     \ntemplate<typename F>\nField_Matrix<F> power(Field_Matrix<F> A, int64_t n){\n\
-    \    assert (A.is_square());\n\n    if (n == 0) { return Field_Matrix<F>::Identity_Matrix(A.row);\
-    \ }\n    if (n < 0) { return power(A.inverse(), -n); }\n\n    if (n % 2 == 0){\n\
-    \        Field_Matrix<F> B = power(A, n / 2);\n        return B * B;\n    } else\
-    \ {\n        Field_Matrix<F> B = power(A, (n - 1) / 2);\n        return A * B\
-    \ * B;\n    }\n}\n\n// \u884C\u5217 A \u306E\u884C\u5217\u5F0F\u3092\u6C42\u3081\
-    \u308B\ntemplate<typename F>\nF Determinant(const Field_Matrix<F> &A){\n    assert\
-    \ (A.is_square());\n\n    int n = A.row;\n    F det(1);\n    Field_Matrix<F> B(A);\n\
-    \n    for (int j = 0; j < n; j ++){\n        if (B[j][j] == 0){\n            int\
-    \ i = j + 1;\n            for (; i < n; i++) {\n                if (B[i][j] !=\
-    \ 0) { break; }\n            } \n\n            if (i == n) { return F(0); }\n\n\
-    \            swap(B[i], B[j]);\n            det = -det;\n        }\n\n       \
-    \ F a_inv = B[j][j].inverse();\n        for (int i = j + 1; i < n; i++){\n   \
-    \         F c = -a_inv * B[i][j];\n            for (int k = 0; k < n; k++) { B[i][k]\
-    \ += c * B[j][k]; }\n        }\n\n        det *= B[j][j];\n    }\n\n    return\
-    \ det;\n}\n\n// \u30C8\u30EC\u30FC\u30B9\ntemplate<typename F>\nF Trace(const\
-    \ Field_Matrix<F> &A) {\n    assert (A.is_square());\n    F tr = F(0);\n    for\
-    \ (int i = 0; i < A.row; i++) tr += A[i, i];\n    return tr;\n}\n\n// \u7B2C (i,\
-    \ i) \u8981\u7D20\u304C a[i] \u3067\u3042\u308B\u5BFE\u89D2\u884C\u5217\u3092\u751F\
-    \u6210\u3059\u308B.\ntemplate<typename F>\nField_Matrix<F> Diagonal_Matrix(vector<F>\
-    \ a) {\n    int n = a.size();\n    vector<vector<F>> X(n, vector<F>(n));\n\n \
-    \   for (int i = 0; i < n; i++) { X[i][i] = a[i]; }\n\n    return X;\n}\n\n/**\n\
-    \ * @brief \u8907\u6570\u306E\u884C\u5217\u3092\u4E26\u3079\u3066\u4E00\u3064\u306E\
-    \u5927\u304D\u306A\u884C\u5217\uFF08\u30D6\u30ED\u30C3\u30AF\u884C\u5217\uFF09\
-    \u3092\u4F5C\u308B\u4FBF\u5229\u95A2\u6570\n * @tparam F \u4F53\u306E\u578B\n\
-    \ * @param blocks \u884C\u5217\u306E2\u6B21\u5143\u914D\u5217\n * @return Field_Matrix<F>\
+    \    assert (A.is_square());\n\n    if (n < 0) { return power(A.inverse(), -n);\
+    \ }\n\n    return binary_power(A, n, Field_Matrix<F>::Identity_Matrix(A.row));\n\
+    }\n\n// \u884C\u5217 A \u306E\u884C\u5217\u5F0F\u3092\u6C42\u3081\u308B\ntemplate<typename\
+    \ F>\nF Determinant(const Field_Matrix<F> &A){\n    assert (A.is_square());\n\n\
+    \    int n = A.row;\n    F det(1);\n    Field_Matrix<F> B(A);\n\n    for (int\
+    \ j = 0; j < n; j ++){\n        if (B[j][j] == 0){\n            int i = j + 1;\n\
+    \            for (; i < n; i++) {\n                if (B[i][j] != 0) { break;\
+    \ }\n            } \n\n            if (i == n) { return F(0); }\n\n          \
+    \  swap(B[i], B[j]);\n            det = -det;\n        }\n\n        F a_inv =\
+    \ B[j][j].inverse();\n        for (int i = j + 1; i < n; i++){\n            F\
+    \ c = -a_inv * B[i][j];\n            for (int k = 0; k < n; k++) { B[i][k] +=\
+    \ c * B[j][k]; }\n        }\n\n        det *= B[j][j];\n    }\n\n    return det;\n\
+    }\n\n// \u30C8\u30EC\u30FC\u30B9\ntemplate<typename F>\nF Trace(const Field_Matrix<F>\
+    \ &A) {\n    assert (A.is_square());\n    F tr = F(0);\n    for (int i = 0; i\
+    \ < A.row; i++) tr += A[i, i];\n    return tr;\n}\n\n// \u7B2C (i, i) \u8981\u7D20\
+    \u304C a[i] \u3067\u3042\u308B\u5BFE\u89D2\u884C\u5217\u3092\u751F\u6210\u3059\
+    \u308B.\ntemplate<typename F>\nField_Matrix<F> Diagonal_Matrix(vector<F> a) {\n\
+    \    int n = a.size();\n    vector<vector<F>> X(n, vector<F>(n));\n\n    for (int\
+    \ i = 0; i < n; i++) { X[i][i] = a[i]; }\n\n    return X;\n}\n\n/**\n * @brief\
+    \ \u8907\u6570\u306E\u884C\u5217\u3092\u4E26\u3079\u3066\u4E00\u3064\u306E\u5927\
+    \u304D\u306A\u884C\u5217\uFF08\u30D6\u30ED\u30C3\u30AF\u884C\u5217\uFF09\u3092\
+    \u4F5C\u308B\u4FBF\u5229\u95A2\u6570\n * @tparam F \u4F53\u306E\u578B\n * @param\
+    \ blocks \u884C\u5217\u306E2\u6B21\u5143\u914D\u5217\n * @return Field_Matrix<F>\
     \ \u7D50\u5408\u3055\u308C\u305F\u884C\u5217\n */\ntemplate<typename F>\nField_Matrix<F>\
     \ Block_Matrix(const vector<vector<Field_Matrix<F>>> &blocks) {\n    if (blocks.empty()\
     \ || blocks[0].empty()) return Field_Matrix<F>(0, 0);\n    int total_row = 0;\n\
@@ -515,8 +532,8 @@ data:
   - Linear_Algebra/Reduction.hpp
   - Linear_Algebra/Rank.hpp
   - Linear_Algebra/Field_Vector.hpp
-  timestamp: '2026-10-17 00:11:50+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-04 00:00:35+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/yosupo_library_checker/linear_algebra/Power_Matrix.test.cpp
   - verify/yosupo_library_checker/linear_algebra/Rank.test.cpp
