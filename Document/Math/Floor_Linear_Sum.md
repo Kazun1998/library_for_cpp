@@ -248,4 +248,5 @@ T Min_of_Mod_of_Linear(T a, T b, T m, T n)
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/06|引数の型が異なる場合に対応 (共通の型で計算) <br> 符号なし整数型を渡した場合はコンパイルエラーに <br> ドキュメントの Theory を整備|
 |2025/08/17|`Floor_Linear_Sum`, `Min_of_Mod_of_Linear` の実装|
