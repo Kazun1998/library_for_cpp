@@ -24,15 +24,15 @@ data:
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/number_theory/Rational_Approximation.test.cpp
     title: verify/yosupo_library_checker/number_theory/Rational_Approximation.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/number_theory/Stern-Brocot_Tree.test.cpp
     title: verify/yosupo_library_checker/number_theory/Stern-Brocot_Tree.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "SB \u6728\u306B\u304A\u3051\u308B 1/1 \u304B\u3089 a/b \u3078\
       \u306E\u30D1\u30B9\u3092\u6C42\u3081\u308B."
@@ -473,7 +473,7 @@ data:
   path: Math/Stern_Brocot_Tree.hpp
   requiredBy: []
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/number_theory/Rational_Approximation.test.cpp
   - verify/yosupo_library_checker/number_theory/Stern-Brocot_Tree.test.cpp

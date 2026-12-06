@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/Concat_with_Compression.hpp
     title: String/Concat_with_Compression.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/Longest_Common_Prefix.hpp
     title: "Longest Common Prefix (\u63A5\u5C3E\u8F9E\u306B\u304A\u3051\u308B\u6700\
       \u9577\u5171\u901A\u63A5\u982D\u8F9E)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/Suffix_Array.hpp
     title: "Suffix Array (\u63A5\u5C3E\u8F9E\u914D\u5217)"
   - icon: ':question:'
@@ -34,12 +34,12 @@ data:
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/string/Longest_Common_Substring.test.cpp
     title: verify/yosupo_library_checker/string/Longest_Common_Substring.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "2\u3064\u306E\u914D\u5217\u306E\u6700\u9577\u5171\u901A\u9023\
       \u7D9A\u90E8\u5206\u5217\uFF08LCS\uFF09\u3092\u6C42\u3081\u308B."
@@ -438,7 +438,7 @@ data:
   path: String/Longest_Common_Substring.hpp
   requiredBy: []
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/string/Longest_Common_Substring.test.cpp
 documentation_of: String/Longest_Common_Substring.hpp

@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/enumerable.hpp
     title: enumerable
   - icon: ':question:'

@@ -34,12 +34,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/linear_algebra/Determinant_of_Sparse_Matrix.test.cpp
     title: verify/yosupo_library_checker/linear_algebra/Determinant_of_Sparse_Matrix.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/other/Find_Linear_Recurrence.test.cpp
     title: verify/yosupo_library_checker/other/Find_Linear_Recurrence.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "Berlekamp-Massey\u6CD5\u306B\u3088\u308B\u6700\u77ED\u7DDA\u5F62\
       \u6F38\u5316\u5F0F\u306E\u767A\u898B"
@@ -310,7 +310,7 @@ data:
   - Linear_Algebra/Determinant_of_Sparse_Matrix.hpp
   - Linear_Algebra/Predict_Nth_Term.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/linear_algebra/Determinant_of_Sparse_Matrix.test.cpp
   - verify/yosupo_library_checker/other/Find_Linear_Recurrence.test.cpp

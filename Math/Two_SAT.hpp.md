@@ -24,12 +24,12 @@ data:
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/other/two_sat.test.cpp
     title: verify/yosupo_library_checker/other/two_sat.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "2-SAT (2-Satisfiability Problem) \u3092\u5F37\u9023\u7D50\u6210\
       \u5206\u5206\u89E3\u3092\u7528\u3044\u3066\u89E3\u304F\u30AF\u30E9\u30B9."
@@ -428,7 +428,7 @@ data:
   path: Math/Two_SAT.hpp
   requiredBy: []
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/other/two_sat.test.cpp
 documentation_of: Math/Two_SAT.hpp
