@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Segment_Tree/Lazy_Segment_Tree.hpp
     title: "\u9045\u5EF6\u8A55\u4FA1 Segment Tree"
   - icon: ':question:'
@@ -27,12 +27,12 @@ data:
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Range_Affine_Range_Sum.test.cpp
     title: verify/yosupo_library_checker/data_structure/Range_Affine_Range_Sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "\u533A\u9593\u30A2\u30D5\u30A3\u30F3\u5909\u63DB\u30FB\u533A\u9593\
       \u548C\u53D6\u5F97\u3092\u884C\u3046\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\
@@ -411,7 +411,7 @@ data:
   path: Segment_Tree/preset/Range_Composite_Range_Sum.hpp
   requiredBy: []
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Range_Affine_Range_Sum.test.cpp
 documentation_of: Segment_Tree/preset/Range_Composite_Range_Sum.hpp

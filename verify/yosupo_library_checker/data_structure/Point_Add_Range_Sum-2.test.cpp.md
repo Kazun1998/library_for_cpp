@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Interval_Query/Interval_Decomposer.hpp
     title: Interval Decomposer
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Interval_Query/Interval_Query.hpp
     title: Interval Query
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Interval_Query/Sqrt_Decomposer.hpp
     title: "\u5E73\u65B9\u5206\u5272"
   - icon: ':question:'
@@ -33,9 +33,9 @@ data:
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/point_add_range_sum
@@ -434,7 +434,7 @@ data:
   path: verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
   requiredBy: []
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
 layout: document

@@ -36,11 +36,11 @@ data:
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Modulo_Polynomial/Huge_Factorial.hpp
     title: "\u5DE8\u5927\u306A $N$ \u306B\u5BFE\u3059\u308B $N!$"
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/enumerate_combinatorics/Factorial.test.cpp
     title: verify/yosupo_library_checker/enumerate_combinatorics/Factorial.test.cpp
   - icon: ':x:'
@@ -48,7 +48,7 @@ data:
     title: verify/yosupo_library_checker/polynomial/Multipoint_Evaluation.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo_Polynomial/Multipoint_Evaluation.hpp
@@ -590,7 +590,7 @@ data:
   requiredBy:
   - Modulo_Polynomial/Huge_Factorial.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/yosupo_library_checker/enumerate_combinatorics/Factorial.test.cpp
   - verify/yosupo_library_checker/polynomial/Multipoint_Evaluation.test.cpp

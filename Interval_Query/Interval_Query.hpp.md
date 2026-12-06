@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Interval_Query/Interval_Decomposer.hpp
     title: Interval Decomposer
   - icon: ':question:'
@@ -27,15 +27,15 @@ data:
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
     title: verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
     title: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "Interval_Decomposer \u306B\u3088\u308B\u533A\u9593\u5206\u89E3\
       \u3092\u7528\u3044\u3066, \u4E00\u70B9\u66F4\u65B0\u30FB\u533A\u9593\u30AF\u30A8\
@@ -398,7 +398,7 @@ data:
   path: Interval_Query/Interval_Query.hpp
   requiredBy: []
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
   - verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp

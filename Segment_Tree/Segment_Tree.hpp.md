@@ -26,26 +26,26 @@ data:
   - icon: ':warning:'
     path: Segment_Tree/preset/Range_Max.hpp
     title: Segment_Tree/preset/Range_Max.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Segment_Tree/preset/Range_Min.hpp
     title: Segment_Tree/preset/Range_Min.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Segment_Tree/preset/Range_Sum.hpp
     title: Segment_Tree/preset/Range_Sum.hpp
   - icon: ':x:'
     path: Tree/Subtree_Monoid_Vertex_Query.hpp
     title: "\u90E8\u5206\u6728\u306B\u95A2\u3059\u308B\u30AF\u30A8\u30EA"
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Point_Set_Range_Composite.test.cpp
     title: verify/yosupo_library_checker/data_structure/Point_Set_Range_Composite.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Point_add_Range_Sum.test.cpp
     title: verify/yosupo_library_checker/data_structure/Point_add_Range_Sum.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp
     title: verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Segment_Tree_2.test.cpp
     title: verify/yosupo_library_checker/data_structure/Segment_Tree_2.test.cpp
   - icon: ':x:'
@@ -53,7 +53,7 @@ data:
     title: verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Segment_Tree/Segment_Tree.hpp
@@ -347,7 +347,7 @@ data:
   - Segment_Tree/preset/Range_Sum.hpp
   - Tree/Subtree_Monoid_Vertex_Query.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
   - verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp

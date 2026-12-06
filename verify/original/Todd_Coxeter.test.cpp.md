@@ -4,7 +4,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Algebra/Todd_Coxeter.hpp
     title: "Todd\u2013Coxeter \u6CD5"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Union_Find/Union_Find.hpp
     title: Union Find
   - icon: ':question:'

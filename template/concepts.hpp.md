@@ -5,13 +5,13 @@ data:
   - icon: ':warning:'
     path: Data_Structure/Best_Sum.hpp
     title: Best Sum
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Data_Structure/Sliding_Window_Aggregation.hpp
     title: Sliding Window Aggregation
   - icon: ':warning:'
     path: Functional_Graph/Monoid_Functional_Graph.hpp
     title: "Monoid \u91CD\u307F\u4ED8\u304D Functional Graph"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Math/Interval_Product.hpp
     title: "\u533A\u9593\u7A4D"
   - icon: ':warning:'
@@ -32,15 +32,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Deque_Operate_All_Composite.test.cpp
     title: verify/yosupo_library_checker/data_structure/Deque_Operate_All_Composite.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Queue_Operate_All_Composite.test.cpp
     title: verify/yosupo_library_checker/data_structure/Queue_Operate_All_Composite.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Static_Range_Sum-2.test.cpp
     title: verify/yosupo_library_checker/data_structure/Static_Range_Sum-2.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/template/concepts.hpp
@@ -95,7 +95,7 @@ data:
   - Math/Interval_Product.hpp
   - Functional_Graph/Monoid_Functional_Graph.hpp
   timestamp: '2026-10-15 23:30:06+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Deque_Operate_All_Composite.test.cpp
   - verify/yosupo_library_checker/data_structure/Static_Range_Sum-2.test.cpp

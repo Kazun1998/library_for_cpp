@@ -23,25 +23,25 @@ data:
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Interval_Query/Binary_Decomposer.hpp
     title: "\u4E8C\u5206\u6728\u5206\u5272"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Interval_Query/Interval_Query.hpp
     title: Interval Query
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Interval_Query/Sqrt_Decomposer.hpp
     title: "\u5E73\u65B9\u5206\u5272"
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
     title: verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
     title: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "\u533A\u9593 [0, N) \u306B\u5BFE\u3059\u308B\u30AF\u30A8\u30EA\
       \u533A\u9593\u5206\u89E3\u306E\u62BD\u8C61\u57FA\u5E95\u30AF\u30E9\u30B9."
@@ -319,7 +319,7 @@ data:
   - Interval_Query/Interval_Query.hpp
   - Interval_Query/Sqrt_Decomposer.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
   - verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp

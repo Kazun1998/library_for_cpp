@@ -29,7 +29,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Convolution/Bitwise_And_Convolution.hpp
     title: Convolution/Bitwise_And_Convolution.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Convolution/Bitwise_Or_Convolution.hpp
     title: Convolution/Bitwise_Or_Convolution.hpp
   - icon: ':heavy_check_mark:'
@@ -44,7 +44,7 @@ data:
   - icon: ':warning:'
     path: Convolution/Min_Convolution.hpp
     title: Convolution/Min_Convolution.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Graph/Chromatic_Number.hpp
     title: "\u5F69\u8272\u6570"
   _extendedVerifiedWith:
@@ -57,12 +57,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/convolution/Lcm_Convolution.test.cpp
     title: verify/yosupo_library_checker/convolution/Lcm_Convolution.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
     title: verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Convolution/Semilattice_Convolution_Base.hpp
@@ -342,7 +342,7 @@ data:
   - Convolution/Gcd_Convolution.hpp
   - Convolution/Bitwise_And_Convolution.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
   - verify/yosupo_library_checker/convolution/Lcm_Convolution.test.cpp

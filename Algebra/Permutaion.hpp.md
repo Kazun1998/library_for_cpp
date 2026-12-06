@@ -270,7 +270,7 @@ data:
     \    }\n\n    /// @brief i \u756A\u76EE\u306E\u8981\u7D20\u3092\u53D6\u5F97\u3059\
     \u308B.\n    constexpr int operator[](int i) const {\n        return perm[i];\n\
     \    }\n};\n\nlong long permutation_inversion(const Permutation &P, const Permutation\
-    \ &Q) {\n    return (Q * P.inverse()).inversion();\n}\n\ntemplate<typename T>\n\
+    \ &Q) {\n    return (P.inverse() * Q).inversion();\n}\n\ntemplate<typename T>\n\
     optional<long long> list_inversion(const vector<T> &A, const vector<T> &B) {\n\
     \    assert(A.size() == B.size());\n\n    int n = A.size();\n    map<T, vector<int>>\
     \ dic;\n\n    for (int i = 0; i < n; i++) dic[A[i]].emplace_back(i);\n\n    for\
@@ -324,7 +324,7 @@ data:
     \    }\n\n    /// @brief i \u756A\u76EE\u306E\u8981\u7D20\u3092\u53D6\u5F97\u3059\
     \u308B.\n    constexpr int operator[](int i) const {\n        return perm[i];\n\
     \    }\n};\n\nlong long permutation_inversion(const Permutation &P, const Permutation\
-    \ &Q) {\n    return (Q * P.inverse()).inversion();\n}\n\ntemplate<typename T>\n\
+    \ &Q) {\n    return (P.inverse() * Q).inversion();\n}\n\ntemplate<typename T>\n\
     optional<long long> list_inversion(const vector<T> &A, const vector<T> &B) {\n\
     \    assert(A.size() == B.size());\n\n    int n = A.size();\n    map<T, vector<int>>\
     \ dic;\n\n    for (int i = 0; i < n; i++) dic[A[i]].emplace_back(i);\n\n    for\
@@ -343,7 +343,7 @@ data:
   isVerificationFile: false
   path: Algebra/Permutaion.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-06 01:19:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/original/Permutation.test.cpp

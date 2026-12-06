@@ -24,7 +24,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Algebra/Todd_Coxeter.hpp
       title: "Todd\u2013Coxeter \u6CD5"
-    - icon: ':x:'
+    - icon: ':question:'
       path: Algebra/dynamic_modint.hpp
       title: Algebra/dynamic_modint.hpp
     - icon: ':question:'
@@ -56,7 +56,7 @@ data:
       title: Binary_Search/Value.hpp
   - name: Calculate
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Calculate/Hungarian.hpp
       title: "Hungarian \u6CD5"
     - icon: ':heavy_check_mark:'
@@ -70,7 +70,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Convolution/Bitwise_And_Convolution.hpp
       title: Convolution/Bitwise_And_Convolution.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Convolution/Bitwise_Or_Convolution.hpp
       title: Convolution/Bitwise_Or_Convolution.hpp
     - icon: ':question:'
@@ -101,7 +101,7 @@ data:
       path: Convolution/Min_Plus_Convolution_Convex_Arbitrary.hpp
       title: "\u51F8\u5217\u3068\u4EFB\u610F\u306E\u5217\u306E min-plus \u7573\u307F\
         \u8FBC\u307F"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Convolution/Semilattice_Convolution_Base.hpp
       title: "\u6DFB\u5B57\u304C\u534A\u675F\u3067\u3042\u308B\u7573\u307F\u8FBC\u307F"
     - icon: ':x:'
@@ -110,17 +110,17 @@ data:
         \ (Subset Convolution)"
   - name: Counting
     pages:
-    - icon: ':x:'
+    - icon: ':question:'
       path: Counting/Combination_Calculator.hpp
       title: "\u7D44\u307F\u5408\u308F\u305B\u8AD6\u306B\u95A2\u3059\u308B\u57FA\u672C\
         \u7684\u306A\u8A08\u7B97"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Counting/Q_Analog_Combination_Calculator.hpp
       title: "$q$ -\u6570\u306B\u3088\u308B\u7D44\u307F\u5408\u308F\u305B\u8AD6\u306B\
         \u95A2\u3059\u308B\u57FA\u672C\u7684\u306A\u8A08\u7B97"
   - name: Data_Structure
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Data_Structure/AVL_Tree.hpp
       title: "Adelson-Velskii-Landis \u6728"
     - icon: ':x:'
@@ -129,13 +129,13 @@ data:
     - icon: ':warning:'
       path: Data_Structure/Best_Sum.hpp
       title: Best Sum
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Data_Structure/Binary_Trie.hpp
       title: "Binary Trie \u6728"
     - icon: ':warning:'
       path: Data_Structure/Bucket_List.hpp
       title: Bucket_List
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Data_Structure/Disjoint_Sparse_Table.hpp
       title: Disjoint Sparse Table
     - icon: ':warning:'
@@ -150,13 +150,13 @@ data:
     - icon: ':x:'
       path: Data_Structure/Ordered_Multiset.hpp
       title: "\u9806\u5E8F\u4ED8\u304D\u591A\u91CD\u96C6\u5408"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Data_Structure/Ordered_Set.hpp
       title: "\u9806\u5E8F\u4ED8\u304D\u96C6\u5408"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Data_Structure/Sliding_Window_Aggregation.hpp
       title: Sliding Window Aggregation
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Data_Structure/Treap.hpp
       title: Treap
   - name: Functional_Graph
@@ -169,7 +169,7 @@ data:
       title: "Monoid \u91CD\u307F\u4ED8\u304D Functional Graph"
   - name: Geometry
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/base.hpp
       title: Geometry/base.hpp
   - name: Geometry/distance
@@ -199,10 +199,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: Geometry/object/Line.hpp
       title: Geometry/object/Line.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/object/Point.hpp
       title: "\u70B9"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/object/Polygon.hpp
       title: Geometry/object/Polygon.hpp
     - icon: ':heavy_check_mark:'
@@ -259,13 +259,13 @@ data:
       title: "\u4E09\u89D2\u5F62\u306E\u5185\u63A5\u5186"
   - name: Geometry/utility
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/utility/Argument_Sort.hpp
       title: Geometry/utility/Argument_Sort.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/utility/Convex_Hull.hpp
       title: Geometry/utility/Convex_Hull.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/utility/Counter_Clockwise.hpp
       title: Geometry/utility/Counter_Clockwise.hpp
     - icon: ':heavy_check_mark:'
@@ -276,21 +276,21 @@ data:
       title: Geometry/utility/Perpendicular_Bisector.hpp
   - name: Graph
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Common.hpp
       title: "\u91CD\u307F\u306A\u3057\u3092\u8868\u3059\u578B"
   - name: Graph/Digraph
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Digraph/Digraph.hpp
       title: "\u6709\u5411 Graph"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Digraph/Eulerian_Trail.hpp
       title: "\u6709\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Digraph/Path.hpp
       title: Graph/Digraph/Path.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Digraph/Strongly_Connected_Components.hpp
       title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3"
   - name: Graph/Graph
@@ -298,34 +298,34 @@ data:
     - icon: ':warning:'
       path: Graph/Graph/Bipartition.hpp
       title: "\u4E8C\u90E8\u30B0\u30E9\u30D5"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Chromatic_Number.hpp
       title: "\u5F69\u8272\u6570"
     - icon: ':heavy_check_mark:'
       path: Graph/Graph/Connected_Components.hpp
       title: "\u9023\u7D50\u6210\u5206"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Count_Spanning_Trees.hpp
       title: "\u5168\u57DF\u6728\u306E\u8A08\u4E0A"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Enumerate_Cliques.hpp
       title: Graph/Graph/Enumerate_Cliques.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Enumerate_Triangles.hpp
       title: Graph/Graph/Enumerate_Triangles.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Eulerian_Trail.hpp
       title: "\u7121\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Graph.hpp
       title: "\u7121\u5411 Graph"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Lowlink.hpp
       title: Lowlink
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Path.hpp
       title: Graph/Graph/Path.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Two_Edge_Connected_Components.hpp
       title: Graph/Graph/Two_Edge_Connected_Components.hpp
   - name: Graph/Weighted_Digraph
@@ -333,7 +333,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/Weighted_Digraph/Bellman_Ford.hpp
       title: "Bellman-Ford \u6CD5"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Weighted_Digraph/Dijkstra.hpp
       title: Graph/Weighted_Digraph/Dijkstra.hpp
     - icon: ':heavy_check_mark:'
@@ -341,13 +341,13 @@ data:
       title: "Warshall-Floyd \u6CD5"
   - name: Graph/Weighted_Graph
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Weighted_Graph/Kruskal.hpp
       title: "Kruskal \u6CD5"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Weighted_Graph/Minimum_Spanning_Tree.hpp
       title: Graph/Weighted_Graph/Minimum_Spanning_Tree.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Weighted_Graph/Prim.hpp
       title: "Prim \u6CD5"
   - name: Heuristic
@@ -410,28 +410,28 @@ data:
     - icon: ':warning:'
       path: Integer/Interval_Sieve_of_Eratosthenes.hpp
       title: "\u533A\u9593\u7BE9\u306B\u3088\u308B\u7D20\u6570\u5224\u5B9A"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Integer/Linear_Sieve.hpp
       title: Integer/Linear_Sieve.hpp
-    - icon: ':x:'
+    - icon: ':question:'
       path: Integer/Miller_Rabin_Primality_Test.hpp
       title: "\u30DF\u30E9\u30FC\u30FB\u30E9\u30D3\u30F3\u7D20\u6570\u5224\u5B9A\u6CD5"
-    - icon: ':x:'
+    - icon: ':question:'
       path: Integer/Odd_Montgomery_Multiplication.hpp
       title: "\u30E2\u30F3\u30B4\u30E1\u30EA\u4E57\u7B97"
-    - icon: ':x:'
+    - icon: ':question:'
       path: Integer/Pollard_Rho.hpp
       title: Integer/Pollard_Rho.hpp
     - icon: ':question:'
       path: Integer/Prime.hpp
       title: Integer/Prime.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Integer/Prime_Pi.hpp
       title: "\u7D20\u6570\u306E\u500B\u6570\u8A08\u4E0A $\\pi(x)$"
     - icon: ':x:'
       path: Integer/Primitive_Root.hpp
       title: "\u539F\u59CB\u6839"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Integer/Quotients.hpp
       title: "\u5546\u306E\u5217\u6319 (Quotients)"
     - icon: ':x:'
@@ -439,16 +439,16 @@ data:
       title: "\u6700\u5C0F\u7D20\u56E0\u6570"
   - name: Interval_Query
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Interval_Query/Binary_Decomposer.hpp
       title: "\u4E8C\u5206\u6728\u5206\u5272"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Interval_Query/Interval_Decomposer.hpp
       title: Interval Decomposer
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Interval_Query/Interval_Query.hpp
       title: Interval Query
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Interval_Query/Sqrt_Decomposer.hpp
       title: "\u5E73\u65B9\u5206\u5272"
   - name: Knapsack
@@ -467,35 +467,35 @@ data:
       title: "\u500B\u6570\u5236\u9650\u4ED8\u304D Knapsack \u554F\u984C"
   - name: Linear_Algebra
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Linear_Algebra/Determinant_of_Sparse_Matrix.hpp
       title: "\u758E\u884C\u5217\u306B\u304A\u3051\u308B\u884C\u5217\u5F0F"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Linear_Algebra/Field_Matrix.hpp
       title: "\u4F53\u4E0A\u306E\u884C\u5217"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Linear_Algebra/Field_Vector.hpp
       title: "\u6570\u30D9\u30AF\u30C8\u30EB"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Linear_Algebra/Field_Vector_Space.hpp
       title: "\u30D9\u30AF\u30C8\u30EB\u7A7A\u9593"
-    - icon: ':x:'
+    - icon: ':question:'
       path: Linear_Algebra/Find_Linear_Recurrence.hpp
       title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u767A\u898B"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Linear_Algebra/Matrix_Subspace.hpp
       title: "\u884C\u5217\u304C\u4F5C\u308B\u7A7A\u9593"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Linear_Algebra/Matrix_Vectors.hpp
       title: Linear_Algebra/Matrix_Vectors.hpp
     - icon: ':warning:'
       path: Linear_Algebra/Predict_Nth_Term.hpp
       title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306B\u304A\u3051\u308B\u7B2C $N$ \u9805\
         \u306E\u4E88\u6E2C"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Linear_Algebra/Rank.hpp
       title: Linear_Algebra/Rank.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Linear_Algebra/Reduction.hpp
       title: Linear_Algebra/Reduction.hpp
   - name: Math
@@ -509,16 +509,16 @@ data:
     - icon: ':x:'
       path: Math/Enumerate_Powers.hpp
       title: "\u51AA\u4E57\u306E\u5217\u6319"
-    - icon: ':x:'
+    - icon: ':question:'
       path: Math/Floor_Linear_Sum.hpp
       title: Floor Linear Sum
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Math/Interval_Product.hpp
       title: "\u533A\u9593\u7A4D"
     - icon: ':x:'
       path: Math/Lagrange_Interpolation.hpp
       title: "Lagrange \u88DC\u9593"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Math/Montmort_Number.hpp
       title: "Montmort \u6570"
     - icon: ':x:'
@@ -551,13 +551,13 @@ data:
     - icon: ':x:'
       path: Modulo/Composite.hpp
       title: "\u5270\u4F59\u985E\u306E\u5408\u6210"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Modulo/Discrete_Log.hpp
       title: "\u96E2\u6563\u5BFE\u6570\u554F\u984C"
     - icon: ':x:'
       path: Modulo/Garner.hpp
       title: Garner
-    - icon: ':x:'
+    - icon: ':question:'
       path: Modulo/Modulo.hpp
       title: Modulo/Modulo.hpp
     - icon: ':x:'
@@ -574,10 +574,10 @@ data:
       title: "\u6307\u6570\u30BF\u30EF\u30FC"
   - name: Modulo_Polynomial
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Modulo_Polynomial/Bell_Number.hpp
       title: "Bell \u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Modulo_Polynomial/Bernoulli_Number.hpp
       title: "Bernoulli \u6570"
     - icon: ':question:'
@@ -592,7 +592,7 @@ data:
     - icon: ':x:'
       path: Modulo_Polynomial/Fraction_Coefficient.hpp
       title: "\u5206\u6570\u5F0F\u306E\u4FC2\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Modulo_Polynomial/Huge_Factorial.hpp
       title: "\u5DE8\u5927\u306A $N$ \u306B\u5BFE\u3059\u308B $N!$"
     - icon: ':question:'
@@ -602,7 +602,7 @@ data:
       path: Modulo_Polynomial/Modulo_Polynomial.hpp
       title: "\u5270\u4F59\u74B0\u3092\u4FC2\u6570\u4F53\u3068\u3059\u308B\u591A\u9805\
         \u5F0F\u74B0"
-    - icon: ':x:'
+    - icon: ':question:'
       path: Modulo_Polynomial/Multipoint_Evaluation.hpp
       title: "\u591A\u70B9\u8A55\u4FA1"
     - icon: ':x:'
@@ -612,7 +612,7 @@ data:
       path: Modulo_Polynomial/Numeric_Theory_Translation.hpp
       title: "\u96E2\u6563\u30D5\u30FC\u30EA\u30A8\u5909\u63DB, \u6570\u8AD6\u5909\
         \u63DB"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Modulo_Polynomial/Partition_P.hpp
       title: "\u5206\u5272\u6570 (P)"
     - icon: ':heavy_check_mark:'
@@ -621,16 +621,16 @@ data:
     - icon: ':x:'
       path: Modulo_Polynomial/Power.hpp
       title: Modulo_Polynomial/Power.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Modulo_Polynomial/Stirling_1st.hpp
       title: "\u7B2C I \u7A2E Stirling \u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Modulo_Polynomial/Stirling_2nd.hpp
       title: "\u7B2C II \u7A2E Stirling \u6570"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Modulo_Polynomial/Subset_Sum.hpp
       title: "Subset Sum (\u591A\u9805\u5F0F)"
-    - icon: ':x:'
+    - icon: ':question:'
       path: Modulo_Polynomial/Taylor_Shift.hpp
       title: Taylor Shift
   - name: Others
@@ -640,7 +640,7 @@ data:
       title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u30BD\u30FC\u30C8"
   - name: Queries
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Queries/Mo.hpp
       title: Mo
     - icon: ':warning:'
@@ -663,16 +663,16 @@ data:
         \ Hash"
   - name: Segment_Tree
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Segment_Tree/Dual_Segment_Tree.hpp
       title: "\u53CC\u5BFE Segment Tree"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Segment_Tree/Lazy_Segment_Tree.hpp
       title: "\u9045\u5EF6\u8A55\u4FA1 Segment Tree"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Segment_Tree/Persistent_Segment_Tree.hpp
       title: "\u6C38\u7D9A Segment Tree"
-    - icon: ':x:'
+    - icon: ':question:'
       path: Segment_Tree/Segment_Tree.hpp
       title: Segment Tree
   - name: Segment_Tree/preset
@@ -683,17 +683,17 @@ data:
     - icon: ':heavy_check_mark:'
       path: Segment_Tree/preset/Range_Add_Range_Sum.hpp
       title: Segment_Tree/preset/Range_Add_Range_Sum.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Segment_Tree/preset/Range_Composite_Range_Sum.hpp
       title: "\u533A\u9593\u30A2\u30D5\u30A3\u30F3\u5909\u63DB, \u533A\u9593\u548C\
         \u306B\u95A2\u3059\u308B\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
     - icon: ':warning:'
       path: Segment_Tree/preset/Range_Max.hpp
       title: Segment_Tree/preset/Range_Max.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Segment_Tree/preset/Range_Min.hpp
       title: Segment_Tree/preset/Range_Min.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Segment_Tree/preset/Range_Sum.hpp
       title: Segment_Tree/preset/Range_Sum.hpp
   - name: Sequence
@@ -793,10 +793,10 @@ data:
     - icon: ':warning:'
       path: Union_Find/Group_Action_Union_Find.hpp
       title: "\u7FA4\u4F5C\u7528 Union Find"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Union_Find/Potentilized_Union_Find.hpp
       title: "\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u4ED8\u304D Union Find"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Union_Find/Union_Find.hpp
       title: Union Find
   - name: template
@@ -804,7 +804,7 @@ data:
     - icon: ':question:'
       path: template/bitop.hpp
       title: template/bitop.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/concepts.hpp
       title: template/concepts.hpp
     - icon: ':question:'
@@ -1009,191 +1009,191 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Double-Ended_Priority_Queue.test.cpp
       title: verify/yosupo_library_checker/data_structure/Double-Ended_Priority_Queue.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Ordered_Set.test.cpp
       title: verify/yosupo_library_checker/data_structure/Ordered_Set.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Ordered_Set_2.test.cpp
       title: verify/yosupo_library_checker/data_structure/Ordered_Set_2.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Ordered_Set_3.test.cpp
       title: verify/yosupo_library_checker/data_structure/Ordered_Set_3.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
       title: verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Point_Set_Range_Composite.test.cpp
       title: verify/yosupo_library_checker/data_structure/Point_Set_Range_Composite.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Point_add_Range_Sum.test.cpp
       title: verify/yosupo_library_checker/data_structure/Point_add_Range_Sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Predecessor_Problem.test.cpp
       title: verify/yosupo_library_checker/data_structure/Predecessor_Problem.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Queue_Operate_All_Composite.test.cpp
       title: verify/yosupo_library_checker/data_structure/Queue_Operate_All_Composite.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Range_Affine_Point_Get.test.cpp
       title: verify/yosupo_library_checker/data_structure/Range_Affine_Point_Get.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Range_Affine_Range_Sum.test.cpp
       title: verify/yosupo_library_checker/data_structure/Range_Affine_Range_Sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp
       title: verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Segment_Tree_2.test.cpp
       title: verify/yosupo_library_checker/data_structure/Segment_Tree_2.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Set_Xor-Min.test.cpp
       title: verify/yosupo_library_checker/data_structure/Set_Xor-Min.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
       title: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
       title: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Static_Range_Frequency.test.cpp
       title: verify/yosupo_library_checker/data_structure/Static_Range_Frequency.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Static_Range_Sum-2.test.cpp
       title: verify/yosupo_library_checker/data_structure/Static_Range_Sum-2.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Static_Range_Sum.test.cpp
       title: verify/yosupo_library_checker/data_structure/Static_Range_Sum.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Union_Find.test.cpp
       title: verify/yosupo_library_checker/data_structure/Union_Find.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Union_Find_with_Non-Commutative_Group_Potential.test.cpp
       title: verify/yosupo_library_checker/data_structure/Union_Find_with_Non-Commutative_Group_Potential.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Union_Find_with_Potential.test.cpp
       title: verify/yosupo_library_checker/data_structure/Union_Find_with_Potential.test.cpp
   - name: verify/yosupo_library_checker/enumerate_combinatorics
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/Bell_Number.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/Bell_Number.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/Binomial_Coefficient_Prime_Mod.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/Binomial_Coefficient_Prime_Mod.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/Factorial.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/Factorial.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/Montmort_Number.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/Montmort_Number.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/Partition_Function.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/Partition_Function.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/Stirling_Number_of_the_First_Kind.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/Stirling_Number_of_the_First_Kind.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/Stirling_Number_of_the_Second_Kind.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/Stirling_Number_of_the_Second_Kind.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/Subset_Sum.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/Subset_Sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
   - name: verify/yosupo_library_checker/geometry
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/geometry/Argument_Sort.test.cpp
       title: verify/yosupo_library_checker/geometry/Argument_Sort.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
       title: verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
   - name: verify/yosupo_library_checker/graph
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Assignment_Problem.test.cpp
       title: verify/yosupo_library_checker/graph/Assignment_Problem.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
       title: verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
       title: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
       title: verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Enumerate_Cliques.test.cpp
       title: verify/yosupo_library_checker/graph/Enumerate_Cliques.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Enumerate_Triangles.test.cpp
       title: verify/yosupo_library_checker/graph/Enumerate_Triangles.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
       title: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
       title: verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
       title: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
       title: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
       title: verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Two_Edge_Connected_Components.test.cpp
       title: verify/yosupo_library_checker/graph/Two_Edge_Connected_Components.test.cpp
   - name: verify/yosupo_library_checker/linear_algebra
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/linear_algebra/Determinant.test.cpp
       title: verify/yosupo_library_checker/linear_algebra/Determinant.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/linear_algebra/Determinant_of_Sparse_Matrix.test.cpp
       title: verify/yosupo_library_checker/linear_algebra/Determinant_of_Sparse_Matrix.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/linear_algebra/Inverse.test.cpp
       title: verify/yosupo_library_checker/linear_algebra/Inverse.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/linear_algebra/Matrix_Product.test.cpp
       title: verify/yosupo_library_checker/linear_algebra/Matrix_Product.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/linear_algebra/Power_Matrix.test.cpp
       title: verify/yosupo_library_checker/linear_algebra/Power_Matrix.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/linear_algebra/Rank.test.cpp
       title: verify/yosupo_library_checker/linear_algebra/Rank.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/linear_algebra/System_of_Linear_Equations.test.cpp
       title: verify/yosupo_library_checker/linear_algebra/System_of_Linear_Equations.test.cpp
   - name: verify/yosupo_library_checker/number_theory
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/number_theory/Bernoulli_Number.test.cpp
       title: verify/yosupo_library_checker/number_theory/Bernoulli_Number.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp
       title: verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
       title: verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/number_theory/Enumerate_Primes.test.cpp
       title: verify/yosupo_library_checker/number_theory/Enumerate_Primes.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/number_theory/Enumerate_Primes_2.test.cpp
       title: verify/yosupo_library_checker/number_theory/Enumerate_Primes_2.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/number_theory/Enumerate_Quotients.test.cpp
       title: verify/yosupo_library_checker/number_theory/Enumerate_Quotients.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/number_theory/Factorize.test.cpp
       title: verify/yosupo_library_checker/number_theory/Factorize.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/number_theory/Floor_Linear_Sum.test.cpp
       title: verify/yosupo_library_checker/number_theory/Floor_Linear_Sum.test.cpp
     - icon: ':x:'

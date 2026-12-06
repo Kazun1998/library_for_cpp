@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: Algebra/dynamic_modint.hpp
     title: Algebra/dynamic_modint.hpp
   - icon: ':x:'

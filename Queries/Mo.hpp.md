@@ -24,12 +24,12 @@ data:
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
     title: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "Mo's algorithm \u3092\u6271\u3046\u30AF\u30A8\u30EA\u5217\u3092\
       \u521D\u671F\u5316\u3059\u308B"
@@ -370,7 +370,7 @@ data:
   path: Queries/Mo.hpp
   requiredBy: []
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
 documentation_of: Queries/Mo.hpp

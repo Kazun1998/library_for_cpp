@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Interval_Query/Interval_Decomposer.hpp
     title: Interval Decomposer
   - icon: ':question:'
@@ -27,12 +27,12 @@ data:
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
     title: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u578B (\u4E8C\u5206\u6728\
       ) \u306B\u3088\u308B\u533A\u9593\u5206\u89E3. \u6839 [0, n) \u3092 depth=0 \u3068\
@@ -384,7 +384,7 @@ data:
   path: Interval_Query/Binary_Decomposer.hpp
   requiredBy: []
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
 documentation_of: Interval_Query/Binary_Decomposer.hpp

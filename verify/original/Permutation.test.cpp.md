@@ -272,7 +272,7 @@ data:
     \    }\n\n    /// @brief i \u756A\u76EE\u306E\u8981\u7D20\u3092\u53D6\u5F97\u3059\
     \u308B.\n    constexpr int operator[](int i) const {\n        return perm[i];\n\
     \    }\n};\n\nlong long permutation_inversion(const Permutation &P, const Permutation\
-    \ &Q) {\n    return (Q * P.inverse()).inversion();\n}\n\ntemplate<typename T>\n\
+    \ &Q) {\n    return (P.inverse() * Q).inversion();\n}\n\ntemplate<typename T>\n\
     optional<long long> list_inversion(const vector<T> &A, const vector<T> &B) {\n\
     \    assert(A.size() == B.size());\n\n    int n = A.size();\n    map<T, vector<int>>\
     \ dic;\n\n    for (int i = 0; i < n; i++) dic[A[i]].emplace_back(i);\n\n    for\
@@ -309,8 +309,24 @@ data:
     \       \n        vector<int> C = {1, 1, 2};\n        vector<int> D = {1, 2, 1};\n\
     \        assert(list_inversion(C, D).value() == 1);\n        \n        vector<int>\
     \ E = {1, 2};\n        vector<int> F = {1, 3};\n        assert(!list_inversion(E,\
-    \ F).has_value());\n    }\n}\n\nint main() {\n    verify();\n    cout << \"Hello\
-    \ World\" << endl;\n}\n"
+    \ F).has_value());\n    }\n\n    // permutation_inversion\n    {\n        assert(permutation_inversion(Permutation(vector<int>{0,\
+    \ 2, 1}), Permutation(vector<int>{1, 2, 0})) == 3);\n\n        // \u96A3\u308A\
+    \u5408\u3046\u9805\u306E\u4EA4\u63DB\u306B\u3088\u308B\u5E45\u512A\u5148\u63A2\
+    \u7D22\u306E\u7D50\u679C\u3068\u6BD4\u8F03\u3059\u308B.\n        for (int n =\
+    \ 1; n <= 5; ++n) {\n            vector<int> p(n);\n            iota(p.begin(),\
+    \ p.end(), 0);\n            do {\n                map<vector<int>, int> dist{{p,\
+    \ 0}};\n                queue<vector<int>> que;\n                que.push(p);\n\
+    \                while (!que.empty()) {\n                    auto x = que.front();\n\
+    \                    que.pop();\n                    for (int k = 0; k + 1 < n;\
+    \ ++k) {\n                        auto y = x;\n                        swap(y[k],\
+    \ y[k + 1]);\n                        if (dist.contains(y)) continue;\n      \
+    \                  dist[y] = dist[x] + 1;\n                        que.push(y);\n\
+    \                    }\n                }\n\n                for (auto &[q, d]\
+    \ : dist) {\n                    assert(permutation_inversion(Permutation(p),\
+    \ Permutation(q)) == d);\n                    assert(list_inversion(p, q).value()\
+    \ == d);\n                }\n            } while (next_permutation(p.begin(),\
+    \ p.end()));\n        }\n    }\n}\n\nint main() {\n    verify();\n    cout <<\
+    \ \"Hello World\" << endl;\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n#include\"../../template/template.hpp\"\n#include\"../../Algebra/Permutaion.hpp\"\
     \n\nvoid verify() {\n    // Constructor & Identity\n    {\n        Permutation\
@@ -342,8 +358,24 @@ data:
     \       \n        vector<int> C = {1, 1, 2};\n        vector<int> D = {1, 2, 1};\n\
     \        assert(list_inversion(C, D).value() == 1);\n        \n        vector<int>\
     \ E = {1, 2};\n        vector<int> F = {1, 3};\n        assert(!list_inversion(E,\
-    \ F).has_value());\n    }\n}\n\nint main() {\n    verify();\n    cout << \"Hello\
-    \ World\" << endl;\n}\n"
+    \ F).has_value());\n    }\n\n    // permutation_inversion\n    {\n        assert(permutation_inversion(Permutation(vector<int>{0,\
+    \ 2, 1}), Permutation(vector<int>{1, 2, 0})) == 3);\n\n        // \u96A3\u308A\
+    \u5408\u3046\u9805\u306E\u4EA4\u63DB\u306B\u3088\u308B\u5E45\u512A\u5148\u63A2\
+    \u7D22\u306E\u7D50\u679C\u3068\u6BD4\u8F03\u3059\u308B.\n        for (int n =\
+    \ 1; n <= 5; ++n) {\n            vector<int> p(n);\n            iota(p.begin(),\
+    \ p.end(), 0);\n            do {\n                map<vector<int>, int> dist{{p,\
+    \ 0}};\n                queue<vector<int>> que;\n                que.push(p);\n\
+    \                while (!que.empty()) {\n                    auto x = que.front();\n\
+    \                    que.pop();\n                    for (int k = 0; k + 1 < n;\
+    \ ++k) {\n                        auto y = x;\n                        swap(y[k],\
+    \ y[k + 1]);\n                        if (dist.contains(y)) continue;\n      \
+    \                  dist[y] = dist[x] + 1;\n                        que.push(y);\n\
+    \                    }\n                }\n\n                for (auto &[q, d]\
+    \ : dist) {\n                    assert(permutation_inversion(Permutation(p),\
+    \ Permutation(q)) == d);\n                    assert(list_inversion(p, q).value()\
+    \ == d);\n                }\n            } while (next_permutation(p.begin(),\
+    \ p.end()));\n        }\n    }\n}\n\nint main() {\n    verify();\n    cout <<\
+    \ \"Hello World\" << endl;\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -356,7 +388,7 @@ data:
   isVerificationFile: true
   path: verify/original/Permutation.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-06 01:19:00+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/Permutation.test.cpp
