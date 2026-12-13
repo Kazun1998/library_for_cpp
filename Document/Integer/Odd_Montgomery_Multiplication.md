@@ -11,4 +11,5 @@ documentation_of: //Integer/Odd_Montgomery_Multiplication.hpp
 
 |日付|内容|
 |:---:|:---|
+|2026/12/13| 大きい法で `reduce` がオーバーフローする不具合を修正 |
 |2026/03/12| Odd_Montgomery_Multiplication の実装 |
