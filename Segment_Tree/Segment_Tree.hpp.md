@@ -1,25 +1,25 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
@@ -342,18 +342,18 @@ data:
   isVerificationFile: false
   path: Segment_Tree/Segment_Tree.hpp
   requiredBy:
-  - Segment_Tree/preset/Range_Max.hpp
-  - Segment_Tree/preset/Range_Min.hpp
   - Segment_Tree/preset/Range_Sum.hpp
+  - Segment_Tree/preset/Range_Min.hpp
+  - Segment_Tree/preset/Range_Max.hpp
   - Tree/Subtree_Monoid_Vertex_Query.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
-  - verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp
-  - verify/yosupo_library_checker/data_structure/Point_add_Range_Sum.test.cpp
-  - verify/yosupo_library_checker/data_structure/Point_Set_Range_Composite.test.cpp
   - verify/yosupo_library_checker/data_structure/Segment_Tree_2.test.cpp
+  - verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp
+  - verify/yosupo_library_checker/data_structure/Point_Set_Range_Composite.test.cpp
+  - verify/yosupo_library_checker/data_structure/Point_add_Range_Sum.test.cpp
+  - verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
 documentation_of: Segment_Tree/Segment_Tree.hpp
 layout: document
 title: Segment Tree

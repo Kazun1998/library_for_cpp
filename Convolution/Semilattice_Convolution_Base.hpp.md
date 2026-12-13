@@ -4,25 +4,25 @@ data:
   - icon: ':heavy_check_mark:'
     path: Convolution/Convolution_Base.hpp
     title: "\u7573\u307F\u8FBC\u307F"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
@@ -335,19 +335,19 @@ data:
   path: Convolution/Semilattice_Convolution_Base.hpp
   requiredBy:
   - Graph/Graph/Chromatic_Number.hpp
-  - Convolution/Bitwise_Or_Convolution.hpp
   - Convolution/Max_Convolution.hpp
+  - Convolution/Bitwise_Or_Convolution.hpp
   - Convolution/Lcm_Convolution.hpp
   - Convolution/Min_Convolution.hpp
-  - Convolution/Gcd_Convolution.hpp
   - Convolution/Bitwise_And_Convolution.hpp
+  - Convolution/Gcd_Convolution.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
   - verify/yosupo_library_checker/convolution/Lcm_Convolution.test.cpp
-  - verify/yosupo_library_checker/convolution/Gcd_Convolution.test.cpp
   - verify/yosupo_library_checker/convolution/Bitwise_And_Convolution.test.cpp
+  - verify/yosupo_library_checker/convolution/Gcd_Convolution.test.cpp
 documentation_of: Convolution/Semilattice_Convolution_Base.hpp
 layout: document
 title: "\u6DFB\u5B57\u304C\u534A\u675F\u3067\u3042\u308B\u7573\u307F\u8FBC\u307F"

@@ -1,25 +1,25 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
@@ -287,15 +287,15 @@ data:
   path: Knapsack/Base.hpp
   requiredBy:
   - Knapsack/Knapsack_01.hpp
-  - Knapsack/Knapsack_Limitation.hpp
   - Knapsack/Knapsack_Infinity.hpp
+  - Knapsack/Knapsack_Limitation.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/aizu_online_judge/dpl1/1F.test.cpp
+  - verify/aizu_online_judge/dpl1/1B.test.cpp
   - verify/aizu_online_judge/dpl1/1G.test.cpp
   - verify/aizu_online_judge/dpl1/1H.test.cpp
-  - verify/aizu_online_judge/dpl1/1B.test.cpp
   - verify/aizu_online_judge/dpl1/1C.test.cpp
 documentation_of: Knapsack/Base.hpp
 layout: document

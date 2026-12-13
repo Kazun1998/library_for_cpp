@@ -43,7 +43,7 @@ data:
     - icon: ':warning:'
       path: Binary_Search/Count.hpp
       title: Binary_Search/Count.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Binary_Search/General_Integer.hpp
       title: "\u6574\u6570\u4E0A\u306E\u4E8C\u5206\u63A2\u7D22\u306B\u3088\u308B\u5883\
         \u76EE\u306E\u8A08\u7B97"
@@ -377,7 +377,7 @@ data:
     - icon: ':warning:'
       path: Imos/Linear_Imos_1.hpp
       title: "\u3044\u3082\u3059\u6CD5 (1 \u6B21\u5143 1 \u6B21)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Imos/Sparse_Cyclic_Imos_1.hpp
       title: "\u758E\u306A\u5186\u74B0\u4E0A\u306E\u3044\u3082\u3059\u6CD5 (1 \u6B21\
         \u5143 0 \u6B21)"
@@ -801,7 +801,7 @@ data:
       title: Union Find
   - name: template
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/bitop.hpp
       title: template/bitop.hpp
     - icon: ':heavy_check_mark:'
@@ -810,22 +810,22 @@ data:
     - icon: ':heavy_check_mark:'
       path: template/enumerable.hpp
       title: enumerable
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/exception.hpp
       title: template/exception.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/inout.hpp
       title: template/inout.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/macro.hpp
       title: template/macro.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/math.hpp
       title: template/math.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/template.hpp
       title: template/template.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/utility.hpp
       title: template/utility.hpp
   verificationCategories:
@@ -1342,7 +1342,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/yukicoder/2654.test.cpp
       title: verify/yukicoder/2654.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yukicoder/3166.test.cpp
       title: verify/yukicoder/3166.test.cpp
     - icon: ':heavy_check_mark:'
