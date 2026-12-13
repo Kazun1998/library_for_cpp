@@ -260,64 +260,67 @@ data:
     \ first->right = merge(first->right, second);\n            return update(first);\n\
     \        } else {\n            second->left = merge(first, second->left);\n  \
     \          return update(second);\n        }\n    }\n\n    static void split(Node*\
-    \ tree, T key, Node*& less, Node*& more) {\n        if (!tree) { less = more =\
-    \ nullptr; return; }\n\n        if (tree->key < key) {\n            split(tree->right,\
-    \ key, tree->right, more);\n            less = update(tree);\n        } else {\n\
-    \            split(tree->left, key, less, tree->left);\n            more = update(tree);\n\
-    \        }\n    }\n\n    bool insert(const T key) {\n        if (contains(key))\
-    \ return false;\n        Node *less, *more;\n        split(root, key, less, more);\n\
-    \        root = merge(merge(less, new Node(key, mt())), more);\n        return\
-    \ true;\n    }\n\n    bool erase(const T key) {\n        if (!contains(key)) return\
-    \ false;\n        Node *less, *mid, *more;\n        split(root, key, less, mid);\n\
-    \        split(mid, key + 1, mid, more);\n        clear(mid);\n        root =\
-    \ merge(less, more);\n        return true;\n    }\n\n    /// @brief Treap \u3092\
-    \u7A7A\u306B\u3059\u308B.\n    void clear() { clear(root); root = nullptr; }\n\
-    \n    /// @brief \u30AD\u30FC\u304C\u542B\u307E\u308C\u3066\u3044\u308B\u304B\u5224\
-    \u5B9A\u3059\u308B.\n    bool contains(const T key) const {\n        Node* cur\
-    \ = root;\n        while (cur) {\n            if (cur->key == key) return true;\n\
-    \            cur = (key < cur->key) ? cur->left : cur->right;\n        }\n   \
-    \     return false;\n    }\n\n    /// @brief x \u3088\u308A\u5927\u304D\u3044\uFF08\
-    \u307E\u305F\u306F\u4EE5\u4E0A\uFF09\u30AD\u30FC\u306E\u3046\u3061\u6700\u5C0F\
-    \u306E\u3082\u306E\u3092\u6C42\u3081\u308B.\n    std::optional<T> next(const T\
-    \ x, bool equal = false) const {\n        const Node *res = next_inner(x, equal);\n\
+    \ tree, T key, Node*& less, Node*& more, bool include_key = false) {\n       \
+    \ if (!tree) { less = more = nullptr; return; }\n\n        // include_key \u304C\
+    \ true \u306E\u3068\u304D\u306F, key \u306B\u7B49\u3057\u3044\u8981\u7D20\u3082\
+    \ less \u306B\u542B\u3081\u308B.\n        if (tree->key < key || (include_key\
+    \ && !(key < tree->key))) {\n            split(tree->right, key, tree->right,\
+    \ more, include_key);\n            less = update(tree);\n        } else {\n  \
+    \          split(tree->left, key, less, tree->left, include_key);\n          \
+    \  more = update(tree);\n        }\n    }\n\n    bool insert(const T key) {\n\
+    \        if (contains(key)) return false;\n        Node *less, *more;\n      \
+    \  split(root, key, less, more);\n        root = merge(merge(less, new Node(key,\
+    \ mt())), more);\n        return true;\n    }\n\n    bool erase(const T key) {\n\
+    \        if (!contains(key)) return false;\n        Node *less, *mid, *more;\n\
+    \        split(root, key, less, mid);\n        split(mid, key, mid, more, true);\n\
+    \        clear(mid);\n        root = merge(less, more);\n        return true;\n\
+    \    }\n\n    /// @brief Treap \u3092\u7A7A\u306B\u3059\u308B.\n    void clear()\
+    \ { clear(root); root = nullptr; }\n\n    /// @brief \u30AD\u30FC\u304C\u542B\u307E\
+    \u308C\u3066\u3044\u308B\u304B\u5224\u5B9A\u3059\u308B.\n    bool contains(const\
+    \ T key) const {\n        Node* cur = root;\n        while (cur) {\n         \
+    \   if (cur->key == key) return true;\n            cur = (key < cur->key) ? cur->left\
+    \ : cur->right;\n        }\n        return false;\n    }\n\n    /// @brief x \u3088\
+    \u308A\u5927\u304D\u3044\uFF08\u307E\u305F\u306F\u4EE5\u4E0A\uFF09\u30AD\u30FC\
+    \u306E\u3046\u3061\u6700\u5C0F\u306E\u3082\u306E\u3092\u6C42\u3081\u308B.\n  \
+    \  std::optional<T> next(const T x, bool equal = false) const {\n        const\
+    \ Node *res = next_inner(x, equal);\n        return res ? std::make_optional(res->key)\
+    \ : std::nullopt;\n    }\n\n    /// @brief x \u672A\u6E80\uFF08\u307E\u305F\u306F\
+    \u4EE5\u4E0B\uFF09\u306E\u30AD\u30FC\u306E\u3046\u3061\u6700\u5927\u306E\u3082\
+    \u306E\u3092\u6C42\u3081\u308B.\n    std::optional<T> previous(const T x, bool\
+    \ equal = false) const {\n        const Node *res = previous_inner(x, equal);\n\
     \        return res ? std::make_optional(res->key) : std::nullopt;\n    }\n\n\
-    \    /// @brief x \u672A\u6E80\uFF08\u307E\u305F\u306F\u4EE5\u4E0B\uFF09\u306E\
-    \u30AD\u30FC\u306E\u3046\u3061\u6700\u5927\u306E\u3082\u306E\u3092\u6C42\u3081\
-    \u308B.\n    std::optional<T> previous(const T x, bool equal = false) const {\n\
-    \        const Node *res = previous_inner(x, equal);\n        return res ? std::make_optional(res->key)\
-    \ : std::nullopt;\n    }\n\n    /// @brief x \u672A\u6E80\u306E\u5143\u306E\u500B\
-    \u6570\u3092\u6C42\u3081\u308B.\n    int count_less(const T x, bool equal = false)\
-    \ const {\n        Node* cur = root;\n        int res = 0;\n        while (cur)\
-    \ {\n            bool condition = equal ? (cur->key <= x) : (cur->key < x);\n\
-    \            if (condition) {\n                res += get_size(cur->left) + 1;\n\
-    \                cur = cur->right;\n            } else {\n                cur\
-    \ = cur->left;\n            }\n        }\n        return res;\n    }\n\n    ///\
-    \ @brief x \u3088\u308A\u5927\u304D\u3044\u5143\u306E\u500B\u6570\u3092\u6C42\u3081\
-    \u308B.\n    int count_more(const T x, bool equal = false) const {\n        return\
-    \ size() - count_less(x, !equal);\n    }\n\n    /// @brief l \u4EE5\u4E0A r \u672A\
-    \u6E80\u306E\u5143\u306E\u6570\u3092\u6C42\u3081\u308B.\n    int count_range(const\
-    \ T l, const T r, bool l_equal = true, bool r_equal = false) const {\n       \
-    \ if (l > r || (l == r && (!l_equal || !r_equal))) return 0;\n        int upper\
-    \ = count_less(r, r_equal);\n        int lower = count_less(l, !l_equal);\n  \
-    \      return std::max(0, upper - lower);\n    }\n\n    /// @brief k \u756A\u76EE\
-    \ (0-indexed) \u306E\u30AD\u30FC\u3092\u53D6\u5F97\u3059\u308B.\n    T kth(int\
-    \ k) const {\n        if (k < 0) k += size();\n        if (k < 0 || k >= (int)size())\
-    \ throw std::out_of_range(\"Treap::kth : Index out of range.\");\n\n        Node*\
-    \ node = root;\n        loop {\n            int left_size = get_size(node->left);\n\
-    \            if (k < left_size) {\n                node = node->left;\n      \
-    \      } else if (k == left_size) {\n                break;\n            } else\
-    \ {\n                k -= left_size + 1;\n                node = node->right;\n\
-    \            }\n        }\n        return node->key;\n    }\n\n    std::optional<T>\
-    \ safe_kth(int k) const {\n        if (k < 0) k += size();\n        if (k < 0\
-    \ || k >= (int)size()) return std::nullopt;\n        return kth(k);\n    }\n\n\
-    \    T operator[](int k) { return kth(k); }\n    T operator[](int k) const { return\
-    \ kth(k); }\n\n    T kth_min(int k) const { return kth(k); }\n    T kth_max(int\
-    \ k) const { return kth(-(k + 1)); }\n\n    T min() const { return kth(0); }\n\
-    \    T max() const { return kth(-1); }\n\n    T pop_min() {\n        T res = min();\n\
-    \        erase(res);\n        return res;\n    }\n\n    T pop_max() {\n      \
-    \  T res = max();\n        erase(res);\n        return res;\n    }\n};\n#line\
-    \ 5 \"verify/yosupo_library_checker/data_structure/Ordered_Set_3.test.cpp\"\n\n\
-    int main() {\n    int N, Q; cin >> N >> Q;\n    Treap<int> T;\n\n    for (int\
+    \    /// @brief x \u672A\u6E80\u306E\u5143\u306E\u500B\u6570\u3092\u6C42\u3081\
+    \u308B.\n    int count_less(const T x, bool equal = false) const {\n        Node*\
+    \ cur = root;\n        int res = 0;\n        while (cur) {\n            bool condition\
+    \ = equal ? (cur->key <= x) : (cur->key < x);\n            if (condition) {\n\
+    \                res += get_size(cur->left) + 1;\n                cur = cur->right;\n\
+    \            } else {\n                cur = cur->left;\n            }\n     \
+    \   }\n        return res;\n    }\n\n    /// @brief x \u3088\u308A\u5927\u304D\
+    \u3044\u5143\u306E\u500B\u6570\u3092\u6C42\u3081\u308B.\n    int count_more(const\
+    \ T x, bool equal = false) const {\n        return size() - count_less(x, !equal);\n\
+    \    }\n\n    /// @brief l \u4EE5\u4E0A r \u672A\u6E80\u306E\u5143\u306E\u6570\
+    \u3092\u6C42\u3081\u308B.\n    int count_range(const T l, const T r, bool l_equal\
+    \ = true, bool r_equal = false) const {\n        if (l > r || (l == r && (!l_equal\
+    \ || !r_equal))) return 0;\n        int upper = count_less(r, r_equal);\n    \
+    \    int lower = count_less(l, !l_equal);\n        return std::max(0, upper -\
+    \ lower);\n    }\n\n    /// @brief k \u756A\u76EE (0-indexed) \u306E\u30AD\u30FC\
+    \u3092\u53D6\u5F97\u3059\u308B.\n    T kth(int k) const {\n        if (k < 0)\
+    \ k += size();\n        if (k < 0 || k >= (int)size()) throw std::out_of_range(\"\
+    Treap::kth : Index out of range.\");\n\n        Node* node = root;\n        loop\
+    \ {\n            int left_size = get_size(node->left);\n            if (k < left_size)\
+    \ {\n                node = node->left;\n            } else if (k == left_size)\
+    \ {\n                break;\n            } else {\n                k -= left_size\
+    \ + 1;\n                node = node->right;\n            }\n        }\n      \
+    \  return node->key;\n    }\n\n    std::optional<T> safe_kth(int k) const {\n\
+    \        if (k < 0) k += size();\n        if (k < 0 || k >= (int)size()) return\
+    \ std::nullopt;\n        return kth(k);\n    }\n\n    T operator[](int k) { return\
+    \ kth(k); }\n    T operator[](int k) const { return kth(k); }\n\n    T kth_min(int\
+    \ k) const { return kth(k); }\n    T kth_max(int k) const { return kth(-(k + 1));\
+    \ }\n\n    T min() const { return kth(0); }\n    T max() const { return kth(-1);\
+    \ }\n\n    T pop_min() {\n        T res = min();\n        erase(res);\n      \
+    \  return res;\n    }\n\n    T pop_max() {\n        T res = max();\n        erase(res);\n\
+    \        return res;\n    }\n};\n#line 5 \"verify/yosupo_library_checker/data_structure/Ordered_Set_3.test.cpp\"\
+    \n\nint main() {\n    int N, Q; cin >> N >> Q;\n    Treap<int> T;\n\n    for (int\
     \ i = 0; i < N; i++) {\n        int a; cin >> a;\n        T.insert(a);\n    }\n\
     \n    for (int q = 0; q < Q; q++) {\n        int t, x; scanf(\"%d%d\", &t, &x);\n\
     \        if (t == 0) {\n            T.insert(x);\n        } else if (t == 1) {\n\
@@ -351,7 +354,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/data_structure/Ordered_Set_3.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:34:57+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Ordered_Set_3.test.cpp
