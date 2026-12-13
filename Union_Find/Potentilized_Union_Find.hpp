@@ -88,7 +88,7 @@ class Potentilized_Union_Find {
     /// @param y ポテンシャルを求める点
     Pot potential(int x, int y) { return add(potential(x), neg(potential(y))); }
 
-    bool is_valid(int x) { return valid[x]; }
+    bool is_valid(int x) { return valid[find(x)]; }
 
     /// @brief x - y 間のポテンシャルは位置に定まるか?
     /// @param x 
