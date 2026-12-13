@@ -120,6 +120,8 @@ class Best_Sum {
     /// @param x 判定する要素.
     /// @return 含まれているなら true, そうでないなら false.
     bool contains(G x) const {
+        if (reversal) x = neg(x);
+
         return more.find(x) != more.end() || less.find(x) != less.end();
     }
 
