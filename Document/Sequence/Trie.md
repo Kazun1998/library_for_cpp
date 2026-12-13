@@ -25,3 +25,8 @@ $$ E := \bigcup_{i=1}^n \{ v_{i,j-1} v_{i,j} \mid 1 \leq j \leq \lvert w_i \rver
 
 である.
 
+## History
+
+|日付|内容|
+|:---:|:---|
+|2026/12/13| `count_prefixing` が開始ノードの個数を返す不具合を修正 |
