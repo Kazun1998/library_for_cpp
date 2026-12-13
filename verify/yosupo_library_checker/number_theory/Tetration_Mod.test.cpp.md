@@ -344,36 +344,42 @@ data:
     \ = 0; k < e - 1; k++) { phi *= p; }\n    }\n\n    return phi;\n}\n#line 8 \"\
     Modulo/Tower.hpp\"\n\nnamespace modulo {\n    Modulo Power_Tower(vector<ll> tower,\
     \ ll m) {\n        auto helper_mod = [](const ll a, const ll m) -> ll { return\
-    \ a < 2 * m ? a : safe_mod(a, m) + m; };\n        auto helper_mul = [&helper_mod](const\
-    \ ll a, const ll b, const ll m) -> ll { return helper_mod(a * b, m); };\n    \
-    \    auto helper_power = [&helper_mul](ll a, ll k, const ll m) -> ll {\n     \
-    \       return binary_power(a, k, 1ll, [&helper_mul, m](ll x, ll y) { return helper_mul(x,\
-    \ y, m); });\n        };\n\n        // \u518D\u5E30\u30E9\u30E0\u30C0 (C++23 \u306E\
-    \u578B\u63A8\u8AD6\u3092\u5229\u7528)\n        auto solve = [&](auto self, size_t\
-    \ idx, ll current_m) -> ll {\n            // \u57FA\u5E95\u6761\u4EF61: \u6CD5\
-    \u304C1\u306B\u306A\u308C\u3070\u3001\u62E1\u5F35\u30AA\u30A4\u30E9\u30FC\u306E\
-    \u6027\u8CEA\u4E0A\u3001\u4EE5\u964D\u306E\u5024\u306F\u5E38\u306B\u300Cmod 1\
-    \ + 1 = 1\u300D\u6271\u3044\n            if (current_m == 1) return 1;\n     \
-    \       \n            // \u57FA\u5E95\u6761\u4EF62: \u30BF\u30EF\u30FC\u306E\u6700\
-    \u4E0A\u6BB5\u306B\u5230\u9054\n            if (idx == tower.size() - 1) return\
-    \ helper_mod(tower[idx], current_m);\n\n            // \u518D\u5E30\u30B9\u30C6\
-    \u30C3\u30D7:\n            // \u4E00\u3064\u4E0A\u306E\u968E\u5C64\uFF08\u6307\
-    \u6570\u90E8\u5206\uFF09\u3092\u3001phi(current_m) \u3092\u6CD5\u3068\u3057\u3066\
-    \u8A08\u7B97\n            ll phi = Euler_Totient(current_m);\n            ll exponent\
-    \ = self(self, idx + 1, phi);\n            \n            // \u73FE\u5728\u306E\
-    \u5E95\u3092\u8A08\u7B97\u3057\u305F\u6307\u6570\u3067\u7D2F\u4E57\u3059\u308B\
-    \n            return helper_power(tower[idx], exponent, current_m);\n        };\n\
-    \n        if (tower.empty()) return Modulo(0, m); // \u30AC\u30FC\u30C9\u53E5\n\
-    \        \n        // \u6700\u7D42\u7684\u306A\u7D50\u679C\u306F\u901A\u5E38\u306E\
-    \ mod m \u3067\u8FD4\u3059\n        return Modulo(solve(solve, 0, m), m);\n  \
-    \  }\n\n    Modulo Tetoration(ll a, ll k, ll m) {\n        // \u7279\u5225\u30B1\
-    \u30FC\u30B9\n        if (k == 0) return Modulo(1, m);\n        if (a == 0) return\
-    \ (k % 2 == 0) ? Modulo(1, m) : Modulo(0, m);\n\n        k = min<ll>(k, ceil_log2(m)\
-    \ + 1);\n        return Power_Tower(vector<ll>(k, a), m);\n    }\n}\n#line 5 \"\
-    verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp\"\n\nusing\
-    \ namespace modulo;\n\nint main() {\n    int T; cin >> T;\n    for (int t = 0;\
-    \ t < T; ++t) {\n        ll a, b, m; cin >> a >> b >> m;\n        cout << Tetoration(a,\
-    \ b, m).a << endl;\n    }\n}\n"
+    \ a < 2 * m ? a : safe_mod(a, m) + m; };\n        auto helper_mul = [](const ll\
+    \ a, const ll b, const ll m) -> ll {\n            const __int128 c = static_cast<__int128>(a)\
+    \ * b;\n            return c < 2 * m ? static_cast<ll>(c) : static_cast<ll>(c\
+    \ % m) + m;\n        };\n        auto helper_power = [&helper_mul](ll a, ll k,\
+    \ const ll m) -> ll {\n            return binary_power(a, k, 1ll, [&helper_mul,\
+    \ m](ll x, ll y) { return helper_mul(x, y, m); });\n        };\n\n        // \u518D\
+    \u5E30\u30E9\u30E0\u30C0 (C++23 \u306E\u578B\u63A8\u8AD6\u3092\u5229\u7528)\n\
+    \        auto solve = [&](auto self, size_t idx, ll current_m) -> ll {\n     \
+    \       // \u57FA\u5E95\u6761\u4EF61: \u6CD5\u304C1\u306B\u306A\u308C\u3070\u3001\
+    \u62E1\u5F35\u30AA\u30A4\u30E9\u30FC\u306E\u6027\u8CEA\u4E0A\u3001\u4EE5\u964D\
+    \u306E\u5024\u306F\u5E38\u306B\u300Cmod 1 + 1 = 1\u300D\u6271\u3044\n        \
+    \    // \u305F\u3060\u3057, \u5024\u304C 0 \u304B\u3069\u3046\u304B\u306F\u89AA\
+    \u306E\u7D50\u679C\u306B\u5F71\u97FF\u3059\u308B\u306E\u3067\u533A\u5225\u3059\
+    \u308B.\n            if (current_m == 1) {\n                bool zero = false;\n\
+    \                for (size_t i = tower.size(); i-- > idx;) { zero = (tower[i]\
+    \ == 0 && !zero); }\n                return zero ? 0 : 1;\n            }\n   \
+    \         \n            // \u57FA\u5E95\u6761\u4EF62: \u30BF\u30EF\u30FC\u306E\
+    \u6700\u4E0A\u6BB5\u306B\u5230\u9054\n            if (idx == tower.size() - 1)\
+    \ return helper_mod(tower[idx], current_m);\n\n            // \u518D\u5E30\u30B9\
+    \u30C6\u30C3\u30D7:\n            // \u4E00\u3064\u4E0A\u306E\u968E\u5C64\uFF08\
+    \u6307\u6570\u90E8\u5206\uFF09\u3092\u3001phi(current_m) \u3092\u6CD5\u3068\u3057\
+    \u3066\u8A08\u7B97\n            ll phi = Euler_Totient(current_m);\n         \
+    \   ll exponent = self(self, idx + 1, phi);\n            \n            // \u73FE\
+    \u5728\u306E\u5E95\u3092\u8A08\u7B97\u3057\u305F\u6307\u6570\u3067\u7D2F\u4E57\
+    \u3059\u308B\n            return helper_power(tower[idx], exponent, current_m);\n\
+    \        };\n\n        if (tower.empty()) return Modulo(0, m); // \u30AC\u30FC\
+    \u30C9\u53E5\n        \n        // \u6700\u7D42\u7684\u306A\u7D50\u679C\u306F\u901A\
+    \u5E38\u306E mod m \u3067\u8FD4\u3059\n        return Modulo(solve(solve, 0, m),\
+    \ m);\n    }\n\n    Modulo Tetoration(ll a, ll k, ll m) {\n        // \u7279\u5225\
+    \u30B1\u30FC\u30B9\n        if (k == 0) return Modulo(1, m);\n        if (a ==\
+    \ 0) return (k % 2 == 0) ? Modulo(1, m) : Modulo(0, m);\n\n        k = min<ll>(k,\
+    \ ceil_log2(m) + 1);\n        return Power_Tower(vector<ll>(k, a), m);\n    }\n\
+    }\n#line 5 \"verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp\"\
+    \n\nusing namespace modulo;\n\nint main() {\n    int T; cin >> T;\n    for (int\
+    \ t = 0; t < T; ++t) {\n        ll a, b, m; cin >> a >> b >> m;\n        cout\
+    \ << Tetoration(a, b, m).a << endl;\n    }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/tetration_mod\"\n\n#include\"\
     ../../../template/template.hpp\"\n#include\"../../../Modulo/Tower.hpp\"\n\nusing\
     \ namespace modulo;\n\nint main() {\n    int T; cin >> T;\n    for (int t = 0;\
@@ -394,7 +400,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:35:28+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp

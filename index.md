@@ -1015,6 +1015,9 @@ data:
       path: verify/original/Todd_Coxeter.test.cpp
       title: verify/original/Todd_Coxeter.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Tower.test.cpp
+      title: verify/original/Tower.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Treap.test.cpp
       title: verify/original/Treap.test.cpp
     - icon: ':heavy_check_mark:'
