@@ -2,7 +2,7 @@
 
 // Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Data_Structure/Disjoint_Sparse_Table.hpp
 
-#include"../template/bitop.hpp"
+#include"../template/template.hpp"
 
 template<typename M>
 class Disjoint_Sparse_Table {
