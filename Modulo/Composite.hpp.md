@@ -31,6 +31,9 @@ data:
     title: "\u5408\u540C\u65B9\u7A0B\u5F0F"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Composite.test.cpp
+    title: verify/original/Composite.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/2558.test.cpp
     title: verify/yukicoder/2558.test.cpp
   _isVerificationFailed: false
@@ -299,14 +302,15 @@ data:
     \ a = A.a, n = A.n;\n        ll b = B.a, m = B.n;\n        ll d = b - a;\n   \
     \     ll g = gcd(n, m);\n\n        if (d % g) { throw IncompatibleModuloComposite();\
     \ }\n\n        n /= g; m /= g; d /= g;\n\n        ll s = Modulo(n, m).inverse().a;\n\
-    \n        auto alpha = Modulo(a, n * m * g);\n        auto beta = Modulo(n * g,\
-    \ n * m * g);\n        auto gamma = Modulo(d * s, n * m * g);\n\n        return\
-    \ alpha + beta * gamma;\n    }\n\n    Modulo Composite() { return Modulo(0, 1);\
-    \ }\n\n    template <typename T, typename... Args>\n    Modulo Composite(const\
-    \ T& first, const Args&... rest) {\n        return Composite(first, Composite(rest...));\n\
-    \    }\n\n    Modulo Composite(vector<Modulo> As) {\n        auto res = Modulo(0,\
-    \ 1);\n        for (auto A: As) { res = Composite(res, A); }\n\n        return\
-    \ res;\n    }\n}\n"
+    \n        // x = a + (n g) t (t = d s mod m) \u3068\u3059\u308B\u3068, 0 <= x\
+    \ < n m g \u306A\u306E\u3067, \u6CD5 n m g \u3067\u306E\u5270\u4F59\u306F\u4E0D\
+    \u8981.\n        ll t = safe_mod(static_cast<ll>(static_cast<__int128>(d) * s\
+    \ % m), m);\n\n        return Modulo(a + (n * g) * t, n * m * g);\n    }\n\n \
+    \   Modulo Composite() { return Modulo(0, 1); }\n\n    template <typename T, typename...\
+    \ Args>\n    Modulo Composite(const T& first, const Args&... rest) {\n       \
+    \ return Composite(first, Composite(rest...));\n    }\n\n    Modulo Composite(vector<Modulo>\
+    \ As) {\n        auto res = Modulo(0, 1);\n        for (auto A: As) { res = Composite(res,\
+    \ A); }\n\n        return res;\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Composite.hpp\n\
     \n#include\"Modulo.hpp\"\n\nnamespace modulo {\n    class IncompatibleModuloComposite\
     \ : public std::exception {\n        public:\n        const char* what() const\
@@ -315,14 +319,15 @@ data:
     \ a = A.a, n = A.n;\n        ll b = B.a, m = B.n;\n        ll d = b - a;\n   \
     \     ll g = gcd(n, m);\n\n        if (d % g) { throw IncompatibleModuloComposite();\
     \ }\n\n        n /= g; m /= g; d /= g;\n\n        ll s = Modulo(n, m).inverse().a;\n\
-    \n        auto alpha = Modulo(a, n * m * g);\n        auto beta = Modulo(n * g,\
-    \ n * m * g);\n        auto gamma = Modulo(d * s, n * m * g);\n\n        return\
-    \ alpha + beta * gamma;\n    }\n\n    Modulo Composite() { return Modulo(0, 1);\
-    \ }\n\n    template <typename T, typename... Args>\n    Modulo Composite(const\
-    \ T& first, const Args&... rest) {\n        return Composite(first, Composite(rest...));\n\
-    \    }\n\n    Modulo Composite(vector<Modulo> As) {\n        auto res = Modulo(0,\
-    \ 1);\n        for (auto A: As) { res = Composite(res, A); }\n\n        return\
-    \ res;\n    }\n}\n"
+    \n        // x = a + (n g) t (t = d s mod m) \u3068\u3059\u308B\u3068, 0 <= x\
+    \ < n m g \u306A\u306E\u3067, \u6CD5 n m g \u3067\u306E\u5270\u4F59\u306F\u4E0D\
+    \u8981.\n        ll t = safe_mod(static_cast<ll>(static_cast<__int128>(d) * s\
+    \ % m), m);\n\n        return Modulo(a + (n * g) * t, n * m * g);\n    }\n\n \
+    \   Modulo Composite() { return Modulo(0, 1); }\n\n    template <typename T, typename...\
+    \ Args>\n    Modulo Composite(const T& first, const Args&... rest) {\n       \
+    \ return Composite(first, Composite(rest...));\n    }\n\n    Modulo Composite(vector<Modulo>\
+    \ As) {\n        auto res = Modulo(0, 1);\n        for (auto A: As) { res = Composite(res,\
+    \ A); }\n\n        return res;\n    }\n}\n"
   dependsOn:
   - Modulo/Modulo.hpp
   - template/template.hpp
@@ -336,10 +341,11 @@ data:
   path: Modulo/Composite.hpp
   requiredBy:
   - Modulo/Solve.hpp
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:35:23+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yukicoder/2558.test.cpp
+  - verify/original/Composite.test.cpp
 documentation_of: Modulo/Composite.hpp
 layout: document
 title: "\u5270\u4F59\u985E\u306E\u5408\u6210"
@@ -478,5 +484,6 @@ Modulo Composite(vector<Modulo> As)
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/13| 法の最小公倍数が大きいときにオーバーフローする不具合を修正 |
 |2026/08/19| document 作成 |
 |2025/08/22| Solve 系関数作成 |

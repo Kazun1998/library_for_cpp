@@ -46,6 +46,9 @@ data:
     title: "\u6307\u6570\u30BF\u30EF\u30FC"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Composite.test.cpp
+    title: verify/original/Composite.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
     title: verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
   - icon: ':heavy_check_mark:'
@@ -411,6 +414,7 @@ data:
   - verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
   - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
   - verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
+  - verify/original/Composite.test.cpp
 documentation_of: Modulo/Modulo.hpp
 layout: document
 redirect_from:

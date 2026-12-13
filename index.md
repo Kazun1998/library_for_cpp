@@ -955,6 +955,9 @@ data:
       path: verify/original/Binary_Trie.test.cpp
       title: verify/original/Binary_Trie.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Composite.test.cpp
+      title: verify/original/Composite.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Digit.test.cpp
       title: verify/original/Digit.test.cpp
     - icon: ':heavy_check_mark:'

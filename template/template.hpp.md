@@ -823,6 +823,9 @@ data:
     path: verify/original/Binary_Trie.test.cpp
     title: verify/original/Binary_Trie.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Composite.test.cpp
+    title: verify/original/Composite.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Digit.test.cpp
     title: verify/original/Digit.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1921,6 +1924,7 @@ data:
   - verify/original/Todd_Coxeter.test.cpp
   - verify/original/enumerable.test.cpp
   - verify/original/Interval_Set.test.cpp
+  - verify/original/Composite.test.cpp
   - verify/original/Pollard_Rho.test.cpp
   - verify/original/Digit.test.cpp
   - verify/original/Disjoint_Sparse_Table.test.cpp

@@ -297,27 +297,28 @@ data:
     \ a = A.a, n = A.n;\n        ll b = B.a, m = B.n;\n        ll d = b - a;\n   \
     \     ll g = gcd(n, m);\n\n        if (d % g) { throw IncompatibleModuloComposite();\
     \ }\n\n        n /= g; m /= g; d /= g;\n\n        ll s = Modulo(n, m).inverse().a;\n\
-    \n        auto alpha = Modulo(a, n * m * g);\n        auto beta = Modulo(n * g,\
-    \ n * m * g);\n        auto gamma = Modulo(d * s, n * m * g);\n\n        return\
-    \ alpha + beta * gamma;\n    }\n\n    Modulo Composite() { return Modulo(0, 1);\
-    \ }\n\n    template <typename T, typename... Args>\n    Modulo Composite(const\
-    \ T& first, const Args&... rest) {\n        return Composite(first, Composite(rest...));\n\
-    \    }\n\n    Modulo Composite(vector<Modulo> As) {\n        auto res = Modulo(0,\
-    \ 1);\n        for (auto A: As) { res = Composite(res, A); }\n\n        return\
-    \ res;\n    }\n}\n#line 7 \"Modulo/Solve.hpp\"\n\n\nnamespace modulo {\n    class\
-    \ NoSolutionException : public std::runtime_error {\n    public:\n        NoSolutionException(const\
-    \ std::string& message) : std::runtime_error(message) {}\n    };\n\n    // \u7DDA\
-    \u5F62\u5408\u540C\u65B9\u7A0B\u5F0F ax \u2261 b (mod m) \u3092\u89E3\u304F.\n\
-    \    Modulo Solve_Congruence_Equation(ll a, ll b, ll m) {\n        if (m == 0)\
-    \ { throw std::invalid_argument(\"m = 0 \u306F\u7981\u6B62\u3067\u3059\"); }\n\
-    \n        ll g = gcd(a, m);\n\n        // \u89E3\u306E\u5B58\u5728\u5224\u5B9A\
-    \n        if (b % g) { throw NoSolutionException(\"\u89E3\u304C\u5B58\u5728\u3057\
-    \u307E\u305B\u3093.\"); }\n\n        a /= g; b /= g; m /= g;\n\n        return\
-    \ Modulo(a, m).inverse() * Modulo(b, m);\n    }\n\n    // ax \u2261 b (mod m)\
-    \ \u306E\u5F62\u306E\u7DDA\u5F62\u9023\u7ACB\u5408\u540C\u5F0F\u304B\u3089\u306A\
-    \u308B\u9023\u7ACB\u7DDA\u5F62\u9023\u7ACB\u5408\u540C\u5F0F\u3092\u89E3\u304F\
-    .\n    // equations \u306F (a, b, m) \u306E\u5F62\u304B\u3089\u306A\u308B\u30BF\
-    \u30D7\u30EB\u306E\u5217.\n    Modulo Solve_System_of_Congruence_Equations(vector<tuple<ll,\
+    \n        // x = a + (n g) t (t = d s mod m) \u3068\u3059\u308B\u3068, 0 <= x\
+    \ < n m g \u306A\u306E\u3067, \u6CD5 n m g \u3067\u306E\u5270\u4F59\u306F\u4E0D\
+    \u8981.\n        ll t = safe_mod(static_cast<ll>(static_cast<__int128>(d) * s\
+    \ % m), m);\n\n        return Modulo(a + (n * g) * t, n * m * g);\n    }\n\n \
+    \   Modulo Composite() { return Modulo(0, 1); }\n\n    template <typename T, typename...\
+    \ Args>\n    Modulo Composite(const T& first, const Args&... rest) {\n       \
+    \ return Composite(first, Composite(rest...));\n    }\n\n    Modulo Composite(vector<Modulo>\
+    \ As) {\n        auto res = Modulo(0, 1);\n        for (auto A: As) { res = Composite(res,\
+    \ A); }\n\n        return res;\n    }\n}\n#line 7 \"Modulo/Solve.hpp\"\n\n\nnamespace\
+    \ modulo {\n    class NoSolutionException : public std::runtime_error {\n    public:\n\
+    \        NoSolutionException(const std::string& message) : std::runtime_error(message)\
+    \ {}\n    };\n\n    // \u7DDA\u5F62\u5408\u540C\u65B9\u7A0B\u5F0F ax \u2261 b\
+    \ (mod m) \u3092\u89E3\u304F.\n    Modulo Solve_Congruence_Equation(ll a, ll b,\
+    \ ll m) {\n        if (m == 0) { throw std::invalid_argument(\"m = 0 \u306F\u7981\
+    \u6B62\u3067\u3059\"); }\n\n        ll g = gcd(a, m);\n\n        // \u89E3\u306E\
+    \u5B58\u5728\u5224\u5B9A\n        if (b % g) { throw NoSolutionException(\"\u89E3\
+    \u304C\u5B58\u5728\u3057\u307E\u305B\u3093.\"); }\n\n        a /= g; b /= g; m\
+    \ /= g;\n\n        return Modulo(a, m).inverse() * Modulo(b, m);\n    }\n\n  \
+    \  // ax \u2261 b (mod m) \u306E\u5F62\u306E\u7DDA\u5F62\u9023\u7ACB\u5408\u540C\
+    \u5F0F\u304B\u3089\u306A\u308B\u9023\u7ACB\u7DDA\u5F62\u9023\u7ACB\u5408\u540C\
+    \u5F0F\u3092\u89E3\u304F.\n    // equations \u306F (a, b, m) \u306E\u5F62\u304B\
+    \u3089\u306A\u308B\u30BF\u30D7\u30EB\u306E\u5217.\n    Modulo Solve_System_of_Congruence_Equations(vector<tuple<ll,\
     \ ll, ll>> equations) {\n        Modulo ans(0, 1);\n        for (auto &&[a, b,\
     \ m]: equations) {\n            try {\n                ans = Composite(ans, Solve_Congruence_Equation(a,\
     \ b, m));\n            } catch (const IncompatibleModuloComposite&) {\n      \
@@ -358,7 +359,7 @@ data:
   isVerificationFile: false
   path: Modulo/Solve.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:35:23+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: Modulo/Solve.hpp
