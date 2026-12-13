@@ -9,7 +9,10 @@
 namespace modulo {
     Modulo Power_Tower(vector<ll> tower, ll m) {
         auto helper_mod = [](const ll a, const ll m) -> ll { return a < 2 * m ? a : safe_mod(a, m) + m; };
-        auto helper_mul = [&helper_mod](const ll a, const ll b, const ll m) -> ll { return helper_mod(a * b, m); };
+        auto helper_mul = [](const ll a, const ll b, const ll m) -> ll {
+            const __int128 c = static_cast<__int128>(a) * b;
+            return c < 2 * m ? static_cast<ll>(c) : static_cast<ll>(c % m) + m;
+        };
         auto helper_power = [&helper_mul](ll a, ll k, const ll m) -> ll {
             return binary_power(a, k, 1ll, [&helper_mul, m](ll x, ll y) { return helper_mul(x, y, m); });
         };
@@ -17,7 +20,12 @@ namespace modulo {
         // 再帰ラムダ (C++23 の型推論を利用)
         auto solve = [&](auto self, size_t idx, ll current_m) -> ll {
             // 基底条件1: 法が1になれば、拡張オイラーの性質上、以降の値は常に「mod 1 + 1 = 1」扱い
-            if (current_m == 1) return 1;
+            // ただし, 値が 0 かどうかは親の結果に影響するので区別する.
+            if (current_m == 1) {
+                bool zero = false;
+                for (size_t i = tower.size(); i-- > idx;) { zero = (tower[i] == 0 && !zero); }
+                return zero ? 0 : 1;
+            }
             
             // 基底条件2: タワーの最上段に到達
             if (idx == tower.size() - 1) return helper_mod(tower[idx], current_m);

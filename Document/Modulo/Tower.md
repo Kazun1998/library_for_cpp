@@ -31,4 +31,5 @@ Modulo Tetoration(ll a, ll k, ll m)
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/13| `Power_Tower` が 0 を含むときに誤る不具合と, 大きい法でオーバーフローする不具合を修正 |
 |2026/03/01| Power_Tower, Tetoration の実装 |
