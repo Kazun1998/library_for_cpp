@@ -48,6 +48,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/aizu_online_judge/dpl1/1H.test.cpp
     title: verify/aizu_online_judge/dpl1/1H.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Knapsack_Limitation.test.cpp
+    title: verify/original/Knapsack_Limitation.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -292,6 +295,7 @@ data:
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/original/Knapsack_Limitation.test.cpp
   - verify/aizu_online_judge/dpl1/1F.test.cpp
   - verify/aizu_online_judge/dpl1/1G.test.cpp
   - verify/aizu_online_judge/dpl1/1H.test.cpp

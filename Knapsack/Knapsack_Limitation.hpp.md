@@ -33,6 +33,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/aizu_online_judge/dpl1/1G.test.cpp
     title: verify/aizu_online_judge/dpl1/1G.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Knapsack_Limitation.test.cpp
+    title: verify/original/Knapsack_Limitation.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -344,8 +347,8 @@ data:
     \ V, W>> &items, const vector<Q> &limit, const W capacity) {\n            const\
     \ int n = items.size();\n\n            vector<Item<pair<I, Q>, V, W>> reduced_items;\n\
     \            for (int i = 0; i < n; ++i) {\n                const Item<I, V, W>\
-    \ item = items[i];\n\n                int m = limit[i];\n                for (Q\
-    \ k = 1; m > 0; m -= k, k = min(2 * k, m)) {\n                    reduced_items.emplace_back(Item<pair<I,\
+    \ item = items[i];\n\n                Q m = limit[i];\n                for (Q\
+    \ k = 1; m > 0; m -= k, k = min<Q>(2 * k, m)) {\n                    reduced_items.emplace_back(Item<pair<I,\
     \ Q>, V, W>(make_pair(i, k), item.value * k, item.weight * k));\n            \
     \    }\n            }\n\n            Solution<pair<I, Q>, V, W, Q> reduced_result\
     \ = Knapsack_01<pair<I, Q>, V, W, Q>::solve_by_weight(reduced_items, capacity);\n\
@@ -370,15 +373,15 @@ data:
     \ const W capacity) {\n            const int n = items.size();\n\n           \
     \ vector<Item<pair<I, Q>, V, W>> reduced_items;\n            for (int i = 0; i\
     \ < n; ++i) {\n                const Item<I, V, W> item = items[i];\n\n      \
-    \          int m = limit[i];\n                for (Q k = 1; m > 0; m -= k, k =\
-    \ min(2 * k, m)) {\n                    reduced_items.emplace_back(Item<pair<I,\
-    \ Q>, V, W>(make_pair(i, k), item.value * k, item.weight * k));\n            \
-    \    }\n            }\n\n            Solution<pair<I, Q>, V, W, Q> reduced_result\
-    \ = Knapsack_01<pair<I, Q>, V, W, Q>::solve_by_weight(reduced_items, capacity);\n\
-    \n            vector<Q> knapsack(n, 0);\n            for (int j = 0; j < reduced_items.size();\
-    \ ++j) {\n                if (reduced_result.knapsack[j] == 0) continue;\n\n \
-    \               auto &[i, q] = reduced_items[j].id;\n                knapsack[i]\
-    \ += q;\n            }\n\n            return Solution<I, V, W, Q>(items, knapsack);\n\
+    \          Q m = limit[i];\n                for (Q k = 1; m > 0; m -= k, k = min<Q>(2\
+    \ * k, m)) {\n                    reduced_items.emplace_back(Item<pair<I, Q>,\
+    \ V, W>(make_pair(i, k), item.value * k, item.weight * k));\n                }\n\
+    \            }\n\n            Solution<pair<I, Q>, V, W, Q> reduced_result = Knapsack_01<pair<I,\
+    \ Q>, V, W, Q>::solve_by_weight(reduced_items, capacity);\n\n            vector<Q>\
+    \ knapsack(n, 0);\n            for (int j = 0; j < reduced_items.size(); ++j)\
+    \ {\n                if (reduced_result.knapsack[j] == 0) continue;\n\n      \
+    \          auto &[i, q] = reduced_items[j].id;\n                knapsack[i] +=\
+    \ q;\n            }\n\n            return Solution<I, V, W, Q>(items, knapsack);\n\
     \        }\n    };\n}\n"
   dependsOn:
   - Knapsack/Base.hpp
@@ -393,9 +396,10 @@ data:
   isVerificationFile: false
   path: Knapsack/Knapsack_Limitation.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:35:12+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/original/Knapsack_Limitation.test.cpp
   - verify/aizu_online_judge/dpl1/1G.test.cpp
 documentation_of: Knapsack/Knapsack_Limitation.hpp
 layout: document
@@ -426,4 +430,5 @@ Knapsack 問題を解く.
 
 |日付|内容|
 |:---:|:---|
+|2026/12/13| 個数の型が `long long` のときにコンパイルできない不具合を修正 |
 |2026/03/29| Knapsack_Limitation の実装 |

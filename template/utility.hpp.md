@@ -835,6 +835,9 @@ data:
     path: verify/original/Interval_Set.test.cpp
     title: verify/original/Interval_Set.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Knapsack_Limitation.test.cpp
+    title: verify/original/Knapsack_Limitation.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Max_Flow.test.cpp
     title: verify/original/Max_Flow.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1606,6 +1609,7 @@ data:
   - verify/original/Pollard_Rho.test.cpp
   - verify/original/Digit.test.cpp
   - verify/original/Disjoint_Sparse_Table.test.cpp
+  - verify/original/Knapsack_Limitation.test.cpp
   - verify/original/Max_Flow.test.cpp
   - verify/original/Double_Add_Convolution.test.cpp
   - verify/original/Integer_Inequality.test.cpp
