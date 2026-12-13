@@ -9,7 +9,10 @@
 namespace modulo {
     Modulo Power_Tower(vector<ll> tower, ll m) {
         auto helper_mod = [](const ll a, const ll m) -> ll { return a < 2 * m ? a : safe_mod(a, m) + m; };
-        auto helper_mul = [&helper_mod](const ll a, const ll b, const ll m) -> ll { return helper_mod(a * b, m); };
+        auto helper_mul = [](const ll a, const ll b, const ll m) -> ll {
+            const __int128 c = static_cast<__int128>(a) * b;
+            return c < 2 * m ? static_cast<ll>(c) : static_cast<ll>(c % m) + m;
+        };
         auto helper_power = [&helper_mul](ll a, ll k, const ll m) -> ll {
             return binary_power(a, k, 1ll, [&helper_mul, m](ll x, ll y) { return helper_mul(x, y, m); });
         };
