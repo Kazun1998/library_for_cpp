@@ -161,7 +161,7 @@ class Binary_Trie {
     /// @brief Binary Trie 木に保存されている `x` 未満の要素の数を求める.
     /// @param x 閾値
     /// @param equal `true` にすると, 「`x` 未満」が「`x` 以下」になる.
-    int less_count(T x, bool equal = false) {
+    int less_count(T x, bool equal = false) const {
         if (equal) { return less_count(x + 1, false); }
 
         if (x < 0) { return 0; }
@@ -170,8 +170,6 @@ class Binary_Trie {
         int res = 0;
         Binary_Trie_Node *node = root;
 
-        x ^= lazy_xor();
-
         for (int k = bit_size - 1; k >= 0; k--) {
             Binary_Trie_Node *left = node->zero_child, *right = node->one_child;
             if (get_bit(lazy_xor(), k)) {
@@ -179,11 +177,8 @@ class Binary_Trie {
             }
 
             if (get_bit(x, k)) {
-                if (left != nullptr) {
-                    res += left->subtree_size;
-                } else if (right != nullptr) {
-                    return res;
-                }
+                if (left != nullptr) { res += left->subtree_size; }
+                if (right == nullptr) { return res; }
 
                 node = right;
             } else {
