@@ -114,6 +114,20 @@ namespace max_flow {
             iter.resize(N);
         }
 
+        // 弧を生ポインタで所有するので, コピーは禁止してムーブのみ許す.
+        Max_Flow(const Max_Flow&) = delete;
+        Max_Flow& operator=(const Max_Flow&) = delete;
+        Max_Flow(Max_Flow&&) noexcept = default;
+
+        Max_Flow& operator=(Max_Flow&& other) noexcept {
+            // 元々持っていた弧は, other のデストラクタが解放する.
+            adj_out.swap(other.adj_out);
+            arcs.swap(other.arcs);
+            level.swap(other.level);
+            iter.swap(other.iter);
+            return *this;
+        }
+
         /// @brief 確保した弧 (順辺と逆辺) を解放する
         ~Max_Flow() {
             for (Arc<Cap>* arc : arcs) {
