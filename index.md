@@ -982,6 +982,9 @@ data:
       path: verify/original/Interval_Set.test.cpp
       title: verify/original/Interval_Set.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Max_Flow.test.cpp
+      title: verify/original/Max_Flow.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Odd_Montgomery_Multiplication.test.cpp
       title: verify/original/Odd_Montgomery_Multiplication.test.cpp
     - icon: ':heavy_check_mark:'

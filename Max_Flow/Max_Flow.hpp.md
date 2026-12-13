@@ -31,6 +31,9 @@ data:
     path: verify/aizu_online_judge/grl/6A.test.cpp
     title: verify/aizu_online_judge/grl/6A.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Max_Flow.test.cpp
+    title: verify/original/Max_Flow.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/1984.test.cpp
     title: verify/yukicoder/1984.test.cpp
   _isVerificationFailed: false
@@ -293,7 +296,16 @@ data:
     \n        public:\n        /// @brief N \u9802\u70B9\u306E\u30D5\u30ED\u30FC\u5834\
     \u3092\u751F\u6210\u3059\u308B\n        /// @param N \u4F4D\u6570\n        Max_Flow(int\
     \ N = 0) {\n            adj_out.resize(N);\n            level.resize(N);\n   \
-    \         iter.resize(N);\n        }\n\n        /// @brief \u78BA\u4FDD\u3057\u305F\
+    \         iter.resize(N);\n        }\n\n        // \u5F27\u3092\u751F\u30DD\u30A4\
+    \u30F3\u30BF\u3067\u6240\u6709\u3059\u308B\u306E\u3067, \u30B3\u30D4\u30FC\u306F\
+    \u7981\u6B62\u3057\u3066\u30E0\u30FC\u30D6\u306E\u307F\u8A31\u3059.\n        Max_Flow(const\
+    \ Max_Flow&) = delete;\n        Max_Flow& operator=(const Max_Flow&) = delete;\n\
+    \        Max_Flow(Max_Flow&&) noexcept = default;\n\n        Max_Flow& operator=(Max_Flow&&\
+    \ other) noexcept {\n            // \u5143\u3005\u6301\u3063\u3066\u3044\u305F\
+    \u5F27\u306F, other \u306E\u30C7\u30B9\u30C8\u30E9\u30AF\u30BF\u304C\u89E3\u653E\
+    \u3059\u308B.\n            adj_out.swap(other.adj_out);\n            arcs.swap(other.arcs);\n\
+    \            level.swap(other.level);\n            iter.swap(other.iter);\n  \
+    \          return *this;\n        }\n\n        /// @brief \u78BA\u4FDD\u3057\u305F\
     \u5F27 (\u9806\u8FBA\u3068\u9006\u8FBA) \u3092\u89E3\u653E\u3059\u308B\n     \
     \   ~Max_Flow() {\n            for (Arc<Cap>* arc : arcs) {\n                if\
     \ (arc->rev) { delete arc->rev; }\n                delete arc;\n            }\n\
@@ -419,7 +431,16 @@ data:
     \n        public:\n        /// @brief N \u9802\u70B9\u306E\u30D5\u30ED\u30FC\u5834\
     \u3092\u751F\u6210\u3059\u308B\n        /// @param N \u4F4D\u6570\n        Max_Flow(int\
     \ N = 0) {\n            adj_out.resize(N);\n            level.resize(N);\n   \
-    \         iter.resize(N);\n        }\n\n        /// @brief \u78BA\u4FDD\u3057\u305F\
+    \         iter.resize(N);\n        }\n\n        // \u5F27\u3092\u751F\u30DD\u30A4\
+    \u30F3\u30BF\u3067\u6240\u6709\u3059\u308B\u306E\u3067, \u30B3\u30D4\u30FC\u306F\
+    \u7981\u6B62\u3057\u3066\u30E0\u30FC\u30D6\u306E\u307F\u8A31\u3059.\n        Max_Flow(const\
+    \ Max_Flow&) = delete;\n        Max_Flow& operator=(const Max_Flow&) = delete;\n\
+    \        Max_Flow(Max_Flow&&) noexcept = default;\n\n        Max_Flow& operator=(Max_Flow&&\
+    \ other) noexcept {\n            // \u5143\u3005\u6301\u3063\u3066\u3044\u305F\
+    \u5F27\u306F, other \u306E\u30C7\u30B9\u30C8\u30E9\u30AF\u30BF\u304C\u89E3\u653E\
+    \u3059\u308B.\n            adj_out.swap(other.adj_out);\n            arcs.swap(other.arcs);\n\
+    \            level.swap(other.level);\n            iter.swap(other.iter);\n  \
+    \          return *this;\n        }\n\n        /// @brief \u78BA\u4FDD\u3057\u305F\
     \u5F27 (\u9806\u8FBA\u3068\u9006\u8FBA) \u3092\u89E3\u653E\u3059\u308B\n     \
     \   ~Max_Flow() {\n            for (Arc<Cap>* arc : arcs) {\n                if\
     \ (arc->rev) { delete arc->rev; }\n                delete arc;\n            }\n\
@@ -494,10 +515,11 @@ data:
   path: Max_Flow/Max_Flow.hpp
   requiredBy:
   - Max_Flow/Project_Selection_Problem.hpp
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:35:08+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yukicoder/1984.test.cpp
+  - verify/original/Max_Flow.test.cpp
   - verify/aizu_online_judge/grl/6A.test.cpp
 documentation_of: Max_Flow/Max_Flow.hpp
 layout: document
@@ -940,4 +962,5 @@ vector<bool> F.min_cut(const int s)
 
 |日付|内容|
 |:---:|:---|
+|2026/12/13| コピーすると二重解放が起きる不具合を修正 (コピーを禁止し, ムーブを定義) |
 |2026/11/06| `flow_limit` を指定した `max_flow` が上限を超えて流す不具合と, current-arc が働かない不具合を修正. ドキュメントの `min_cut` の返り値の説明を実装に合わせて修正 ($S$ 側が `false`) |
