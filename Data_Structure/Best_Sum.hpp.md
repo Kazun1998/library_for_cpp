@@ -26,10 +26,13 @@ data:
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Best_Sum.test.cpp
+    title: verify/original/Best_Sum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF."
     links:
@@ -291,11 +294,11 @@ data:
     \u304B\u5224\u5B9A\u3059\u308B.\n    /// @param x \u5224\u5B9A\u3059\u308B\u8981\
     \u7D20.\n    /// @return \u542B\u307E\u308C\u3066\u3044\u308B\u306A\u3089 true,\
     \ \u305D\u3046\u3067\u306A\u3044\u306A\u3089 false.\n    bool contains(G x) const\
-    \ {\n        return more.find(x) != more.end() || less.find(x) != less.end();\n\
-    \    }\n\n    /// @brief \u7BA1\u7406\u3057\u3066\u3044\u308B\u8981\u7D20\u6570\
-    \u3092\u53D6\u5F97\u3059\u308B.\n    /// @return \u8981\u7D20\u6570.\n    inline\
-    \ int size() const { return more.size() + less.size(); }\n};\n\ntemplate <class\
-    \ G, auto add, auto zero, auto neg>\nrequires Totally_Ordered_Group_Concept<G,\
+    \ {\n        if (reversal) x = neg(x);\n\n        return more.find(x) != more.end()\
+    \ || less.find(x) != less.end();\n    }\n\n    /// @brief \u7BA1\u7406\u3057\u3066\
+    \u3044\u308B\u8981\u7D20\u6570\u3092\u53D6\u5F97\u3059\u308B.\n    /// @return\
+    \ \u8981\u7D20\u6570.\n    inline int size() const { return more.size() + less.size();\
+    \ }\n};\n\ntemplate <class G, auto add, auto zero, auto neg>\nrequires Totally_Ordered_Group_Concept<G,\
     \ add, zero, neg>\nclass Worst_Sum : public Best_Sum<G, add, zero, neg> {\n  \
     \  public:\n    /// @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF.\n    ///\
     \ @param K \u4E0B\u4F4D K \u500B\u306E\u548C\u3092\u7BA1\u7406\u3059\u308B.\n\
@@ -357,22 +360,23 @@ data:
     \u3066\u3044\u308B\u304B\u5224\u5B9A\u3059\u308B.\n    /// @param x \u5224\u5B9A\
     \u3059\u308B\u8981\u7D20.\n    /// @return \u542B\u307E\u308C\u3066\u3044\u308B\
     \u306A\u3089 true, \u305D\u3046\u3067\u306A\u3044\u306A\u3089 false.\n    bool\
-    \ contains(G x) const {\n        return more.find(x) != more.end() || less.find(x)\
-    \ != less.end();\n    }\n\n    /// @brief \u7BA1\u7406\u3057\u3066\u3044\u308B\
-    \u8981\u7D20\u6570\u3092\u53D6\u5F97\u3059\u308B.\n    /// @return \u8981\u7D20\
-    \u6570.\n    inline int size() const { return more.size() + less.size(); }\n};\n\
-    \ntemplate <class G, auto add, auto zero, auto neg>\nrequires Totally_Ordered_Group_Concept<G,\
-    \ add, zero, neg>\nclass Worst_Sum : public Best_Sum<G, add, zero, neg> {\n  \
-    \  public:\n    /// @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF.\n    ///\
-    \ @param K \u4E0B\u4F4D K \u500B\u306E\u548C\u3092\u7BA1\u7406\u3059\u308B.\n\
-    \    /// @param vec \u521D\u671F\u30C7\u30FC\u30BF.\n    Worst_Sum(int K, const\
-    \ vector<G> &vec) : Best_Sum<G, add, zero, neg>(K, vec, true) {}\n\n    /// @brief\
-    \ \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF.\n    /// @param K \u4E0B\u4F4D K\
-    \ \u500B\u306E\u548C\u3092\u7BA1\u7406\u3059\u308B.\n    Worst_Sum(int K) : Best_Sum<G,\
-    \ add, zero, neg>(K, {}, true) {}\n\n    /// @brief \u4E0B\u4F4D K \u500B\u306E\
-    \u548C\u3092\u53D6\u5F97\u3059\u308B.\n    /// @return \u4E0B\u4F4D K \u500B\u306E\
-    \u548C.\n    G worst_sum() const { return neg(this->more_sum); }\n\n    private:\n\
-    \    using Best_Sum<G, add, zero, neg>::best_sum;\n};\n"
+    \ contains(G x) const {\n        if (reversal) x = neg(x);\n\n        return more.find(x)\
+    \ != more.end() || less.find(x) != less.end();\n    }\n\n    /// @brief \u7BA1\
+    \u7406\u3057\u3066\u3044\u308B\u8981\u7D20\u6570\u3092\u53D6\u5F97\u3059\u308B\
+    .\n    /// @return \u8981\u7D20\u6570.\n    inline int size() const { return more.size()\
+    \ + less.size(); }\n};\n\ntemplate <class G, auto add, auto zero, auto neg>\n\
+    requires Totally_Ordered_Group_Concept<G, add, zero, neg>\nclass Worst_Sum : public\
+    \ Best_Sum<G, add, zero, neg> {\n    public:\n    /// @brief \u30B3\u30F3\u30B9\
+    \u30C8\u30E9\u30AF\u30BF.\n    /// @param K \u4E0B\u4F4D K \u500B\u306E\u548C\u3092\
+    \u7BA1\u7406\u3059\u308B.\n    /// @param vec \u521D\u671F\u30C7\u30FC\u30BF.\n\
+    \    Worst_Sum(int K, const vector<G> &vec) : Best_Sum<G, add, zero, neg>(K, vec,\
+    \ true) {}\n\n    /// @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF.\n   \
+    \ /// @param K \u4E0B\u4F4D K \u500B\u306E\u548C\u3092\u7BA1\u7406\u3059\u308B\
+    .\n    Worst_Sum(int K) : Best_Sum<G, add, zero, neg>(K, {}, true) {}\n\n    ///\
+    \ @brief \u4E0B\u4F4D K \u500B\u306E\u548C\u3092\u53D6\u5F97\u3059\u308B.\n  \
+    \  /// @return \u4E0B\u4F4D K \u500B\u306E\u548C.\n    G worst_sum() const { return\
+    \ neg(this->more_sum); }\n\n    private:\n    using Best_Sum<G, add, zero, neg>::best_sum;\n\
+    };\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -385,10 +389,17 @@ data:
   isVerificationFile: false
   path: Data_Structure/Best_Sum.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  timestamp: '2026-12-13 20:35:01+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/original/Best_Sum.test.cpp
 documentation_of: Data_Structure/Best_Sum.hpp
 layout: document
 title: Best Sum
 ---
+
+## History
+
+|日付|内容|
+|:---:|:---|
+|2026/12/13| `Worst_Sum` の `contains` が誤った結果を返す不具合を修正 |

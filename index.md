@@ -126,7 +126,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Data_Structure/Additive_Treap.hpp
       title: "key \u3092 1 \u3064\u524A\u9664\u3059\u308B."
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: Data_Structure/Best_Sum.hpp
       title: Best Sum
     - icon: ':heavy_check_mark:'
@@ -949,11 +949,17 @@ data:
   - name: verify/original
     pages:
     - icon: ':heavy_check_mark:'
+      path: verify/original/Best_Sum.test.cpp
+      title: verify/original/Best_Sum.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Binary_Trie.test.cpp
       title: verify/original/Binary_Trie.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/original/Digit.test.cpp
       title: verify/original/Digit.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/original/Disjoint_Sparse_Table.test.cpp
+      title: verify/original/Disjoint_Sparse_Table.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/original/Double_Add_Convolution.test.cpp
       title: verify/original/Double_Add_Convolution.test.cpp

@@ -232,8 +232,8 @@ data:
     class Disjoint_Sparse_Table {\n    private:\n    int n, height;\n    std::vector<std::vector<M>>\
     \ table;\n    const std::function<M(M, M)> op;\n    const M unit;\n\n    public:\n\
     \    Disjoint_Sparse_Table(const std::vector<M> &data, const std::function<M(M,\
-    \ M)> op, const M unit): n(data.size()), op(op), unit(unit), height(n > 0 ? ceil_log2(n)\
-    \ : 0) {\n        table = std::vector<std::vector<M>>(height, std::vector<M>(n,\
+    \ M)> op, const M unit): n(data.size()), op(op), unit(unit), height(n > 0 ? max<int>(1,\
+    \ ceil_log2(n)) : 0) {\n        table = std::vector<std::vector<M>>(height, std::vector<M>(n,\
     \ unit));\n\n        if (n == 0) { return; }\n\n        // \u521D\u6BB5\u306E\u521D\
     \u671F\u5316 \u2192 data \u914D\u5217\u3092\u305D\u306E\u307E\u307E\u30B3\u30D4\
     \u30FC\n\n        table[0] = data;\n\n        for (int h = 1; h < height; h++)\
@@ -276,7 +276,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/data_structure/Static_Range_Sum.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:35:05+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Static_Range_Sum.test.cpp

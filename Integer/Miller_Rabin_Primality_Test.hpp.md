@@ -408,8 +408,8 @@ data:
   isVerificationFile: false
   path: Integer/Miller_Rabin_Primality_Test.hpp
   requiredBy:
-  - Integer/Pollard_Rho.hpp
   - Integer/Primitive_Root.hpp
+  - Integer/Pollard_Rho.hpp
   timestamp: '2026-12-13 20:34:27+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
