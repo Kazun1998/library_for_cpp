@@ -17,7 +17,12 @@ namespace modulo {
         // 再帰ラムダ (C++23 の型推論を利用)
         auto solve = [&](auto self, size_t idx, ll current_m) -> ll {
             // 基底条件1: 法が1になれば、拡張オイラーの性質上、以降の値は常に「mod 1 + 1 = 1」扱い
-            if (current_m == 1) return 1;
+            // ただし, 値が 0 かどうかは親の結果に影響するので区別する.
+            if (current_m == 1) {
+                bool zero = false;
+                for (size_t i = tower.size(); i-- > idx;) { zero = (tower[i] == 0 && !zero); }
+                return zero ? 0 : 1;
+            }
             
             // 基底条件2: タワーの最上段に到達
             if (idx == tower.size() - 1) return helper_mod(tower[idx], current_m);
