@@ -61,6 +61,9 @@ data:
     path: verify/original/Odd_Montgomery_Multiplication.test.cpp
     title: verify/original/Odd_Montgomery_Multiplication.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Pollard_Rho.test.cpp
+    title: verify/original/Pollard_Rho.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp
     title: verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp
   - icon: ':heavy_check_mark:'
@@ -387,6 +390,7 @@ data:
   - verify/yosupo_library_checker/number_theory/Miller_Rabin_Primality_Test.test.cpp
   - verify/yosupo_library_checker/number_theory/Primitive_Root.test.cpp
   - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
+  - verify/original/Pollard_Rho.test.cpp
   - verify/original/Odd_Montgomery_Multiplication.test.cpp
   - verify/aizu_online_judge/ntl/1D.test.cpp
 documentation_of: Integer/Prime.hpp

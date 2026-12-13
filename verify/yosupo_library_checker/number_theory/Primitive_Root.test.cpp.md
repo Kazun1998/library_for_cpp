@@ -353,24 +353,25 @@ data:
     \ n;\n\n    Odd_Montgomery_Multiplication calc(n);\n\n    for (uint64_t c = 1;\
     \ c < 99; ++c) {\n        uint64_t mc = calc.form(c);\n        auto f = [&](uint64_t\
     \ x) -> uint64_t {\n            uint64_t y = calc.multiply(x, x);\n          \
-    \  uint64_t z = y + mc;\n            if (z >= n) z -= n;\n            return z;\n\
-    \        };\n        \n        // form \u3067\u5909\u63DB\u3057\u305F\u5F8C\u306E\
-    \u6574\u6570\u3067 gcd \u3092\u53D6\u3063\u3066\u3044\u308B\u304C,\n        //\
-    \ n \u304C\u5947\u6570\u3067, form \u3067\u306FOdd_Montgomery_Multiplication \u306E\
-    \u53D6\u308A\u65B9\u7684\u306B n \u3068\u4E92\u3044\u306B\u7D20\u306A2^64 \u3092\
-    \u304B\u3051\u3066 n \u3067\u5272\u3063\u3066\u3044\u308B\u305F\u3081,\n     \
-    \   // gcd \u306F\u4E0D\u5909\u3067\u3042\u308B.\n\n        uint64_t x = calc.form(0),\
-    \ y = calc.form(0);\n        uint64_t g = 1;\n        uint64_t q = calc.form(1);\n\
-    \        uint64_t m = 500;\n\n        while (g == 1) {\n            uint64_t xs\
-    \ = x, ys = y;\n            for (int i = 0; i < m; ++i) {\n                x =\
-    \ f(x);\n                y = f(f(y));\n                uint64_t diff = x < y ?\
-    \ y - x : x - y;\n                q = calc.multiply(q, diff);\n            }\n\
-    \            g = gcd(q, n);\n            if (g == 1) continue;\n            if\
-    \ (g == n) {\n                g = 1;\n                x = xs; y = ys;\n      \
-    \          while (g == 1) {\n                    x = f(x);\n                 \
-    \   y = f(f(y));\n                    uint64_t diff = x < y ? y - x : x - y;\n\
-    \                    g = gcd(diff, n);\n                }\n                if\
-    \ (g == n) break;\n            }\n\n            if (Miller_Rabin_Primality_Test(g))\
+    \  // y + mc \u306F 64 bit \u3092\u8D85\u3048\u3046\u308B\u306E\u3067, \u5F15\u304D\
+    \u7B97\u306B\u76F4\u3057\u3066\u8A08\u7B97\u3059\u308B.\n            return y\
+    \ >= n - mc ? y - (n - mc) : y + mc;\n        };\n        \n        // form \u3067\
+    \u5909\u63DB\u3057\u305F\u5F8C\u306E\u6574\u6570\u3067 gcd \u3092\u53D6\u3063\u3066\
+    \u3044\u308B\u304C,\n        // n \u304C\u5947\u6570\u3067, form \u3067\u306F\
+    Odd_Montgomery_Multiplication \u306E\u53D6\u308A\u65B9\u7684\u306B n \u3068\u4E92\
+    \u3044\u306B\u7D20\u306A2^64 \u3092\u304B\u3051\u3066 n \u3067\u5272\u3063\u3066\
+    \u3044\u308B\u305F\u3081,\n        // gcd \u306F\u4E0D\u5909\u3067\u3042\u308B\
+    .\n\n        uint64_t x = calc.form(0), y = calc.form(0);\n        uint64_t g\
+    \ = 1;\n        uint64_t q = calc.form(1);\n        uint64_t m = 500;\n\n    \
+    \    while (g == 1) {\n            uint64_t xs = x, ys = y;\n            for (int\
+    \ i = 0; i < m; ++i) {\n                x = f(x);\n                y = f(f(y));\n\
+    \                uint64_t diff = x < y ? y - x : x - y;\n                q = calc.multiply(q,\
+    \ diff);\n            }\n            g = gcd(q, n);\n            if (g == 1) continue;\n\
+    \            if (g == n) {\n                g = 1;\n                x = xs; y\
+    \ = ys;\n                while (g == 1) {\n                    x = f(x);\n   \
+    \                 y = f(f(y));\n                    uint64_t diff = x < y ? y\
+    \ - x : x - y;\n                    g = gcd(diff, n);\n                }\n   \
+    \             if (g == n) break;\n            }\n\n            if (Miller_Rabin_Primality_Test(g))\
     \ return g;\n            if (Miller_Rabin_Primality_Test(n / g)) return n / g;\n\
     \            return Find_Prime_Factor_by_Pollard_Rho(g);\n        }\n    }\n \
     \   return n;\n}\n\nvector<pair<uint64_t, ll>> Prime_Factorization_by_Pollard_Rho(uint64_t\
@@ -436,7 +437,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/number_theory/Primitive_Root.test.cpp
   requiredBy: []
-  timestamp: '2026-12-13 20:34:27+09:00'
+  timestamp: '2026-12-13 20:34:33+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/number_theory/Primitive_Root.test.cpp

@@ -17,7 +17,7 @@ data:
   - icon: ':warning:'
     path: Sequence/Ordered_Trie.hpp
     title: "\u9806\u5E8F\u4ED8\u304D Trie \u6728"
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: Sequence/Trie.hpp
     title: "Trie \u6728"
   - icon: ':warning:'
@@ -29,6 +29,9 @@ data:
     path: Union_Find/Group_Action_Union_Find.hpp
     title: "\u7FA4\u4F5C\u7528 Union Find"
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Trie.test.cpp
+    title: verify/original/Trie.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Deque_Operate_All_Composite.test.cpp
     title: verify/yosupo_library_checker/data_structure/Deque_Operate_All_Composite.test.cpp
@@ -100,6 +103,7 @@ data:
   - verify/yosupo_library_checker/data_structure/Deque_Operate_All_Composite.test.cpp
   - verify/yosupo_library_checker/data_structure/Static_Range_Sum-2.test.cpp
   - verify/yosupo_library_checker/data_structure/Queue_Operate_All_Composite.test.cpp
+  - verify/original/Trie.test.cpp
 documentation_of: template/concepts.hpp
 layout: document
 redirect_from:

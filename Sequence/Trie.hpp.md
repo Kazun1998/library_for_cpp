@@ -26,10 +26,13 @@ data:
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Trie.test.cpp
+    title: verify/original/Trie.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "Trie \u6728\u306B vec \u3092\u633F\u5165\u3059\u308B. \u305F\u3060\
       \u3057, \u633F\u5165\u306E\u958B\u59CB\u4F4D\u7F6E\u306F node \u304B\u3089."
@@ -301,8 +304,8 @@ data:
     \ count(const vector<T> &vec) { return count(vec, root); }\n\n    // count_prefixing\n\
     \    size_t count_prefixing(const vector<T> &vec, Node *node, bool equal = true)\
     \ {\n        Node *final_node = get(vec, node);\n        if (final_node == nullptr)\
-    \ { return 0; }\n\n        return equal ? node->prefix_count : node->prefix_count\
-    \ - node->terminal_count;\n    }\n\n    size_t count_prefixing(const vector<T>\
+    \ { return 0; }\n\n        return equal ? final_node->prefix_count : final_node->prefix_count\
+    \ - final_node->terminal_count;\n    }\n\n    size_t count_prefixing(const vector<T>\
     \ &vec, bool equal = true) { return count_prefixing(vec, root, equal); }\n\n \
     \   // count_prefixed\n    size_t count_prefixed(const vector<T> &vec, Node *node,\
     \ bool equal = true) {\n        size_t res = node->terminal_count;\n        for\
@@ -410,8 +413,8 @@ data:
     \ count(const vector<T> &vec) { return count(vec, root); }\n\n    // count_prefixing\n\
     \    size_t count_prefixing(const vector<T> &vec, Node *node, bool equal = true)\
     \ {\n        Node *final_node = get(vec, node);\n        if (final_node == nullptr)\
-    \ { return 0; }\n\n        return equal ? node->prefix_count : node->prefix_count\
-    \ - node->terminal_count;\n    }\n\n    size_t count_prefixing(const vector<T>\
+    \ { return 0; }\n\n        return equal ? final_node->prefix_count : final_node->prefix_count\
+    \ - final_node->terminal_count;\n    }\n\n    size_t count_prefixing(const vector<T>\
     \ &vec, bool equal = true) { return count_prefixing(vec, root, equal); }\n\n \
     \   // count_prefixed\n    size_t count_prefixed(const vector<T> &vec, Node *node,\
     \ bool equal = true) {\n        size_t res = node->terminal_count;\n        for\
@@ -471,9 +474,10 @@ data:
   isVerificationFile: false
   path: Sequence/Trie.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  timestamp: '2026-12-13 20:34:41+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/original/Trie.test.cpp
 documentation_of: Sequence/Trie.hpp
 layout: document
 title: "Trie \u6728"
@@ -501,3 +505,8 @@ $$ E := \bigcup_{i=1}^n \{ v_{i,j-1} v_{i,j} \mid 1 \leq j \leq \lvert w_i \rver
 
 である.
 
+## History
+
+|日付|内容|
+|:---:|:---|
+|2026/12/13| `count_prefixing` が開始ノードの個数を返す不具合を修正 |

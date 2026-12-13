@@ -27,6 +27,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/aizu_online_judge/dsl/5A.test.cpp
     title: verify/aizu_online_judge/dsl/5A.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Imos_1.test.cpp
+    title: verify/original/Imos_1.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -227,8 +230,8 @@ data:
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
     \    }\n};\n#line 6 \"Imos/Imos_1.hpp\"\n\ntemplate <typename T>\nclass Imos_1\
     \ {\n    private:\n    std::vector<T> lazy;\n    int n;\n\n    bool push(const\
-    \ int t, const int x) {\n        if (!(0 <= t && t < n)) return false;\n\n   \
-    \     lazy[t] += x;\n        return true;\n    }\n\n    public:\n    Imos_1(const\
+    \ int t, const T x) {\n        if (!(0 <= t && t < n)) return false;\n\n     \
+    \   lazy[t] += x;\n        return true;\n    }\n\n    public:\n    Imos_1(const\
     \ int n) : n(n), lazy(n, 0) {}\n\n    /// @brief \u9589\u533A\u9593 [l, r] \u306E\
     \u5404\u8981\u7D20\u306B x \u3092\u52A0\u7B97\n    /// @param l \u5DE6\u7AEF\n\
     \    /// @param r \u53F3\u7AEF\n    /// @param x \u52A0\u7B97\u5024\n    void\
@@ -251,8 +254,8 @@ data:
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Imos/Imos_1.hpp\n\
     \n#include \"../template/template.hpp\"\n\ntemplate <typename T>\nclass Imos_1\
     \ {\n    private:\n    std::vector<T> lazy;\n    int n;\n\n    bool push(const\
-    \ int t, const int x) {\n        if (!(0 <= t && t < n)) return false;\n\n   \
-    \     lazy[t] += x;\n        return true;\n    }\n\n    public:\n    Imos_1(const\
+    \ int t, const T x) {\n        if (!(0 <= t && t < n)) return false;\n\n     \
+    \   lazy[t] += x;\n        return true;\n    }\n\n    public:\n    Imos_1(const\
     \ int n) : n(n), lazy(n, 0) {}\n\n    /// @brief \u9589\u533A\u9593 [l, r] \u306E\
     \u5404\u8981\u7D20\u306B x \u3092\u52A0\u7B97\n    /// @param l \u5DE6\u7AEF\n\
     \    /// @param r \u53F3\u7AEF\n    /// @param x \u52A0\u7B97\u5024\n    void\
@@ -283,9 +286,10 @@ data:
   isVerificationFile: false
   path: Imos/Imos_1.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:34:37+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/original/Imos_1.test.cpp
   - verify/aizu_online_judge/dsl/5A.test.cpp
 documentation_of: Imos/Imos_1.hpp
 layout: document
@@ -413,6 +417,9 @@ void clear()
 * 内部の差分配列を $0$ で初期化し, 再度 `add` を行えるようにクリアする.
 * **計算量** : $O(n)$ 時間.
 
+## History
+
 |日付|内容|
 |:---:|:---|
+|2026/12/13| 加算する値が `int` に変換されてしまう不具合を修正 |
 |2026/05/27| いもす法 (1 次元 0 次) の実装 |

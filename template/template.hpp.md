@@ -633,7 +633,7 @@ data:
   - icon: ':warning:'
     path: Sequence/Run_Length_Encoding.hpp
     title: "\u9023\u9577\u5727\u7E2E (Run Length Encoding)"
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: Sequence/Trie.hpp
     title: "Trie \u6728"
   - icon: ':heavy_check_mark:'
@@ -829,6 +829,9 @@ data:
     path: verify/original/Functional_Graph.test.cpp
     title: verify/original/Functional_Graph.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Imos_1.test.cpp
+    title: verify/original/Imos_1.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Integer_Equation.test.cpp
     title: verify/original/Integer_Equation.test.cpp
   - icon: ':heavy_check_mark:'
@@ -844,8 +847,14 @@ data:
     path: verify/original/Permutation.test.cpp
     title: verify/original/Permutation.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Pollard_Rho.test.cpp
+    title: verify/original/Pollard_Rho.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Todd_Coxeter.test.cpp
     title: verify/original/Todd_Coxeter.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Trie.test.cpp
+    title: verify/original/Trie.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/original/enumerable.test.cpp
     title: verify/original/enumerable.test.cpp
@@ -1876,11 +1885,14 @@ data:
   - verify/original/Integer_Equation.test.cpp
   - verify/original/Todd_Coxeter.test.cpp
   - verify/original/enumerable.test.cpp
+  - verify/original/Pollard_Rho.test.cpp
   - verify/original/Digit.test.cpp
   - verify/original/Double_Add_Convolution.test.cpp
   - verify/original/Integer_Inequality.test.cpp
   - verify/original/Partition_Q.test.cpp
+  - verify/original/Imos_1.test.cpp
   - verify/original/Fraction.test.cpp
+  - verify/original/Trie.test.cpp
   - verify/original/Binary_Trie.test.cpp
   - verify/original/Functional_Graph.test.cpp
   - verify/original/Odd_Montgomery_Multiplication.test.cpp
