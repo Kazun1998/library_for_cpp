@@ -26,8 +26,8 @@ namespace knapsack_problem {
             for (int i = 0; i < n; ++i) {
                 const Item<I, V, W> item = items[i];
 
-                int m = limit[i];
-                for (Q k = 1; m > 0; m -= k, k = min(2 * k, m)) {
+                Q m = limit[i];
+                for (Q k = 1; m > 0; m -= k, k = min<Q>(2 * k, m)) {
                     reduced_items.emplace_back(Item<pair<I, Q>, V, W>(make_pair(i, k), item.value * k, item.weight * k));
                 }
             }
