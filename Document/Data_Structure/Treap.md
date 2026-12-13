@@ -206,4 +206,5 @@ std::optional<T> previous(const T x, bool equal = false) const
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/13| `erase` が削除対象より大きい要素も削除する不具合を修正 |
 |2026/07/19| Treap 実装 |
