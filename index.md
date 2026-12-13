@@ -949,6 +949,9 @@ data:
   - name: verify/original
     pages:
     - icon: ':heavy_check_mark:'
+      path: verify/original/Binary_Trie.test.cpp
+      title: verify/original/Binary_Trie.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Digit.test.cpp
       title: verify/original/Digit.test.cpp
     - icon: ':heavy_check_mark:'
@@ -966,6 +969,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/original/Integer_Inequality.test.cpp
       title: verify/original/Integer_Inequality.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/original/Odd_Montgomery_Multiplication.test.cpp
+      title: verify/original/Odd_Montgomery_Multiplication.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/original/Partition_Q.test.cpp
       title: verify/original/Partition_Q.test.cpp

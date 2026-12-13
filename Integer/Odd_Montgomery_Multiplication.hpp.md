@@ -34,6 +34,9 @@ data:
     title: "\u539F\u59CB\u6839"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Odd_Montgomery_Multiplication.test.cpp
+    title: verify/original/Odd_Montgomery_Multiplication.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/number_theory/Factorize.test.cpp
     title: verify/yosupo_library_checker/number_theory/Factorize.test.cpp
   - icon: ':heavy_check_mark:'
@@ -251,25 +254,29 @@ data:
     \u30EA\u30EA\u30C0\u30AF\u30B7\u30E7\u30F3. T * R^{-1} mod N \u3092\u8A08\u7B97\
     \u3059\u308B.\n    /// @param T 0 <= T < N * R\n    /// @return T * R^{-1} mod\
     \ N\n    u64 reduce(u128 T) const {\n        u64 m = u64(T) * neg_inv;\n     \
-    \   u64 t = (T + (u128)m * mod) >> 64;\n        if (t >= mod) { t -= mod; }\n\
-    \        return t;\n    }\n\n    /// @brief \u901A\u5E38\u306E\u6574\u6570 a \u3092\
-    \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE aR mod N \u306B\u5909\u63DB\u3059\u308B\
-    .\n    /// @param a 0 <= a < N\n    /// @return aR mod N\n    u64 form(u64 a)\
-    \ const { return reduce((u128)a * r2); }\n\n    /// @brief \u30E2\u30F3\u30B4\u30E1\
-    \u30EA\u8868\u73FE\u3055\u308C\u305F\u6570 a, b \u306E\u7A4D\u3092\u8A08\u7B97\
-    \u3059\u308B.\n    /// @param a \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\u3055\
-    \u308C\u305F\u6570\n    /// @param b \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\
-    \u3055\u308C\u305F\u6570\n    /// @return a * b \u306E\u30E2\u30F3\u30B4\u30E1\
-    \u30EA\u8868\u73FE\n    u64 multiply(u64 a, u64 b) const { return reduce((u128)a\
-    \ * b); }\n\n    /// @brief \u901A\u5E38\u306E\u6574\u6570 a, b \u306E\u7A4D a\
-    \ * b mod N \u3092\u8A08\u7B97\u3059\u308B.\n    /// @param a 0 <= a < N\n   \
-    \ /// @param b 0 <= b < N\n    /// @return a * b mod N\n    u64 mod_mul(u64 a,\
-    \ u64 b) const { return reduce(multiply(form(a), form(b))); }\n\n    /// @brief\
-    \ a^b mod N \u3092\u8A08\u7B97\u3059\u308B.\n    /// @param a \u57FA\u6570\n \
-    \   /// @param b \u6307\u6570\n    /// @return a^b mod N\n    u64 modpow(u64 a,\
-    \ u64 b) const {\n        auto mul = [this](u64 x, u64 y) { return multiply(x,\
-    \ y); };\n        return reduce(binary_power(form(a), b, form(1), mul));\n   \
-    \ }\n};\n"
+    \   u128 mn = (u128)m * mod;\n\n        // T + mn \u306F 128 bit \u3092\u8D85\u3048\
+    \u3046\u308B\u306E\u3067, \u4E0A\u4F4D 64 bit \u540C\u58EB\u3092\u8DB3\u3059.\
+    \ \u4E0B\u4F4D 64 bit \u306E\u548C\u306F 0 \u304B 2^64 \u306A\u306E\u3067, \u7E70\
+    \u308A\u4E0A\u304C\u308A\u306F T \u306E\u4E0B\u4F4D\u304C\u975E\u96F6\u306E\u3068\
+    \u304D\u306B\u9650\u308B.\n        u128 t = (T >> 64) + (mn >> 64) + (u64(T) !=\
+    \ 0);\n        if (t >= mod) { t -= mod; }\n        return u64(t);\n    }\n\n\
+    \    /// @brief \u901A\u5E38\u306E\u6574\u6570 a \u3092\u30E2\u30F3\u30B4\u30E1\
+    \u30EA\u8868\u73FE aR mod N \u306B\u5909\u63DB\u3059\u308B.\n    /// @param a\
+    \ 0 <= a < N\n    /// @return aR mod N\n    u64 form(u64 a) const { return reduce((u128)a\
+    \ * r2); }\n\n    /// @brief \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\u3055\u308C\
+    \u305F\u6570 a, b \u306E\u7A4D\u3092\u8A08\u7B97\u3059\u308B.\n    /// @param\
+    \ a \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\u3055\u308C\u305F\u6570\n    ///\
+    \ @param b \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\u3055\u308C\u305F\u6570\n\
+    \    /// @return a * b \u306E\u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\n    u64\
+    \ multiply(u64 a, u64 b) const { return reduce((u128)a * b); }\n\n    /// @brief\
+    \ \u901A\u5E38\u306E\u6574\u6570 a, b \u306E\u7A4D a * b mod N \u3092\u8A08\u7B97\
+    \u3059\u308B.\n    /// @param a 0 <= a < N\n    /// @param b 0 <= b < N\n    ///\
+    \ @return a * b mod N\n    u64 mod_mul(u64 a, u64 b) const { return reduce(multiply(form(a),\
+    \ form(b))); }\n\n    /// @brief a^b mod N \u3092\u8A08\u7B97\u3059\u308B.\n \
+    \   /// @param a \u57FA\u6570\n    /// @param b \u6307\u6570\n    /// @return\
+    \ a^b mod N\n    u64 modpow(u64 a, u64 b) const {\n        auto mul = [this](u64\
+    \ x, u64 y) { return multiply(x, y); };\n        return reduce(binary_power(form(a),\
+    \ b, form(1), mul));\n    }\n};\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Odd_Montgomery_Multiplication.hpp\n\
     \n#include \"../template/template.hpp\"\n\nstruct Odd_Montgomery_Multiplication\
     \ {\n    using u64 = uint64_t;\n    using u128 = __uint128_t;\n\n    /// @brief\
@@ -282,25 +289,29 @@ data:
     \u30EA\u30EA\u30C0\u30AF\u30B7\u30E7\u30F3. T * R^{-1} mod N \u3092\u8A08\u7B97\
     \u3059\u308B.\n    /// @param T 0 <= T < N * R\n    /// @return T * R^{-1} mod\
     \ N\n    u64 reduce(u128 T) const {\n        u64 m = u64(T) * neg_inv;\n     \
-    \   u64 t = (T + (u128)m * mod) >> 64;\n        if (t >= mod) { t -= mod; }\n\
-    \        return t;\n    }\n\n    /// @brief \u901A\u5E38\u306E\u6574\u6570 a \u3092\
-    \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE aR mod N \u306B\u5909\u63DB\u3059\u308B\
-    .\n    /// @param a 0 <= a < N\n    /// @return aR mod N\n    u64 form(u64 a)\
-    \ const { return reduce((u128)a * r2); }\n\n    /// @brief \u30E2\u30F3\u30B4\u30E1\
-    \u30EA\u8868\u73FE\u3055\u308C\u305F\u6570 a, b \u306E\u7A4D\u3092\u8A08\u7B97\
-    \u3059\u308B.\n    /// @param a \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\u3055\
-    \u308C\u305F\u6570\n    /// @param b \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\
-    \u3055\u308C\u305F\u6570\n    /// @return a * b \u306E\u30E2\u30F3\u30B4\u30E1\
-    \u30EA\u8868\u73FE\n    u64 multiply(u64 a, u64 b) const { return reduce((u128)a\
-    \ * b); }\n\n    /// @brief \u901A\u5E38\u306E\u6574\u6570 a, b \u306E\u7A4D a\
-    \ * b mod N \u3092\u8A08\u7B97\u3059\u308B.\n    /// @param a 0 <= a < N\n   \
-    \ /// @param b 0 <= b < N\n    /// @return a * b mod N\n    u64 mod_mul(u64 a,\
-    \ u64 b) const { return reduce(multiply(form(a), form(b))); }\n\n    /// @brief\
-    \ a^b mod N \u3092\u8A08\u7B97\u3059\u308B.\n    /// @param a \u57FA\u6570\n \
-    \   /// @param b \u6307\u6570\n    /// @return a^b mod N\n    u64 modpow(u64 a,\
-    \ u64 b) const {\n        auto mul = [this](u64 x, u64 y) { return multiply(x,\
-    \ y); };\n        return reduce(binary_power(form(a), b, form(1), mul));\n   \
-    \ }\n};\n"
+    \   u128 mn = (u128)m * mod;\n\n        // T + mn \u306F 128 bit \u3092\u8D85\u3048\
+    \u3046\u308B\u306E\u3067, \u4E0A\u4F4D 64 bit \u540C\u58EB\u3092\u8DB3\u3059.\
+    \ \u4E0B\u4F4D 64 bit \u306E\u548C\u306F 0 \u304B 2^64 \u306A\u306E\u3067, \u7E70\
+    \u308A\u4E0A\u304C\u308A\u306F T \u306E\u4E0B\u4F4D\u304C\u975E\u96F6\u306E\u3068\
+    \u304D\u306B\u9650\u308B.\n        u128 t = (T >> 64) + (mn >> 64) + (u64(T) !=\
+    \ 0);\n        if (t >= mod) { t -= mod; }\n        return u64(t);\n    }\n\n\
+    \    /// @brief \u901A\u5E38\u306E\u6574\u6570 a \u3092\u30E2\u30F3\u30B4\u30E1\
+    \u30EA\u8868\u73FE aR mod N \u306B\u5909\u63DB\u3059\u308B.\n    /// @param a\
+    \ 0 <= a < N\n    /// @return aR mod N\n    u64 form(u64 a) const { return reduce((u128)a\
+    \ * r2); }\n\n    /// @brief \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\u3055\u308C\
+    \u305F\u6570 a, b \u306E\u7A4D\u3092\u8A08\u7B97\u3059\u308B.\n    /// @param\
+    \ a \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\u3055\u308C\u305F\u6570\n    ///\
+    \ @param b \u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\u3055\u308C\u305F\u6570\n\
+    \    /// @return a * b \u306E\u30E2\u30F3\u30B4\u30E1\u30EA\u8868\u73FE\n    u64\
+    \ multiply(u64 a, u64 b) const { return reduce((u128)a * b); }\n\n    /// @brief\
+    \ \u901A\u5E38\u306E\u6574\u6570 a, b \u306E\u7A4D a * b mod N \u3092\u8A08\u7B97\
+    \u3059\u308B.\n    /// @param a 0 <= a < N\n    /// @param b 0 <= b < N\n    ///\
+    \ @return a * b mod N\n    u64 mod_mul(u64 a, u64 b) const { return reduce(multiply(form(a),\
+    \ form(b))); }\n\n    /// @brief a^b mod N \u3092\u8A08\u7B97\u3059\u308B.\n \
+    \   /// @param a \u57FA\u6570\n    /// @param b \u6307\u6570\n    /// @return\
+    \ a^b mod N\n    u64 modpow(u64 a, u64 b) const {\n        auto mul = [this](u64\
+    \ x, u64 y) { return multiply(x, y); };\n        return reduce(binary_power(form(a),\
+    \ b, form(1), mul));\n    }\n};\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -312,15 +323,16 @@ data:
   isVerificationFile: false
   path: Integer/Odd_Montgomery_Multiplication.hpp
   requiredBy:
+  - Integer/Pollard_Rho.hpp
   - Integer/Primitive_Root.hpp
   - Integer/Miller_Rabin_Primality_Test.hpp
-  - Integer/Pollard_Rho.hpp
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:34:27+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/number_theory/Factorize.test.cpp
   - verify/yosupo_library_checker/number_theory/Miller_Rabin_Primality_Test.test.cpp
   - verify/yosupo_library_checker/number_theory/Primitive_Root.test.cpp
+  - verify/original/Odd_Montgomery_Multiplication.test.cpp
 documentation_of: Integer/Odd_Montgomery_Multiplication.hpp
 layout: document
 title: "\u30E2\u30F3\u30B4\u30E1\u30EA\u4E57\u7B97"
@@ -334,4 +346,5 @@ title: "\u30E2\u30F3\u30B4\u30E1\u30EA\u4E57\u7B97"
 
 |日付|内容|
 |:---:|:---|
+|2026/12/13| 大きい法で `reduce` がオーバーフローする不具合を修正 |
 |2026/03/12| Odd_Montgomery_Multiplication の実装 |

@@ -25,6 +25,9 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Binary_Trie.test.cpp
+    title: verify/original/Binary_Trie.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Set_Xor-Min.test.cpp
     title: verify/yosupo_library_checker/data_structure/Set_Xor-Min.test.cpp
   _isVerificationFailed: false
@@ -289,19 +292,18 @@ data:
     \u8981\u7D20\u306E\u6570\u3092\u6C42\u3081\u308B.\n    /// @param x \u95BE\u5024\
     \n    /// @param equal `true` \u306B\u3059\u308B\u3068, \u300C`x` \u672A\u6E80\
     \u300D\u304C\u300C`x` \u4EE5\u4E0B\u300D\u306B\u306A\u308B.\n    int less_count(T\
-    \ x, bool equal = false) {\n        if (equal) { return less_count(x + 1, false);\
-    \ }\n\n        if (x < 0) { return 0; }\n        if (x >= (T(1) << bit_size))\
+    \ x, bool equal = false) const {\n        if (equal) { return less_count(x + 1,\
+    \ false); }\n\n        if (x < 0) { return 0; }\n        if (x >= (T(1) << bit_size))\
     \ { return root->subtree_size;}\n\n        int res = 0;\n        Binary_Trie_Node\
-    \ *node = root;\n\n        x ^= lazy_xor();\n\n        for (int k = bit_size -\
-    \ 1; k >= 0; k--) {\n            Binary_Trie_Node *left = node->zero_child, *right\
-    \ = node->one_child;\n            if (get_bit(lazy_xor(), k)) {\n            \
-    \    swap(left, right);\n            }\n\n            if (get_bit(x, k)) {\n \
-    \               if (left != nullptr) {\n                    res += left->subtree_size;\n\
-    \                } else if (right != nullptr) {\n                    return res;\n\
-    \                }\n\n                node = right;\n            } else {\n  \
-    \              if (left == nullptr) {\n                    return res;\n     \
-    \           }\n\n                node = left;\n            }\n        }\n\n  \
-    \      return res;\n    }\n\n    /// @brief Binary Trie \u6728\u306B\u4FDD\u5B58\
+    \ *node = root;\n\n        for (int k = bit_size - 1; k >= 0; k--) {\n       \
+    \     Binary_Trie_Node *left = node->zero_child, *right = node->one_child;\n \
+    \           if (get_bit(lazy_xor(), k)) {\n                swap(left, right);\n\
+    \            }\n\n            if (get_bit(x, k)) {\n                if (left !=\
+    \ nullptr) { res += left->subtree_size; }\n                if (right == nullptr)\
+    \ { return res; }\n\n                node = right;\n            } else {\n   \
+    \             if (left == nullptr) {\n                    return res;\n      \
+    \          }\n\n                node = left;\n            }\n        }\n\n   \
+    \     return res;\n    }\n\n    /// @brief Binary Trie \u6728\u306B\u4FDD\u5B58\
     \u3055\u308C\u3066\u3044\u308B `x` \u3088\u308A\u5927\u304D\u3044\u8981\u7D20\u306E\
     \u6570\u3092\u6C42\u3081\u308B.\n    /// @param x \u95BE\u5024\n    /// @param\
     \ equal `true` \u306B\u3059\u308B\u3068, \u300C`x` \u3088\u308A\u5927\u304D\u3044\
@@ -424,19 +426,18 @@ data:
     \u8981\u7D20\u306E\u6570\u3092\u6C42\u3081\u308B.\n    /// @param x \u95BE\u5024\
     \n    /// @param equal `true` \u306B\u3059\u308B\u3068, \u300C`x` \u672A\u6E80\
     \u300D\u304C\u300C`x` \u4EE5\u4E0B\u300D\u306B\u306A\u308B.\n    int less_count(T\
-    \ x, bool equal = false) {\n        if (equal) { return less_count(x + 1, false);\
-    \ }\n\n        if (x < 0) { return 0; }\n        if (x >= (T(1) << bit_size))\
+    \ x, bool equal = false) const {\n        if (equal) { return less_count(x + 1,\
+    \ false); }\n\n        if (x < 0) { return 0; }\n        if (x >= (T(1) << bit_size))\
     \ { return root->subtree_size;}\n\n        int res = 0;\n        Binary_Trie_Node\
-    \ *node = root;\n\n        x ^= lazy_xor();\n\n        for (int k = bit_size -\
-    \ 1; k >= 0; k--) {\n            Binary_Trie_Node *left = node->zero_child, *right\
-    \ = node->one_child;\n            if (get_bit(lazy_xor(), k)) {\n            \
-    \    swap(left, right);\n            }\n\n            if (get_bit(x, k)) {\n \
-    \               if (left != nullptr) {\n                    res += left->subtree_size;\n\
-    \                } else if (right != nullptr) {\n                    return res;\n\
-    \                }\n\n                node = right;\n            } else {\n  \
-    \              if (left == nullptr) {\n                    return res;\n     \
-    \           }\n\n                node = left;\n            }\n        }\n\n  \
-    \      return res;\n    }\n\n    /// @brief Binary Trie \u6728\u306B\u4FDD\u5B58\
+    \ *node = root;\n\n        for (int k = bit_size - 1; k >= 0; k--) {\n       \
+    \     Binary_Trie_Node *left = node->zero_child, *right = node->one_child;\n \
+    \           if (get_bit(lazy_xor(), k)) {\n                swap(left, right);\n\
+    \            }\n\n            if (get_bit(x, k)) {\n                if (left !=\
+    \ nullptr) { res += left->subtree_size; }\n                if (right == nullptr)\
+    \ { return res; }\n\n                node = right;\n            } else {\n   \
+    \             if (left == nullptr) {\n                    return res;\n      \
+    \          }\n\n                node = left;\n            }\n        }\n\n   \
+    \     return res;\n    }\n\n    /// @brief Binary Trie \u6728\u306B\u4FDD\u5B58\
     \u3055\u308C\u3066\u3044\u308B `x` \u3088\u308A\u5927\u304D\u3044\u8981\u7D20\u306E\
     \u6570\u3092\u6C42\u3081\u308B.\n    /// @param x \u95BE\u5024\n    /// @param\
     \ equal `true` \u306B\u3059\u308B\u3068, \u300C`x` \u3088\u308A\u5927\u304D\u3044\
@@ -504,10 +505,11 @@ data:
   isVerificationFile: false
   path: Data_Structure/Binary_Trie.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:34:23+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Set_Xor-Min.test.cpp
+  - verify/original/Binary_Trie.test.cpp
 documentation_of: Data_Structure/Binary_Trie.hpp
 layout: document
 title: "Binary Trie \u6728"
@@ -516,3 +518,10 @@ title: "Binary Trie \u6728"
 ## Outline
 
 非負整数をビット列に変換して Trie 木で管理することにより, 値の挿入, 削除, 検索などをオンライン $O(w)$ 時間で行うことができる.
+
+## History
+
+|日付|内容|
+|:---:|:---|
+|2026/12/13| `less_count` が要素を数え漏らす, またはクラッシュする不具合と, `act_xor` のあとに誤る不具合を修正 |
+|2026/12/13| `default_value` を取る `low_value`, `high_value` がコンパイルできない不具合を修正 |
