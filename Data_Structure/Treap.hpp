@@ -96,14 +96,15 @@ class Treap {
         }
     }
 
-    static void split(Node* tree, T key, Node*& less, Node*& more) {
+    static void split(Node* tree, T key, Node*& less, Node*& more, bool include_key = false) {
         if (!tree) { less = more = nullptr; return; }
 
-        if (tree->key < key) {
-            split(tree->right, key, tree->right, more);
+        // include_key が true のときは, key に等しい要素も less に含める.
+        if (tree->key < key || (include_key && !(key < tree->key))) {
+            split(tree->right, key, tree->right, more, include_key);
             less = update(tree);
         } else {
-            split(tree->left, key, less, tree->left);
+            split(tree->left, key, less, tree->left, include_key);
             more = update(tree);
         }
     }
@@ -120,7 +121,7 @@ class Treap {
         if (!contains(key)) return false;
         Node *less, *mid, *more;
         split(root, key, less, mid);
-        split(mid, key + 1, mid, more);
+        split(mid, key, mid, more, true);
         clear(mid);
         root = merge(less, more);
         return true;
