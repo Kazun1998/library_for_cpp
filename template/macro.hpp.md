@@ -122,7 +122,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Data_Structure/Dual_Heap.hpp
     title: Dual Heap
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: Data_Structure/Interval_Set.hpp
     title: Interval Set
   - icon: ':heavy_check_mark:'
@@ -822,6 +822,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/original/Integer_Inequality.test.cpp
     title: verify/original/Integer_Inequality.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Interval_Set.test.cpp
+    title: verify/original/Interval_Set.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/original/Odd_Montgomery_Multiplication.test.cpp
     title: verify/original/Odd_Montgomery_Multiplication.test.cpp
@@ -1568,6 +1571,7 @@ data:
   - verify/original/Segment_Tree.test.cpp
   - verify/original/Todd_Coxeter.test.cpp
   - verify/original/enumerable.test.cpp
+  - verify/original/Interval_Set.test.cpp
   - verify/original/Pollard_Rho.test.cpp
   - verify/original/Digit.test.cpp
   - verify/original/Double_Add_Convolution.test.cpp
