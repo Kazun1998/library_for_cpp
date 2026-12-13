@@ -850,6 +850,9 @@ data:
     path: verify/original/Pollard_Rho.test.cpp
     title: verify/original/Pollard_Rho.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Potentilized_Union_Find.test.cpp
+    title: verify/original/Potentilized_Union_Find.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Todd_Coxeter.test.cpp
     title: verify/original/Todd_Coxeter.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1882,6 +1885,7 @@ data:
   - verify/yosupo_library_checker/data_structure/Segment_Tree_2.test.cpp
   - verify/yosupo_library_checker/data_structure/Union_Find_with_Non-Commutative_Group_Potential.test.cpp
   - verify/yosupo_library_checker/data_structure/Double-Ended_Priority_Queue.test.cpp
+  - verify/original/Potentilized_Union_Find.test.cpp
   - verify/original/Integer_Equation.test.cpp
   - verify/original/Todd_Coxeter.test.cpp
   - verify/original/enumerable.test.cpp

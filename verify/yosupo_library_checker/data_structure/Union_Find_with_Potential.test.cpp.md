@@ -306,14 +306,14 @@ data:
     , -P(y) + P(x) \u3092\u6C42\u3081\u308B.\n    /// @param x \u57FA\u6E96\n    ///\
     \ @param y \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u3092\u6C42\u3081\u308B\u70B9\n\
     \    Pot potential(int x, int y) { return add(potential(x), neg(potential(y)));\
-    \ }\n\n    bool is_valid(int x) { return valid[x]; }\n\n    /// @brief x - y \u9593\
-    \u306E\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u306F\u4F4D\u7F6E\u306B\u5B9A\u307E\
-    \u308B\u304B?\n    /// @param x \n    /// @param y \n    /// @return \n    inline\
-    \ bool is_well_defined(int x, int y) { return same(x, y) && is_valid(x); }\n\n\
-    \    /// @brief P(x) = P(y) + a \u3068\u306A\u308A\u5F97\u308B\u304B?\n    ///\
-    \ @param x \n    /// @param y \n    /// @param a \n    /// @return \n    bool\
-    \ is_possible(int x, int y, Pot a) { return !same(x, y) || potential(x, y) ==\
-    \ a; }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\n    int group_count()\
+    \ }\n\n    bool is_valid(int x) { return valid[find(x)]; }\n\n    /// @brief x\
+    \ - y \u9593\u306E\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u306F\u4F4D\u7F6E\u306B\
+    \u5B9A\u307E\u308B\u304B?\n    /// @param x \n    /// @param y \n    /// @return\
+    \ \n    inline bool is_well_defined(int x, int y) { return same(x, y) && is_valid(x);\
+    \ }\n\n    /// @brief P(x) = P(y) + a \u3068\u306A\u308A\u5F97\u308B\u304B?\n\
+    \    /// @param x \n    /// @param y \n    /// @param a \n    /// @return \n \
+    \   bool is_possible(int x, int y, Pot a) { return !same(x, y) || potential(x,\
+    \ y) == a; }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\n    int group_count()\
     \ const { return _group_number; }\n};\n#line 6 \"verify/yosupo_library_checker/data_structure/Union_Find_with_Potential.test.cpp\"\
     \n\nusing mint = modint<998244353>;\n\nint main() {\n    int N, Q; cin >> N >>\
     \ Q;\n    Potentilized_Union_Find<mint> U(N, add<mint>, mint(0), neg<mint>);\n\
@@ -353,7 +353,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/data_structure/Union_Find_with_Potential.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:34:46+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Union_Find_with_Potential.test.cpp

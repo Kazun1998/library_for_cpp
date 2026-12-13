@@ -25,6 +25,9 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Potentilized_Union_Find.test.cpp
+    title: verify/original/Potentilized_Union_Find.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Union_Find_with_Non-Commutative_Group_Potential.test.cpp
     title: verify/yosupo_library_checker/data_structure/Union_Find_with_Non-Commutative_Group_Potential.test.cpp
   - icon: ':heavy_check_mark:'
@@ -265,8 +268,8 @@ data:
     \u308B. \u3064\u307E\u308A, -P(y) + P(x) \u3092\u6C42\u3081\u308B.\n    /// @param\
     \ x \u57FA\u6E96\n    /// @param y \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u3092\u6C42\
     \u3081\u308B\u70B9\n    Pot potential(int x, int y) { return add(potential(x),\
-    \ neg(potential(y))); }\n\n    bool is_valid(int x) { return valid[x]; }\n\n \
-    \   /// @brief x - y \u9593\u306E\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u306F\u4F4D\
+    \ neg(potential(y))); }\n\n    bool is_valid(int x) { return valid[find(x)]; }\n\
+    \n    /// @brief x - y \u9593\u306E\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u306F\u4F4D\
     \u7F6E\u306B\u5B9A\u307E\u308B\u304B?\n    /// @param x \n    /// @param y \n\
     \    /// @return \n    inline bool is_well_defined(int x, int y) { return same(x,\
     \ y) && is_valid(x); }\n\n    /// @brief P(x) = P(y) + a \u3068\u306A\u308A\u5F97\
@@ -312,9 +315,9 @@ data:
     \u6C42\u3081\u308B.\n    /// @param x \u57FA\u6E96\n    /// @param y \u30DD\u30C6\
     \u30F3\u30B7\u30E3\u30EB\u3092\u6C42\u3081\u308B\u70B9\n    Pot potential(int\
     \ x, int y) { return add(potential(x), neg(potential(y))); }\n\n    bool is_valid(int\
-    \ x) { return valid[x]; }\n\n    /// @brief x - y \u9593\u306E\u30DD\u30C6\u30F3\
-    \u30B7\u30E3\u30EB\u306F\u4F4D\u7F6E\u306B\u5B9A\u307E\u308B\u304B?\n    /// @param\
-    \ x \n    /// @param y \n    /// @return \n    inline bool is_well_defined(int\
+    \ x) { return valid[find(x)]; }\n\n    /// @brief x - y \u9593\u306E\u30DD\u30C6\
+    \u30F3\u30B7\u30E3\u30EB\u306F\u4F4D\u7F6E\u306B\u5B9A\u307E\u308B\u304B?\n  \
+    \  /// @param x \n    /// @param y \n    /// @return \n    inline bool is_well_defined(int\
     \ x, int y) { return same(x, y) && is_valid(x); }\n\n    /// @brief P(x) = P(y)\
     \ + a \u3068\u306A\u308A\u5F97\u308B\u304B?\n    /// @param x \n    /// @param\
     \ y \n    /// @param a \n    /// @return \n    bool is_possible(int x, int y,\
@@ -332,11 +335,12 @@ data:
   isVerificationFile: false
   path: Union_Find/Potentilized_Union_Find.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:34:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Union_Find_with_Potential.test.cpp
   - verify/yosupo_library_checker/data_structure/Union_Find_with_Non-Commutative_Group_Potential.test.cpp
+  - verify/original/Potentilized_Union_Find.test.cpp
 documentation_of: Union_Find/Potentilized_Union_Find.hpp
 layout: document
 title: "\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u4ED8\u304D Union Find"
@@ -500,5 +504,6 @@ int group_count()
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/13| `is_valid` が代表元の状態を参照しない不具合を修正 |
 |2025/11/24| ポテンシャルの群が非可換群である場合にも対応|
 |2025/11/23| ポテンシャル付き Union Find を実装|
