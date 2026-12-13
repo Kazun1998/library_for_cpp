@@ -314,13 +314,14 @@ data:
     \ nCr(n + r - 1, r);\n    }\n\n    /**\n     * @brief \u591A\u9805\u4FC2\u6570\
     \ (k_sum)! / (k1! * k2! * ...) \u3092\u8A08\u7B97\u3059\u308B\n     */\n    mint\
     \ multinomial_coefficient(const vector<int> &ks) {\n        int k_sum = 0;\n \
-    \       mint lower = 1;\n        for (int k: ks) {\n            k_sum += k;\n\
-    \            lower *= _fact_inv[k];\n        }\n\n        resize(k_sum);\n\n \
-    \       mint upper = _fact[k_sum];\n\n        return upper * lower;\n    }\n\n\
-    \    mint catalan(const int n) {\n        if (n < 0) { return 0; }\n        resize(2\
-    \ * n);\n        return _fact[2 * n] * _fact_inv[n + 1] * _fact_inv[n];\n    }\n\
-    };\n#line 7 \"Counting/Q_Analog_Combination_Calculator.hpp\"\n\ntemplate<typename\
-    \ mint>\nclass Q_Analog_Calculator {\n    private:\n    Combination_Calculator<mint>\
+    \       for (int k: ks) { k_sum += k; }\n\n        // k <= k_sum \u306A\u306E\u3067\
+    , \u3053\u3053\u3067\u8868\u3092\u4F38\u3070\u305B\u3070\u5168\u3066\u306E _fact_inv[k]\
+    \ \u3092\u53C2\u7167\u3067\u304D\u308B.\n        resize(k_sum);\n\n        mint\
+    \ res = _fact[k_sum];\n        for (int k: ks) { res *= _fact_inv[k]; }\n\n  \
+    \      return res;\n    }\n\n    mint catalan(const int n) {\n        if (n <\
+    \ 0) { return 0; }\n        resize(2 * n);\n        return _fact[2 * n] * _fact_inv[n\
+    \ + 1] * _fact_inv[n];\n    }\n};\n#line 7 \"Counting/Q_Analog_Combination_Calculator.hpp\"\
+    \n\ntemplate<typename mint>\nclass Q_Analog_Calculator {\n    private:\n    Combination_Calculator<mint>\
     \ calc;\n\n    mint q;\n    int order;\n    vector<mint> _power;    // q^k\n \
     \   vector<mint> _bracket;  // q-\u6570 [n]_q\n    vector<mint> _fact;     //\
     \ q-\u968E\u4E57 [n]_q !\n    vector<mint> _fact_inv; // q-\u968E\u4E57\u306E\u9006\
@@ -396,7 +397,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-14 00:39:37+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp

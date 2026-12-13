@@ -459,108 +459,110 @@ data:
     \ nCr(n + r - 1, r);\n    }\n\n    /**\n     * @brief \u591A\u9805\u4FC2\u6570\
     \ (k_sum)! / (k1! * k2! * ...) \u3092\u8A08\u7B97\u3059\u308B\n     */\n    mint\
     \ multinomial_coefficient(const vector<int> &ks) {\n        int k_sum = 0;\n \
-    \       mint lower = 1;\n        for (int k: ks) {\n            k_sum += k;\n\
-    \            lower *= _fact_inv[k];\n        }\n\n        resize(k_sum);\n\n \
-    \       mint upper = _fact[k_sum];\n\n        return upper * lower;\n    }\n\n\
-    \    mint catalan(const int n) {\n        if (n < 0) { return 0; }\n        resize(2\
-    \ * n);\n        return _fact[2 * n] * _fact_inv[n + 1] * _fact_inv[n];\n    }\n\
-    };\n#line 8 \"Math/Lagrange_Interpolation.hpp\"\n\n/**\n * @brief \u30E9\u30B0\
-    \u30E9\u30F3\u30B8\u30E5\u88DC\u9593\u3092\u7528\u3044\u305F\u8A55\u4FA1\u70B9\
-    \u306E\u5024\u306E\u8A08\u7B97 (O(N^2))\n * @details \u4E0E\u3048\u3089\u308C\u305F\
-    \ n \u500B\u306E\u70B9 (x[i], y[i]) \u3092\u901A\u308B n-1 \u6B21\u4EE5\u4E0B\u306E\
-    \u591A\u9805\u5F0F P \u306B\u5BFE\u3057\u3001P(X) \u3092\u6C42\u3081\u308B\u3002\
-    \n * @tparam F \u4F53\u3092\u8868\u3059\u578B (ModInt \u7B49)\n * @param x \u70B9\
-    \u306E x \u5EA7\u6A19\u306E\u30EA\u30B9\u30C8 (\u3059\u3079\u3066\u7570\u306A\u308B\
-    \u5FC5\u8981\u304C\u3042\u308B)\n * @param y \u70B9\u306E y \u5EA7\u6A19\u306E\
-    \u30EA\u30B9\u30C8\n * @param X \u8A55\u4FA1\u70B9\n * @return F P(X) \u306E\u5024\
-    \n */\ntemplate<typename F>\nF Lagrange_Interpolation_Point(const vector<F> &x,\
-    \ const vector<F> &y, F X) {\n    assert(x.size() == y.size());\n    int n = (int)x.size();\n\
-    \n    // \u5206\u5B50\u306E\u7D2F\u7A4D\u7A4D\u3092\u524D\u8A08\u7B97 O(N)\n \
-    \   vector<F> pre(n + 1, F(1)), suf(n + 1, F(1));\n    for (int i = 0; i < n;\
-    \ ++i) pre[i + 1] = pre[i] * (X - x[i]);\n    for (int i = n - 1; i >= 0; --i)\
-    \ suf[i] = suf[i + 1] * (X - x[i]);\n\n    F Y = F(0);\n    for (int i = 0; i\
-    \ < n; ++i) {\n        // \u5206\u6BCD\u306E\u7A4D\u3092\u8A08\u7B97\n       \
-    \ F den = F(1);\n        for (int j = 0; j < n; ++j) {\n            if (i == j)\
-    \ continue;\n\n            den *= (x[i] - x[j]);\n        }\n\n        Y += y[i]\
-    \ * pre[i] * suf[i + 1] / den;\n    }\n\n    return Y;\n}\n\n/**\n * @brief \u30E9\
-    \u30B0\u30E9\u30F3\u30B8\u30E5\u88DC\u9593\u3092\u7528\u3044\u305F\u8A55\u4FA1\
-    \u70B9\u306E\u5024\u306E\u8A08\u7B97 (O(N^2))\n * @details points[i] = (x_i, y_i)\
-    \ \u3092\u901A\u308B n-1 \u6B21\u4EE5\u4E0B\u306E\u591A\u9805\u5F0F P \u306B\u5BFE\
-    \u3057\u3001P(X) \u3092\u6C42\u3081\u308B\u3002\n * @tparam F \u4F53\u3092\u8868\
-    \u3059\u578B\n * @param points \u70B9 (x, y) \u306E\u30EA\u30B9\u30C8\n * @param\
-    \ X \u8A55\u4FA1\u70B9\n * @return F P(X) \u306E\u5024\n */\ntemplate<typename\
-    \ F>\nF Lagrange_Interpolation_Point(const vector<pair<F, F>> &points, F X) {\n\
-    \    auto x = enumerable::collect(points, [](const auto &p) { return p.first;\
-    \ });\n    auto y = enumerable::collect(points, [](const auto &p) { return p.second;\
-    \ });\n    return Lagrange_Interpolation_Point(x, y, X);\n}\n\n/**\n * @brief\
-    \ \u30E9\u30B0\u30E9\u30F3\u30B8\u30E5\u88DC\u9593\u3092\u7528\u3044\u305F\u591A\
-    \u9805\u5F0F\u306E\u4FC2\u6570\u306E\u6C7A\u5B9A (O(N^2))\n * @details \u4E0E\u3048\
-    \u3089\u308C\u305F n \u500B\u306E\u70B9 (x[i], y[i]) \u3092\u901A\u308B n-1 \u6B21\
-    \u4EE5\u4E0B\u306E\u591A\u9805\u5F0F P(x) = \\sum res[i] * x^i \u3092\u6C42\u3081\
-    \u308B\u3002\n * @tparam F \u4F53\u3092\u8868\u3059\u578B\n * @param x \u70B9\u306E\
-    \ x \u5EA7\u6A19\u306E\u30EA\u30B9\u30C8 (\u3059\u3079\u3066\u7570\u306A\u308B\
-    \u5FC5\u8981\u304C\u3042\u308B)\n * @param y \u70B9\u306E y \u5EA7\u6A19\u306E\
-    \u30EA\u30B9\u30C8\n * @return vector<F> \u591A\u9805\u5F0F\u306E\u4FC2\u6570\u30EA\
-    \u30B9\u30C8 res (res[i] \u306F x^i \u306E\u4FC2\u6570)\n */\ntemplate<typename\
-    \ F>\nvector<F> Lagrange_Interpolation_Polynomial(const vector<F> &x, const vector<F>\
-    \ &y) {\n    assert(x.size() == y.size());\n    int n = (int)x.size();\n    if\
-    \ (n == 0) return {};\n\n    // Section I: m(x) = \\prod (x - xs[i]) \u3092\u8A08\
-    \u7B97\n    vector<F> m(n + 1, 0);\n    m[0] = 1;\n    for (int i = 0; i < n;\
-    \ ++i) {\n        for (int j = i; j >= 0; --j) {\n            m[j + 1] += m[j];\n\
-    \            m[j] *= -x[i];\n        }\n    }\n\n    // Section II: m \u306E\u5C0E\
-    \u95A2\u6570 m' \u3092\u6C42\u3081\u308B.\n    vector<F> m_diff(n);\n    for (int\
-    \ i = 1; i <= n; ++i) {\n        m_diff[i - 1] = F(i) * m[i];\n    }\n\n    //\
-    \ Section III: f \u3092\u6C42\u3081\u308B.\n    vector<F> res(n, 0);\n    for\
-    \ (int i = 0; i < n; ++i) {\n        // Evaluate m'(x[i]) using Horner's method\n\
-    \        F val_diff = 0;\n        for (int j = n - 1; j >= 0; --j) {\n       \
-    \     val_diff = val_diff * x[i] + m_diff[j];\n        }\n\n        F weight =\
-    \ y[i] / val_diff;\n\n        // Compute Q_i(x) = m(x) / (x - x[i]) and add weight\
-    \ * Q_i(x) to res\n        F q = m[n];\n        for (int j = n - 1; j >= 0; --j)\
-    \ {\n            res[j] += weight * q;\n            q = m[j] + x[i] * q;\n   \
-    \     }\n    }\n    return res;\n}\n\n/**\n * @brief \u30E9\u30B0\u30E9\u30F3\u30B8\
-    \u30E5\u88DC\u9593\u3092\u7528\u3044\u305F\u591A\u9805\u5F0F\u306E\u4FC2\u6570\
-    \u306E\u6C7A\u5B9A (O(N^2))\n * @details points[i] = (x_i, y_i) \u3092\u901A\u308B\
-    \ n-1 \u6B21\u4EE5\u4E0B\u306E\u591A\u9805\u5F0F P(x) = \\sum res[i] * x^i \u3092\
-    \u6C42\u3081\u308B\u3002\n * @tparam F \u4F53\u3092\u8868\u3059\u578B\n * @param\
-    \ points \u70B9 (x, y) \u306E\u30EA\u30B9\u30C8\n * @return vector<F> \u591A\u9805\
-    \u5F0F\u306E\u4FC2\u6570\u30EA\u30B9\u30C8 res (res[i] \u306F x^i \u306E\u4FC2\
-    \u6570)\n */\ntemplate<typename F>\nvector<F> Lagrange_Interpolation_Polynomial(const\
-    \ vector<pair<F, F>> &points) {\n    auto x = enumerable::collect(points, [](const\
-    \ auto &p) { return p.first; });\n    auto y = enumerable::collect(points, [](const\
-    \ auto &p) { return p.second; });\n    return Lagrange_Interpolation_Polynomial(x,\
-    \ y);\n}\n\n/**\n * @brief \u7B49\u5DEE\u6570\u5217\u4E0A\u306E\u70B9\u306B\u304A\
-    \u3051\u308B\u30E9\u30B0\u30E9\u30F3\u30B8\u30E5\u88DC\u9593 (O(N))\n * @details\
-    \ \u591A\u9805\u5F0F P(a*i + b) = y[i] (0 <= i < |y|) \u3092\u6E80\u305F\u3059\
-    \ P(s) \u3092\u6C42\u3081\u308B\u3002\n * @tparam F \u4F53\u3092\u8868\u3059\u578B\
-    \ (ModInt \u7B49)\n * @param a \u7B49\u5DEE\u6570\u5217\u306E\u516C\u5DEE\n *\
-    \ @param b \u7B49\u5DEE\u6570\u5217\u306E\u521D\u9805\n * @param y \u5404\u70B9\
-    \u306B\u304A\u3051\u308B\u591A\u9805\u5F0F\u306E\u5024\u306E\u30EA\u30B9\u30C8\
-    \n * @param s \u8A55\u4FA1\u70B9\n * @return F P(s) \u306E\u5024\n */\ntemplate<typename\
-    \ F>\nF Lagrange_Interpolation_Point_Arithmetic(const F a, const F b, const vector<F>\
-    \ &y, const F s) {\n    int n = (int)y.size();\n    if (n == 0) return F(0);\n\
-    \    if (n == 1) return y[0];\n    int d = n - 1;\n\n    // \u968E\u4E57\u306E\
-    \u9006\u5143\u3092\u8A08\u7B97\n    vector<F> inv_fact(n);\n    {\n        F f\
-    \ = 1;\n        for (int i = 2; i <= d; ++i) f *= i;\n        inv_fact[d] = F(1)\
-    \ / f;\n        for (int i = d; i >= 1; --i) inv_fact[i - 1] = inv_fact[i] * i;\n\
-    \    }\n\n    // \u53F3\u304B\u3089\u306E\u7D2F\u7A4D\u7A4D\u3092\u8A08\u7B97\n\
-    \    vector<F> suffix(n);\n    {\n        F cur_x = b + a * d;\n        for (int\
-    \ i = d; i >= 0; --i) {\n            suffix[i] = (i == d ? s - cur_x : suffix[i\
-    \ + 1] * (s - cur_x));\n            cur_x -= a;\n        }\n    }\n\n    // coef\
-    \ = (-a)^{-d}\n    F coef = (a == F(1)) ? ((d & 1) ? F(-1) : F(1)) : pow(-a, -d);\n\
-    \n    F t = 0;\n    F running_prefix = 1;\n    F cur_x = b;\n    for (int i =\
-    \ 0; i < n; ++i) {\n        F suf = (i == d) ? 1 : suffix[i + 1];\n\n        F\
-    \ alpha = running_prefix * suf * inv_fact[i] * inv_fact[d - i];\n        if (is_odd(i))\
-    \ t -= y[i] * alpha;\n        else t += y[i] * alpha;\n\n        running_prefix\
-    \ *= (s - cur_x);\n        cur_x += a;\n    }\n\n    return coef * t;\n}\n\n/**\n\
-    \ * @brief \u9023\u7D9A\u3059\u308B\u6574\u6570\u70B9\u306B\u304A\u3051\u308B\u30E9\
-    \u30B0\u30E9\u30F3\u30B8\u30E5\u88DC\u9593 (O(N))\n * @details \u591A\u9805\u5F0F\
-    \ P(i) = y[i] (0 <= i < |y|) \u3092\u6E80\u305F\u3059 P(s) \u3092\u6C42\u3081\u308B\
+    \       for (int k: ks) { k_sum += k; }\n\n        // k <= k_sum \u306A\u306E\u3067\
+    , \u3053\u3053\u3067\u8868\u3092\u4F38\u3070\u305B\u3070\u5168\u3066\u306E _fact_inv[k]\
+    \ \u3092\u53C2\u7167\u3067\u304D\u308B.\n        resize(k_sum);\n\n        mint\
+    \ res = _fact[k_sum];\n        for (int k: ks) { res *= _fact_inv[k]; }\n\n  \
+    \      return res;\n    }\n\n    mint catalan(const int n) {\n        if (n <\
+    \ 0) { return 0; }\n        resize(2 * n);\n        return _fact[2 * n] * _fact_inv[n\
+    \ + 1] * _fact_inv[n];\n    }\n};\n#line 8 \"Math/Lagrange_Interpolation.hpp\"\
+    \n\n/**\n * @brief \u30E9\u30B0\u30E9\u30F3\u30B8\u30E5\u88DC\u9593\u3092\u7528\
+    \u3044\u305F\u8A55\u4FA1\u70B9\u306E\u5024\u306E\u8A08\u7B97 (O(N^2))\n * @details\
+    \ \u4E0E\u3048\u3089\u308C\u305F n \u500B\u306E\u70B9 (x[i], y[i]) \u3092\u901A\
+    \u308B n-1 \u6B21\u4EE5\u4E0B\u306E\u591A\u9805\u5F0F P \u306B\u5BFE\u3057\u3001\
+    P(X) \u3092\u6C42\u3081\u308B\u3002\n * @tparam F \u4F53\u3092\u8868\u3059\u578B\
+    \ (ModInt \u7B49)\n * @param x \u70B9\u306E x \u5EA7\u6A19\u306E\u30EA\u30B9\u30C8\
+    \ (\u3059\u3079\u3066\u7570\u306A\u308B\u5FC5\u8981\u304C\u3042\u308B)\n * @param\
+    \ y \u70B9\u306E y \u5EA7\u6A19\u306E\u30EA\u30B9\u30C8\n * @param X \u8A55\u4FA1\
+    \u70B9\n * @return F P(X) \u306E\u5024\n */\ntemplate<typename F>\nF Lagrange_Interpolation_Point(const\
+    \ vector<F> &x, const vector<F> &y, F X) {\n    assert(x.size() == y.size());\n\
+    \    int n = (int)x.size();\n\n    // \u5206\u5B50\u306E\u7D2F\u7A4D\u7A4D\u3092\
+    \u524D\u8A08\u7B97 O(N)\n    vector<F> pre(n + 1, F(1)), suf(n + 1, F(1));\n \
+    \   for (int i = 0; i < n; ++i) pre[i + 1] = pre[i] * (X - x[i]);\n    for (int\
+    \ i = n - 1; i >= 0; --i) suf[i] = suf[i + 1] * (X - x[i]);\n\n    F Y = F(0);\n\
+    \    for (int i = 0; i < n; ++i) {\n        // \u5206\u6BCD\u306E\u7A4D\u3092\u8A08\
+    \u7B97\n        F den = F(1);\n        for (int j = 0; j < n; ++j) {\n       \
+    \     if (i == j) continue;\n\n            den *= (x[i] - x[j]);\n        }\n\n\
+    \        Y += y[i] * pre[i] * suf[i + 1] / den;\n    }\n\n    return Y;\n}\n\n\
+    /**\n * @brief \u30E9\u30B0\u30E9\u30F3\u30B8\u30E5\u88DC\u9593\u3092\u7528\u3044\
+    \u305F\u8A55\u4FA1\u70B9\u306E\u5024\u306E\u8A08\u7B97 (O(N^2))\n * @details points[i]\
+    \ = (x_i, y_i) \u3092\u901A\u308B n-1 \u6B21\u4EE5\u4E0B\u306E\u591A\u9805\u5F0F\
+    \ P \u306B\u5BFE\u3057\u3001P(X) \u3092\u6C42\u3081\u308B\u3002\n * @tparam F\
+    \ \u4F53\u3092\u8868\u3059\u578B\n * @param points \u70B9 (x, y) \u306E\u30EA\u30B9\
+    \u30C8\n * @param X \u8A55\u4FA1\u70B9\n * @return F P(X) \u306E\u5024\n */\n\
+    template<typename F>\nF Lagrange_Interpolation_Point(const vector<pair<F, F>>\
+    \ &points, F X) {\n    auto x = enumerable::collect(points, [](const auto &p)\
+    \ { return p.first; });\n    auto y = enumerable::collect(points, [](const auto\
+    \ &p) { return p.second; });\n    return Lagrange_Interpolation_Point(x, y, X);\n\
+    }\n\n/**\n * @brief \u30E9\u30B0\u30E9\u30F3\u30B8\u30E5\u88DC\u9593\u3092\u7528\
+    \u3044\u305F\u591A\u9805\u5F0F\u306E\u4FC2\u6570\u306E\u6C7A\u5B9A (O(N^2))\n\
+    \ * @details \u4E0E\u3048\u3089\u308C\u305F n \u500B\u306E\u70B9 (x[i], y[i])\
+    \ \u3092\u901A\u308B n-1 \u6B21\u4EE5\u4E0B\u306E\u591A\u9805\u5F0F P(x) = \\\
+    sum res[i] * x^i \u3092\u6C42\u3081\u308B\u3002\n * @tparam F \u4F53\u3092\u8868\
+    \u3059\u578B\n * @param x \u70B9\u306E x \u5EA7\u6A19\u306E\u30EA\u30B9\u30C8\
+    \ (\u3059\u3079\u3066\u7570\u306A\u308B\u5FC5\u8981\u304C\u3042\u308B)\n * @param\
+    \ y \u70B9\u306E y \u5EA7\u6A19\u306E\u30EA\u30B9\u30C8\n * @return vector<F>\
+    \ \u591A\u9805\u5F0F\u306E\u4FC2\u6570\u30EA\u30B9\u30C8 res (res[i] \u306F x^i\
+    \ \u306E\u4FC2\u6570)\n */\ntemplate<typename F>\nvector<F> Lagrange_Interpolation_Polynomial(const\
+    \ vector<F> &x, const vector<F> &y) {\n    assert(x.size() == y.size());\n   \
+    \ int n = (int)x.size();\n    if (n == 0) return {};\n\n    // Section I: m(x)\
+    \ = \\prod (x - xs[i]) \u3092\u8A08\u7B97\n    vector<F> m(n + 1, 0);\n    m[0]\
+    \ = 1;\n    for (int i = 0; i < n; ++i) {\n        for (int j = i; j >= 0; --j)\
+    \ {\n            m[j + 1] += m[j];\n            m[j] *= -x[i];\n        }\n  \
+    \  }\n\n    // Section II: m \u306E\u5C0E\u95A2\u6570 m' \u3092\u6C42\u3081\u308B\
+    .\n    vector<F> m_diff(n);\n    for (int i = 1; i <= n; ++i) {\n        m_diff[i\
+    \ - 1] = F(i) * m[i];\n    }\n\n    // Section III: f \u3092\u6C42\u3081\u308B\
+    .\n    vector<F> res(n, 0);\n    for (int i = 0; i < n; ++i) {\n        // Evaluate\
+    \ m'(x[i]) using Horner's method\n        F val_diff = 0;\n        for (int j\
+    \ = n - 1; j >= 0; --j) {\n            val_diff = val_diff * x[i] + m_diff[j];\n\
+    \        }\n\n        F weight = y[i] / val_diff;\n\n        // Compute Q_i(x)\
+    \ = m(x) / (x - x[i]) and add weight * Q_i(x) to res\n        F q = m[n];\n  \
+    \      for (int j = n - 1; j >= 0; --j) {\n            res[j] += weight * q;\n\
+    \            q = m[j] + x[i] * q;\n        }\n    }\n    return res;\n}\n\n/**\n\
+    \ * @brief \u30E9\u30B0\u30E9\u30F3\u30B8\u30E5\u88DC\u9593\u3092\u7528\u3044\u305F\
+    \u591A\u9805\u5F0F\u306E\u4FC2\u6570\u306E\u6C7A\u5B9A (O(N^2))\n * @details points[i]\
+    \ = (x_i, y_i) \u3092\u901A\u308B n-1 \u6B21\u4EE5\u4E0B\u306E\u591A\u9805\u5F0F\
+    \ P(x) = \\sum res[i] * x^i \u3092\u6C42\u3081\u308B\u3002\n * @tparam F \u4F53\
+    \u3092\u8868\u3059\u578B\n * @param points \u70B9 (x, y) \u306E\u30EA\u30B9\u30C8\
+    \n * @return vector<F> \u591A\u9805\u5F0F\u306E\u4FC2\u6570\u30EA\u30B9\u30C8\
+    \ res (res[i] \u306F x^i \u306E\u4FC2\u6570)\n */\ntemplate<typename F>\nvector<F>\
+    \ Lagrange_Interpolation_Polynomial(const vector<pair<F, F>> &points) {\n    auto\
+    \ x = enumerable::collect(points, [](const auto &p) { return p.first; });\n  \
+    \  auto y = enumerable::collect(points, [](const auto &p) { return p.second; });\n\
+    \    return Lagrange_Interpolation_Polynomial(x, y);\n}\n\n/**\n * @brief \u7B49\
+    \u5DEE\u6570\u5217\u4E0A\u306E\u70B9\u306B\u304A\u3051\u308B\u30E9\u30B0\u30E9\
+    \u30F3\u30B8\u30E5\u88DC\u9593 (O(N))\n * @details \u591A\u9805\u5F0F P(a*i +\
+    \ b) = y[i] (0 <= i < |y|) \u3092\u6E80\u305F\u3059 P(s) \u3092\u6C42\u3081\u308B\
     \u3002\n * @tparam F \u4F53\u3092\u8868\u3059\u578B (ModInt \u7B49)\n * @param\
-    \ y \u5404\u70B9\u306B\u304A\u3051\u308B\u591A\u9805\u5F0F\u306E\u5024\u306E\u30EA\
-    \u30B9\u30C8 (x = 0, 1, ..., |y|-1)\n * @param s \u8A55\u4FA1\u70B9\n * @return\
-    \ F P(s) \u306E\u5024\n */\ntemplate<typename F>\nF Lagrange_Interpolation_Point_Arithmetic(const\
-    \ vector<F> &y, const F s) {\n    return Lagrange_Interpolation_Point_Arithmetic<F>(1,\
-    \ 0, y, s);\n}\n"
+    \ a \u7B49\u5DEE\u6570\u5217\u306E\u516C\u5DEE\n * @param b \u7B49\u5DEE\u6570\
+    \u5217\u306E\u521D\u9805\n * @param y \u5404\u70B9\u306B\u304A\u3051\u308B\u591A\
+    \u9805\u5F0F\u306E\u5024\u306E\u30EA\u30B9\u30C8\n * @param s \u8A55\u4FA1\u70B9\
+    \n * @return F P(s) \u306E\u5024\n */\ntemplate<typename F>\nF Lagrange_Interpolation_Point_Arithmetic(const\
+    \ F a, const F b, const vector<F> &y, const F s) {\n    int n = (int)y.size();\n\
+    \    if (n == 0) return F(0);\n    if (n == 1) return y[0];\n    int d = n - 1;\n\
+    \n    // \u968E\u4E57\u306E\u9006\u5143\u3092\u8A08\u7B97\n    vector<F> inv_fact(n);\n\
+    \    {\n        F f = 1;\n        for (int i = 2; i <= d; ++i) f *= i;\n     \
+    \   inv_fact[d] = F(1) / f;\n        for (int i = d; i >= 1; --i) inv_fact[i -\
+    \ 1] = inv_fact[i] * i;\n    }\n\n    // \u53F3\u304B\u3089\u306E\u7D2F\u7A4D\u7A4D\
+    \u3092\u8A08\u7B97\n    vector<F> suffix(n);\n    {\n        F cur_x = b + a *\
+    \ d;\n        for (int i = d; i >= 0; --i) {\n            suffix[i] = (i == d\
+    \ ? s - cur_x : suffix[i + 1] * (s - cur_x));\n            cur_x -= a;\n     \
+    \   }\n    }\n\n    // coef = (-a)^{-d}\n    F coef = (a == F(1)) ? ((d & 1) ?\
+    \ F(-1) : F(1)) : pow(-a, -d);\n\n    F t = 0;\n    F running_prefix = 1;\n  \
+    \  F cur_x = b;\n    for (int i = 0; i < n; ++i) {\n        F suf = (i == d) ?\
+    \ 1 : suffix[i + 1];\n\n        F alpha = running_prefix * suf * inv_fact[i] *\
+    \ inv_fact[d - i];\n        if (is_odd(i)) t -= y[i] * alpha;\n        else t\
+    \ += y[i] * alpha;\n\n        running_prefix *= (s - cur_x);\n        cur_x +=\
+    \ a;\n    }\n\n    return coef * t;\n}\n\n/**\n * @brief \u9023\u7D9A\u3059\u308B\
+    \u6574\u6570\u70B9\u306B\u304A\u3051\u308B\u30E9\u30B0\u30E9\u30F3\u30B8\u30E5\
+    \u88DC\u9593 (O(N))\n * @details \u591A\u9805\u5F0F P(i) = y[i] (0 <= i < |y|)\
+    \ \u3092\u6E80\u305F\u3059 P(s) \u3092\u6C42\u3081\u308B\u3002\n * @tparam F \u4F53\
+    \u3092\u8868\u3059\u578B (ModInt \u7B49)\n * @param y \u5404\u70B9\u306B\u304A\
+    \u3051\u308B\u591A\u9805\u5F0F\u306E\u5024\u306E\u30EA\u30B9\u30C8 (x = 0, 1,\
+    \ ..., |y|-1)\n * @param s \u8A55\u4FA1\u70B9\n * @return F P(s) \u306E\u5024\n\
+    \ */\ntemplate<typename F>\nF Lagrange_Interpolation_Point_Arithmetic(const vector<F>\
+    \ &y, const F s) {\n    return Lagrange_Interpolation_Point_Arithmetic<F>(1, 0,\
+    \ y, s);\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Lagrange_Interpolation.hpp\n\
     \n#include \"../template/template.hpp\"\n#include \"../template/enumerable.hpp\"\
     \n#include \"../Counting/Combination_Calculator.hpp\"\n\n/**\n * @brief \u30E9\
@@ -675,7 +677,7 @@ data:
   path: Math/Lagrange_Interpolation.hpp
   requiredBy:
   - Summation/Sum_of_Exponential_Times_Polynomial.hpp
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-14 00:39:37+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/other/Sum_of_Exponential_Times_Polynomial.test.cpp
