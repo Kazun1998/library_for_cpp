@@ -139,7 +139,7 @@ class Trie {
         Node *final_node = get(vec, node);
         if (final_node == nullptr) { return 0; }
 
-        return equal ? node->prefix_count : node->prefix_count - node->terminal_count;
+        return equal ? final_node->prefix_count : final_node->prefix_count - final_node->terminal_count;
     }
 
     size_t count_prefixing(const vector<T> &vec, bool equal = true) { return count_prefixing(vec, root, equal); }
