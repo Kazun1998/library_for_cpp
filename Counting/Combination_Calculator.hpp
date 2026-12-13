@@ -102,17 +102,15 @@ class Combination_Calculator {
      */
     mint multinomial_coefficient(const vector<int> &ks) {
         int k_sum = 0;
-        mint lower = 1;
-        for (int k: ks) {
-            k_sum += k;
-            lower *= _fact_inv[k];
-        }
+        for (int k: ks) { k_sum += k; }
 
+        // k <= k_sum なので, ここで表を伸ばせば全ての _fact_inv[k] を参照できる.
         resize(k_sum);
 
-        mint upper = _fact[k_sum];
+        mint res = _fact[k_sum];
+        for (int k: ks) { res *= _fact_inv[k]; }
 
-        return upper * lower;
+        return res;
     }
 
     mint catalan(const int n) {
