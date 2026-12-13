@@ -113,12 +113,11 @@ class Interval_Set {
     V operator[](const T &p) const { return get_value(p); }
 
     constexpr T get_mex(const T &p = 0) {
-        auto it = intervals.upper_bound(Interval(p, numeric_limits<T>::max(), 0));
-        if (it == intervals.begin()) { return p; }
+        // 値の異なる区間は隣接していても併合されないので, 途切れるまで辿る.
+        T res = p;
+        for (auto it = get(p); it != intervals.end() && it->l <= res; ++it) { res = it->r; }
 
-        it = prev(it);
-
-        return it->contains(p) ? it->r : p;
+        return res;
     }
 
     /// @brief val が紐づいた, 右半開区間 [l, r) を追加または更新する. その際, 発生する差分を add, del 関数で処理する.
