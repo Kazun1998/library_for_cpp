@@ -221,9 +221,9 @@ data:
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
     \    }\n};\n#line 6 \"Segment_Tree/Segment_Tree.hpp\"\n\ntemplate<typename M,\
     \ typename Op = function<M(M, M)>>\nclass Segment_Tree{\n    private:\n    int\
-    \ n;\n    vector<M> data;\n    const Op op;\n    const M unit;\n\n    public:\n\
-    \    Segment_Tree(int size, Op op, const M unit): n(), op(op), unit(unit) {\n\
-    \        int m = 1;\n        while (m < size) { m *= 2; }\n\n        n = m;\n\
+    \ n, _size;\n    vector<M> data;\n    const Op op;\n    const M unit;\n\n    public:\n\
+    \    Segment_Tree(int size, Op op, const M unit): n(), _size(size), op(op), unit(unit)\
+    \ {\n        int m = 1;\n        while (m < size) { m *= 2; }\n\n        n = m;\n\
     \        data.assign(2 * n, unit);\n    }\n\n    Segment_Tree(const vector<M>\
     \ &vec, Op op, const M unit):\n        Segment_Tree(vec.size(), op, unit) {\n\
     \            for (int k = 0; k < vec.size(); k++) { data[k + n] = vec[k]; }\n\
@@ -241,24 +241,26 @@ data:
     \            if (r & 1){\n                r--;\n                vr = op(data[r],\
     \ vr);\n            }\n\n            l >>= 1; r >>= 1;\n        }\n\n        return\
     \ op(vl, vr);\n    }\n\n    template<typename Func>\n    int max_right(int l,\
-    \ const Func &cond) {\n        assert(cond(unit));\n        if (l == n) return\
-    \ n;\n\n        l += n;\n        M sm = unit;\n        do {\n            while\
+    \ const Func &cond) {\n        assert(cond(unit));\n        if (l == _size) return\
+    \ _size;\n\n        l += n;\n        M sm = unit;\n        do {\n            while\
     \ (l % 2 == 0) l >>= 1;\n\n            if (cond(op(sm, data[l]))) {\n        \
     \        sm = op(sm ,data[l]);\n                ++l;\n                continue;\n\
     \            }\n\n            while (l < n) {\n                l = l << 1;\n \
     \               if (cond(op(sm, data[l]))) {\n                    sm = op(sm,\
     \ data[l]);\n                    ++l;\n                }\n            }\n    \
-    \        return l - n;\n        } while ((l & -l) != l);\n        return n;\n\
-    \    }\n\n    template<typename Func>\n    int min_left(int r, const Func &cond)\
-    \ {\n        assert(cond(unit));\n        if (r == 0) return 0;\n\n        r +=\
-    \ n;\n        M sm = unit;\n        do {\n            r--;\n            while\
-    \ (r > 1 && (r % 2)) r >>= 1;\n\n            if (cond(op(data[r], sm))) {\n  \
-    \              sm = op(data[r], sm);\n                continue;\n            }\n\
-    \n            while (r < n) {\n                r = (r << 1) | 1;\n           \
-    \     if (cond(op(data[r], sm))) {\n                    sm = op(data[r], sm);\n\
-    \                    r--;\n                }\n            }\n            return\
-    \ r + 1 - n;\n\n        } while ((r & -r) != r);\n        return 0;\n    }\n};\n\
-    \ntemplate<typename M, typename Op>\nSegment_Tree(int, Op, M) -> Segment_Tree<M,\
+    \        // \u5185\u90E8\u3067\u306F 2 \u51AA\u306B\u5207\u308A\u4E0A\u3052\u3066\
+    \u3044\u308B\u306E\u3067, \u8981\u7D20\u6570\u3067\u6253\u3061\u5207\u308B.\n\
+    \            return min(l - n, _size);\n        } while ((l & -l) != l);\n   \
+    \     return _size;\n    }\n\n    template<typename Func>\n    int min_left(int\
+    \ r, const Func &cond) {\n        assert(cond(unit));\n        if (r == 0) return\
+    \ 0;\n\n        r += n;\n        M sm = unit;\n        do {\n            r--;\n\
+    \            while (r > 1 && (r % 2)) r >>= 1;\n\n            if (cond(op(data[r],\
+    \ sm))) {\n                sm = op(data[r], sm);\n                continue;\n\
+    \            }\n\n            while (r < n) {\n                r = (r << 1) |\
+    \ 1;\n                if (cond(op(data[r], sm))) {\n                    sm = op(data[r],\
+    \ sm);\n                    r--;\n                }\n            }\n         \
+    \   return r + 1 - n;\n\n        } while ((r & -r) != r);\n        return 0;\n\
+    \    }\n};\n\ntemplate<typename M, typename Op>\nSegment_Tree(int, Op, M) -> Segment_Tree<M,\
     \ Op>;\n\ntemplate<typename M, typename Op>\nSegment_Tree(const vector<M> &, Op,\
     \ M) -> Segment_Tree<M, Op>;\n#line 8 \"verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp\"\
     \n\nint main(){\n    int N, Q; cin >> N >> Q;\n    vector<int> a(N);\n    for\
@@ -286,7 +288,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:34:50+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp

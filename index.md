@@ -988,6 +988,9 @@ data:
       path: verify/original/Potentilized_Union_Find.test.cpp
       title: verify/original/Potentilized_Union_Find.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Segment_Tree.test.cpp
+      title: verify/original/Segment_Tree.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Todd_Coxeter.test.cpp
       title: verify/original/Todd_Coxeter.test.cpp
     - icon: ':heavy_check_mark:'

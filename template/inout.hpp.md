@@ -838,6 +838,9 @@ data:
     path: verify/original/Potentilized_Union_Find.test.cpp
     title: verify/original/Potentilized_Union_Find.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Segment_Tree.test.cpp
+    title: verify/original/Segment_Tree.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Todd_Coxeter.test.cpp
     title: verify/original/Todd_Coxeter.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1596,6 +1599,7 @@ data:
   - verify/yosupo_library_checker/data_structure/Double-Ended_Priority_Queue.test.cpp
   - verify/original/Potentilized_Union_Find.test.cpp
   - verify/original/Integer_Equation.test.cpp
+  - verify/original/Segment_Tree.test.cpp
   - verify/original/Todd_Coxeter.test.cpp
   - verify/original/enumerable.test.cpp
   - verify/original/Pollard_Rho.test.cpp
