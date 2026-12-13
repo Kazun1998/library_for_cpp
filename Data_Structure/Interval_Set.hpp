@@ -132,7 +132,7 @@ class Interval_Set {
     void update(T l, T r, const V &val, const ADDFUNC &add, const DELFUNC &del) {
         // 新しく追加または更新する区間 [l, r) の開始点 l 以上で最も近い区間を見つける.
         // これにより,既存の区間との重複チェックを開始する適切な位置を特定する.
-        auto it = intervals.lower_bound(Interval(l, 0, val));
+        auto it = intervals.lower_bound(Interval(l, numeric_limits<T>::lowest(), val));
 
         // 新しい区間 [l, r) と重なる可能性のある既存の区間を全て処理する.
         // it->l <= r は,現在の区間 it の左端が新しい区間 [l, r) の右端 r 以下であることを示す.
@@ -258,7 +258,7 @@ class Interval_Set {
     void erase(T l, T r, const ADDFUNC &add, const DELFUNC &del) {
         // 削除しようとしている区間 [l, r) の開始点 l 以上で最も近い区間を見つける.
         // これにより,既存の区間との重複チェックを開始する適切な位置を特定する.
-        auto it = intervals.lower_bound(Interval(l, 0, V()));
+        auto it = intervals.lower_bound(Interval(l, numeric_limits<T>::lowest(), V()));
 
         // 新しい区間 [l, r) と重なる可能性のある既存の区間を全て処理する.
         // it->l <= r は,現在の区間 it の左端が削除区間 [l, r) の右端 r 以下であることを示す.
