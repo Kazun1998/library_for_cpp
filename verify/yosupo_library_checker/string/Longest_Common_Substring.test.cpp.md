@@ -261,7 +261,7 @@ data:
     \   // 1\u6587\u5B57\u76EE\u306B\u3088\u308B\u521D\u671F\u30BD\u30FC\u30C8\n \
     \   iota(suffix_array.begin(), suffix_array.end(), 0);\n    sort(suffix_array.begin(),\
     \ suffix_array.end(), [&](int i, int j) {\n        // \u756A\u5175 (index n) \u3092\
-    \u6700\u5C0F\u3068\u3057\u3066\u6271\u3046\n        if (i == n) return true;\n\
+    \u6700\u5C0F\u3068\u3057\u3066\u6271\u3046\n        if (i == n) return j != n;\n\
     \        if (j == n) return false;\n        return A[i] < A[j];\n    });\n\n \
     \   rank[suffix_array[0]] = 0;\n    int r = 0;\n    for (int i = 1; i <= n; ++i)\
     \ {\n        if (suffix_array[i - 1] == n || (suffix_array[i] != n && A[suffix_array[i\
@@ -409,7 +409,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/string/Longest_Common_Substring.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-13 20:35:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/string/Longest_Common_Substring.test.cpp
