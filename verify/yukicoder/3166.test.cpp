@@ -1,4 +1,6 @@
 #define PROBLEM "https://yukicoder.me/problems/no/3166"
+// システムテストの期待出力の末尾に改行がないため, 空白の違いを無視する.
+#define IGNORE_SPACES
 
 #include "../../template/template.hpp"
 #include "../../Imos/Sparse_Cyclic_Imos_1.hpp"
