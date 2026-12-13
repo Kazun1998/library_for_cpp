@@ -28,7 +28,7 @@ vector<int> Suffix_Array(const vector<T> &A) {
     iota(suffix_array.begin(), suffix_array.end(), 0);
     sort(suffix_array.begin(), suffix_array.end(), [&](int i, int j) {
         // 番兵 (index n) を最小として扱う
-        if (i == n) return true;
+        if (i == n) return j != n;
         if (j == n) return false;
         return A[i] < A[j];
     });
