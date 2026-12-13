@@ -129,6 +129,8 @@ class Interval_Set {
     /// @param del 削除差分が発生した場合の処理 (引数: T left, T right, V value)
     template<class ADDFUNC, class DELFUNC>
     void update(T l, T r, const V &val, const ADDFUNC &add, const DELFUNC &del) {
+        if (l >= r) { return; }
+
         // 新しく追加または更新する区間 [l, r) の開始点 l 以上で最も近い区間を見つける.
         // これにより,既存の区間との重複チェックを開始する適切な位置を特定する.
         auto it = intervals.lower_bound(Interval(l, numeric_limits<T>::lowest(), val));
@@ -255,6 +257,8 @@ class Interval_Set {
     /// @param del 削除差分が発生した場合の処理 (引数: T left, T right, V value)
     template<class ADDFUNC, class DELFUNC>
     void erase(T l, T r, const ADDFUNC &add, const DELFUNC &del) {
+        if (l >= r) { return; }
+
         // 削除しようとしている区間 [l, r) の開始点 l 以上で最も近い区間を見つける.
         // これにより,既存の区間との重複チェックを開始する適切な位置を特定する.
         auto it = intervals.lower_bound(Interval(l, numeric_limits<T>::lowest(), V()));
