@@ -152,10 +152,9 @@ template<typename R>
 vector<R> Montmort_Number(const int N)
 ```
 
-* 長さ $N+1$ の列 $(D_0, D_1, \dots, D_N)$ を返す. 計算には系 4 の漸化式を用いる.
+* 長さ $(N+1)$ の列 $(D_0, D_1, \dots, D_N)$ を返す. 計算には系 4 の漸化式を用いる.
 * **制約**
   * $N \geq 0$.
-  * `R` が組み込みの整数型の場合は, $D_N$ が `R` で表せる範囲に収まること (`int` では $N \leq 12$, `long long` では $N \leq 20$).
 * **計算量**
   * $O(N)$ 時間.
 
@@ -163,5 +162,6 @@ vector<R> Montmort_Number(const int N)
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/18| 漸化式の実装の整理, ドキュメントの整備 |
 |2026/02/21| テンプレート対応 |
 |2025/10/03| Montmort_Number メソッドの実装 |
