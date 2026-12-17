@@ -42,7 +42,7 @@ class Union_Find {
 
     /// @brief 頂点を 1 個追加する.
     /// @return 追加した頂点の番号
-    int add_vertex() {
+    virtual int add_vertex() {
         data.emplace_back(-1);
         link.emplace_back(N);
         N++;
@@ -66,7 +66,7 @@ class Union_Find {
     /// @param y 頂点番号
     /// @param force true にすると, 必ず find(x) が根になるように結合する.
     /// @return 元々非連結ならば true, 連結ならば false
-    bool unite(int x, int y, bool force = false) {
+    virtual bool unite(int x, int y, bool force = false) {
         x = find(x);
         y = find(y);
 
