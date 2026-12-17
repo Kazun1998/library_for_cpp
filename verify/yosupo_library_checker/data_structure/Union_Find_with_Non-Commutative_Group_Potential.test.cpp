@@ -2,7 +2,7 @@
 
 #include"../../../template/template.hpp"
 #include"../../../Algebra/modint.hpp"
-#include"../../../Union_Find/Potentilized_Union_Find.hpp"
+#include"../../../Union_Find/Potentialized_Union_Find.hpp"
 
 using mint = modint<998244353>;
 
@@ -32,7 +32,7 @@ struct Mat2 {
 
 int main() {
     int N, Q; cin >> N >> Q;
-    Potentilized_Union_Find<Mat2> U(N, mul<Mat2>, Mat2(1, 0, 0, 1), [](const Mat2 &a) -> Mat2 { return a.inverse(); } );
+    Potentialized_Union_Find<Mat2> U(N, mul<Mat2>, Mat2(1, 0, 0, 1), [](const Mat2 &a) -> Mat2 { return a.inverse(); } );
 
     for (int q0 = 0; q0 < Q; q0++) {
         int t; scanf("%d", &t);

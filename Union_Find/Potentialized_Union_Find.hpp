@@ -1,11 +1,11 @@
 #pragma once
 
-// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Potentilized_Union_Find.hpp
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Potentialized_Union_Find.hpp
 
 #include"../template/template.hpp"
 
 template<typename Pot>
-class Potentilized_Union_Find {
+class Potentialized_Union_Find {
     int n, _group_number;
     vector<int> par, rank;
     vector<Pot> pot; // P(x) = pot[x] P(par[x])
@@ -22,7 +22,7 @@ class Potentilized_Union_Find {
     /// @param add ポテンシャルの演算 (結合律を満たす. 非可換でもよい)
     /// @param unit add の単位元
     /// @param neg 逆元を返す関数
-    Potentilized_Union_Find(int n, function<Pot(const Pot&, const Pot&)> add, const Pot &unit, const function<Pot(const Pot &)> neg):
+    Potentialized_Union_Find(int n, function<Pot(const Pot&, const Pot&)> add, const Pot &unit, const function<Pot(const Pot &)> neg):
         n(n), _group_number(n), par(vector<int>(n, -1)), rank(vector<int>(n, 0)), pot(vector<Pot>(n, unit)), valid(vector<bool>(n, true)), link(n),
         unit(unit), add(add), neg(neg) {
             iota(link.begin(), link.end(), 0);

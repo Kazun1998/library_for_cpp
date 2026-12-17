@@ -1,10 +1,10 @@
 #define PROBLEM "https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A"
 
 #include "../../template/template.hpp"
-#include "../../Union_Find/Potentilized_Union_Find.hpp"
+#include "../../Union_Find/Potentialized_Union_Find.hpp"
 
 void verify() {
-    Potentilized_Union_Find<int> U(3, [](const int &a, const int &b) { return a + b; }, 0, [](const int &a) { return -a; });
+    Potentialized_Union_Find<int> U(3, [](const int &a, const int &b) { return a + b; }, 0, [](const int &a) { return -a; });
     U.unite(0, 1, 1);
     assert(U.is_valid(0) && U.is_valid(1));
 
