@@ -27,7 +27,7 @@ documentation_of: //Math/Montmort_Number.hpp
 $X$ を集合とする.
 
 * (1) $\sigma \in \mathfrak{S}_X$ について, 任意の $x \in X$ で $\sigma(x) \neq x$ なる $\sigma$ を攪乱順列という.
-* (2) $n$ を非負整数とする. $\{1, \dots, n\}$ 上の攪乱順列の数を Montmort 数といい, $D_n$ と書く.
+* (2) $n$ を非負整数とする. $\lbrace 1, \dots, n \rbrace$ 上の攪乱順列の数を Montmort 数といい, $D_n$ と書く.
 
 </div>
 
@@ -152,7 +152,7 @@ template<typename R>
 vector<R> Montmort_Number(const int N)
 ```
 
-* 長さ $(N+1)$ の列 $(D_0, D_1, \dots, D_N)$ を返す. 計算には系 4 の漸化式を用いる.
+* 長さ $(N+1)$ の列 $(D_0, D_1, \dots, D_N)$ を返す. 第 $k$ 項 $D_k$ は $\lbrace 1, \dots, k \rbrace$ に対する Montmort 数である.
 * **制約**
   * $N \geq 0$.
 * **計算量**
