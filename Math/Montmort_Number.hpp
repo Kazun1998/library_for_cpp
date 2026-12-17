@@ -2,18 +2,16 @@
 
 // Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Montmort_Number.hpp
 
-#include"../template/template.hpp"
+#include "../template/template.hpp"
 
-template<typename mint>
-vector<mint>Montmort_Number(int N) {
-    if (N == 0) { return vector<mint>({1}); }
+template<typename R>
+vector<R> Montmort_Number(const int N) {
+    vector<R> D(N + 1);
+    D[0] = R(1);
 
-    vector<mint> montmort(N + 1);
-    montmort[0] = mint(1); montmort[1] = mint(0);
-
-    for (int k = 2; k <= N; k++) {
-        montmort[k] = k * montmort[k - 1] + (k % 2 == 0 ? 1 : -1);
+    for (int k = 1; k <= N; ++k) {
+        D[k] = R(k) * D[k - 1] + (is_even(k) ? R(1) : R(-1));
     }
 
-    return montmort;
+    return D;
 }
