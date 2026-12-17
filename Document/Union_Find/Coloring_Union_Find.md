@@ -5,7 +5,7 @@ documentation_of: //Union_Find/Coloring_Union_Find.hpp
 
 ## Outline
 
-各連結成分が色を持つ [Union Find](/library_for_cpp/Union_Find/Union_Find.html) である. 色はモノイド $M$ の元であり, 連結成分を併合すると, 色もモノイドの演算で結合される.
+各連結成分が色を持つ [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) である. 色はモノイド $M$ の元であり, 連結成分を併合すると, 色もモノイドの演算で結合される.
 
 * 辺の追加 (色の結合を含む)
 * 頂点 $x$ が属する連結成分の色の取得, 変更, 結合
@@ -62,7 +62,7 @@ $M$ は可換モノイドとし, 色の変更は行わないとする. 頂点 $v
 
 ## Contents
 
-`Coloring_Union_Find` は `Union_Find` の派生クラスである. ここに挙げていないメソッド (`find`, `same`, `size`, `members`, `groups`, `representatives`, `group_count` など) は [Union Find](/library_for_cpp/Union_Find/Union_Find.html) と同じである.
+`Coloring_Union_Find` は `Union_Find` の派生クラスである. ここに挙げていないメソッド (`find`, `same`, `size`, `members`, `groups`, `representatives`, `group_count` など) は [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) と同じである.
 
 以下では, 頂点数を $N$ とする. 計算量は, 色の結合とコピーが $O(1)$ 時間であるとした場合のものである.
 
@@ -117,7 +117,7 @@ bool U.unite(int x, int y, bool force = false)
 
 * 無向辺 $xy$ を追加する. $x, y$ が元々非連結ならば, 併合後の色を `merge(x 側の色, y 側の色)` にする.
 * **引数**
-  * `force`: [Union Find](/library_for_cpp/Union_Find/Union_Find.html) の `unite` と同じ. 色を結合する順序には影響しない.
+  * `force`: [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) の `unite` と同じ. 色を結合する順序には影響しない.
 * **制約**
   * $0 \leq x \lt N$.
   * $0 \leq y \lt N$.

@@ -5,7 +5,7 @@ documentation_of: //Union_Find/Group_Action_Union_Find.hpp
 
 ## Outline
 
-各頂点が群 $G$ の元を値として持つ [Union Find](/library_for_cpp/Union_Find/Union_Find.html) である. 無向グラフ $X = (V, E)$ と群 $G$ に対して,
+各頂点が群 $G$ の元を値として持つ [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) である. 無向グラフ $X = (V, E)$ と群 $G$ に対して,
 
 * 辺の追加
 * 頂点 $x$ が属する連結成分の全ての頂点の値に, $a \in G$ を左から掛ける
@@ -77,11 +77,11 @@ $$ \tilde{f}(v) = \lambda(r) \left( \lambda(r)^{-1} \lambda(s) ~ \eta(v) \right)
 
 命題 2 の $t$ は $r, s$ のどちらでもよい. そこで, 代表元の選び方とは関係なく, 常に頂点数が少ない方の連結成分の代表元を $s$ とする. 書き換えられた頂点が属する連結成分の頂点数は $2$ 倍以上になるので, 各頂点が書き換えられる回数は $O(\log N)$ 回である. よって, 辺の追加はならし $O(\log N)$ 時間である.
 
-書き換える連結成分の頂点の列挙には, [Union Find](/library_for_cpp/Union_Find/Union_Find.html) の `members` を使う.
+書き換える連結成分の頂点の列挙には, [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) の `members` を使う.
 
 ## Contents
 
-`Group_Action_Union_Find` は `Union_Find` の派生クラスである. ここに挙げていないメソッド (`members`, `groups`, `representatives`, `group_count` など) は [Union Find](/library_for_cpp/Union_Find/Union_Find.html) と同じである.
+`Group_Action_Union_Find` は `Union_Find` の派生クラスである. ここに挙げていないメソッド (`members`, `groups`, `representatives`, `group_count` など) は [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) と同じである.
 
 以下では, 頂点数を $N$ とする. 計算量は, 群の演算が $O(1)$ 時間であるとした場合のものである.
 
@@ -134,7 +134,7 @@ bool U.unite(int x, int y, bool force = false)
 
 * 無向辺 $xy$ を追加する. 各頂点の値は変化しない.
 * **引数**
-  * `force`: [Union Find](/library_for_cpp/Union_Find/Union_Find.html) の `unite` と同じ.
+  * `force`: [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) の `unite` と同じ.
 * **制約**
   * $0 \leq x \lt N$.
   * $0 \leq y \lt N$.

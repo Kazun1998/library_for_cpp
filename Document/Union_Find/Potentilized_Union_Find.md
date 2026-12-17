@@ -10,7 +10,7 @@ documentation_of: //Union_Find/Potentilized_Union_Find.hpp
 * $2$ 頂点 $x, y \in V$ の差 $P(x) P(y)^{-1}$ の取得
 * 加えた情報に矛盾がないかの判定
 
-を高速に行うことができる [Union Find](/library_for_cpp/Union_Find/Union_Find.html) である. $G$ は可換でなくてもよい.
+を高速に行うことができる [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) である. $G$ は可換でなくてもよい.
 
 頂点数を $N$ とし, 群の演算が $O(1)$ 時間であれば, 情報の追加や差の取得はならし $O(\alpha(N))$ 時間である.
 
