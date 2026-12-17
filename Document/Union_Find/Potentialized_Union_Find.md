@@ -1,6 +1,6 @@
 ---
 title: ポテンシャル付き Union Find
-documentation_of: //Union_Find/Potentilized_Union_Find.hpp
+documentation_of: //Union_Find/Potentialized_Union_Find.hpp
 ---
 
 ## Outline
@@ -177,7 +177,7 @@ $$ P(r) P(s)^{-1} = p_x^{-1} a p_y $$
 
 ```cpp
 template<typename Pot>
-Potentilized_Union_Find<Pot> U(int n, function<Pot(const Pot&, const Pot&)> add, const Pot &unit, function<Pot(const Pot&)> neg)
+Potentialized_Union_Find<Pot> U(int n, function<Pot(const Pot&, const Pot&)> add, const Pot &unit, function<Pot(const Pot&)> neg)
 ```
 
 * $n$ 頂点の, 情報がない状態を生成する.
@@ -394,7 +394,7 @@ int U.group_count() const
 
 |日付|内容|
 |:---:|:---:|
-|2026/12/18|`add_vertex`, `add_vertices`, `members`, `group_potentials`, `representatives`, `groups` を追加 <br> 結合後に矛盾がある場合, `unite` が `false` を返すように修正|
+|2026/12/18|クラス名とファイル名の綴りを `Potentilized` から `Potentialized` に修正 <br> `add_vertex`, `add_vertices`, `members`, `group_potentials`, `representatives`, `groups` を追加 <br> 結合後に矛盾がある場合, `unite` が `false` を返すように修正|
 |2026/12/13|`is_valid` が代表元の状態を参照しない不具合を修正|
 |2025/11/24|ポテンシャルの群が非可換群である場合にも対応|
 |2025/11/23|ポテンシャル付き Union Find を実装|
