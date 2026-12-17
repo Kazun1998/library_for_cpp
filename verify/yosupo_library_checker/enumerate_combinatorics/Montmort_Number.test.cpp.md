@@ -273,11 +273,10 @@ data:
     \ long n) {\n    if (n < 0) { return pow(x, -n).inverse(); }\n\n    return binary_power(x,\
     \ n, dynamic_modint<id>(1));\n}\n\n#line 2 \"Math/Montmort_Number.hpp\"\n\n//\
     \ Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Montmort_Number.hpp\n\
-    \n#line 6 \"Math/Montmort_Number.hpp\"\n\ntemplate<typename mint>\nvector<mint>Montmort_Number(int\
-    \ N) {\n    if (N == 0) { return vector<mint>({1}); }\n\n    vector<mint> montmort(N\
-    \ + 1);\n    montmort[0] = mint(1); montmort[1] = mint(0);\n\n    for (int k =\
-    \ 2; k <= N; k++) {\n        montmort[k] = k * montmort[k - 1] + (k % 2 == 0 ?\
-    \ 1 : -1);\n    }\n\n    return montmort;\n}\n#line 5 \"verify/yosupo_library_checker/enumerate_combinatorics/Montmort_Number.test.cpp\"\
+    \n#line 6 \"Math/Montmort_Number.hpp\"\n\ntemplate<typename R>\nvector<R> Montmort_Number(const\
+    \ int N) {\n    vector<R> D(N + 1);\n    D[0] = R(1);\n\n    for (int k = 1; k\
+    \ <= N; ++k) {\n        D[k] = R(k) * D[k - 1] + (is_even(k) ? R(1) : R(-1));\n\
+    \    }\n\n    return D;\n}\n#line 5 \"verify/yosupo_library_checker/enumerate_combinatorics/Montmort_Number.test.cpp\"\
     \n\nusing mint = dynamic_modint<0>;\n\nint main() {\n    int N, M; cin >> N >>\
     \ M;\n    mint::set_mod(M);\n    auto b = Montmort_Number<mint>(N);\n    for (int\
     \ k = 1; k <= N; k++) { cout << b[k].x << (k < N ? \" \" : \"\"); }\n    cout\
@@ -301,7 +300,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/enumerate_combinatorics/Montmort_Number.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-18 00:34:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/enumerate_combinatorics/Montmort_Number.test.cpp

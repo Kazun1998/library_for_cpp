@@ -223,17 +223,15 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 6 \"Math/Montmort_Number.hpp\"\n\ntemplate<typename mint>\n\
-    vector<mint>Montmort_Number(int N) {\n    if (N == 0) { return vector<mint>({1});\
-    \ }\n\n    vector<mint> montmort(N + 1);\n    montmort[0] = mint(1); montmort[1]\
-    \ = mint(0);\n\n    for (int k = 2; k <= N; k++) {\n        montmort[k] = k *\
-    \ montmort[k - 1] + (k % 2 == 0 ? 1 : -1);\n    }\n\n    return montmort;\n}\n"
+    \    }\n};\n#line 6 \"Math/Montmort_Number.hpp\"\n\ntemplate<typename R>\nvector<R>\
+    \ Montmort_Number(const int N) {\n    vector<R> D(N + 1);\n    D[0] = R(1);\n\n\
+    \    for (int k = 1; k <= N; ++k) {\n        D[k] = R(k) * D[k - 1] + (is_even(k)\
+    \ ? R(1) : R(-1));\n    }\n\n    return D;\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Montmort_Number.hpp\n\
-    \n#include\"../template/template.hpp\"\n\ntemplate<typename mint>\nvector<mint>Montmort_Number(int\
-    \ N) {\n    if (N == 0) { return vector<mint>({1}); }\n\n    vector<mint> montmort(N\
-    \ + 1);\n    montmort[0] = mint(1); montmort[1] = mint(0);\n\n    for (int k =\
-    \ 2; k <= N; k++) {\n        montmort[k] = k * montmort[k - 1] + (k % 2 == 0 ?\
-    \ 1 : -1);\n    }\n\n    return montmort;\n}\n"
+    \n#include \"../template/template.hpp\"\n\ntemplate<typename R>\nvector<R> Montmort_Number(const\
+    \ int N) {\n    vector<R> D(N + 1);\n    D[0] = R(1);\n\n    for (int k = 1; k\
+    \ <= N; ++k) {\n        D[k] = R(k) * D[k - 1] + (is_even(k) ? R(1) : R(-1));\n\
+    \    }\n\n    return D;\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -245,7 +243,7 @@ data:
   isVerificationFile: false
   path: Math/Montmort_Number.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-18 00:34:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/enumerate_combinatorics/Montmort_Number.test.cpp
@@ -258,92 +256,161 @@ title: "Montmort \u6570"
 
 攪乱順列の数を求める.
 
-## Define
-
-$\{1, 2, \dots, n\}$ の順列全体の集合を $\mathfrak{S}_n$ とする.
-
-$\sigma \in \mathfrak{S}_n$ が攪乱順列であるとは, 以下を満たすことである.
-
-* $i=1,2,\dots,n$ に対して, $\sigma(i) \neq i$ を満たす.
-
-$n$ 要素順列における攪乱順列の数を $m_n$ としたとき, $(m_n)$ を Montmort 数という.
-
 ## Theory
 
-Montmort 数の漸化式を考える.
+<div class="definition" markdown="1">
 
-$a_0 = 1, a_1 = 1$ をベースケースとする.
+定義 1
+---
 
-$n \geq 2$ とする. $\sigma \in \mathfrak{S}_n$ に対して, $\sigma(\sigma(1))$ の値で場合分けをする. なお, $k := \sigma(1)$ とする.
+* (1) 集合 $X, Y$ に対して, $X$ から $Y$ への全単射全体の集合を $\mathfrak{S}_{X,Y}$ と書く.
+* (2) 集合 $X$ に対して $\mathfrak{S}\_X := \mathfrak{S}\_{X,X}$ と定義する.
 
-### $\sigma(\sigma(1)) = 1$ のとき
+</div>
 
-$\sigma(1), \sigma(k)$ が確定している. 残りの $(n-2)$ 個の $\sigma(j)~(1 \leq j \leq n, j \neq 1,k)$ に対して, $\sigma(j) \neq j$ の条件が課される.
+<div class="definition" markdown="1">
 
-よって, この場合分けの条件を満たす $\sigma \in \mathfrak{S}\_n$ の数は $m_{n-2}$ である.
+定義 2
+---
 
+$X$ を集合とする.
 
-### $\sigma(\sigma(1)) \neq 1$ のとき
+* (1) $\sigma \in \mathfrak{S}_X$ について, 任意の $x \in X$ で $\sigma(x) \neq x$ なる $\sigma$ を攪乱順列という.
+* (2) $n$ を非負整数とする. $\lbrace 1, \dots, n \rbrace$ 上の攪乱順列の数を Montmort 数といい, $D_n$ と書く.
 
-$\sigma(k) \neq 1$ である. $\sigma(j)~(1 \leq j \leq n, j \neq 1)$ についての要素が決まっていないが, 以下のようになっている.
+</div>
 
-* $\sigma(j)~(1 \leq j \leq n, j \neq 1)$ は $(1, 2, \dots, k-1, k+1, \dots, n)$ の並び替え.
-* 以下の禁止条件がある.
-  * $j \neq k$ のときは, $\sigma(j) \neq j$ である.
-  * $j = k$ のときは $\sigma(j) \neq 1$ である.
+<div class="proposition" markdown="1">
 
-禁止条件の右辺における値は $j \neq 1$ より, 互いに交わらない. よって, $(n-1)$ 要素の攪乱順列の条件とみなすことができる.
+命題 3
+---
 
-よって, この場合分けの条件を満たす $\sigma \in \mathfrak{S}\_n$ の数は $m_{n-1}$ である.
+* (1) $D_0 = 1, D_1 = 0$ である.
+* (2) $n \geq 2$ のとき, $D_n = (n-1)(D_{n-1} + D_{n-2})$ である.
 
-以上から, $\sigma(1)=k$ を満たす攪乱順列の数は $m_{n-1}+m_{n-2}$ である.
+</div>
 
-これが $k = 2, 3, \dots, n$ の $(n-1)$ 個の値について考えられる.
+<div class="proof" markdown="1">
 
-よって,
+証明
+---
 
-$$ m_n = (n-1)(m_{n-1}+m_{n-2}) \quad (n \geq 2)$$
+(1) $\emptyset$ 上の全単射は空写像のみであり, これは攪乱順列であるから, $D_0 = 1$ である. また, $\lbrace 1 \rbrace$ 上の全単射は恒等写像のみであり, これは攪乱順列でないから, $D_1 = 0$ である.
 
-を満たす.
+(2) $X := \lbrace 1, \dots, n \rbrace$ とし, $\sigma$ を $X$ 上の攪乱順列とする. $k := \sigma(1)$ とすると, $k \neq 1$ であるから, $k$ の取り方は $n-1$ 通りである. 以下, $k$ を固定し, $\sigma(k) = 1$ かどうかで場合分けをする.
 
-この漸化式を変形させる. $n \geq 2$ のとき
+**(i) $\sigma(k) = 1$ のとき**
 
-$$\begin{align*}
-    m_n - n m_{n-1}
-    &= (n-1)(m_{n-1}+m_{n-2}) - n m_{n-1} \\
-    &= -(m_{n-1}+(n-1)m_{n-2})
-\end{align*}$$
+$\sigma$ は $1$ と $k$ を入れ替えるから, $\sigma$ の $Y := X \setminus \lbrace 1, k \rbrace$ への制限 $\sigma \vert_Y$ は $Y$ 上の攪乱順列である. 逆に, $Y$ 上の攪乱順列 $\tau$ に対して, $\sigma$ を次で定める.
 
-となる. よって, 
+$$ \sigma(j) := \begin{cases} \tau(j) & (j \neq 1, k) \\ k & (j = 1) \\ 1 & (j = k) \end{cases} $$
 
-$$\begin{align*}
-    m_n - n m_{n-1}
-    &= -(m_{n-1}+(n-1) m_{n-2}) \\
-    &= (-1)^2 (m_{n-2} + (n-2) m_{n-3}) \\
-    &= \vdots \\
-    &= (-1)^{n-1} (m_1-m_0) \\
-    &= (-1)^{n-1} (0-1) \\
-    &= (-1)^n
-\end{align*}$$
+このとき, $\sigma$ は $\sigma(1) = k, \sigma(k) = 1$ を満たす $X$ 上の攪乱順列である. この対応は $\sigma \mapsto \sigma \vert_Y$ の逆写像であるから, この場合の $\sigma$ は $D_{n-2}$ 個である.
 
-である. また, この関係式の結論は $n = 1$ でも成立する, $(m_n)$ は二項間漸化式
+**(ii) $\sigma(k) \neq 1$ のとき**
 
-$$ m_n = \begin{cases} 1 & (n = 0) \\ n m_{n-1} + (-1)^n & (n \geq 1) \end{cases} $$
+$Z := X \setminus \lbrace 1 \rbrace$ とし, $\tau: Z \to Z$ を次で定める.
 
-を満たす.
+$$ \tau(j) := \begin{cases} \sigma(j) & (\sigma(j) \neq 1) \\ k & (\sigma(j) = 1) \end{cases} $$
 
-### Contents
+$\sigma(1) = k$ より, $\tau$ は全単射である. さらに, $\tau$ は攪乱順列である. 実際, $\sigma(j) \neq 1$ ならば $\tau(j) = \sigma(j) \neq j$ である. $\sigma(j) = 1$ ならば, $\sigma(k) \neq 1$ より $j \neq k$ であるから, $\tau(j) = k \neq j$ である.
+
+逆に, $Z$ 上の攪乱順列 $\tau$ に対して, $l := \tau^{-1}(k)$ とすると, $l \neq k$ である. そこで, $\sigma(1) := k, \sigma(l) := 1$, その他の $j$ では $\sigma(j) := \tau(j)$ と定めると, $\sigma$ はこの場合の攪乱順列になる. この対応は $\sigma \mapsto \tau$ の逆写像であるから, この場合の $\sigma$ は $D_{n-1}$ 個である.
+
+(i), (ii) より, $\sigma(1) = k$ なる攪乱順列は $D_{n-1} + D_{n-2}$ 個である. $k$ の取り方は $n-1$ 通りであるから, $D_n = (n-1)(D_{n-1} + D_{n-2})$ である.
+
+</div>
+
+<div class="corollary" markdown="1">
+
+系 4
+---
+
+$n \geq 1$ のとき, $D_n = n D_{n-1} + (-1)^n$ である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$n \geq 1$ に対して, $e_n := D_n - n D_{n-1}$ とする. $n \geq 2$ のとき, 命題 3 (2) より,
+
+$$ e_n = (n-1)(D_{n-1} + D_{n-2}) - n D_{n-1} = -(D_{n-1} - (n-1) D_{n-2}) = -e_{n-1} $$
+
+である. また, 命題 3 (1) より $e_1 = D_1 - D_0 = -1$ である. よって, $e_n = (-1)^n$ である.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 5
+---
+
+$n$ を非負整数とする. このとき,
+
+$$ D_n = n! \sum_{k=0}^n \dfrac{(-1)^k}{k!} $$
+
+である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$X := \lbrace 1, \dots, n \rbrace$ とし, $i \in X$ に対して
+
+$$ A_i := \lbrace \sigma \in \mathfrak{S}\_X \mid \sigma(i) = i \rbrace $$
+
+とする. 攪乱順列はどの $A_i$ にも属さない $\mathfrak{S}\_X$ の元であるから, 包除原理より,
+
+$$ D_n = \sum_{I \subset X} (-1)^{\lvert I \rvert} \left\lvert \bigcap_{i \in I} A_i \right\rvert $$
+
+である.
+
+$\bigcap_{i \in I} A_i$ は $I$ の全ての元を固定する順列全体であり, その元は $X \setminus I$ の並べ替えで定まるから, 元の個数は $(n - \lvert I \rvert)!$ である. また, $\lvert I \rvert = k$ なる $I$ は $\dbinom{n}{k}$ 個ある. よって,
+
+$$ D_n = \sum_{k=0}^n (-1)^k \dbinom{n}{k} (n-k)! = n! \sum_{k=0}^n \dfrac{(-1)^k}{k!} $$
+
+である.
+
+</div>
+
+<div class="remark" markdown="1">
+
+注意 6
+---
+
+$n \leq 9$ における $D_n$ の値は次のようになる.
+
+|$n$|0|1|2|3|4|5|6|7|8|9|
+|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|$D_n$|1|0|1|2|9|44|265|1854|14833|133496|
+
+</div>
+
+## Contents
+
+### Montmort_Number
 
 ```cpp
-template<typename mint>
-vector<mint>Montmort_Number(int N)
+template<typename R>
+vector<R> Montmort_Number(const int N)
 ```
 
-* Montmort 数 $m_0, m_1, \dots, m_N$ を求める.
+* 長さ $(N+1)$ の列 $(D_0, D_1, \dots, D_N)$ を返す. 第 $k$ 項 $D_k$ は $\lbrace 1, \dots, k \rbrace$ に対する Montmort 数である.
+* **制約**
+  * $N \geq 0$.
+* **計算量**
+  * $O(N)$ 時間.
 
 ## History
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/18| 漸化式の実装の整理, ドキュメントの整備 |
 |2026/02/21| テンプレート対応 |
 |2025/10/03| Montmort_Number メソッドの実装 |
