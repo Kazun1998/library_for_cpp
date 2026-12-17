@@ -22,7 +22,32 @@ documentation_of: //Union_Find/Group_Action_Union_Find.hpp
 Group_Action_Union_Find(int n)
 ```
 
-* $n$ 頂点の空グラフを生成する.
+* 全ての頂点の値が単位元である $n$ 頂点の空グラフを生成する.
+* `Union_Find` の派生クラスであり, `members`, `groups`, `representatives`, `group_count` 等も利用できる.
+
+### add_vertex
+
+```cpp
+int add_vertex()
+```
+
+* 値が単位元である孤立点を $1$ 個追加する.
+* **返り値**
+  * 追加した頂点の番号.
+* **計算量**
+  * ならし $O(1)$ 時間.
+
+```cpp
+int add_vertex(G a)
+```
+
+* 値が $a$ である孤立点を $1$ 個追加する.
+* **制約**
+  * $a \in G$.
+* **返り値**
+  * 追加した頂点の番号.
+* **計算量**
+  * ならし $O(1)$ 時間.
 
 ### find
 
@@ -39,17 +64,21 @@ int find(int x)
 ### unite
 
 ```cpp
-bool unite(int x, int y)
+bool unite(int x, int y, bool force = false)
 ```
 
-* 無向辺 $xy$ を追加する.
+* 無向辺 $xy$ を追加する. 各頂点の値は変化しない.
+* **引数**
+  * `force` を `true` にすると, 連結成分の代表元が `find(x)` になるようにマージする.
+* **注意**
+  * `force = true` を使うと, 以降の `find` 等の計算量はならし $O(\log n)$ 時間になり, `find` の再帰の深さが最悪で $O(n)$ になる.
 * **制約**
   * $0 \leq x \lt n$.
   * $0 \leq y \lt n$.
 * **返り値**
   * $x, y$ が元々非連結ならば `true`, 元々連結ならば `false`.
 * **計算量**
-  * ならし $O(\alpha(n))$ 時間.
+  * ならし $O(\log n)$ 時間.
 
 ### size
 ```cpp
@@ -99,7 +128,7 @@ void vertex_action(int x, G a)
   * $0 \leq x \lt n$.
   * $a \in G$.
 * **計算量**
-  * ならし $O(1)$ 時間.
+  * ならし $O(\alpha(n))$ 時間.
 
 ### update
 
@@ -112,7 +141,7 @@ void update(int x, const G& a)
   * $0 \leq x \lt n$.
   * $a \in G$.
 * **計算量**
-  * ならし $O(1)$ 時間.
+  * ならし $O(\alpha(n))$ 時間.
 
 ### get
 
@@ -127,8 +156,19 @@ G operator[](int x)
 * **計算量**
   * ならし $O(\alpha(n))$ 時間.
 
+### values
+
+```cpp
+vector<G> values()
+```
+
+* 全ての頂点の値を, 頂点番号の順に並べた列を求める.
+* **計算量**
+  * 頂点数を $n$ として, ならし $O(n \alpha(n))$ 時間.
+
 ## History
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/18| Union_Find の派生クラスに変更 |
 |2026/03/22| Group_Action_Union_Find 実装 |
