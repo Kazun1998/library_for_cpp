@@ -110,17 +110,17 @@ class Potentialized_Union_Find {
         return valid[y];
     }
 
-    /// @brief 代表元を基準とした頂点 x のポテンシャルを求める. つまり, P(x) + (-P(find(x))) を求める.
+    /// @brief x に対する代表元のポテンシャルを求める. つまり, P(x) + (-P(find(x))) を求める.
     /// @param x 頂点番号
-    /// @return 代表元を基準としたポテンシャル
+    /// @return x に対する代表元のポテンシャル
     Pot potential(int x) {
         find(x);
         return pot[x];
     }
 
-    /// @brief y を基準とした x のポテンシャルを求める. つまり, P(x) + (-P(y)) を求める.
-    /// @param x ポテンシャルを求める頂点
-    /// @param y 基準の頂点
+    /// @brief x に対する y のポテンシャルを求める. つまり, P(x) + (-P(y)) を求める.
+    /// @param x 基準の頂点
+    /// @param y ポテンシャルを求める頂点
     /// @return P(x) + (-P(y))
     /// @note same(x, y) である必要がある.
     Pot potential(int x, int y) { return add(potential(x), neg(potential(y))); }
@@ -153,7 +153,7 @@ class Potentialized_Union_Find {
         return res;
     }
 
-    /// @brief 頂点 x が属する連結成分の各頂点について, x を基準としたポテンシャルを求める.
+    /// @brief 頂点 x が属する連結成分の各頂点 y について, y に対する x のポテンシャルを求める.
     /// @param x 基準の頂点
     /// @return (頂点 y, potential(y, x)) の列 (順序は members(x) と同じ)
     /// @note 連結成分に矛盾がある場合 (is_valid(x) が false), ポテンシャルの値に意味はない.
