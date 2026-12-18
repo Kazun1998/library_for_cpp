@@ -2,8 +2,8 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Union_Find/Potentilized_Union_Find.hpp
-    title: "\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u4ED8\u304D Union Find"
+    path: Union_Find/Union_Find.hpp
+    title: Union Find
   - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
@@ -35,9 +35,9 @@ data:
     PROBLEM: https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A
     links:
     - https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A
-  bundledCode: "#line 1 \"verify/original/Potentilized_Union_Find.test.cpp\"\n#define\
-    \ PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
-    \n\n#line 2 \"template/template.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/template/template.hpp\n\
+  bundledCode: "#line 1 \"verify/original/Union_Find.test.cpp\"\n#define PROBLEM \"\
+    https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\n\n#line\
+    \ 2 \"template/template.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/template/template.hpp\n\
     \nusing namespace std;\n\n// intrinstic\n#include <immintrin.h>\n\n#include <algorithm>\n\
     #include <array>\n#include <bitset>\n#include <cassert>\n#include <cctype>\n#include\
     \ <cfenv>\n#include <cfloat>\n#include <chrono>\n#include <cinttypes>\n#include\
@@ -226,67 +226,170 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 2 \"Union_Find/Potentilized_Union_Find.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Potentilized_Union_Find.hpp\n\
-    \n#line 6 \"Union_Find/Potentilized_Union_Find.hpp\"\n\ntemplate<typename Pot>\n\
-    class Potentilized_Union_Find {\n    int n, _group_number;\n    vector<int> par,\
-    \ rank;\n    vector<Pot> pot; // P(x) = pot[x] P(par[x])\n    vector<bool> valid;\n\
-    \n    Pot unit;\n    function<Pot(const Pot&, const Pot&)> add;\n    function<Pot(const\
-    \ Pot&, const Pot&)> diff;\n    function<Pot(const Pot&)> neg;\n\n    public:\n\
-    \    Potentilized_Union_Find(int n, function<Pot(const Pot&, const Pot&)> add,\
-    \ const Pot &unit, const function<Pot(const Pot &)> neg):\n        n(n), par(vector<int>(n,\
-    \ -1)), rank(vector<int>(n, 0)), pot(vector<Pot>(n, unit)), valid(vector<bool>(n,\
-    \ true)), _group_number(n),\n        unit(unit), add(add), neg(neg) {\n      \
-    \      diff = [&add, &neg](const Pot& a, const Pot& b) { return add(neg(a), b);\
-    \ };\n        }\n\n    /// @brief \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\u9023\
-    \u7D50\u6210\u5206\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\u308B.\n    /// @param\
-    \ x \n    int find(int x) {\n        // x \u81EA\u8EAB\u304C\u4EE3\u8868\u5143\
-    \u306A\u3089\u3070, x \u3067\u6C7A\u5B9A\n        if (par[x] < 0) { return x;\
-    \ }\n\n        int r = find(par[x]);\n        pot[x] = add(pot[x], pot[par[x]]);\n\
-    \        return par[x] = r;\n    }\n\n    /// @brief \u9802\u70B9 x, y \u306F\u9023\
-    \u7D50\u304B?\n    /// @param x \n    /// @param y \n    inline bool same(int\
-    \ x, int y) { return find(x) == find(y); }\n\n    /// @brief \u9802\u70B9 x \u304C\
-    \u5C5E\u3059\u308B\u9023\u7D50\u6210\u5206\u306B\u304A\u3051\u308B\u9802\u70B9\
-    \u6570\u3092\u6C42\u3081\u308B.\n    /// @param x \n    inline int size(int x)\
-    \ { return -par[find(x)]; }\n\n    /// @brief P(x) = a P(y) \u3068\u3044\u3046\
-    \u60C5\u5831\u3092\u52A0\u3048\u308B.\n    /// @param x \n    /// @param y \n\
-    \    /// @param a \n    /// @return x, y \u306E\u9593\u304C\u7121\u77DB\u76FE\u306A\
-    \u3089\u3070 true, \u77DB\u76FE\u304C\u3042\u308C\u3070 false.\n    bool unite(int\
-    \ x, int y, Pot a) {\n        a = add(a, potential(y));\n        a = add(neg(potential(x)),\
-    \ a);\n\n        x = find(x), y = find(y);\n\n        if (x == y) {\n        \
-    \    valid[x] = valid[x] && (a == unit);\n            return valid[x];\n     \
-    \   }\n\n        if (rank[x] > rank[y]) {\n            swap(x, y);\n         \
-    \   a = neg(a);\n        }\n\n        if (rank[x] == rank[y]) { rank[x]++; }\n\
-    \n        valid[y] = valid[x] && valid[y];\n\n        par[y] += par[x];\n\n  \
-    \      par[x] = y;\n        pot[x] = a;\n\n        _group_number--;\n\n      \
-    \  return true;\n    }\n\n    Pot potential(int x) {\n        find(x);\n     \
-    \   return pot[x];\n    }\n\n    /// @brief x \u304B\u3089\u898B\u305F y \u306E\
-    \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u3092\u6C42\u3081\u308B. \u3064\u307E\u308A\
-    , -P(y) + P(x) \u3092\u6C42\u3081\u308B.\n    /// @param x \u57FA\u6E96\n    ///\
-    \ @param y \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u3092\u6C42\u3081\u308B\u70B9\n\
-    \    Pot potential(int x, int y) { return add(potential(x), neg(potential(y)));\
-    \ }\n\n    bool is_valid(int x) { return valid[find(x)]; }\n\n    /// @brief x\
-    \ - y \u9593\u306E\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u306F\u4F4D\u7F6E\u306B\
-    \u5B9A\u307E\u308B\u304B?\n    /// @param x \n    /// @param y \n    /// @return\
-    \ \n    inline bool is_well_defined(int x, int y) { return same(x, y) && is_valid(x);\
-    \ }\n\n    /// @brief P(x) = P(y) + a \u3068\u306A\u308A\u5F97\u308B\u304B?\n\
-    \    /// @param x \n    /// @param y \n    /// @param a \n    /// @return \n \
-    \   bool is_possible(int x, int y, Pot a) { return !same(x, y) || potential(x,\
-    \ y) == a; }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\n    int group_count()\
-    \ const { return _group_number; }\n};\n#line 5 \"verify/original/Potentilized_Union_Find.test.cpp\"\
-    \n\nvoid verify() {\n    Potentilized_Union_Find<int> U(3, [](const int &a, const\
-    \ int &b) { return a + b; }, 0, [](const int &a) { return -a; });\n    U.unite(0,\
-    \ 1, 1);\n    assert(U.is_valid(0) && U.is_valid(1));\n\n    U.unite(0, 1, 2);\n\
-    \    assert(!U.is_valid(0) && !U.is_valid(1));\n    assert(!U.is_well_defined(0,\
-    \ 1) && !U.is_well_defined(1, 0));\n    assert(U.is_valid(2));\n}\n\nint main()\
-    \ {\n    verify();\n    cout << \"Hello World\" << endl;\n}\n"
+    \    }\n};\n#line 2 \"Union_Find/Union_Find.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Union_Find.hpp\n\
+    \n#line 6 \"Union_Find/Union_Find.hpp\"\n\nclass Union_Find {\n    private:\n\
+    \    int N;\n    vector<int> data;\n    int _group_number;\n    vector<int> link;\
+    \ // \u540C\u3058\u65CF\u306E\u9802\u70B9\u3092\u8F2A\u72B6\u306B\u3064\u306A\u3050\
+    \u30EA\u30B9\u30C8\n\n    public:\n    /// @brief N \u9802\u70B9\u306E\u7A7A\u30B0\
+    \u30E9\u30D5\u3092\u751F\u6210\u3059\u308B.\n    /// @param N \u9802\u70B9\u6570\
+    \ (N >= 0)\n    Union_Find(int N) : N(N), data(N, -1), _group_number(N), link(N)\
+    \ {\n        iota(link.begin(), link.end(), 0);\n    }\n\n    /// @brief x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\u308B.\n  \
+    \  /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return \u4EE3\u8868\u5143\u306E\
+    \u9802\u70B9\u756A\u53F7\n    int find(int x) { return is_representative(x) ?\
+    \ x: data[x] = find(data[x]); }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4EE3\u8868\u5143\u3067\u3042\u308B\u304B\u3092\u5224\u5B9A\u3059\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u4EE3\u8868\
+    \u5143\u306A\u3089\u3070 true, \u305D\u3046\u3067\u306A\u3051\u308C\u3070 false\n\
+    \    bool is_representative(int x) const { return data[x] < 0; }\n\n    /// @brief\
+    \ \u5168\u3066\u306E\u65CF\u306E\u4EE3\u8868\u5143\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @return \u4EE3\u8868\u5143\u306E\u9802\u70B9\u756A\u53F7\
+    \u306E\u5217 (\u6607\u9806)\n    vector<int> representatives() const {\n     \
+    \   vector<int> res;\n        res.reserve(_group_number);\n        for (int x\
+    \ = 0; x < N; x++) {\n            if (is_representative(x)) { res.emplace_back(x);\
+    \ }\n        }\n\n        return res;\n    }\n\n    /// @brief \u9802\u70B9\u3092\
+    \ 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\u9802\
+    \u70B9\u306E\u756A\u53F7\n    virtual int add_vertex() {\n        data.emplace_back(-1);\n\
+    \        link.emplace_back(N);\n        N++;\n        _group_number++;\n\n   \
+    \     return N - 1;\n    }\n\n    /// @brief \u9802\u70B9\u3092 k \u500B\u8FFD\
+    \u52A0\u3059\u308B.\n    /// @param k \u8FFD\u52A0\u3059\u308B\u500B\u6570 (k\
+    \ <= 0 \u306E\u5834\u5408\u306F\u4F55\u3082\u3057\u306A\u3044)\n    /// @return\
+    \ \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\u306E\u5217\n    vector<int>\
+    \ add_vertices(int k) {\n        vector<int> ids;\n        for (; k > 0; k--)\
+    \ { ids.emplace_back(add_vertex()); }\n\n        return ids;\n    }\n\n    ///\
+    \ @brief x \u3068 y \u3092\u7D50\u5408\u3059\u308B.\n    /// @param x \u9802\u70B9\
+    \u756A\u53F7\n    /// @param y \u9802\u70B9\u756A\u53F7\n    /// @param force\
+    \ true \u306B\u3059\u308B\u3068, \u5FC5\u305A find(x) \u304C\u6839\u306B\u306A\
+    \u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B.\n    /// @return \u5143\u3005\
+    \u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\u7D50\u306A\u3089\u3070 false\n\
+    \    virtual bool unite(int x, int y, bool force = false) {\n        x = find(x);\n\
+    \        y = find(y);\n\n        if (x == y) { return false; }\n\n        if (!force\
+    \ && (data[x] > data[y])) { swap(x, y); }\n\n        data[x] += data[y];\n   \
+    \     data[y] = x;\n        swap(link[x], link[y]);\n\n        _group_number--;\n\
+    \n        return true;\n    }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306B\u304A\u3051\u308B\u4F4D\u6570\u3092\u6C42\u3081\u308B.\n    /// @param\
+    \ x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4F4D\u6570\n    int size(int x) { return -data[find(x)]; }\n\n    ///\
+    \ @brief x, y \u306F\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u3042\u308B\u304B\
+    \u3092\u5224\u5B9A\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n \
+    \   /// @param y \u9802\u70B9\u756A\u53F7\n    /// @return \u540C\u3058\u9023\u7D50\
+    \u6210\u5206\u306B\u3042\u308C\u3070 true, \u306A\u3051\u308C\u3070 false\n  \
+    \  bool same(int x, int y) { return find(x) == find(y); }\n\n    /// @brief x\
+    \ \u304C\u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u5148\u982D\
+    \u306F x, \u305D\u308C\u4EE5\u964D\u306E\u9806\u5E8F\u306F\u4E0D\u5B9A)\n    vector<int>\
+    \ members(int x) const {\n        vector<int> res{x};\n        for (int y = link[x];\
+    \ y != x; y = link[y]) { res.emplace_back(y); }\n\n        return res;\n    }\n\
+    \n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\u3092\u6C42\u3081\u308B\
+    .\n    /// @return \u9023\u7D50\u6210\u5206\u306E\u6570\n    inline int group_count()\
+    \ const { return _group_number; }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u3054\
+    \u3068\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\u3081\u308B.\n    /// @return\
+    \ \u5404\u9023\u7D50\u6210\u5206\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u6210\
+    \u5206\u5185\u306F\u6607\u9806, \u6210\u5206\u306F\u6700\u5C0F\u306E\u9802\u70B9\
+    \u756A\u53F7\u306E\u6607\u9806)\n    vector<vector<int>> groups() {\n        vector<int>\
+    \ id(N, -1);\n        vector<vector<int>> res;\n        res.reserve(_group_number);\n\
+    \n        for (int x = 0; x < N; x++) {\n            int r = find(x);\n      \
+    \      if (id[r] == -1) {\n                id[r] = res.size();\n             \
+    \   res.emplace_back();\n                res.back().reserve(-data[r]);\n     \
+    \       }\n            res[id[r]].emplace_back(x);\n        }\n\n        return\
+    \ res;\n    }\n};\n#line 5 \"verify/original/Union_Find.test.cpp\"\n\n// label[v]\
+    \ \u304C\u7B49\u3057\u3044\u9802\u70B9\u540C\u58EB\u304C\u9023\u7D50, \u3068\u3044\
+    \u3046\u611A\u76F4\u306A\u8868\u73FE\u3068\u6BD4\u8F03\u3059\u308B.\nvoid check(Union_Find\
+    \ &U, const vector<int> &label) {\n    int n = label.size();\n    assert(U.group_count()\
+    \ == (int)U.groups().size());\n\n    vector<vector<int>> expected_groups;\n  \
+    \  vector<int> id(n, -1);\n    for (int x = 0; x < n; x++) {\n        if (id[label[x]]\
+    \ == -1) {\n            id[label[x]] = expected_groups.size();\n            expected_groups.emplace_back();\n\
+    \        }\n        expected_groups[id[label[x]]].emplace_back(x);\n    }\n  \
+    \  assert(U.groups() == expected_groups);\n    assert(U.group_count() == (int)expected_groups.size());\n\
+    \n    set<int> representatives;\n    for (int x = 0; x < n; x++) {\n        assert(U.size(x)\
+    \ == (int)expected_groups[id[label[x]]].size());\n        assert(U.is_representative(x)\
+    \ == (U.find(x) == x));\n        representatives.insert(U.find(x));\n\n      \
+    \  vector<int> members = U.members(x);\n        assert(members[0] == x);\n   \
+    \     sort(members.begin(), members.end());\n        assert(members == expected_groups[id[label[x]]]);\n\
+    \n        for (int y = 0; y < n; y++) {\n            assert(U.same(x, y) == (label[x]\
+    \ == label[y]));\n        }\n    }\n    assert(U.representatives() == vector<int>(representatives.begin(),\
+    \ representatives.end()));\n}\n\nvoid verify() {\n    // 0 \u9802\u70B9\n    {\n\
+    \        Union_Find U(0);\n        assert(U.group_count() == 0);\n        assert(U.groups().empty()\
+    \ && U.representatives().empty());\n        assert(U.add_vertices(0).empty() &&\
+    \ U.add_vertices(-3).empty());\n        assert(U.add_vertex() == 0 && U.group_count()\
+    \ == 1);\n    }\n\n    // \u5177\u4F53\u4F8B\n    {\n        Union_Find U(5);\n\
+    \        assert(U.unite(0, 1) && U.unite(2, 3) && !U.unite(1, 0));\n        assert(U.group_count()\
+    \ == 3 && U.size(0) == 2 && U.size(4) == 1);\n        assert(U.unite(1, 3) &&\
+    \ U.size(2) == 4 && U.same(0, 3));\n\n        // force = true \u306A\u3089\u3070\
+    , \u4F75\u5408\u524D\u306E find(x) \u304C\u4EE3\u8868\u5143\u306B\u306A\u308B\
+    .\n        Union_Find V(4);\n        V.unite(0, 1);\n        int r = V.find(2);\n\
+    \        assert(V.unite(2, 0, true) && V.find(0) == r && V.find(1) == r && V.find(2)\
+    \ == r);\n        assert(!V.unite(3, 3, true) && V.find(3) == 3);\n    }\n\n \
+    \   // \u30E9\u30F3\u30C0\u30E0\u30C6\u30B9\u30C8\n    mt19937 rng(20261218);\n\
+    \    for (int t = 0; t < 3000; t++) {\n        int n = rng() % 9;\n        Union_Find\
+    \ U(n);\n        vector<int> label(n);\n        iota(label.begin(), label.end(),\
+    \ 0);\n\n        for (int q = 0; q < 20; q++) {\n            int k = rng() % 6;\n\
+    \            int m = label.size();\n\n            if (k == 0 && m < 14) {\n  \
+    \              assert(U.add_vertex() == m);\n                label.emplace_back(m);\n\
+    \            } else if (k == 1 && m < 14) {\n                int c = (int)(rng()\
+    \ % 5) - 1;\n                vector<int> ids = U.add_vertices(c);\n          \
+    \      assert((int)ids.size() == max(c, 0));\n                for (int i = 0;\
+    \ i < (int)ids.size(); i++) {\n                    assert(ids[i] == m + i);\n\
+    \                    label.emplace_back(m + i);\n                }\n         \
+    \   } else if (m > 0) {\n                int x = rng() % m, y = rng() % m;\n \
+    \               bool force = rng() % 2;\n                int root_x = U.find(x);\n\
+    \                bool connected = (label[x] == label[y]);\n\n                assert(U.unite(x,\
+    \ y, force) == !connected);\n                if (!connected) {\n             \
+    \       int a = label[x], b = label[y];\n                    for (int &l : label)\
+    \ { if (l == b) { l = a; } }\n                    if (force) { assert(U.find(x)\
+    \ == root_x && U.find(y) == root_x); }\n                }\n            }\n\n \
+    \           check(U, label);\n        }\n    }\n}\n\nint main() {\n    verify();\n\
+    \    cout << \"Hello World\" << endl;\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
-    \n\n#include \"../../template/template.hpp\"\n#include \"../../Union_Find/Potentilized_Union_Find.hpp\"\
-    \n\nvoid verify() {\n    Potentilized_Union_Find<int> U(3, [](const int &a, const\
-    \ int &b) { return a + b; }, 0, [](const int &a) { return -a; });\n    U.unite(0,\
-    \ 1, 1);\n    assert(U.is_valid(0) && U.is_valid(1));\n\n    U.unite(0, 1, 2);\n\
-    \    assert(!U.is_valid(0) && !U.is_valid(1));\n    assert(!U.is_well_defined(0,\
-    \ 1) && !U.is_well_defined(1, 0));\n    assert(U.is_valid(2));\n}\n\nint main()\
-    \ {\n    verify();\n    cout << \"Hello World\" << endl;\n}\n"
+    \n\n#include \"../../template/template.hpp\"\n#include \"../../Union_Find/Union_Find.hpp\"\
+    \n\n// label[v] \u304C\u7B49\u3057\u3044\u9802\u70B9\u540C\u58EB\u304C\u9023\u7D50\
+    , \u3068\u3044\u3046\u611A\u76F4\u306A\u8868\u73FE\u3068\u6BD4\u8F03\u3059\u308B\
+    .\nvoid check(Union_Find &U, const vector<int> &label) {\n    int n = label.size();\n\
+    \    assert(U.group_count() == (int)U.groups().size());\n\n    vector<vector<int>>\
+    \ expected_groups;\n    vector<int> id(n, -1);\n    for (int x = 0; x < n; x++)\
+    \ {\n        if (id[label[x]] == -1) {\n            id[label[x]] = expected_groups.size();\n\
+    \            expected_groups.emplace_back();\n        }\n        expected_groups[id[label[x]]].emplace_back(x);\n\
+    \    }\n    assert(U.groups() == expected_groups);\n    assert(U.group_count()\
+    \ == (int)expected_groups.size());\n\n    set<int> representatives;\n    for (int\
+    \ x = 0; x < n; x++) {\n        assert(U.size(x) == (int)expected_groups[id[label[x]]].size());\n\
+    \        assert(U.is_representative(x) == (U.find(x) == x));\n        representatives.insert(U.find(x));\n\
+    \n        vector<int> members = U.members(x);\n        assert(members[0] == x);\n\
+    \        sort(members.begin(), members.end());\n        assert(members == expected_groups[id[label[x]]]);\n\
+    \n        for (int y = 0; y < n; y++) {\n            assert(U.same(x, y) == (label[x]\
+    \ == label[y]));\n        }\n    }\n    assert(U.representatives() == vector<int>(representatives.begin(),\
+    \ representatives.end()));\n}\n\nvoid verify() {\n    // 0 \u9802\u70B9\n    {\n\
+    \        Union_Find U(0);\n        assert(U.group_count() == 0);\n        assert(U.groups().empty()\
+    \ && U.representatives().empty());\n        assert(U.add_vertices(0).empty() &&\
+    \ U.add_vertices(-3).empty());\n        assert(U.add_vertex() == 0 && U.group_count()\
+    \ == 1);\n    }\n\n    // \u5177\u4F53\u4F8B\n    {\n        Union_Find U(5);\n\
+    \        assert(U.unite(0, 1) && U.unite(2, 3) && !U.unite(1, 0));\n        assert(U.group_count()\
+    \ == 3 && U.size(0) == 2 && U.size(4) == 1);\n        assert(U.unite(1, 3) &&\
+    \ U.size(2) == 4 && U.same(0, 3));\n\n        // force = true \u306A\u3089\u3070\
+    , \u4F75\u5408\u524D\u306E find(x) \u304C\u4EE3\u8868\u5143\u306B\u306A\u308B\
+    .\n        Union_Find V(4);\n        V.unite(0, 1);\n        int r = V.find(2);\n\
+    \        assert(V.unite(2, 0, true) && V.find(0) == r && V.find(1) == r && V.find(2)\
+    \ == r);\n        assert(!V.unite(3, 3, true) && V.find(3) == 3);\n    }\n\n \
+    \   // \u30E9\u30F3\u30C0\u30E0\u30C6\u30B9\u30C8\n    mt19937 rng(20261218);\n\
+    \    for (int t = 0; t < 3000; t++) {\n        int n = rng() % 9;\n        Union_Find\
+    \ U(n);\n        vector<int> label(n);\n        iota(label.begin(), label.end(),\
+    \ 0);\n\n        for (int q = 0; q < 20; q++) {\n            int k = rng() % 6;\n\
+    \            int m = label.size();\n\n            if (k == 0 && m < 14) {\n  \
+    \              assert(U.add_vertex() == m);\n                label.emplace_back(m);\n\
+    \            } else if (k == 1 && m < 14) {\n                int c = (int)(rng()\
+    \ % 5) - 1;\n                vector<int> ids = U.add_vertices(c);\n          \
+    \      assert((int)ids.size() == max(c, 0));\n                for (int i = 0;\
+    \ i < (int)ids.size(); i++) {\n                    assert(ids[i] == m + i);\n\
+    \                    label.emplace_back(m + i);\n                }\n         \
+    \   } else if (m > 0) {\n                int x = rng() % m, y = rng() % m;\n \
+    \               bool force = rng() % 2;\n                int root_x = U.find(x);\n\
+    \                bool connected = (label[x] == label[y]);\n\n                assert(U.unite(x,\
+    \ y, force) == !connected);\n                if (!connected) {\n             \
+    \       int a = label[x], b = label[y];\n                    for (int &l : label)\
+    \ { if (l == b) { l = a; } }\n                    if (force) { assert(U.find(x)\
+    \ == root_x && U.find(y) == root_x); }\n                }\n            }\n\n \
+    \           check(U, label);\n        }\n    }\n}\n\nint main() {\n    verify();\n\
+    \    cout << \"Hello World\" << endl;\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -295,17 +398,17 @@ data:
   - template/macro.hpp
   - template/bitop.hpp
   - template/exception.hpp
-  - Union_Find/Potentilized_Union_Find.hpp
+  - Union_Find/Union_Find.hpp
   isVerificationFile: true
-  path: verify/original/Potentilized_Union_Find.test.cpp
+  path: verify/original/Union_Find.test.cpp
   requiredBy: []
-  timestamp: '2026-12-13 20:34:48+09:00'
+  timestamp: '2026-12-18 23:48:35+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
-documentation_of: verify/original/Potentilized_Union_Find.test.cpp
+documentation_of: verify/original/Union_Find.test.cpp
 layout: document
 redirect_from:
-- /verify/verify/original/Potentilized_Union_Find.test.cpp
-- /verify/verify/original/Potentilized_Union_Find.test.cpp.html
-title: verify/original/Potentilized_Union_Find.test.cpp
+- /verify/verify/original/Union_Find.test.cpp
+- /verify/verify/original/Union_Find.test.cpp.html
+title: verify/original/Union_Find.test.cpp
 ---

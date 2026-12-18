@@ -231,171 +231,214 @@ data:
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
     \    }\n};\n#line 2 \"Algebra/Todd_Coxeter.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Todd_Coxeter.hpp\n\
     \n#line 2 \"Union_Find/Union_Find.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Union_Find.hpp\n\
-    \nclass Union_Find{\n    private:\n    int N;\n    vector<int> data;\n    int\
-    \ _group_number;\n\n    public:\n    Union_Find(int N) : N(N), data(N, -1), _group_number(N)\
-    \ {}\n\n    // x \u304C\u5C5E\u3059\u308B\u65CF\u306E\u4EE3\u8868\u5143\u3092\u6C42\
-    \u3081\u308B.\n    int find(int x) { return data[x] < 0 ? x: data[x] = find(data[x]);\
-    \ }\n\n    // \u9802\u70B9\u3092 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    int add_vertex()\
-    \ {\n      data.emplace_back(-1);\n      N++;\n      _group_number++;\n\n    \
-    \  return N - 1;\n    }\n\n    // \u9802\u70B9\u3092 k \u500B\u8FFD\u52A0\u3059\
-    \u308B.\n    vector<int> add_vertices(int k) {\n      vector<int> ids;\n     \
-    \ for (; k; k--) { ids.emplace_back(add_vertex()); }\n\n      return ids;\n  \
-    \  }\n\n    // x \u3068 y \u3092\u7D50\u5408\u3059\u308B.\n    // force \u3092\
+    \n#line 6 \"Union_Find/Union_Find.hpp\"\n\nclass Union_Find {\n    private:\n\
+    \    int N;\n    vector<int> data;\n    int _group_number;\n    vector<int> link;\
+    \ // \u540C\u3058\u65CF\u306E\u9802\u70B9\u3092\u8F2A\u72B6\u306B\u3064\u306A\u3050\
+    \u30EA\u30B9\u30C8\n\n    public:\n    /// @brief N \u9802\u70B9\u306E\u7A7A\u30B0\
+    \u30E9\u30D5\u3092\u751F\u6210\u3059\u308B.\n    /// @param N \u9802\u70B9\u6570\
+    \ (N >= 0)\n    Union_Find(int N) : N(N), data(N, -1), _group_number(N), link(N)\
+    \ {\n        iota(link.begin(), link.end(), 0);\n    }\n\n    /// @brief x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\u308B.\n  \
+    \  /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return \u4EE3\u8868\u5143\u306E\
+    \u9802\u70B9\u756A\u53F7\n    int find(int x) { return is_representative(x) ?\
+    \ x: data[x] = find(data[x]); }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4EE3\u8868\u5143\u3067\u3042\u308B\u304B\u3092\u5224\u5B9A\u3059\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u4EE3\u8868\
+    \u5143\u306A\u3089\u3070 true, \u305D\u3046\u3067\u306A\u3051\u308C\u3070 false\n\
+    \    bool is_representative(int x) const { return data[x] < 0; }\n\n    /// @brief\
+    \ \u5168\u3066\u306E\u65CF\u306E\u4EE3\u8868\u5143\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @return \u4EE3\u8868\u5143\u306E\u9802\u70B9\u756A\u53F7\
+    \u306E\u5217 (\u6607\u9806)\n    vector<int> representatives() const {\n     \
+    \   vector<int> res;\n        res.reserve(_group_number);\n        for (int x\
+    \ = 0; x < N; x++) {\n            if (is_representative(x)) { res.emplace_back(x);\
+    \ }\n        }\n\n        return res;\n    }\n\n    /// @brief \u9802\u70B9\u3092\
+    \ 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\u9802\
+    \u70B9\u306E\u756A\u53F7\n    virtual int add_vertex() {\n        data.emplace_back(-1);\n\
+    \        link.emplace_back(N);\n        N++;\n        _group_number++;\n\n   \
+    \     return N - 1;\n    }\n\n    /// @brief \u9802\u70B9\u3092 k \u500B\u8FFD\
+    \u52A0\u3059\u308B.\n    /// @param k \u8FFD\u52A0\u3059\u308B\u500B\u6570 (k\
+    \ <= 0 \u306E\u5834\u5408\u306F\u4F55\u3082\u3057\u306A\u3044)\n    /// @return\
+    \ \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\u306E\u5217\n    vector<int>\
+    \ add_vertices(int k) {\n        vector<int> ids;\n        for (; k > 0; k--)\
+    \ { ids.emplace_back(add_vertex()); }\n\n        return ids;\n    }\n\n    ///\
+    \ @brief x \u3068 y \u3092\u7D50\u5408\u3059\u308B.\n    /// @param x \u9802\u70B9\
+    \u756A\u53F7\n    /// @param y \u9802\u70B9\u756A\u53F7\n    /// @param force\
     \ true \u306B\u3059\u308B\u3068, \u5FC5\u305A find(x) \u304C\u6839\u306B\u306A\
-    \u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B.\n    // \u8FD4\u308A\u5024:\
-    \ \u5143\u3005\u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\u7D50\u306A\u3089\
-    \u3070 false\n    bool unite(int x, int y, bool force = false) {\n        x =\
-    \ find(x);\n        y = find(y);\n\n        if (x == y) { return false; }\n\n\
-    \        if (!force && (data[x] > data[y])) { swap(x, y); }\n\n        data[x]\
-    \ += data[y];\n        data[y] = x;\n\n        _group_number--;\n\n        return\
-    \ true;\n    }\n\n    // x \u304C\u5C5E\u3059\u308B\u65CF\u306B\u304A\u3051\u308B\
-    \u4F4D\u6570\u3092\u6C42\u3081\u308B.\n    int size(int x) { return -data[find(x)];\
-    \ }\n\n    // x, y \u306F\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u3042\u308B\
-    ?\n    int same(int x, int y) { return find(x) == find(y); }\n\n    // \u9023\u7D50\
-    \u6210\u5206\u306E\u6570\u3092\u6C42\u3081\u308B.\n    inline int group_count()\
-    \ const { return _group_number; }\n};\n#line 7 \"Algebra/Todd_Coxeter.hpp\"\n\n\
-    struct Todd_Coxeter {\n    public:\n    /// @brief \u8A9E. \u6587\u5B57 (0 \u4EE5\
-    \u4E0A K \u672A\u6E80\u306E\u6574\u6570) \u306E\u5217. \u7A7A\u5217\u306F\u5358\
-    \u4F4D\u5143\u3092\u8868\u3059.\n    using Word = vector<int>;\n\n    /// @brief\
-    \ \u95A2\u4FC2\u5F0F (lhs, rhs). lhs = rhs \u3092\u8868\u3059.\n    using Relation\
-    \ = pair<Word, Word>;\n\n    private:\n    int K;\n    vector<vector<int>> T;\n\
-    \n    // \u4EE5\u4E0B\u306F\u69CB\u6210\u4E2D\u306E\u307F\u4F7F\u3046.\n    Union_Find\
-    \ UF;\n    vector<bool> done; // done[alpha]: alpha \u304B\u3089\u5168\u95A2\u4FC2\
-    \u5F0F\u3092\u8ABF\u3079, \u5168\u6587\u5B57\u306E\u884C\u304D\u5148\u3092\u5B9A\
-    \u7FA9\u6E08\u307F\u304B?\n\n    /// @brief \u5143\u3092 1 \u3064\u8FFD\u52A0\u3059\
-    \u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\u5143\u306E\u756A\u53F7.\n \
-    \   int add_vertex() {\n        int alpha = T.size();\n        T.emplace_back(K,\
-    \ -1);\n        UF.add_vertex();\n        done.emplace_back(false);\n\n      \
-    \  return alpha;\n    }\n\n    /// @brief \u5143 alpha \u306B\u6587\u5B57 x \u3092\
-    \u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u3092\u6C42\u3081\u308B. \u672A\u5B9A\
-    \u7FA9\u306A\u3089\u3070\u65B0\u3057\u3044\u5143\u3092\u4F5C\u308B.\n    /// @return\
-    \ \u884C\u304D\u5148\u306E\u4EE3\u8868\u5143.\n    int step(int alpha, int x)\
-    \ {\n        alpha = UF.find(alpha);\n        if (T[alpha][x] == -1) {\n     \
-    \       int beta = add_vertex();\n            T[alpha][x] = beta;\n        }\n\
-    \n        return UF.find(T[alpha][x]);\n    }\n\n    /// @brief \u5143 alpha \u306B\
-    \u8A9E w \u3092\u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u3092\u6C42\u3081\u308B\
-    . \u9014\u4E2D\u304C\u672A\u5B9A\u7FA9\u306A\u3089\u3070\u65B0\u3057\u3044\u5143\
-    \u3092\u4F5C\u308B.\n    /// @return \u884C\u304D\u5148\u306E\u4EE3\u8868\u5143\
-    .\n    int walk(int alpha, const Word &w) {\n        for (int x: w) {\n      \
-    \      alpha = step(alpha, x);\n        }\n\n        return UF.find(alpha);\n\
-    \    }\n\n    /// @brief \u5143 alpha0 \u3068\u5143 beta0 \u3092\u540C\u4E00\u8996\
-    \u3059\u308B. \u540C\u4E00\u8996\u304B\u3089\u5C0E\u304B\u308C\u308B\u4F75\u5408\
-    \u3082\u9023\u9396\u7684\u306B\u884C\u3046.\n    void merge(int alpha0, int beta0)\
-    \ {\n        vector<pair<int, int>> Q({{alpha0, beta0}});\n\n        until(Q.empty())\
-    \ {\n            auto [alpha, beta] = Q.back();\n            Q.pop_back();\n\n\
-    \            alpha = UF.find(alpha);\n            beta = UF.find(beta);\n\n  \
-    \          unless (UF.unite(alpha, beta)) continue;\n\n            int gamma =\
-    \ UF.find(alpha);\n\n            done[gamma] = done[alpha] || done[beta];\n\n\
-    \            for (int x = 0; x < K; ++x) {\n                int delta = T[alpha][x];\n\
-    \                int epsilon = T[beta][x];\n\n                T[gamma][x] = (delta\
-    \ == -1) ? epsilon : delta;\n                if ((delta != -1) && (epsilon !=\
-    \ -1)) {\n                    Q.emplace_back(delta, epsilon);\n              \
-    \  }\n            }\n        }\n    }\n\n    /// @brief \u5168\u3066\u306E\u5143\
-    \u304B\u3089\u5168\u95A2\u4FC2\u5F0F\u3092\u8ABF\u3079, \u5168\u6587\u5B57\u306E\
-    \u884C\u304D\u5148\u3092\u5B9A\u7FA9\u3059\u308B.\n    void enumerate(const vector<Relation>\
-    \ &R) {\n        add_vertex();\n        for (int alpha = 0; alpha < (int)T.size();\
-    \ ++alpha) {\n            if (done[UF.find(alpha)]) { continue; }\n\n        \
-    \    for (const auto &[lhs, rhs]: R) {\n                merge(walk(alpha, lhs),\
-    \ walk(alpha, rhs));\n            }\n\n            for (int x = 0; x < K; ++x)\
-    \ {\n                step(alpha, x);\n            }\n\n            done[UF.find(alpha)]\
-    \ = true;\n        }\n    }\n\n    /// @brief \u4EE3\u8868\u5143\u3060\u3051\u306B\
-    \u756A\u53F7\u3092\u632F\u308A\u76F4\u3057, T \u3092\u6700\u7D42\u7684\u306A\u8868\
-    \u306B\u3059\u308B. \u5358\u4F4D\u5143\u306E\u5C5E\u3059\u308B\u65CF\u304C 0 \u306B\
-    \u306A\u308B.\n    void compress() {\n        int N = T.size();\n        vector<int>\
-    \ id(N, -1);\n        int m = 0;\n        id[UF.find(0)] = m++;\n        for (int\
-    \ alpha = 0; alpha < N; ++alpha) {\n            if (UF.find(alpha) == alpha &&\
-    \ id[alpha] == -1) { id[alpha] = m++; }\n        }\n\n        vector<vector<int>>\
-    \ S(m, vector<int>(K));\n        for (int alpha = 0; alpha < N; ++alpha) {\n \
-    \           unless (UF.find(alpha) == alpha) { continue; }\n\n            for\
-    \ (int x = 0; x < K; ++x) {\n                S[id[alpha]][x] = id[UF.find(T[alpha][x])];\n\
-    \            }\n        }\n\n        T = move(S);\n    }\n\n    public:\n    ///\
-    \ @brief \u6587\u5B57\u304C K \u500B\u306E\u81EA\u7531\u30E2\u30CE\u30A4\u30C9\
-    \u3092, \u95A2\u4FC2\u5F0F R \u306E\u5404 lhs = rhs \u3067\u5272\u3063\u305F\u5546\
-    \u30E2\u30CE\u30A4\u30C9 M \u3092\u69CB\u6210\u3059\u308B.\n    /// @param K \u6587\
-    \u5B57\u306E\u500B\u6570. \u6587\u5B57\u306F 0, ..., K-1.\n    /// @param R \u95A2\
-    \u4FC2\u5F0F\u306E\u5217. \u5404 (lhs, rhs) \u306F lhs = rhs \u3092\u8868\u3059\
-    .\n    /// @note \u69CB\u6210\u5F8C, T[alpha][x] \u306F\u5143 alpha \u306B\u6587\
-    \u5B57 x \u3092\u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u3067, \u5358\u4F4D\u5143\
-    \u306F 0.\n    /// @warning M \u306F\u6709\u9650\u3067\u306A\u3051\u308C\u3070\
-    \u306A\u3089\u306A\u3044. \u7121\u9650\u306A\u3089\u3070\u7D42\u4E86\u3057\u306A\
-    \u3044 (\u4F8B: R \u304C\u7A7A, ab = ba \u306E\u307F).\n    Todd_Coxeter(int K,\
-    \ const vector<Relation> &R): K(K), UF(0) {\n        enumerate(R);\n        compress();\n\
-    \n        // \u69CB\u6210\u4E2D\u306E\u307F\u4F7F\u3046\u5909\u6570\u3092\u89E3\
-    \u653E\u3059\u308B.\n        UF = Union_Find(0);\n        done = vector<bool>();\n\
-    \    }\n\n    /// @brief \u53F3\u304B\u3089\u306E\u4F5C\u7528\u8868\u3092\u8FD4\
-    \u3059.\n    /// @return T[alpha][x]: \u5143 alpha \u306B\u6587\u5B57 x \u3092\
-    \u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u306E\u756A\u53F7 (\u8AAD\u307F\u53D6\
-    \u308A\u5C02\u7528).\n    const vector<vector<int>> &table() const { return T;\
-    \ }\n\n    /// @brief M \u306E\u4F4D\u6570 (\u5143\u306E\u500B\u6570) \u3092\u6C42\
-    \u3081\u308B.\n    int order() const { return T.size(); }\n\n    /// @brief \u5143\
-    \ alpha \u306B\u6587\u5B57 x \u3092\u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u306E\
-    \u756A\u53F7\u3092\u6C42\u3081\u308B.\n    /// @param alpha \u5143\u306E\u756A\
-    \u53F7 (0 \u4EE5\u4E0A order() \u672A\u6E80).\n    /// @param x \u6587\u5B57 (0\
-    \ \u4EE5\u4E0A K \u672A\u6E80).\n    int act(int alpha, int x) const { return\
-    \ T[alpha][x]; }\n\n    /// @brief \u8A9E w \u304C\u8868\u3059\u5143\u306E\u756A\
-    \u53F7\u3092\u6C42\u3081\u308B.\n    /// @param w \u6587\u5B57\u306E\u5217. \u5404\
-    \u6587\u5B57\u306F 0 \u4EE5\u4E0A K \u672A\u6E80. \u7A7A\u5217\u306F\u5358\u4F4D\
-    \u5143\u3092\u8868\u3059.\n    /// @return \u5143\u306E\u756A\u53F7 (\u5358\u4F4D\
-    \u5143\u306F 0).\n    int eval(const Word &w) const {\n        int alpha = 0;\n\
-    \        for (int x: w) {\n            alpha = T[alpha][x];\n        }\n\n   \
-    \     return alpha;\n    }\n};\n#line 5 \"verify/original/Todd_Coxeter.test.cpp\"\
-    \n\nusing TC = Todd_Coxeter;\nusing Word = TC::Word;\nusing Relation = TC::Relation;\n\
-    \nWord power(int x, int n) { return Word(n, x); }\n\n// \u4F5C\u7528\u8868\u304C\
-    \u8868\u793A\u3068\u6574\u5408\u3057\u3066\u3044\u308B\u304B\u3092\u691C\u8A3C\
-    \u3059\u308B.\nvoid check_consistency(const TC &M, int K, const vector<Relation>\
-    \ &R) {\n    int n = M.order();\n\n    // \u5358\u4F4D\u5143\u306E\u756A\u53F7\
-    \u306F 0.\n    assert(M.eval({}) == 0);\n\n    // \u4F5C\u7528\u8868\u306E\u5024\
-    \u306F\u7BC4\u56F2\u5185\u3067, \u5168\u3066\u306E\u5143\u306F\u5358\u4F4D\u5143\
-    \u304B\u3089\u5230\u9054\u3067\u304D\u308B.\n    vector<bool> seen(n, false);\n\
-    \    seen[0] = true;\n    queue<int> Q;\n    Q.push(0);\n    while (!Q.empty())\
-    \ {\n        int c = Q.front(); Q.pop();\n        for (int x = 0; x < K; ++x)\
-    \ {\n            int d = M.act(c, x);\n            assert(0 <= d && d < n);\n\
-    \            if (!seen[d]) { seen[d] = true; Q.push(d); }\n        }\n    }\n\
-    \    assert(count(seen.begin(), seen.end(), true) == n);\n\n    // \u5168\u3066\
-    \u306E\u5143\u306B\u5BFE\u3057\u3066, \u5404\u95A2\u4FC2\u5F0F\u306E\u4E21\u8FBA\
-    \u306E\u4F5C\u7528\u5148\u304C\u4E00\u81F4\u3059\u308B.\n    for (int c = 0; c\
-    \ < n; ++c) {\n        for (const auto &[l, r]: R) {\n            int cl = c,\
-    \ cr = c;\n            for (int x: l) { cl = M.act(cl, x); }\n            for\
-    \ (int x: r) { cr = M.act(cr, x); }\n            assert(cl == cr);\n        }\n\
-    \    }\n\n    // eval \u306F act \u3092\u7E70\u308A\u8FD4\u3057\u305F\u3082\u306E\
-    \u3068\u4E00\u81F4\u3059\u308B.\n    for (const auto &[l, r]: R) {\n        assert(M.eval(l)\
-    \ == M.eval(r));\n    }\n}\n\nvoid verify() {\n    const int a = 0, b = 1;\n\n\
-    \    // \u4F4D\u6570 3 \u306E\u5DE1\u56DE\u7FA4\n    {\n        vector<Relation>\
-    \ R = {{power(a, 3), {}}};\n        TC M(1, R);\n        assert(M.order() == 3);\n\
-    \        assert(M.eval(power(a, 3)) == M.eval({}));\n        assert(M.eval(power(a,\
-    \ 2)) != M.eval({a}));\n        check_consistency(M, 1, R);\n    }\n\n    // \u7FA4\
-    \u306B\u306A\u3089\u306A\u3044\u30E2\u30CE\u30A4\u30C9 <a | a^3 = a>\n    {\n\
-    \        vector<Relation> R = {{power(a, 3), {a}}};\n        TC M(1, R);\n   \
-    \     assert(M.order() == 3);\n        assert(M.eval(power(a, 3)) == M.eval({a}));\n\
-    \        assert(M.eval(power(a, 2)) != M.eval({a}));\n        assert(M.eval({a})\
-    \ != M.eval({}));\n        check_consistency(M, 1, R);\n    }\n\n    // \u81EA\
-    \u660E\u306A\u30E2\u30CE\u30A4\u30C9 <a | a = e>\n    {\n        vector<Relation>\
-    \ R = {{{a}, {}}};\n        TC M(1, R);\n        assert(M.order() == 1);\n   \
-    \     check_consistency(M, 1, R);\n    }\n\n    // \u51AA\u7B49\u306A\u5143\u304C\
-    \u751F\u6210\u3059\u308B\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\n    {\n        vector<Relation>\
-    \ R = {{power(a, 2), {a}}, {power(b, 2), {b}}, {{a, b}, {b, a}}};\n        TC\
-    \ M(2, R);\n        assert(M.order() == 4);\n        assert(M.eval({a, b}) ==\
-    \ M.eval({b, a}));\n        assert(M.eval({a, b, a}) == M.eval({a, b}));\n   \
-    \     check_consistency(M, 2, R);\n    }\n\n    // \u96F6\u5143 z \u3092\u6301\
-    \u3064\u30E2\u30CE\u30A4\u30C9 <a, z | a^2 = z, az = za = z^2 = z>\n    {\n  \
-    \      const int z = 1;\n        vector<Relation> R = {{power(a, 2), {z}}, {{a,\
-    \ z}, {z}}, {{z, a}, {z}}, {{z, z}, {z}}};\n        TC M(2, R);\n        assert(M.order()\
-    \ == 3);\n        assert(M.eval({a, a}) == M.eval({z}));\n        assert(M.eval({a})\
-    \ != M.eval({z}));\n        check_consistency(M, 2, R);\n    }\n\n    // \u5BFE\
-    \u79F0\u7FA4 S_3\n    {\n        vector<Relation> R = {{power(a, 2), {}}, {power(b,\
-    \ 2), {}}, {{a, b, a, b, a, b}, {}}};\n        TC M(2, R);\n        assert(M.order()\
-    \ == 6);\n        assert(M.eval({a, b, a}) == M.eval({b, a, b}));\n        assert(M.eval({a,\
-    \ b}) != M.eval({b, a}));\n        check_consistency(M, 2, R);\n    }\n\n    //\
-    \ \u4EA4\u4EE3\u7FA4 A_4 = <a, b | a^2, b^3, (ab)^3>, \u5BFE\u79F0\u7FA4 S_4 =\
-    \ <a, b | a^2, b^3, (ab)^4>\n    {\n        vector<Relation> R = {{power(a, 2),\
-    \ {}}, {power(b, 3), {}}, {{a, b, a, b, a, b}, {}}};\n        TC M(2, R);\n  \
-    \      assert(M.order() == 12);\n        check_consistency(M, 2, R);\n\n     \
-    \   R.back() = {{a, b, a, b, a, b, a, b}, {}};\n        TC N(2, R);\n        assert(N.order()\
-    \ == 24);\n        check_consistency(N, 2, R);\n    }\n\n    // \u56DB\u5143\u6570\
-    \u7FA4 Q_8 = <a, b | a^4 = e, a^2 = b^2, b^{-1} a b = a^{-1}>\n    // b^4 = a^4\
-    \ = e \u306A\u306E\u3067 b^{-1} = b^3, a^{-1} = a^3 \u3068\u3057\u3066\u66F8\u304F\
-    .\n    {\n        vector<Relation> R = {{power(a, 4), {}}, {power(a, 2), power(b,\
-    \ 2)}, {{b, b, b, a, b}, power(a, 3)}};\n        TC M(2, R);\n        assert(M.order()\
+    \u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B.\n    /// @return \u5143\u3005\
+    \u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\u7D50\u306A\u3089\u3070 false\n\
+    \    virtual bool unite(int x, int y, bool force = false) {\n        x = find(x);\n\
+    \        y = find(y);\n\n        if (x == y) { return false; }\n\n        if (!force\
+    \ && (data[x] > data[y])) { swap(x, y); }\n\n        data[x] += data[y];\n   \
+    \     data[y] = x;\n        swap(link[x], link[y]);\n\n        _group_number--;\n\
+    \n        return true;\n    }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306B\u304A\u3051\u308B\u4F4D\u6570\u3092\u6C42\u3081\u308B.\n    /// @param\
+    \ x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4F4D\u6570\n    int size(int x) { return -data[find(x)]; }\n\n    ///\
+    \ @brief x, y \u306F\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u3042\u308B\u304B\
+    \u3092\u5224\u5B9A\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n \
+    \   /// @param y \u9802\u70B9\u756A\u53F7\n    /// @return \u540C\u3058\u9023\u7D50\
+    \u6210\u5206\u306B\u3042\u308C\u3070 true, \u306A\u3051\u308C\u3070 false\n  \
+    \  bool same(int x, int y) { return find(x) == find(y); }\n\n    /// @brief x\
+    \ \u304C\u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u5148\u982D\
+    \u306F x, \u305D\u308C\u4EE5\u964D\u306E\u9806\u5E8F\u306F\u4E0D\u5B9A)\n    vector<int>\
+    \ members(int x) const {\n        vector<int> res{x};\n        for (int y = link[x];\
+    \ y != x; y = link[y]) { res.emplace_back(y); }\n\n        return res;\n    }\n\
+    \n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\u3092\u6C42\u3081\u308B\
+    .\n    /// @return \u9023\u7D50\u6210\u5206\u306E\u6570\n    inline int group_count()\
+    \ const { return _group_number; }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u3054\
+    \u3068\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\u3081\u308B.\n    /// @return\
+    \ \u5404\u9023\u7D50\u6210\u5206\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u6210\
+    \u5206\u5185\u306F\u6607\u9806, \u6210\u5206\u306F\u6700\u5C0F\u306E\u9802\u70B9\
+    \u756A\u53F7\u306E\u6607\u9806)\n    vector<vector<int>> groups() {\n        vector<int>\
+    \ id(N, -1);\n        vector<vector<int>> res;\n        res.reserve(_group_number);\n\
+    \n        for (int x = 0; x < N; x++) {\n            int r = find(x);\n      \
+    \      if (id[r] == -1) {\n                id[r] = res.size();\n             \
+    \   res.emplace_back();\n                res.back().reserve(-data[r]);\n     \
+    \       }\n            res[id[r]].emplace_back(x);\n        }\n\n        return\
+    \ res;\n    }\n};\n#line 7 \"Algebra/Todd_Coxeter.hpp\"\n\nstruct Todd_Coxeter\
+    \ {\n    public:\n    /// @brief \u8A9E. \u6587\u5B57 (0 \u4EE5\u4E0A K \u672A\
+    \u6E80\u306E\u6574\u6570) \u306E\u5217. \u7A7A\u5217\u306F\u5358\u4F4D\u5143\u3092\
+    \u8868\u3059.\n    using Word = vector<int>;\n\n    /// @brief \u95A2\u4FC2\u5F0F\
+    \ (lhs, rhs). lhs = rhs \u3092\u8868\u3059.\n    using Relation = pair<Word, Word>;\n\
+    \n    private:\n    int K;\n    vector<vector<int>> T;\n\n    // \u4EE5\u4E0B\u306F\
+    \u69CB\u6210\u4E2D\u306E\u307F\u4F7F\u3046.\n    Union_Find UF;\n    vector<bool>\
+    \ done; // done[alpha]: alpha \u304B\u3089\u5168\u95A2\u4FC2\u5F0F\u3092\u8ABF\
+    \u3079, \u5168\u6587\u5B57\u306E\u884C\u304D\u5148\u3092\u5B9A\u7FA9\u6E08\u307F\
+    \u304B?\n\n    /// @brief \u5143\u3092 1 \u3064\u8FFD\u52A0\u3059\u308B.\n   \
+    \ /// @return \u8FFD\u52A0\u3057\u305F\u5143\u306E\u756A\u53F7.\n    int add_vertex()\
+    \ {\n        int alpha = T.size();\n        T.emplace_back(K, -1);\n        UF.add_vertex();\n\
+    \        done.emplace_back(false);\n\n        return alpha;\n    }\n\n    ///\
+    \ @brief \u5143 alpha \u306B\u6587\u5B57 x \u3092\u53F3\u304B\u3089\u639B\u3051\
+    \u305F\u5143\u3092\u6C42\u3081\u308B. \u672A\u5B9A\u7FA9\u306A\u3089\u3070\u65B0\
+    \u3057\u3044\u5143\u3092\u4F5C\u308B.\n    /// @return \u884C\u304D\u5148\u306E\
+    \u4EE3\u8868\u5143.\n    int step(int alpha, int x) {\n        alpha = UF.find(alpha);\n\
+    \        if (T[alpha][x] == -1) {\n            int beta = add_vertex();\n    \
+    \        T[alpha][x] = beta;\n        }\n\n        return UF.find(T[alpha][x]);\n\
+    \    }\n\n    /// @brief \u5143 alpha \u306B\u8A9E w \u3092\u53F3\u304B\u3089\u639B\
+    \u3051\u305F\u5143\u3092\u6C42\u3081\u308B. \u9014\u4E2D\u304C\u672A\u5B9A\u7FA9\
+    \u306A\u3089\u3070\u65B0\u3057\u3044\u5143\u3092\u4F5C\u308B.\n    /// @return\
+    \ \u884C\u304D\u5148\u306E\u4EE3\u8868\u5143.\n    int walk(int alpha, const Word\
+    \ &w) {\n        for (int x: w) {\n            alpha = step(alpha, x);\n     \
+    \   }\n\n        return UF.find(alpha);\n    }\n\n    /// @brief \u5143 alpha0\
+    \ \u3068\u5143 beta0 \u3092\u540C\u4E00\u8996\u3059\u308B. \u540C\u4E00\u8996\u304B\
+    \u3089\u5C0E\u304B\u308C\u308B\u4F75\u5408\u3082\u9023\u9396\u7684\u306B\u884C\
+    \u3046.\n    void merge(int alpha0, int beta0) {\n        vector<pair<int, int>>\
+    \ Q({{alpha0, beta0}});\n\n        until(Q.empty()) {\n            auto [alpha,\
+    \ beta] = Q.back();\n            Q.pop_back();\n\n            alpha = UF.find(alpha);\n\
+    \            beta = UF.find(beta);\n\n            unless (UF.unite(alpha, beta))\
+    \ continue;\n\n            int gamma = UF.find(alpha);\n\n            done[gamma]\
+    \ = done[alpha] || done[beta];\n\n            for (int x = 0; x < K; ++x) {\n\
+    \                int delta = T[alpha][x];\n                int epsilon = T[beta][x];\n\
+    \n                T[gamma][x] = (delta == -1) ? epsilon : delta;\n           \
+    \     if ((delta != -1) && (epsilon != -1)) {\n                    Q.emplace_back(delta,\
+    \ epsilon);\n                }\n            }\n        }\n    }\n\n    /// @brief\
+    \ \u5168\u3066\u306E\u5143\u304B\u3089\u5168\u95A2\u4FC2\u5F0F\u3092\u8ABF\u3079\
+    , \u5168\u6587\u5B57\u306E\u884C\u304D\u5148\u3092\u5B9A\u7FA9\u3059\u308B.\n\
+    \    void enumerate(const vector<Relation> &R) {\n        add_vertex();\n    \
+    \    for (int alpha = 0; alpha < (int)T.size(); ++alpha) {\n            if (done[UF.find(alpha)])\
+    \ { continue; }\n\n            for (const auto &[lhs, rhs]: R) {\n           \
+    \     merge(walk(alpha, lhs), walk(alpha, rhs));\n            }\n\n          \
+    \  for (int x = 0; x < K; ++x) {\n                step(alpha, x);\n          \
+    \  }\n\n            done[UF.find(alpha)] = true;\n        }\n    }\n\n    ///\
+    \ @brief \u4EE3\u8868\u5143\u3060\u3051\u306B\u756A\u53F7\u3092\u632F\u308A\u76F4\
+    \u3057, T \u3092\u6700\u7D42\u7684\u306A\u8868\u306B\u3059\u308B. \u5358\u4F4D\
+    \u5143\u306E\u5C5E\u3059\u308B\u65CF\u304C 0 \u306B\u306A\u308B.\n    void compress()\
+    \ {\n        int N = T.size();\n        vector<int> id(N, -1);\n        int m\
+    \ = 0;\n        id[UF.find(0)] = m++;\n        const vector<int> reps = UF.representatives();\n\
+    \        for (int alpha: reps) {\n            if (id[alpha] == -1) { id[alpha]\
+    \ = m++; }\n        }\n\n        vector<vector<int>> S(m, vector<int>(K));\n \
+    \       for (int alpha: reps) {\n            for (int x = 0; x < K; ++x) {\n \
+    \               S[id[alpha]][x] = id[UF.find(T[alpha][x])];\n            }\n \
+    \       }\n\n        T = move(S);\n    }\n\n    public:\n    /// @brief \u6587\
+    \u5B57\u304C K \u500B\u306E\u81EA\u7531\u30E2\u30CE\u30A4\u30C9\u3092, \u95A2\u4FC2\
+    \u5F0F R \u306E\u5404 lhs = rhs \u3067\u5272\u3063\u305F\u5546\u30E2\u30CE\u30A4\
+    \u30C9 M \u3092\u69CB\u6210\u3059\u308B.\n    /// @param K \u6587\u5B57\u306E\u500B\
+    \u6570. \u6587\u5B57\u306F 0, ..., K-1.\n    /// @param R \u95A2\u4FC2\u5F0F\u306E\
+    \u5217. \u5404 (lhs, rhs) \u306F lhs = rhs \u3092\u8868\u3059.\n    /// @note\
+    \ \u69CB\u6210\u5F8C, T[alpha][x] \u306F\u5143 alpha \u306B\u6587\u5B57 x \u3092\
+    \u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u3067, \u5358\u4F4D\u5143\u306F 0.\n\
+    \    /// @warning M \u306F\u6709\u9650\u3067\u306A\u3051\u308C\u3070\u306A\u3089\
+    \u306A\u3044. \u7121\u9650\u306A\u3089\u3070\u7D42\u4E86\u3057\u306A\u3044 (\u4F8B\
+    : R \u304C\u7A7A, ab = ba \u306E\u307F).\n    Todd_Coxeter(int K, const vector<Relation>\
+    \ &R): K(K), UF(0) {\n        enumerate(R);\n        compress();\n\n        //\
+    \ \u69CB\u6210\u4E2D\u306E\u307F\u4F7F\u3046\u5909\u6570\u3092\u89E3\u653E\u3059\
+    \u308B.\n        UF = Union_Find(0);\n        done = vector<bool>();\n    }\n\n\
+    \    /// @brief \u53F3\u304B\u3089\u306E\u4F5C\u7528\u8868\u3092\u8FD4\u3059.\n\
+    \    /// @return T[alpha][x]: \u5143 alpha \u306B\u6587\u5B57 x \u3092\u53F3\u304B\
+    \u3089\u639B\u3051\u305F\u5143\u306E\u756A\u53F7 (\u8AAD\u307F\u53D6\u308A\u5C02\
+    \u7528).\n    const vector<vector<int>> &table() const { return T; }\n\n    ///\
+    \ @brief M \u306E\u4F4D\u6570 (\u5143\u306E\u500B\u6570) \u3092\u6C42\u3081\u308B\
+    .\n    int order() const { return T.size(); }\n\n    /// @brief \u5143 alpha \u306B\
+    \u6587\u5B57 x \u3092\u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u306E\u756A\u53F7\
+    \u3092\u6C42\u3081\u308B.\n    /// @param alpha \u5143\u306E\u756A\u53F7 (0 \u4EE5\
+    \u4E0A order() \u672A\u6E80).\n    /// @param x \u6587\u5B57 (0 \u4EE5\u4E0A K\
+    \ \u672A\u6E80).\n    int act(int alpha, int x) const { return T[alpha][x]; }\n\
+    \n    /// @brief \u8A9E w \u304C\u8868\u3059\u5143\u306E\u756A\u53F7\u3092\u6C42\
+    \u3081\u308B.\n    /// @param w \u6587\u5B57\u306E\u5217. \u5404\u6587\u5B57\u306F\
+    \ 0 \u4EE5\u4E0A K \u672A\u6E80. \u7A7A\u5217\u306F\u5358\u4F4D\u5143\u3092\u8868\
+    \u3059.\n    /// @return \u5143\u306E\u756A\u53F7 (\u5358\u4F4D\u5143\u306F 0).\n\
+    \    int eval(const Word &w) const {\n        int alpha = 0;\n        for (int\
+    \ x: w) {\n            alpha = T[alpha][x];\n        }\n\n        return alpha;\n\
+    \    }\n};\n#line 5 \"verify/original/Todd_Coxeter.test.cpp\"\n\nusing TC = Todd_Coxeter;\n\
+    using Word = TC::Word;\nusing Relation = TC::Relation;\n\nWord power(int x, int\
+    \ n) { return Word(n, x); }\n\n// \u4F5C\u7528\u8868\u304C\u8868\u793A\u3068\u6574\
+    \u5408\u3057\u3066\u3044\u308B\u304B\u3092\u691C\u8A3C\u3059\u308B.\nvoid check_consistency(const\
+    \ TC &M, int K, const vector<Relation> &R) {\n    int n = M.order();\n\n    //\
+    \ \u5358\u4F4D\u5143\u306E\u756A\u53F7\u306F 0.\n    assert(M.eval({}) == 0);\n\
+    \n    // \u4F5C\u7528\u8868\u306E\u5024\u306F\u7BC4\u56F2\u5185\u3067, \u5168\u3066\
+    \u306E\u5143\u306F\u5358\u4F4D\u5143\u304B\u3089\u5230\u9054\u3067\u304D\u308B\
+    .\n    vector<bool> seen(n, false);\n    seen[0] = true;\n    queue<int> Q;\n\
+    \    Q.push(0);\n    while (!Q.empty()) {\n        int c = Q.front(); Q.pop();\n\
+    \        for (int x = 0; x < K; ++x) {\n            int d = M.act(c, x);\n   \
+    \         assert(0 <= d && d < n);\n            if (!seen[d]) { seen[d] = true;\
+    \ Q.push(d); }\n        }\n    }\n    assert(count(seen.begin(), seen.end(), true)\
+    \ == n);\n\n    // \u5168\u3066\u306E\u5143\u306B\u5BFE\u3057\u3066, \u5404\u95A2\
+    \u4FC2\u5F0F\u306E\u4E21\u8FBA\u306E\u4F5C\u7528\u5148\u304C\u4E00\u81F4\u3059\
+    \u308B.\n    for (int c = 0; c < n; ++c) {\n        for (const auto &[l, r]: R)\
+    \ {\n            int cl = c, cr = c;\n            for (int x: l) { cl = M.act(cl,\
+    \ x); }\n            for (int x: r) { cr = M.act(cr, x); }\n            assert(cl\
+    \ == cr);\n        }\n    }\n\n    // eval \u306F act \u3092\u7E70\u308A\u8FD4\
+    \u3057\u305F\u3082\u306E\u3068\u4E00\u81F4\u3059\u308B.\n    for (const auto &[l,\
+    \ r]: R) {\n        assert(M.eval(l) == M.eval(r));\n    }\n}\n\nvoid verify()\
+    \ {\n    const int a = 0, b = 1;\n\n    // \u4F4D\u6570 3 \u306E\u5DE1\u56DE\u7FA4\
+    \n    {\n        vector<Relation> R = {{power(a, 3), {}}};\n        TC M(1, R);\n\
+    \        assert(M.order() == 3);\n        assert(M.eval(power(a, 3)) == M.eval({}));\n\
+    \        assert(M.eval(power(a, 2)) != M.eval({a}));\n        check_consistency(M,\
+    \ 1, R);\n    }\n\n    // \u7FA4\u306B\u306A\u3089\u306A\u3044\u30E2\u30CE\u30A4\
+    \u30C9 <a | a^3 = a>\n    {\n        vector<Relation> R = {{power(a, 3), {a}}};\n\
+    \        TC M(1, R);\n        assert(M.order() == 3);\n        assert(M.eval(power(a,\
+    \ 3)) == M.eval({a}));\n        assert(M.eval(power(a, 2)) != M.eval({a}));\n\
+    \        assert(M.eval({a}) != M.eval({}));\n        check_consistency(M, 1, R);\n\
+    \    }\n\n    // \u81EA\u660E\u306A\u30E2\u30CE\u30A4\u30C9 <a | a = e>\n    {\n\
+    \        vector<Relation> R = {{{a}, {}}};\n        TC M(1, R);\n        assert(M.order()\
+    \ == 1);\n        check_consistency(M, 1, R);\n    }\n\n    // \u51AA\u7B49\u306A\
+    \u5143\u304C\u751F\u6210\u3059\u308B\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9\n   \
+    \ {\n        vector<Relation> R = {{power(a, 2), {a}}, {power(b, 2), {b}}, {{a,\
+    \ b}, {b, a}}};\n        TC M(2, R);\n        assert(M.order() == 4);\n      \
+    \  assert(M.eval({a, b}) == M.eval({b, a}));\n        assert(M.eval({a, b, a})\
+    \ == M.eval({a, b}));\n        check_consistency(M, 2, R);\n    }\n\n    // \u96F6\
+    \u5143 z \u3092\u6301\u3064\u30E2\u30CE\u30A4\u30C9 <a, z | a^2 = z, az = za =\
+    \ z^2 = z>\n    {\n        const int z = 1;\n        vector<Relation> R = {{power(a,\
+    \ 2), {z}}, {{a, z}, {z}}, {{z, a}, {z}}, {{z, z}, {z}}};\n        TC M(2, R);\n\
+    \        assert(M.order() == 3);\n        assert(M.eval({a, a}) == M.eval({z}));\n\
+    \        assert(M.eval({a}) != M.eval({z}));\n        check_consistency(M, 2,\
+    \ R);\n    }\n\n    // \u5BFE\u79F0\u7FA4 S_3\n    {\n        vector<Relation>\
+    \ R = {{power(a, 2), {}}, {power(b, 2), {}}, {{a, b, a, b, a, b}, {}}};\n    \
+    \    TC M(2, R);\n        assert(M.order() == 6);\n        assert(M.eval({a, b,\
+    \ a}) == M.eval({b, a, b}));\n        assert(M.eval({a, b}) != M.eval({b, a}));\n\
+    \        check_consistency(M, 2, R);\n    }\n\n    // \u4EA4\u4EE3\u7FA4 A_4 =\
+    \ <a, b | a^2, b^3, (ab)^3>, \u5BFE\u79F0\u7FA4 S_4 = <a, b | a^2, b^3, (ab)^4>\n\
+    \    {\n        vector<Relation> R = {{power(a, 2), {}}, {power(b, 3), {}}, {{a,\
+    \ b, a, b, a, b}, {}}};\n        TC M(2, R);\n        assert(M.order() == 12);\n\
+    \        check_consistency(M, 2, R);\n\n        R.back() = {{a, b, a, b, a, b,\
+    \ a, b}, {}};\n        TC N(2, R);\n        assert(N.order() == 24);\n       \
+    \ check_consistency(N, 2, R);\n    }\n\n    // \u56DB\u5143\u6570\u7FA4 Q_8 =\
+    \ <a, b | a^4 = e, a^2 = b^2, b^{-1} a b = a^{-1}>\n    // b^4 = a^4 = e \u306A\
+    \u306E\u3067 b^{-1} = b^3, a^{-1} = a^3 \u3068\u3057\u3066\u66F8\u304F.\n    {\n\
+    \        vector<Relation> R = {{power(a, 4), {}}, {power(a, 2), power(b, 2)},\
+    \ {{b, b, b, a, b}, power(a, 3)}};\n        TC M(2, R);\n        assert(M.order()\
     \ == 8);\n        check_consistency(M, 2, R);\n    }\n\n    // Coxeter \u751F\u6210\
     \u5143\u306B\u3088\u308B\u5BFE\u79F0\u7FA4 S_n \u306E\u4F4D\u6570\u306F n!\n \
     \   {\n        ll fact = 1;\n        for (int n = 2; n <= 6; ++n) {\n        \
@@ -490,7 +533,7 @@ data:
   isVerificationFile: true
   path: verify/original/Todd_Coxeter.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-18 01:04:37+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/Todd_Coxeter.test.cpp

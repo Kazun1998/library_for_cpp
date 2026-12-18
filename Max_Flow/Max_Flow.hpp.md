@@ -519,8 +519,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yukicoder/1984.test.cpp
-  - verify/original/Max_Flow.test.cpp
   - verify/aizu_online_judge/grl/6A.test.cpp
+  - verify/original/Max_Flow.test.cpp
 documentation_of: Max_Flow/Max_Flow.hpp
 layout: document
 title: "\u6700\u5927\u6D41"

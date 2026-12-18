@@ -439,11 +439,11 @@ data:
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Knapsack_Limitation.test.cpp
-  - verify/aizu_online_judge/dpl1/1F.test.cpp
   - verify/aizu_online_judge/dpl1/1G.test.cpp
-  - verify/aizu_online_judge/dpl1/1H.test.cpp
+  - verify/aizu_online_judge/dpl1/1F.test.cpp
   - verify/aizu_online_judge/dpl1/1B.test.cpp
+  - verify/aizu_online_judge/dpl1/1H.test.cpp
+  - verify/original/Knapsack_Limitation.test.cpp
 documentation_of: Knapsack/Knapsack_01.hpp
 layout: document
 title: "0-1 Knapsack \u554F\u984C"

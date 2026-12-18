@@ -2,6 +2,9 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
+    path: Union_Find/Union_Find.hpp
+    title: Union Find
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
   - icon: ':heavy_check_mark:'
@@ -26,14 +29,17 @@ data:
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Coloring_Union_Find.test.cpp
+    title: verify/original/Coloring_Union_Find.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    document_title: "\u8FBA xy \u3092\u52A0\u3048\u308B. \u3053\u308C\u306B\u3088\u3063\
-      \u3066 x, y \u304C\u9023\u7D50\u306B\u306A\u3063\u305F\u5834\u5408, \u9023\u7D50\
-      \u6210\u5206\u306E\u8272\u306E\u66F4\u65B0\u3092\u884C\u3046."
+    document_title: "\u8272\u304C\u5168\u3066\u5358\u4F4D\u5143\u3067\u3042\u308B\
+      \ n \u9802\u70B9\u306E\u7A7A\u30B0\u30E9\u30D5\u3092\u751F\u6210\u3059\u308B\
+      ."
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Coloring_Union_Find.hpp
   bundledCode: "#line 2 \"Union_Find/Coloring_Union_Find.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Coloring_Union_Find.hpp\n\
@@ -244,74 +250,171 @@ data:
     \ = \n    Group_Concept<G, op, identity, inv>\n    && totally_ordered<G>;\n\n\
     // \u30CF\u30C3\u30B7\u30E5\u53EF\u80FD\u30B3\u30F3\u30BB\u30D7\u30C8\ntemplate<typename\
     \ T>\nconcept Hashable = requires(T x) {\n    { hash<T>{}(x) } -> convertible_to<size_t>;\n\
-    };\n#line 7 \"Union_Find/Coloring_Union_Find.hpp\"\n\ntemplate<class Color, auto\
-    \ merge, auto unit>\nrequires Monoid_Concept<Color, merge, unit>\nclass Coloring_Union_Find\
-    \ {\n    int n, _group_number;\n    vector<int> parents, rank;\n    vector<Color>\
-    \ data;\n\n    public:\n    explicit Coloring_Union_Find(int n): n(n), parents(n,\
-    \ -1), data(n, unit), rank(n, 0), _group_number(n) {}\n    explicit Coloring_Union_Find(vector<Color>\
-    \ &colors):\n        n(colors.size()), parents(n, -1), data(move(colors)), rank(n,\
-    \ 0), _group_number(n) {}\n\n    int find(int x) {\n        return parents[x]\
-    \ < 0 ? x : parents[x] = find(parents[x]);\n    }\n\n    /// @brief \u8FBA xy\
-    \ \u3092\u52A0\u3048\u308B. \u3053\u308C\u306B\u3088\u3063\u3066 x, y \u304C\u9023\
-    \u7D50\u306B\u306A\u3063\u305F\u5834\u5408, \u9023\u7D50\u6210\u5206\u306E\u8272\
-    \u306E\u66F4\u65B0\u3092\u884C\u3046.\n    /// @param x \u9802\u70B9 1\n    ///\
-    \ @param y \u9802\u70B9 2\n    /// @return \u9023\u7D50\u6210\u5206\u306E\u6570\
-    \u304C\u6E1B\u3063\u305F\u3089 true.\n    bool unite(int x, int y) {\n       \
-    \ x = find(x);\n        y = find(y);\n\n        if (x == y) { return false; }\n\
-    \n        if (rank[x] < rank[y]) { swap(x, y); }\n\n        data[x] = merge(data[x],\
-    \ data[y]);\n\n        parents[x] += parents[y];\n        parents[y] = x;\n\n\
-    \        _group_number--;\n\n        if (rank[x] == rank[y]) { rank[x]++; }\n\n\
-    \        return true;\n    }\n\n    inline int size(int x) { return -parents[find(x)];\
-    \ }\n\n    inline bool same(int x, int y) { return find(x) == find(y); }\n\n \
-    \   /// @brief x \u304C\u5C5E\u3059\u308B\u9802\u70B9\u306E\u8272\u3092\u6C42\u3081\
-    \u308B.\n    /// @param x \u9802\u70B9\n    inline Color get(int x) { return data[find(x)];\
-    \ }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u9023\u7D50\u6210\u5206\u306E\
-    \u8272\u3092 c \u306B\u5909\u66F4\u3059\u308B.\n    /// @param x \u8272\u3092\u5909\
-    \u66F4\u3059\u308B\u9802\u70B9\n    /// @param c \u5909\u66F4\u5F8C\u306E\u8272\
-    \n    inline void set(int x, Color c) { data[find(x)] = c; }\n\n    inline int\
-    \ group_count() const { return _group_number; }\n\n    vector<vector<int>> groups()\
-    \ {\n        unordered_map<int, vector<int>> current_groups;\n        for (int\
-    \ i = 0; i < parents.size(); i++) {\n            current_groups[find(i)].emplace_back(i);\n\
-    \        }\n\n        vector<vector<int>> res;\n        for (auto group: current_groups)\
-    \ res.emplace_back(group.second);\n\n        return res;\n    }\n\n    vector<pair<vector<int>,\
-    \ Color>> group_colors() {\n        vector<pair<vector<int>, Color>> res;\n  \
-    \      for (auto group: groups()) {\n            res.emplace_back(group, get(group[0]));\n\
-    \        }\n\n        return res;\n    }\n};\n"
+    };\n#line 2 \"Union_Find/Union_Find.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Union_Find.hpp\n\
+    \n#line 6 \"Union_Find/Union_Find.hpp\"\n\nclass Union_Find {\n    private:\n\
+    \    int N;\n    vector<int> data;\n    int _group_number;\n    vector<int> link;\
+    \ // \u540C\u3058\u65CF\u306E\u9802\u70B9\u3092\u8F2A\u72B6\u306B\u3064\u306A\u3050\
+    \u30EA\u30B9\u30C8\n\n    public:\n    /// @brief N \u9802\u70B9\u306E\u7A7A\u30B0\
+    \u30E9\u30D5\u3092\u751F\u6210\u3059\u308B.\n    /// @param N \u9802\u70B9\u6570\
+    \ (N >= 0)\n    Union_Find(int N) : N(N), data(N, -1), _group_number(N), link(N)\
+    \ {\n        iota(link.begin(), link.end(), 0);\n    }\n\n    /// @brief x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\u308B.\n  \
+    \  /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return \u4EE3\u8868\u5143\u306E\
+    \u9802\u70B9\u756A\u53F7\n    int find(int x) { return is_representative(x) ?\
+    \ x: data[x] = find(data[x]); }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4EE3\u8868\u5143\u3067\u3042\u308B\u304B\u3092\u5224\u5B9A\u3059\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u4EE3\u8868\
+    \u5143\u306A\u3089\u3070 true, \u305D\u3046\u3067\u306A\u3051\u308C\u3070 false\n\
+    \    bool is_representative(int x) const { return data[x] < 0; }\n\n    /// @brief\
+    \ \u5168\u3066\u306E\u65CF\u306E\u4EE3\u8868\u5143\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @return \u4EE3\u8868\u5143\u306E\u9802\u70B9\u756A\u53F7\
+    \u306E\u5217 (\u6607\u9806)\n    vector<int> representatives() const {\n     \
+    \   vector<int> res;\n        res.reserve(_group_number);\n        for (int x\
+    \ = 0; x < N; x++) {\n            if (is_representative(x)) { res.emplace_back(x);\
+    \ }\n        }\n\n        return res;\n    }\n\n    /// @brief \u9802\u70B9\u3092\
+    \ 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\u9802\
+    \u70B9\u306E\u756A\u53F7\n    virtual int add_vertex() {\n        data.emplace_back(-1);\n\
+    \        link.emplace_back(N);\n        N++;\n        _group_number++;\n\n   \
+    \     return N - 1;\n    }\n\n    /// @brief \u9802\u70B9\u3092 k \u500B\u8FFD\
+    \u52A0\u3059\u308B.\n    /// @param k \u8FFD\u52A0\u3059\u308B\u500B\u6570 (k\
+    \ <= 0 \u306E\u5834\u5408\u306F\u4F55\u3082\u3057\u306A\u3044)\n    /// @return\
+    \ \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\u306E\u5217\n    vector<int>\
+    \ add_vertices(int k) {\n        vector<int> ids;\n        for (; k > 0; k--)\
+    \ { ids.emplace_back(add_vertex()); }\n\n        return ids;\n    }\n\n    ///\
+    \ @brief x \u3068 y \u3092\u7D50\u5408\u3059\u308B.\n    /// @param x \u9802\u70B9\
+    \u756A\u53F7\n    /// @param y \u9802\u70B9\u756A\u53F7\n    /// @param force\
+    \ true \u306B\u3059\u308B\u3068, \u5FC5\u305A find(x) \u304C\u6839\u306B\u306A\
+    \u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B.\n    /// @return \u5143\u3005\
+    \u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\u7D50\u306A\u3089\u3070 false\n\
+    \    virtual bool unite(int x, int y, bool force = false) {\n        x = find(x);\n\
+    \        y = find(y);\n\n        if (x == y) { return false; }\n\n        if (!force\
+    \ && (data[x] > data[y])) { swap(x, y); }\n\n        data[x] += data[y];\n   \
+    \     data[y] = x;\n        swap(link[x], link[y]);\n\n        _group_number--;\n\
+    \n        return true;\n    }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306B\u304A\u3051\u308B\u4F4D\u6570\u3092\u6C42\u3081\u308B.\n    /// @param\
+    \ x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4F4D\u6570\n    int size(int x) { return -data[find(x)]; }\n\n    ///\
+    \ @brief x, y \u306F\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u3042\u308B\u304B\
+    \u3092\u5224\u5B9A\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n \
+    \   /// @param y \u9802\u70B9\u756A\u53F7\n    /// @return \u540C\u3058\u9023\u7D50\
+    \u6210\u5206\u306B\u3042\u308C\u3070 true, \u306A\u3051\u308C\u3070 false\n  \
+    \  bool same(int x, int y) { return find(x) == find(y); }\n\n    /// @brief x\
+    \ \u304C\u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u5148\u982D\
+    \u306F x, \u305D\u308C\u4EE5\u964D\u306E\u9806\u5E8F\u306F\u4E0D\u5B9A)\n    vector<int>\
+    \ members(int x) const {\n        vector<int> res{x};\n        for (int y = link[x];\
+    \ y != x; y = link[y]) { res.emplace_back(y); }\n\n        return res;\n    }\n\
+    \n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\u3092\u6C42\u3081\u308B\
+    .\n    /// @return \u9023\u7D50\u6210\u5206\u306E\u6570\n    inline int group_count()\
+    \ const { return _group_number; }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u3054\
+    \u3068\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\u3081\u308B.\n    /// @return\
+    \ \u5404\u9023\u7D50\u6210\u5206\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u6210\
+    \u5206\u5185\u306F\u6607\u9806, \u6210\u5206\u306F\u6700\u5C0F\u306E\u9802\u70B9\
+    \u756A\u53F7\u306E\u6607\u9806)\n    vector<vector<int>> groups() {\n        vector<int>\
+    \ id(N, -1);\n        vector<vector<int>> res;\n        res.reserve(_group_number);\n\
+    \n        for (int x = 0; x < N; x++) {\n            int r = find(x);\n      \
+    \      if (id[r] == -1) {\n                id[r] = res.size();\n             \
+    \   res.emplace_back();\n                res.back().reserve(-data[r]);\n     \
+    \       }\n            res[id[r]].emplace_back(x);\n        }\n\n        return\
+    \ res;\n    }\n};\n#line 8 \"Union_Find/Coloring_Union_Find.hpp\"\n\ntemplate<class\
+    \ Color, auto merge, auto unit>\nrequires Monoid_Concept<Color, merge, unit>\n\
+    class Coloring_Union_Find : public Union_Find {\n    private:\n    vector<Color>\
+    \ colors; // colors[r]: \u4EE3\u8868\u5143 r \u306E\u65CF\u306E\u8272\n\n    public:\n\
+    \    /// @brief \u8272\u304C\u5168\u3066\u5358\u4F4D\u5143\u3067\u3042\u308B n\
+    \ \u9802\u70B9\u306E\u7A7A\u30B0\u30E9\u30D5\u3092\u751F\u6210\u3059\u308B.\n\
+    \    /// @param n \u9802\u70B9\u6570 (n >= 0)\n    explicit Coloring_Union_Find(int\
+    \ n): Union_Find(n), colors(n, unit) {}\n\n    /// @brief \u9802\u70B9 i \u306E\
+    \u8272\u304C colors[i] \u3067\u3042\u308B\u7A7A\u30B0\u30E9\u30D5\u3092\u751F\u6210\
+    \u3059\u308B.\n    /// @param colors \u5404\u9802\u70B9\u306E\u8272\n    explicit\
+    \ Coloring_Union_Find(vector<Color> colors): Union_Find(colors.size()), colors(move(colors))\
+    \ {}\n\n    /// @brief \u8272\u304C\u5358\u4F4D\u5143\u3067\u3042\u308B\u9802\u70B9\
+    \u3092 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\
+    \u9802\u70B9\u306E\u756A\u53F7\n    int add_vertex() override {\n        colors.emplace_back(unit);\n\
+    \        return Union_Find::add_vertex();\n    }\n\n    /// @brief \u8272\u304C\
+    \ color \u3067\u3042\u308B\u9802\u70B9\u3092 1 \u500B\u8FFD\u52A0\u3059\u308B\
+    .\n    /// @param color \u8FFD\u52A0\u3059\u308B\u9802\u70B9\u306E\u8272\n   \
+    \ /// @return \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\n    int\
+    \ add_vertex(Color color) {\n        int x = add_vertex();\n        colors[x]\
+    \ = move(color);\n        return x;\n    }\n\n    /// @brief x \u3068 y \u3092\
+    \u7D50\u5408\u3057, \u9023\u7D50\u306B\u306A\u3063\u305F\u5834\u5408\u306F\u8272\
+    \u3092 merge(x \u5074\u306E\u8272, y \u5074\u306E\u8272) \u306B\u66F4\u65B0\u3059\
+    \u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param y \u9802\u70B9\
+    \u756A\u53F7\n    /// @param force true \u306B\u3059\u308B\u3068, \u5FC5\u305A\
+    \ find(x) \u304C\u6839\u306B\u306A\u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B\
+    .\n    /// @return \u5143\u3005\u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\
+    \u7D50\u306A\u3089\u3070 false\n    bool unite(int x, int y, bool force = false)\
+    \ override {\n        x = find(x);\n        y = find(y);\n\n        if (!Union_Find::unite(x,\
+    \ y, force)) { return false; }\n\n        Color merged = merge(colors[x], colors[y]);\n\
+    \        colors[find(x)] = move(merged);\n\n        return true;\n    }\n\n  \
+    \  /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\u306E\u8272\u3092\u6C42\u3081\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u5C5E\u3059\
+    \u308B\u65CF\u306E\u8272\n    Color get(int x) { return colors[find(x)]; }\n\n\
+    \    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\u306E\u8272\u3092 color \u306B\
+    \u5909\u66F4\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    ///\
+    \ @param color \u5909\u66F4\u5F8C\u306E\u8272\n    void set(int x, Color color)\
+    \ { colors[find(x)] = move(color); }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\
+    \u65CF\u306E\u8272\u306B, \u53F3\u304B\u3089 color \u3092\u7D50\u5408\u3059\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param color \u7D50\u5408\
+    \u3059\u308B\u8272\n    void merge_color(int x, const Color &color) {\n      \
+    \  int r = find(x);\n        colors[r] = merge(colors[r], color);\n    }\n\n \
+    \   /// @brief \u9023\u7D50\u6210\u5206\u3054\u3068\u306E\u9802\u70B9\u306E\u4E00\
+    \u89A7\u3068\u8272\u306E\u7D44\u3092\u6C42\u3081\u308B.\n    /// @return (\u9802\
+    \u70B9\u756A\u53F7\u306E\u5217, \u8272) \u306E\u5217 (\u9806\u5E8F\u306F groups()\
+    \ \u3068\u540C\u3058)\n    vector<pair<vector<int>, Color>> group_colors() {\n\
+    \        vector<pair<vector<int>, Color>> res;\n        for (auto &group: groups())\
+    \ {\n            Color color = get(group[0]);\n            res.emplace_back(move(group),\
+    \ move(color));\n        }\n\n        return res;\n    }\n};\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Coloring_Union_Find.hpp\n\
     \n#include\"../template/template.hpp\"\n#include\"../template/concepts.hpp\"\n\
-    \ntemplate<class Color, auto merge, auto unit>\nrequires Monoid_Concept<Color,\
-    \ merge, unit>\nclass Coloring_Union_Find {\n    int n, _group_number;\n    vector<int>\
-    \ parents, rank;\n    vector<Color> data;\n\n    public:\n    explicit Coloring_Union_Find(int\
-    \ n): n(n), parents(n, -1), data(n, unit), rank(n, 0), _group_number(n) {}\n \
-    \   explicit Coloring_Union_Find(vector<Color> &colors):\n        n(colors.size()),\
-    \ parents(n, -1), data(move(colors)), rank(n, 0), _group_number(n) {}\n\n    int\
-    \ find(int x) {\n        return parents[x] < 0 ? x : parents[x] = find(parents[x]);\n\
-    \    }\n\n    /// @brief \u8FBA xy \u3092\u52A0\u3048\u308B. \u3053\u308C\u306B\
-    \u3088\u3063\u3066 x, y \u304C\u9023\u7D50\u306B\u306A\u3063\u305F\u5834\u5408\
-    , \u9023\u7D50\u6210\u5206\u306E\u8272\u306E\u66F4\u65B0\u3092\u884C\u3046.\n\
-    \    /// @param x \u9802\u70B9 1\n    /// @param y \u9802\u70B9 2\n    /// @return\
-    \ \u9023\u7D50\u6210\u5206\u306E\u6570\u304C\u6E1B\u3063\u305F\u3089 true.\n \
-    \   bool unite(int x, int y) {\n        x = find(x);\n        y = find(y);\n\n\
-    \        if (x == y) { return false; }\n\n        if (rank[x] < rank[y]) { swap(x,\
-    \ y); }\n\n        data[x] = merge(data[x], data[y]);\n\n        parents[x] +=\
-    \ parents[y];\n        parents[y] = x;\n\n        _group_number--;\n\n       \
-    \ if (rank[x] == rank[y]) { rank[x]++; }\n\n        return true;\n    }\n\n  \
-    \  inline int size(int x) { return -parents[find(x)]; }\n\n    inline bool same(int\
-    \ x, int y) { return find(x) == find(y); }\n\n    /// @brief x \u304C\u5C5E\u3059\
-    \u308B\u9802\u70B9\u306E\u8272\u3092\u6C42\u3081\u308B.\n    /// @param x \u9802\
-    \u70B9\n    inline Color get(int x) { return data[find(x)]; }\n\n    /// @brief\
-    \ x \u304C\u5C5E\u3059\u308B\u9023\u7D50\u6210\u5206\u306E\u8272\u3092 c \u306B\
-    \u5909\u66F4\u3059\u308B.\n    /// @param x \u8272\u3092\u5909\u66F4\u3059\u308B\
-    \u9802\u70B9\n    /// @param c \u5909\u66F4\u5F8C\u306E\u8272\n    inline void\
-    \ set(int x, Color c) { data[find(x)] = c; }\n\n    inline int group_count() const\
-    \ { return _group_number; }\n\n    vector<vector<int>> groups() {\n        unordered_map<int,\
-    \ vector<int>> current_groups;\n        for (int i = 0; i < parents.size(); i++)\
-    \ {\n            current_groups[find(i)].emplace_back(i);\n        }\n\n     \
-    \   vector<vector<int>> res;\n        for (auto group: current_groups) res.emplace_back(group.second);\n\
-    \n        return res;\n    }\n\n    vector<pair<vector<int>, Color>> group_colors()\
-    \ {\n        vector<pair<vector<int>, Color>> res;\n        for (auto group: groups())\
-    \ {\n            res.emplace_back(group, get(group[0]));\n        }\n\n      \
-    \  return res;\n    }\n};\n"
+    #include\"Union_Find.hpp\"\n\ntemplate<class Color, auto merge, auto unit>\nrequires\
+    \ Monoid_Concept<Color, merge, unit>\nclass Coloring_Union_Find : public Union_Find\
+    \ {\n    private:\n    vector<Color> colors; // colors[r]: \u4EE3\u8868\u5143\
+    \ r \u306E\u65CF\u306E\u8272\n\n    public:\n    /// @brief \u8272\u304C\u5168\
+    \u3066\u5358\u4F4D\u5143\u3067\u3042\u308B n \u9802\u70B9\u306E\u7A7A\u30B0\u30E9\
+    \u30D5\u3092\u751F\u6210\u3059\u308B.\n    /// @param n \u9802\u70B9\u6570 (n\
+    \ >= 0)\n    explicit Coloring_Union_Find(int n): Union_Find(n), colors(n, unit)\
+    \ {}\n\n    /// @brief \u9802\u70B9 i \u306E\u8272\u304C colors[i] \u3067\u3042\
+    \u308B\u7A7A\u30B0\u30E9\u30D5\u3092\u751F\u6210\u3059\u308B.\n    /// @param\
+    \ colors \u5404\u9802\u70B9\u306E\u8272\n    explicit Coloring_Union_Find(vector<Color>\
+    \ colors): Union_Find(colors.size()), colors(move(colors)) {}\n\n    /// @brief\
+    \ \u8272\u304C\u5358\u4F4D\u5143\u3067\u3042\u308B\u9802\u70B9\u3092 1 \u500B\u8FFD\
+    \u52A0\u3059\u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\
+    \u756A\u53F7\n    int add_vertex() override {\n        colors.emplace_back(unit);\n\
+    \        return Union_Find::add_vertex();\n    }\n\n    /// @brief \u8272\u304C\
+    \ color \u3067\u3042\u308B\u9802\u70B9\u3092 1 \u500B\u8FFD\u52A0\u3059\u308B\
+    .\n    /// @param color \u8FFD\u52A0\u3059\u308B\u9802\u70B9\u306E\u8272\n   \
+    \ /// @return \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\n    int\
+    \ add_vertex(Color color) {\n        int x = add_vertex();\n        colors[x]\
+    \ = move(color);\n        return x;\n    }\n\n    /// @brief x \u3068 y \u3092\
+    \u7D50\u5408\u3057, \u9023\u7D50\u306B\u306A\u3063\u305F\u5834\u5408\u306F\u8272\
+    \u3092 merge(x \u5074\u306E\u8272, y \u5074\u306E\u8272) \u306B\u66F4\u65B0\u3059\
+    \u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param y \u9802\u70B9\
+    \u756A\u53F7\n    /// @param force true \u306B\u3059\u308B\u3068, \u5FC5\u305A\
+    \ find(x) \u304C\u6839\u306B\u306A\u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B\
+    .\n    /// @return \u5143\u3005\u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\
+    \u7D50\u306A\u3089\u3070 false\n    bool unite(int x, int y, bool force = false)\
+    \ override {\n        x = find(x);\n        y = find(y);\n\n        if (!Union_Find::unite(x,\
+    \ y, force)) { return false; }\n\n        Color merged = merge(colors[x], colors[y]);\n\
+    \        colors[find(x)] = move(merged);\n\n        return true;\n    }\n\n  \
+    \  /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\u306E\u8272\u3092\u6C42\u3081\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u5C5E\u3059\
+    \u308B\u65CF\u306E\u8272\n    Color get(int x) { return colors[find(x)]; }\n\n\
+    \    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\u306E\u8272\u3092 color \u306B\
+    \u5909\u66F4\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    ///\
+    \ @param color \u5909\u66F4\u5F8C\u306E\u8272\n    void set(int x, Color color)\
+    \ { colors[find(x)] = move(color); }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\
+    \u65CF\u306E\u8272\u306B, \u53F3\u304B\u3089 color \u3092\u7D50\u5408\u3059\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param color \u7D50\u5408\
+    \u3059\u308B\u8272\n    void merge_color(int x, const Color &color) {\n      \
+    \  int r = find(x);\n        colors[r] = merge(colors[r], color);\n    }\n\n \
+    \   /// @brief \u9023\u7D50\u6210\u5206\u3054\u3068\u306E\u9802\u70B9\u306E\u4E00\
+    \u89A7\u3068\u8272\u306E\u7D44\u3092\u6C42\u3081\u308B.\n    /// @return (\u9802\
+    \u70B9\u756A\u53F7\u306E\u5217, \u8272) \u306E\u5217 (\u9806\u5E8F\u306F groups()\
+    \ \u3068\u540C\u3058)\n    vector<pair<vector<int>, Color>> group_colors() {\n\
+    \        vector<pair<vector<int>, Color>> res;\n        for (auto &group: groups())\
+    \ {\n            Color color = get(group[0]);\n            res.emplace_back(move(group),\
+    \ move(color));\n        }\n\n        return res;\n    }\n};\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -321,18 +424,194 @@ data:
   - template/bitop.hpp
   - template/exception.hpp
   - template/concepts.hpp
+  - Union_Find/Union_Find.hpp
   isVerificationFile: false
   path: Union_Find/Coloring_Union_Find.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  timestamp: '2026-12-18 01:04:37+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/original/Coloring_Union_Find.test.cpp
 documentation_of: Union_Find/Coloring_Union_Find.hpp
 layout: document
-redirect_from:
-- /library/Union_Find/Coloring_Union_Find.hpp
-- /library/Union_Find/Coloring_Union_Find.hpp.html
-title: "\u8FBA xy \u3092\u52A0\u3048\u308B. \u3053\u308C\u306B\u3088\u3063\u3066 x,\
-  \ y \u304C\u9023\u7D50\u306B\u306A\u3063\u305F\u5834\u5408, \u9023\u7D50\u6210\u5206\
-  \u306E\u8272\u306E\u66F4\u65B0\u3092\u884C\u3046."
+title: "\u8272\u4ED8\u304D Union Find"
 ---
+
+## Outline
+
+各連結成分が色を持つ [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) である. 色はモノイド $M$ の元であり, 連結成分を併合すると, 色もモノイドの演算で結合される.
+
+* 辺の追加 (色の結合を含む)
+* 頂点 $x$ が属する連結成分の色の取得, 変更, 結合
+
+を高速に行うことができる. 頂点数を $N$ とし, 色の結合とコピーが $O(1)$ 時間であれば, いずれもならし $O(\alpha(N))$ 時間である.
+
+## Theory
+
+<div class="definition" markdown="1">
+
+定義 1
+---
+
+$(M, \ast, e)$ をモノイド, $G = (V, E)$ を無向グラフとする. $G$ の各連結成分 $\Gamma$ に $M$ の元 $c(\Gamma)$ を対応させる写像 $c$ を, $G$ の連結成分の色付けといい, $c(\Gamma)$ を $\Gamma$ の色という.
+
+</div>
+
+色付けは, グラフに対する次の操作に合わせて更新する.
+
+* **頂点の追加**: 追加した頂点だけからなる連結成分の色を, 指定した元 (指定がなければ $e$) にする.
+* **辺** $xy$ **の追加**: $x, y$ が属する連結成分 $\Gamma_x, \Gamma_y$ が異なる場合, 併合した連結成分の色を $c(\Gamma_x) \ast c(\Gamma_y)$ にする. 同じ場合は何も変えない.
+* **色の結合**: $a \in M$ に対して, $x$ が属する連結成分の色 $c(\Gamma_x)$ を $c(\Gamma_x) \ast a$ にする.
+* **色の変更**: $a \in M$ に対して, $x$ が属する連結成分の色を $a$ にする.
+
+$M$ が可換でない場合, 色は操作の順序に依存する. $M$ が可換な場合は, 次の命題のように, 色は順序に依存しない.
+
+<div class="proposition" markdown="1">
+
+命題 2
+---
+
+$M$ は可換モノイドとし, 色の変更は行わないとする. 頂点 $v$ を追加した (最初から存在する場合も含む) ときの色を $c_0(v)$ とする. このとき, 各連結成分 $\Gamma$ の色 $c(\Gamma)$ は, $c_0(v) ~ (v \in \Gamma)$ の全てと, $\Gamma$ の頂点を指定して行った色の結合の元 $a$ の全ての積である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+操作の回数に関する数学的帰納法で示す.
+
+操作を行う前は, 各連結成分は $1$ 頂点 $v$ からなり, その色は $c_0(v)$ なので成立する.
+
+* 頂点の追加: 追加した連結成分の色は $c_0(v)$ であり, 他の連結成分は変わらないので成立する.
+* 辺の追加: $\Gamma_x \neq \Gamma_y$ のとき, $\Gamma_x$ と $\Gamma_y$ は交わらないので, 帰納法の仮定と可換性により, $c(\Gamma_x) \ast c(\Gamma_y)$ は $\Gamma_x \cup \Gamma_y$ についての主張の積である. $\Gamma_x = \Gamma_y$ のときは何も変わらない.
+* 色の結合: $c(\Gamma_x)$ に $a$ を掛けるので, 帰納法の仮定により成立する.
+
+</div>
+
+### 実装の方針
+
+色は, 各連結成分の代表元にだけ持たせる. 併合のときは, 併合前の $2$ つの代表元の色を結合して, 併合後の代表元に書き込む. したがって, 通常の Union Find に $1$ 回の結合が増えるだけであり, 計算量は変わらない.
+
+## Contents
+
+`Coloring_Union_Find` は `Union_Find` の派生クラスである. ここに挙げていないメソッド (`find`, `same`, `size`, `members`, `groups`, `representatives`, `group_count` など) は [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) と同じである.
+
+以下では, 頂点数を $N$ とする. 計算量は, 色の結合とコピーが $O(1)$ 時間であるとした場合のものである.
+
+### テンプレート引数
+
+```cpp
+template<class Color, auto merge, auto unit>
+```
+
+* `Color`: 色の型.
+* `merge`: 色の結合 $\ast$. `Color merge(Color a, Color b)` の形で呼び出せるもの.
+* `unit`: 単位元 $e$.
+* **制約**
+  * `(Color, merge, unit)` はモノイドである. 可換でなくてもよい.
+  * `unit` をテンプレート引数にするので, `Color` は非型テンプレート引数にできる型である必要がある (`std::string` や `std::vector` は使えない).
+
+### Constructor
+
+```cpp
+Coloring_Union_Find<Color, merge, unit> U(int n)
+Coloring_Union_Find<Color, merge, unit> U(vector<Color> colors)
+```
+
+* 空グラフを生成する.
+  * 前者は $n$ 頂点で, 全ての色が `unit` である.
+  * 後者は頂点数が `colors` の長さで, 頂点 $i$ の色が `colors[i]` である.
+* **制約**
+  * $n \geq 0$.
+* **計算量**
+  * $O(N)$ 時間.
+
+### add_vertex
+
+```cpp
+int U.add_vertex()
+int U.add_vertex(Color color)
+```
+
+* 孤立点を $1$ 個追加する. 色は, 前者は `unit`, 後者は `color` である.
+* **返り値**
+  * 追加した頂点の番号.
+* **計算量**
+  * ならし $O(1)$ 時間.
+
+`add_vertices(k)` で追加した頂点の色は `unit` である.
+
+### unite
+
+```cpp
+bool U.unite(int x, int y, bool force = false)
+```
+
+* 無向辺 $xy$ を追加する. $x, y$ が元々非連結ならば, 併合後の色を `merge(x 側の色, y 側の色)` にする.
+* **引数**
+  * `force`: [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) の `unite` と同じ. 色を結合する順序には影響しない.
+* **制約**
+  * $0 \leq x \lt N$.
+  * $0 \leq y \lt N$.
+* **返り値**
+  * $x, y$ が元々非連結ならば `true`, 元々連結ならば `false`.
+* **計算量**
+  * ならし $O(\alpha(N))$ 時間.
+
+### get
+
+```cpp
+Color U.get(int x)
+```
+
+* 頂点 $x$ が属する連結成分の色を求める.
+* **制約**
+  * $0 \leq x \lt N$.
+* **計算量**
+  * ならし $O(\alpha(N))$ 時間.
+
+### set
+
+```cpp
+void U.set(int x, Color color)
+```
+
+* 頂点 $x$ が属する連結成分の色を `color` に変更する.
+* **制約**
+  * $0 \leq x \lt N$.
+* **計算量**
+  * ならし $O(\alpha(N))$ 時間.
+
+### merge_color
+
+```cpp
+void U.merge_color(int x, const Color &color)
+```
+
+* 頂点 $x$ が属する連結成分の色を `merge(今の色, color)` にする.
+* **制約**
+  * $0 \leq x \lt N$.
+* **計算量**
+  * ならし $O(\alpha(N))$ 時間.
+
+### group_colors
+
+```cpp
+vector<pair<vector<int>, Color>> U.group_colors()
+```
+
+* 連結成分ごとの頂点の一覧と色の組を求める.
+* **返り値**
+  * (頂点番号の列, 色) の列. 順序は `groups` と同じである.
+* **計算量**
+  * ならし $O(N \alpha(N))$ 時間.
+
+## History
+
+|日付|内容|
+|:---:|:---:|
+|2026/12/18|`Union_Find` の派生クラスに変更 <br> `add_vertex(color)`, `merge_color` を追加|
+|2026/01/02|`group_colors` と, 色の列からの構築を追加|
+|2025/11/23|色付き Union Find の実装|

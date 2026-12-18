@@ -230,114 +230,157 @@ data:
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
     \    }\n};\n#line 2 \"Union_Find/Union_Find.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Union_Find.hpp\n\
-    \nclass Union_Find{\n    private:\n    int N;\n    vector<int> data;\n    int\
-    \ _group_number;\n\n    public:\n    Union_Find(int N) : N(N), data(N, -1), _group_number(N)\
-    \ {}\n\n    // x \u304C\u5C5E\u3059\u308B\u65CF\u306E\u4EE3\u8868\u5143\u3092\u6C42\
-    \u3081\u308B.\n    int find(int x) { return data[x] < 0 ? x: data[x] = find(data[x]);\
-    \ }\n\n    // \u9802\u70B9\u3092 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    int add_vertex()\
-    \ {\n      data.emplace_back(-1);\n      N++;\n      _group_number++;\n\n    \
-    \  return N - 1;\n    }\n\n    // \u9802\u70B9\u3092 k \u500B\u8FFD\u52A0\u3059\
-    \u308B.\n    vector<int> add_vertices(int k) {\n      vector<int> ids;\n     \
-    \ for (; k; k--) { ids.emplace_back(add_vertex()); }\n\n      return ids;\n  \
-    \  }\n\n    // x \u3068 y \u3092\u7D50\u5408\u3059\u308B.\n    // force \u3092\
+    \n#line 6 \"Union_Find/Union_Find.hpp\"\n\nclass Union_Find {\n    private:\n\
+    \    int N;\n    vector<int> data;\n    int _group_number;\n    vector<int> link;\
+    \ // \u540C\u3058\u65CF\u306E\u9802\u70B9\u3092\u8F2A\u72B6\u306B\u3064\u306A\u3050\
+    \u30EA\u30B9\u30C8\n\n    public:\n    /// @brief N \u9802\u70B9\u306E\u7A7A\u30B0\
+    \u30E9\u30D5\u3092\u751F\u6210\u3059\u308B.\n    /// @param N \u9802\u70B9\u6570\
+    \ (N >= 0)\n    Union_Find(int N) : N(N), data(N, -1), _group_number(N), link(N)\
+    \ {\n        iota(link.begin(), link.end(), 0);\n    }\n\n    /// @brief x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\u308B.\n  \
+    \  /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return \u4EE3\u8868\u5143\u306E\
+    \u9802\u70B9\u756A\u53F7\n    int find(int x) { return is_representative(x) ?\
+    \ x: data[x] = find(data[x]); }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4EE3\u8868\u5143\u3067\u3042\u308B\u304B\u3092\u5224\u5B9A\u3059\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u4EE3\u8868\
+    \u5143\u306A\u3089\u3070 true, \u305D\u3046\u3067\u306A\u3051\u308C\u3070 false\n\
+    \    bool is_representative(int x) const { return data[x] < 0; }\n\n    /// @brief\
+    \ \u5168\u3066\u306E\u65CF\u306E\u4EE3\u8868\u5143\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @return \u4EE3\u8868\u5143\u306E\u9802\u70B9\u756A\u53F7\
+    \u306E\u5217 (\u6607\u9806)\n    vector<int> representatives() const {\n     \
+    \   vector<int> res;\n        res.reserve(_group_number);\n        for (int x\
+    \ = 0; x < N; x++) {\n            if (is_representative(x)) { res.emplace_back(x);\
+    \ }\n        }\n\n        return res;\n    }\n\n    /// @brief \u9802\u70B9\u3092\
+    \ 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\u9802\
+    \u70B9\u306E\u756A\u53F7\n    virtual int add_vertex() {\n        data.emplace_back(-1);\n\
+    \        link.emplace_back(N);\n        N++;\n        _group_number++;\n\n   \
+    \     return N - 1;\n    }\n\n    /// @brief \u9802\u70B9\u3092 k \u500B\u8FFD\
+    \u52A0\u3059\u308B.\n    /// @param k \u8FFD\u52A0\u3059\u308B\u500B\u6570 (k\
+    \ <= 0 \u306E\u5834\u5408\u306F\u4F55\u3082\u3057\u306A\u3044)\n    /// @return\
+    \ \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\u306E\u5217\n    vector<int>\
+    \ add_vertices(int k) {\n        vector<int> ids;\n        for (; k > 0; k--)\
+    \ { ids.emplace_back(add_vertex()); }\n\n        return ids;\n    }\n\n    ///\
+    \ @brief x \u3068 y \u3092\u7D50\u5408\u3059\u308B.\n    /// @param x \u9802\u70B9\
+    \u756A\u53F7\n    /// @param y \u9802\u70B9\u756A\u53F7\n    /// @param force\
     \ true \u306B\u3059\u308B\u3068, \u5FC5\u305A find(x) \u304C\u6839\u306B\u306A\
-    \u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B.\n    // \u8FD4\u308A\u5024:\
-    \ \u5143\u3005\u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\u7D50\u306A\u3089\
-    \u3070 false\n    bool unite(int x, int y, bool force = false) {\n        x =\
-    \ find(x);\n        y = find(y);\n\n        if (x == y) { return false; }\n\n\
-    \        if (!force && (data[x] > data[y])) { swap(x, y); }\n\n        data[x]\
-    \ += data[y];\n        data[y] = x;\n\n        _group_number--;\n\n        return\
-    \ true;\n    }\n\n    // x \u304C\u5C5E\u3059\u308B\u65CF\u306B\u304A\u3051\u308B\
-    \u4F4D\u6570\u3092\u6C42\u3081\u308B.\n    int size(int x) { return -data[find(x)];\
-    \ }\n\n    // x, y \u306F\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u3042\u308B\
-    ?\n    int same(int x, int y) { return find(x) == find(y); }\n\n    // \u9023\u7D50\
-    \u6210\u5206\u306E\u6570\u3092\u6C42\u3081\u308B.\n    inline int group_count()\
-    \ const { return _group_number; }\n};\n#line 7 \"Algebra/Todd_Coxeter.hpp\"\n\n\
-    struct Todd_Coxeter {\n    public:\n    /// @brief \u8A9E. \u6587\u5B57 (0 \u4EE5\
-    \u4E0A K \u672A\u6E80\u306E\u6574\u6570) \u306E\u5217. \u7A7A\u5217\u306F\u5358\
-    \u4F4D\u5143\u3092\u8868\u3059.\n    using Word = vector<int>;\n\n    /// @brief\
-    \ \u95A2\u4FC2\u5F0F (lhs, rhs). lhs = rhs \u3092\u8868\u3059.\n    using Relation\
-    \ = pair<Word, Word>;\n\n    private:\n    int K;\n    vector<vector<int>> T;\n\
-    \n    // \u4EE5\u4E0B\u306F\u69CB\u6210\u4E2D\u306E\u307F\u4F7F\u3046.\n    Union_Find\
-    \ UF;\n    vector<bool> done; // done[alpha]: alpha \u304B\u3089\u5168\u95A2\u4FC2\
-    \u5F0F\u3092\u8ABF\u3079, \u5168\u6587\u5B57\u306E\u884C\u304D\u5148\u3092\u5B9A\
-    \u7FA9\u6E08\u307F\u304B?\n\n    /// @brief \u5143\u3092 1 \u3064\u8FFD\u52A0\u3059\
-    \u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\u5143\u306E\u756A\u53F7.\n \
-    \   int add_vertex() {\n        int alpha = T.size();\n        T.emplace_back(K,\
-    \ -1);\n        UF.add_vertex();\n        done.emplace_back(false);\n\n      \
-    \  return alpha;\n    }\n\n    /// @brief \u5143 alpha \u306B\u6587\u5B57 x \u3092\
-    \u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u3092\u6C42\u3081\u308B. \u672A\u5B9A\
-    \u7FA9\u306A\u3089\u3070\u65B0\u3057\u3044\u5143\u3092\u4F5C\u308B.\n    /// @return\
-    \ \u884C\u304D\u5148\u306E\u4EE3\u8868\u5143.\n    int step(int alpha, int x)\
-    \ {\n        alpha = UF.find(alpha);\n        if (T[alpha][x] == -1) {\n     \
-    \       int beta = add_vertex();\n            T[alpha][x] = beta;\n        }\n\
-    \n        return UF.find(T[alpha][x]);\n    }\n\n    /// @brief \u5143 alpha \u306B\
-    \u8A9E w \u3092\u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u3092\u6C42\u3081\u308B\
-    . \u9014\u4E2D\u304C\u672A\u5B9A\u7FA9\u306A\u3089\u3070\u65B0\u3057\u3044\u5143\
-    \u3092\u4F5C\u308B.\n    /// @return \u884C\u304D\u5148\u306E\u4EE3\u8868\u5143\
-    .\n    int walk(int alpha, const Word &w) {\n        for (int x: w) {\n      \
-    \      alpha = step(alpha, x);\n        }\n\n        return UF.find(alpha);\n\
-    \    }\n\n    /// @brief \u5143 alpha0 \u3068\u5143 beta0 \u3092\u540C\u4E00\u8996\
-    \u3059\u308B. \u540C\u4E00\u8996\u304B\u3089\u5C0E\u304B\u308C\u308B\u4F75\u5408\
-    \u3082\u9023\u9396\u7684\u306B\u884C\u3046.\n    void merge(int alpha0, int beta0)\
-    \ {\n        vector<pair<int, int>> Q({{alpha0, beta0}});\n\n        until(Q.empty())\
-    \ {\n            auto [alpha, beta] = Q.back();\n            Q.pop_back();\n\n\
-    \            alpha = UF.find(alpha);\n            beta = UF.find(beta);\n\n  \
-    \          unless (UF.unite(alpha, beta)) continue;\n\n            int gamma =\
-    \ UF.find(alpha);\n\n            done[gamma] = done[alpha] || done[beta];\n\n\
-    \            for (int x = 0; x < K; ++x) {\n                int delta = T[alpha][x];\n\
-    \                int epsilon = T[beta][x];\n\n                T[gamma][x] = (delta\
-    \ == -1) ? epsilon : delta;\n                if ((delta != -1) && (epsilon !=\
-    \ -1)) {\n                    Q.emplace_back(delta, epsilon);\n              \
-    \  }\n            }\n        }\n    }\n\n    /// @brief \u5168\u3066\u306E\u5143\
-    \u304B\u3089\u5168\u95A2\u4FC2\u5F0F\u3092\u8ABF\u3079, \u5168\u6587\u5B57\u306E\
-    \u884C\u304D\u5148\u3092\u5B9A\u7FA9\u3059\u308B.\n    void enumerate(const vector<Relation>\
-    \ &R) {\n        add_vertex();\n        for (int alpha = 0; alpha < (int)T.size();\
-    \ ++alpha) {\n            if (done[UF.find(alpha)]) { continue; }\n\n        \
-    \    for (const auto &[lhs, rhs]: R) {\n                merge(walk(alpha, lhs),\
-    \ walk(alpha, rhs));\n            }\n\n            for (int x = 0; x < K; ++x)\
-    \ {\n                step(alpha, x);\n            }\n\n            done[UF.find(alpha)]\
-    \ = true;\n        }\n    }\n\n    /// @brief \u4EE3\u8868\u5143\u3060\u3051\u306B\
-    \u756A\u53F7\u3092\u632F\u308A\u76F4\u3057, T \u3092\u6700\u7D42\u7684\u306A\u8868\
-    \u306B\u3059\u308B. \u5358\u4F4D\u5143\u306E\u5C5E\u3059\u308B\u65CF\u304C 0 \u306B\
-    \u306A\u308B.\n    void compress() {\n        int N = T.size();\n        vector<int>\
-    \ id(N, -1);\n        int m = 0;\n        id[UF.find(0)] = m++;\n        for (int\
-    \ alpha = 0; alpha < N; ++alpha) {\n            if (UF.find(alpha) == alpha &&\
-    \ id[alpha] == -1) { id[alpha] = m++; }\n        }\n\n        vector<vector<int>>\
-    \ S(m, vector<int>(K));\n        for (int alpha = 0; alpha < N; ++alpha) {\n \
-    \           unless (UF.find(alpha) == alpha) { continue; }\n\n            for\
-    \ (int x = 0; x < K; ++x) {\n                S[id[alpha]][x] = id[UF.find(T[alpha][x])];\n\
-    \            }\n        }\n\n        T = move(S);\n    }\n\n    public:\n    ///\
-    \ @brief \u6587\u5B57\u304C K \u500B\u306E\u81EA\u7531\u30E2\u30CE\u30A4\u30C9\
-    \u3092, \u95A2\u4FC2\u5F0F R \u306E\u5404 lhs = rhs \u3067\u5272\u3063\u305F\u5546\
-    \u30E2\u30CE\u30A4\u30C9 M \u3092\u69CB\u6210\u3059\u308B.\n    /// @param K \u6587\
-    \u5B57\u306E\u500B\u6570. \u6587\u5B57\u306F 0, ..., K-1.\n    /// @param R \u95A2\
-    \u4FC2\u5F0F\u306E\u5217. \u5404 (lhs, rhs) \u306F lhs = rhs \u3092\u8868\u3059\
-    .\n    /// @note \u69CB\u6210\u5F8C, T[alpha][x] \u306F\u5143 alpha \u306B\u6587\
-    \u5B57 x \u3092\u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u3067, \u5358\u4F4D\u5143\
-    \u306F 0.\n    /// @warning M \u306F\u6709\u9650\u3067\u306A\u3051\u308C\u3070\
-    \u306A\u3089\u306A\u3044. \u7121\u9650\u306A\u3089\u3070\u7D42\u4E86\u3057\u306A\
-    \u3044 (\u4F8B: R \u304C\u7A7A, ab = ba \u306E\u307F).\n    Todd_Coxeter(int K,\
-    \ const vector<Relation> &R): K(K), UF(0) {\n        enumerate(R);\n        compress();\n\
-    \n        // \u69CB\u6210\u4E2D\u306E\u307F\u4F7F\u3046\u5909\u6570\u3092\u89E3\
-    \u653E\u3059\u308B.\n        UF = Union_Find(0);\n        done = vector<bool>();\n\
-    \    }\n\n    /// @brief \u53F3\u304B\u3089\u306E\u4F5C\u7528\u8868\u3092\u8FD4\
-    \u3059.\n    /// @return T[alpha][x]: \u5143 alpha \u306B\u6587\u5B57 x \u3092\
-    \u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u306E\u756A\u53F7 (\u8AAD\u307F\u53D6\
-    \u308A\u5C02\u7528).\n    const vector<vector<int>> &table() const { return T;\
-    \ }\n\n    /// @brief M \u306E\u4F4D\u6570 (\u5143\u306E\u500B\u6570) \u3092\u6C42\
-    \u3081\u308B.\n    int order() const { return T.size(); }\n\n    /// @brief \u5143\
-    \ alpha \u306B\u6587\u5B57 x \u3092\u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u306E\
-    \u756A\u53F7\u3092\u6C42\u3081\u308B.\n    /// @param alpha \u5143\u306E\u756A\
-    \u53F7 (0 \u4EE5\u4E0A order() \u672A\u6E80).\n    /// @param x \u6587\u5B57 (0\
-    \ \u4EE5\u4E0A K \u672A\u6E80).\n    int act(int alpha, int x) const { return\
-    \ T[alpha][x]; }\n\n    /// @brief \u8A9E w \u304C\u8868\u3059\u5143\u306E\u756A\
-    \u53F7\u3092\u6C42\u3081\u308B.\n    /// @param w \u6587\u5B57\u306E\u5217. \u5404\
-    \u6587\u5B57\u306F 0 \u4EE5\u4E0A K \u672A\u6E80. \u7A7A\u5217\u306F\u5358\u4F4D\
-    \u5143\u3092\u8868\u3059.\n    /// @return \u5143\u306E\u756A\u53F7 (\u5358\u4F4D\
-    \u5143\u306F 0).\n    int eval(const Word &w) const {\n        int alpha = 0;\n\
-    \        for (int x: w) {\n            alpha = T[alpha][x];\n        }\n\n   \
-    \     return alpha;\n    }\n};\n"
+    \u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B.\n    /// @return \u5143\u3005\
+    \u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\u7D50\u306A\u3089\u3070 false\n\
+    \    virtual bool unite(int x, int y, bool force = false) {\n        x = find(x);\n\
+    \        y = find(y);\n\n        if (x == y) { return false; }\n\n        if (!force\
+    \ && (data[x] > data[y])) { swap(x, y); }\n\n        data[x] += data[y];\n   \
+    \     data[y] = x;\n        swap(link[x], link[y]);\n\n        _group_number--;\n\
+    \n        return true;\n    }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306B\u304A\u3051\u308B\u4F4D\u6570\u3092\u6C42\u3081\u308B.\n    /// @param\
+    \ x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4F4D\u6570\n    int size(int x) { return -data[find(x)]; }\n\n    ///\
+    \ @brief x, y \u306F\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u3042\u308B\u304B\
+    \u3092\u5224\u5B9A\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n \
+    \   /// @param y \u9802\u70B9\u756A\u53F7\n    /// @return \u540C\u3058\u9023\u7D50\
+    \u6210\u5206\u306B\u3042\u308C\u3070 true, \u306A\u3051\u308C\u3070 false\n  \
+    \  bool same(int x, int y) { return find(x) == find(y); }\n\n    /// @brief x\
+    \ \u304C\u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u5148\u982D\
+    \u306F x, \u305D\u308C\u4EE5\u964D\u306E\u9806\u5E8F\u306F\u4E0D\u5B9A)\n    vector<int>\
+    \ members(int x) const {\n        vector<int> res{x};\n        for (int y = link[x];\
+    \ y != x; y = link[y]) { res.emplace_back(y); }\n\n        return res;\n    }\n\
+    \n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\u3092\u6C42\u3081\u308B\
+    .\n    /// @return \u9023\u7D50\u6210\u5206\u306E\u6570\n    inline int group_count()\
+    \ const { return _group_number; }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u3054\
+    \u3068\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\u3081\u308B.\n    /// @return\
+    \ \u5404\u9023\u7D50\u6210\u5206\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u6210\
+    \u5206\u5185\u306F\u6607\u9806, \u6210\u5206\u306F\u6700\u5C0F\u306E\u9802\u70B9\
+    \u756A\u53F7\u306E\u6607\u9806)\n    vector<vector<int>> groups() {\n        vector<int>\
+    \ id(N, -1);\n        vector<vector<int>> res;\n        res.reserve(_group_number);\n\
+    \n        for (int x = 0; x < N; x++) {\n            int r = find(x);\n      \
+    \      if (id[r] == -1) {\n                id[r] = res.size();\n             \
+    \   res.emplace_back();\n                res.back().reserve(-data[r]);\n     \
+    \       }\n            res[id[r]].emplace_back(x);\n        }\n\n        return\
+    \ res;\n    }\n};\n#line 7 \"Algebra/Todd_Coxeter.hpp\"\n\nstruct Todd_Coxeter\
+    \ {\n    public:\n    /// @brief \u8A9E. \u6587\u5B57 (0 \u4EE5\u4E0A K \u672A\
+    \u6E80\u306E\u6574\u6570) \u306E\u5217. \u7A7A\u5217\u306F\u5358\u4F4D\u5143\u3092\
+    \u8868\u3059.\n    using Word = vector<int>;\n\n    /// @brief \u95A2\u4FC2\u5F0F\
+    \ (lhs, rhs). lhs = rhs \u3092\u8868\u3059.\n    using Relation = pair<Word, Word>;\n\
+    \n    private:\n    int K;\n    vector<vector<int>> T;\n\n    // \u4EE5\u4E0B\u306F\
+    \u69CB\u6210\u4E2D\u306E\u307F\u4F7F\u3046.\n    Union_Find UF;\n    vector<bool>\
+    \ done; // done[alpha]: alpha \u304B\u3089\u5168\u95A2\u4FC2\u5F0F\u3092\u8ABF\
+    \u3079, \u5168\u6587\u5B57\u306E\u884C\u304D\u5148\u3092\u5B9A\u7FA9\u6E08\u307F\
+    \u304B?\n\n    /// @brief \u5143\u3092 1 \u3064\u8FFD\u52A0\u3059\u308B.\n   \
+    \ /// @return \u8FFD\u52A0\u3057\u305F\u5143\u306E\u756A\u53F7.\n    int add_vertex()\
+    \ {\n        int alpha = T.size();\n        T.emplace_back(K, -1);\n        UF.add_vertex();\n\
+    \        done.emplace_back(false);\n\n        return alpha;\n    }\n\n    ///\
+    \ @brief \u5143 alpha \u306B\u6587\u5B57 x \u3092\u53F3\u304B\u3089\u639B\u3051\
+    \u305F\u5143\u3092\u6C42\u3081\u308B. \u672A\u5B9A\u7FA9\u306A\u3089\u3070\u65B0\
+    \u3057\u3044\u5143\u3092\u4F5C\u308B.\n    /// @return \u884C\u304D\u5148\u306E\
+    \u4EE3\u8868\u5143.\n    int step(int alpha, int x) {\n        alpha = UF.find(alpha);\n\
+    \        if (T[alpha][x] == -1) {\n            int beta = add_vertex();\n    \
+    \        T[alpha][x] = beta;\n        }\n\n        return UF.find(T[alpha][x]);\n\
+    \    }\n\n    /// @brief \u5143 alpha \u306B\u8A9E w \u3092\u53F3\u304B\u3089\u639B\
+    \u3051\u305F\u5143\u3092\u6C42\u3081\u308B. \u9014\u4E2D\u304C\u672A\u5B9A\u7FA9\
+    \u306A\u3089\u3070\u65B0\u3057\u3044\u5143\u3092\u4F5C\u308B.\n    /// @return\
+    \ \u884C\u304D\u5148\u306E\u4EE3\u8868\u5143.\n    int walk(int alpha, const Word\
+    \ &w) {\n        for (int x: w) {\n            alpha = step(alpha, x);\n     \
+    \   }\n\n        return UF.find(alpha);\n    }\n\n    /// @brief \u5143 alpha0\
+    \ \u3068\u5143 beta0 \u3092\u540C\u4E00\u8996\u3059\u308B. \u540C\u4E00\u8996\u304B\
+    \u3089\u5C0E\u304B\u308C\u308B\u4F75\u5408\u3082\u9023\u9396\u7684\u306B\u884C\
+    \u3046.\n    void merge(int alpha0, int beta0) {\n        vector<pair<int, int>>\
+    \ Q({{alpha0, beta0}});\n\n        until(Q.empty()) {\n            auto [alpha,\
+    \ beta] = Q.back();\n            Q.pop_back();\n\n            alpha = UF.find(alpha);\n\
+    \            beta = UF.find(beta);\n\n            unless (UF.unite(alpha, beta))\
+    \ continue;\n\n            int gamma = UF.find(alpha);\n\n            done[gamma]\
+    \ = done[alpha] || done[beta];\n\n            for (int x = 0; x < K; ++x) {\n\
+    \                int delta = T[alpha][x];\n                int epsilon = T[beta][x];\n\
+    \n                T[gamma][x] = (delta == -1) ? epsilon : delta;\n           \
+    \     if ((delta != -1) && (epsilon != -1)) {\n                    Q.emplace_back(delta,\
+    \ epsilon);\n                }\n            }\n        }\n    }\n\n    /// @brief\
+    \ \u5168\u3066\u306E\u5143\u304B\u3089\u5168\u95A2\u4FC2\u5F0F\u3092\u8ABF\u3079\
+    , \u5168\u6587\u5B57\u306E\u884C\u304D\u5148\u3092\u5B9A\u7FA9\u3059\u308B.\n\
+    \    void enumerate(const vector<Relation> &R) {\n        add_vertex();\n    \
+    \    for (int alpha = 0; alpha < (int)T.size(); ++alpha) {\n            if (done[UF.find(alpha)])\
+    \ { continue; }\n\n            for (const auto &[lhs, rhs]: R) {\n           \
+    \     merge(walk(alpha, lhs), walk(alpha, rhs));\n            }\n\n          \
+    \  for (int x = 0; x < K; ++x) {\n                step(alpha, x);\n          \
+    \  }\n\n            done[UF.find(alpha)] = true;\n        }\n    }\n\n    ///\
+    \ @brief \u4EE3\u8868\u5143\u3060\u3051\u306B\u756A\u53F7\u3092\u632F\u308A\u76F4\
+    \u3057, T \u3092\u6700\u7D42\u7684\u306A\u8868\u306B\u3059\u308B. \u5358\u4F4D\
+    \u5143\u306E\u5C5E\u3059\u308B\u65CF\u304C 0 \u306B\u306A\u308B.\n    void compress()\
+    \ {\n        int N = T.size();\n        vector<int> id(N, -1);\n        int m\
+    \ = 0;\n        id[UF.find(0)] = m++;\n        const vector<int> reps = UF.representatives();\n\
+    \        for (int alpha: reps) {\n            if (id[alpha] == -1) { id[alpha]\
+    \ = m++; }\n        }\n\n        vector<vector<int>> S(m, vector<int>(K));\n \
+    \       for (int alpha: reps) {\n            for (int x = 0; x < K; ++x) {\n \
+    \               S[id[alpha]][x] = id[UF.find(T[alpha][x])];\n            }\n \
+    \       }\n\n        T = move(S);\n    }\n\n    public:\n    /// @brief \u6587\
+    \u5B57\u304C K \u500B\u306E\u81EA\u7531\u30E2\u30CE\u30A4\u30C9\u3092, \u95A2\u4FC2\
+    \u5F0F R \u306E\u5404 lhs = rhs \u3067\u5272\u3063\u305F\u5546\u30E2\u30CE\u30A4\
+    \u30C9 M \u3092\u69CB\u6210\u3059\u308B.\n    /// @param K \u6587\u5B57\u306E\u500B\
+    \u6570. \u6587\u5B57\u306F 0, ..., K-1.\n    /// @param R \u95A2\u4FC2\u5F0F\u306E\
+    \u5217. \u5404 (lhs, rhs) \u306F lhs = rhs \u3092\u8868\u3059.\n    /// @note\
+    \ \u69CB\u6210\u5F8C, T[alpha][x] \u306F\u5143 alpha \u306B\u6587\u5B57 x \u3092\
+    \u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u3067, \u5358\u4F4D\u5143\u306F 0.\n\
+    \    /// @warning M \u306F\u6709\u9650\u3067\u306A\u3051\u308C\u3070\u306A\u3089\
+    \u306A\u3044. \u7121\u9650\u306A\u3089\u3070\u7D42\u4E86\u3057\u306A\u3044 (\u4F8B\
+    : R \u304C\u7A7A, ab = ba \u306E\u307F).\n    Todd_Coxeter(int K, const vector<Relation>\
+    \ &R): K(K), UF(0) {\n        enumerate(R);\n        compress();\n\n        //\
+    \ \u69CB\u6210\u4E2D\u306E\u307F\u4F7F\u3046\u5909\u6570\u3092\u89E3\u653E\u3059\
+    \u308B.\n        UF = Union_Find(0);\n        done = vector<bool>();\n    }\n\n\
+    \    /// @brief \u53F3\u304B\u3089\u306E\u4F5C\u7528\u8868\u3092\u8FD4\u3059.\n\
+    \    /// @return T[alpha][x]: \u5143 alpha \u306B\u6587\u5B57 x \u3092\u53F3\u304B\
+    \u3089\u639B\u3051\u305F\u5143\u306E\u756A\u53F7 (\u8AAD\u307F\u53D6\u308A\u5C02\
+    \u7528).\n    const vector<vector<int>> &table() const { return T; }\n\n    ///\
+    \ @brief M \u306E\u4F4D\u6570 (\u5143\u306E\u500B\u6570) \u3092\u6C42\u3081\u308B\
+    .\n    int order() const { return T.size(); }\n\n    /// @brief \u5143 alpha \u306B\
+    \u6587\u5B57 x \u3092\u53F3\u304B\u3089\u639B\u3051\u305F\u5143\u306E\u756A\u53F7\
+    \u3092\u6C42\u3081\u308B.\n    /// @param alpha \u5143\u306E\u756A\u53F7 (0 \u4EE5\
+    \u4E0A order() \u672A\u6E80).\n    /// @param x \u6587\u5B57 (0 \u4EE5\u4E0A K\
+    \ \u672A\u6E80).\n    int act(int alpha, int x) const { return T[alpha][x]; }\n\
+    \n    /// @brief \u8A9E w \u304C\u8868\u3059\u5143\u306E\u756A\u53F7\u3092\u6C42\
+    \u3081\u308B.\n    /// @param w \u6587\u5B57\u306E\u5217. \u5404\u6587\u5B57\u306F\
+    \ 0 \u4EE5\u4E0A K \u672A\u6E80. \u7A7A\u5217\u306F\u5358\u4F4D\u5143\u3092\u8868\
+    \u3059.\n    /// @return \u5143\u306E\u756A\u53F7 (\u5358\u4F4D\u5143\u306F 0).\n\
+    \    int eval(const Word &w) const {\n        int alpha = 0;\n        for (int\
+    \ x: w) {\n            alpha = T[alpha][x];\n        }\n\n        return alpha;\n\
+    \    }\n};\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Todd_Coxeter.hpp\n\
     \n#include \"../template/template.hpp\"\n#include \"../Union_Find/Union_Find.hpp\"\
     \n\nstruct Todd_Coxeter {\n    public:\n    /// @brief \u8A9E. \u6587\u5B57 (0\
@@ -388,12 +431,11 @@ data:
     \u756A\u53F7\u3092\u632F\u308A\u76F4\u3057, T \u3092\u6700\u7D42\u7684\u306A\u8868\
     \u306B\u3059\u308B. \u5358\u4F4D\u5143\u306E\u5C5E\u3059\u308B\u65CF\u304C 0 \u306B\
     \u306A\u308B.\n    void compress() {\n        int N = T.size();\n        vector<int>\
-    \ id(N, -1);\n        int m = 0;\n        id[UF.find(0)] = m++;\n        for (int\
-    \ alpha = 0; alpha < N; ++alpha) {\n            if (UF.find(alpha) == alpha &&\
-    \ id[alpha] == -1) { id[alpha] = m++; }\n        }\n\n        vector<vector<int>>\
-    \ S(m, vector<int>(K));\n        for (int alpha = 0; alpha < N; ++alpha) {\n \
-    \           unless (UF.find(alpha) == alpha) { continue; }\n\n            for\
-    \ (int x = 0; x < K; ++x) {\n                S[id[alpha]][x] = id[UF.find(T[alpha][x])];\n\
+    \ id(N, -1);\n        int m = 0;\n        id[UF.find(0)] = m++;\n        const\
+    \ vector<int> reps = UF.representatives();\n        for (int alpha: reps) {\n\
+    \            if (id[alpha] == -1) { id[alpha] = m++; }\n        }\n\n        vector<vector<int>>\
+    \ S(m, vector<int>(K));\n        for (int alpha: reps) {\n            for (int\
+    \ x = 0; x < K; ++x) {\n                S[id[alpha]][x] = id[UF.find(T[alpha][x])];\n\
     \            }\n        }\n\n        T = move(S);\n    }\n\n    public:\n    ///\
     \ @brief \u6587\u5B57\u304C K \u500B\u306E\u81EA\u7531\u30E2\u30CE\u30A4\u30C9\
     \u3092, \u95A2\u4FC2\u5F0F R \u306E\u5404 lhs = rhs \u3067\u5272\u3063\u305F\u5546\
@@ -437,7 +479,7 @@ data:
   isVerificationFile: false
   path: Algebra/Todd_Coxeter.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-18 01:04:37+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/original/Todd_Coxeter.test.cpp

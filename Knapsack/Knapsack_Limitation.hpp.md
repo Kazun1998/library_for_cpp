@@ -399,8 +399,8 @@ data:
   timestamp: '2026-12-13 20:35:12+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Knapsack_Limitation.test.cpp
   - verify/aizu_online_judge/dpl1/1G.test.cpp
+  - verify/original/Knapsack_Limitation.test.cpp
 documentation_of: Knapsack/Knapsack_Limitation.hpp
 layout: document
 title: "\u500B\u6570\u5236\u9650\u4ED8\u304D Knapsack \u554F\u984C"

@@ -5,7 +5,7 @@ data:
     path: Algebra/modint.hpp
     title: Algebra/modint.hpp
   - icon: ':heavy_check_mark:'
-    path: Union_Find/Potentilized_Union_Find.hpp
+    path: Union_Find/Potentialized_Union_Find.hpp
     title: "\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u4ED8\u304D Union Find"
   - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
@@ -267,56 +267,128 @@ data:
     \ : std::false_type {};\n\ntemplate<int M>\nstruct is_modint<modint<M>> : std::true_type\
     \ {};\n\ntemplate<typename Mint>\nrequires is_modint<Mint>::value\nMint pow(Mint\
     \ x, long long n) {\n    if (n < 0) { return pow(x, -n).inverse(); }\n\n    return\
-    \ binary_power(x, n, Mint(1));\n}\n#line 2 \"Union_Find/Potentilized_Union_Find.hpp\"\
-    \n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Potentilized_Union_Find.hpp\n\
-    \n#line 6 \"Union_Find/Potentilized_Union_Find.hpp\"\n\ntemplate<typename Pot>\n\
-    class Potentilized_Union_Find {\n    int n, _group_number;\n    vector<int> par,\
+    \ binary_power(x, n, Mint(1));\n}\n#line 2 \"Union_Find/Potentialized_Union_Find.hpp\"\
+    \n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Potentialized_Union_Find.hpp\n\
+    \n#line 6 \"Union_Find/Potentialized_Union_Find.hpp\"\n\ntemplate<typename Pot>\n\
+    class Potentialized_Union_Find {\n    int n, _group_number;\n    vector<int> par,\
     \ rank;\n    vector<Pot> pot; // P(x) = pot[x] P(par[x])\n    vector<bool> valid;\n\
-    \n    Pot unit;\n    function<Pot(const Pot&, const Pot&)> add;\n    function<Pot(const\
-    \ Pot&, const Pot&)> diff;\n    function<Pot(const Pot&)> neg;\n\n    public:\n\
-    \    Potentilized_Union_Find(int n, function<Pot(const Pot&, const Pot&)> add,\
-    \ const Pot &unit, const function<Pot(const Pot &)> neg):\n        n(n), par(vector<int>(n,\
-    \ -1)), rank(vector<int>(n, 0)), pot(vector<Pot>(n, unit)), valid(vector<bool>(n,\
-    \ true)), _group_number(n),\n        unit(unit), add(add), neg(neg) {\n      \
-    \      diff = [&add, &neg](const Pot& a, const Pot& b) { return add(neg(a), b);\
-    \ };\n        }\n\n    /// @brief \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\u9023\
-    \u7D50\u6210\u5206\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\u308B.\n    /// @param\
-    \ x \n    int find(int x) {\n        // x \u81EA\u8EAB\u304C\u4EE3\u8868\u5143\
-    \u306A\u3089\u3070, x \u3067\u6C7A\u5B9A\n        if (par[x] < 0) { return x;\
-    \ }\n\n        int r = find(par[x]);\n        pot[x] = add(pot[x], pot[par[x]]);\n\
-    \        return par[x] = r;\n    }\n\n    /// @brief \u9802\u70B9 x, y \u306F\u9023\
-    \u7D50\u304B?\n    /// @param x \n    /// @param y \n    inline bool same(int\
-    \ x, int y) { return find(x) == find(y); }\n\n    /// @brief \u9802\u70B9 x \u304C\
-    \u5C5E\u3059\u308B\u9023\u7D50\u6210\u5206\u306B\u304A\u3051\u308B\u9802\u70B9\
-    \u6570\u3092\u6C42\u3081\u308B.\n    /// @param x \n    inline int size(int x)\
-    \ { return -par[find(x)]; }\n\n    /// @brief P(x) = a P(y) \u3068\u3044\u3046\
-    \u60C5\u5831\u3092\u52A0\u3048\u308B.\n    /// @param x \n    /// @param y \n\
-    \    /// @param a \n    /// @return x, y \u306E\u9593\u304C\u7121\u77DB\u76FE\u306A\
-    \u3089\u3070 true, \u77DB\u76FE\u304C\u3042\u308C\u3070 false.\n    bool unite(int\
-    \ x, int y, Pot a) {\n        a = add(a, potential(y));\n        a = add(neg(potential(x)),\
-    \ a);\n\n        x = find(x), y = find(y);\n\n        if (x == y) {\n        \
-    \    valid[x] = valid[x] && (a == unit);\n            return valid[x];\n     \
-    \   }\n\n        if (rank[x] > rank[y]) {\n            swap(x, y);\n         \
-    \   a = neg(a);\n        }\n\n        if (rank[x] == rank[y]) { rank[x]++; }\n\
-    \n        valid[y] = valid[x] && valid[y];\n\n        par[y] += par[x];\n\n  \
-    \      par[x] = y;\n        pot[x] = a;\n\n        _group_number--;\n\n      \
-    \  return true;\n    }\n\n    Pot potential(int x) {\n        find(x);\n     \
-    \   return pot[x];\n    }\n\n    /// @brief x \u304B\u3089\u898B\u305F y \u306E\
-    \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u3092\u6C42\u3081\u308B. \u3064\u307E\u308A\
-    , -P(y) + P(x) \u3092\u6C42\u3081\u308B.\n    /// @param x \u57FA\u6E96\n    ///\
-    \ @param y \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u3092\u6C42\u3081\u308B\u70B9\n\
-    \    Pot potential(int x, int y) { return add(potential(x), neg(potential(y)));\
-    \ }\n\n    bool is_valid(int x) { return valid[find(x)]; }\n\n    /// @brief x\
-    \ - y \u9593\u306E\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u306F\u4F4D\u7F6E\u306B\
-    \u5B9A\u307E\u308B\u304B?\n    /// @param x \n    /// @param y \n    /// @return\
-    \ \n    inline bool is_well_defined(int x, int y) { return same(x, y) && is_valid(x);\
-    \ }\n\n    /// @brief P(x) = P(y) + a \u3068\u306A\u308A\u5F97\u308B\u304B?\n\
-    \    /// @param x \n    /// @param y \n    /// @param a \n    /// @return \n \
-    \   bool is_possible(int x, int y, Pot a) { return !same(x, y) || potential(x,\
-    \ y) == a; }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\n    int group_count()\
+    \    vector<int> link; // \u540C\u3058\u9023\u7D50\u6210\u5206\u306E\u9802\u70B9\
+    \u3092\u8F2A\u72B6\u306B\u3064\u306A\u3050\u30EA\u30B9\u30C8\n\n    Pot unit;\n\
+    \    function<Pot(const Pot&, const Pot&)> add;\n    function<Pot(const Pot&)>\
+    \ neg;\n\n    public:\n    /// @brief \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u304C\
+    \u672A\u5B9A\u306E n \u9802\u70B9\u306E\u7A7A\u30B0\u30E9\u30D5\u3092\u751F\u6210\
+    \u3059\u308B.\n    /// @param n \u9802\u70B9\u6570 (n >= 0)\n    /// @param add\
+    \ \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u306E\u6F14\u7B97 (\u7D50\u5408\u5F8B\u3092\
+    \u6E80\u305F\u3059. \u975E\u53EF\u63DB\u3067\u3082\u3088\u3044)\n    /// @param\
+    \ unit add \u306E\u5358\u4F4D\u5143\n    /// @param neg \u9006\u5143\u3092\u8FD4\
+    \u3059\u95A2\u6570\n    Potentialized_Union_Find(int n, function<Pot(const Pot&,\
+    \ const Pot&)> add, const Pot &unit, const function<Pot(const Pot &)> neg):\n\
+    \        n(n), _group_number(n), par(vector<int>(n, -1)), rank(vector<int>(n,\
+    \ 0)), pot(vector<Pot>(n, unit)), valid(vector<bool>(n, true)), link(n),\n   \
+    \     unit(unit), add(add), neg(neg) {\n            iota(link.begin(), link.end(),\
+    \ 0);\n        }\n\n    /// @brief \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u304C\u672A\
+    \u5B9A\u306E\u9802\u70B9\u3092 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    /// @return\
+    \ \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\n    int add_vertex()\
+    \ {\n        par.emplace_back(-1);\n        rank.emplace_back(0);\n        pot.emplace_back(unit);\n\
+    \        valid.push_back(true);\n        link.emplace_back(n);\n        _group_number++;\n\
+    \n        return n++;\n    }\n\n    /// @brief \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\
+    \u304C\u672A\u5B9A\u306E\u9802\u70B9\u3092 k \u500B\u8FFD\u52A0\u3059\u308B.\n\
+    \    /// @param k \u8FFD\u52A0\u3059\u308B\u500B\u6570 (k <= 0 \u306E\u5834\u5408\
+    \u306F\u4F55\u3082\u3057\u306A\u3044)\n    /// @return \u8FFD\u52A0\u3057\u305F\
+    \u9802\u70B9\u306E\u756A\u53F7\u306E\u5217\n    vector<int> add_vertices(int k)\
+    \ {\n        vector<int> ids;\n        for (; k > 0; k--) { ids.emplace_back(add_vertex());\
+    \ }\n\n        return ids;\n    }\n\n    /// @brief \u9802\u70B9 x \u304C\u5C5E\
+    \u3059\u308B\u9023\u7D50\u6210\u5206\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\
+    \u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return \u4EE3\u8868\
+    \u5143\u306E\u9802\u70B9\u756A\u53F7\n    int find(int x) {\n        // x \u81EA\
+    \u8EAB\u304C\u4EE3\u8868\u5143\u306A\u3089\u3070, x \u3067\u6C7A\u5B9A\n     \
+    \   if (par[x] < 0) { return x; }\n\n        int r = find(par[x]);\n        pot[x]\
+    \ = add(pot[x], pot[par[x]]);\n        return par[x] = r;\n    }\n\n    /// @brief\
+    \ \u9802\u70B9 x, y \u304C\u9023\u7D50\u304B\u3092\u5224\u5B9A\u3059\u308B.\n\
+    \    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param y \u9802\u70B9\u756A\
+    \u53F7\n    /// @return \u9023\u7D50\u306A\u3089\u3070 true, \u305D\u3046\u3067\
+    \u306A\u3051\u308C\u3070 false\n    inline bool same(int x, int y) { return find(x)\
+    \ == find(y); }\n\n    /// @brief \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\u9023\
+    \u7D50\u6210\u5206\u306B\u304A\u3051\u308B\u9802\u70B9\u6570\u3092\u6C42\u3081\
+    \u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return \u9023\u7D50\
+    \u6210\u5206\u306E\u9802\u70B9\u6570\n    inline int size(int x) { return -par[find(x)];\
+    \ }\n\n    /// @brief P(x) = a + P(y) \u3068\u3044\u3046\u60C5\u5831\u3092\u52A0\
+    \u3048\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param y \u9802\
+    \u70B9\u756A\u53F7\n    /// @param a P(x) \u3068 P(y) \u306E\u5DEE\n    /// @return\
+    \ \u7D50\u5408\u5F8C\u306E x, y \u304C\u5C5E\u3059\u308B\u9023\u7D50\u6210\u5206\
+    \u304C\u7121\u77DB\u76FE\u306A\u3089\u3070 true, \u77DB\u76FE\u304C\u3042\u308C\
+    \u3070 false\n    bool unite(int x, int y, Pot a) {\n        a = add(a, potential(y));\n\
+    \        a = add(neg(potential(x)), a);\n\n        x = find(x), y = find(y);\n\
+    \n        if (x == y) {\n            valid[x] = valid[x] && (a == unit);\n   \
+    \         return valid[x];\n        }\n\n        if (rank[x] > rank[y]) {\n  \
+    \          swap(x, y);\n            a = neg(a);\n        }\n\n        if (rank[x]\
+    \ == rank[y]) { rank[x]++; }\n\n        valid[y] = valid[x] && valid[y];\n\n \
+    \       par[y] += par[x];\n\n        par[x] = y;\n        pot[x] = a;\n      \
+    \  swap(link[x], link[y]);\n\n        _group_number--;\n\n        return valid[y];\n\
+    \    }\n\n    /// @brief x \u306B\u5BFE\u3059\u308B\u4EE3\u8868\u5143\u306E\u30DD\
+    \u30C6\u30F3\u30B7\u30E3\u30EB\u3092\u6C42\u3081\u308B. \u3064\u307E\u308A, P(x)\
+    \ + (-P(find(x))) \u3092\u6C42\u3081\u308B.\n    /// @param x \u9802\u70B9\u756A\
+    \u53F7\n    /// @return x \u306B\u5BFE\u3059\u308B\u4EE3\u8868\u5143\u306E\u30DD\
+    \u30C6\u30F3\u30B7\u30E3\u30EB\n    Pot potential(int x) {\n        find(x);\n\
+    \        return pot[x];\n    }\n\n    /// @brief x \u306B\u5BFE\u3059\u308B y\
+    \ \u306E\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u3092\u6C42\u3081\u308B. \u3064\u307E\
+    \u308A, P(x) + (-P(y)) \u3092\u6C42\u3081\u308B.\n    /// @param x \u57FA\u6E96\
+    \u306E\u9802\u70B9\n    /// @param y \u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u3092\
+    \u6C42\u3081\u308B\u9802\u70B9\n    /// @return P(x) + (-P(y))\n    /// @note\
+    \ same(x, y) \u3067\u3042\u308B\u5FC5\u8981\u304C\u3042\u308B.\n    Pot potential(int\
+    \ x, int y) { return add(potential(x), neg(potential(y))); }\n\n    /// @brief\
+    \ \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\u9023\u7D50\u6210\u5206\u304C\u7121\u77DB\
+    \u76FE\u304B\u3092\u5224\u5B9A\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\
+    \u53F7\n    /// @return \u7121\u77DB\u76FE\u306A\u3089\u3070 true, \u77DB\u76FE\
+    \u304C\u3042\u308C\u3070 false\n    bool is_valid(int x) { return valid[find(x)];\
+    \ }\n\n    /// @brief x - y \u9593\u306E\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u304C\
+    \u4E00\u610F\u306B\u5B9A\u307E\u308B\u304B\u3092\u5224\u5B9A\u3059\u308B.\n  \
+    \  /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param y \u9802\u70B9\u756A\u53F7\
+    \n    /// @return x, y \u304C\u9023\u7D50\u3067, \u305D\u306E\u9023\u7D50\u6210\
+    \u5206\u304C\u7121\u77DB\u76FE\u306A\u3089\u3070 true\n    inline bool is_well_defined(int\
+    \ x, int y) { return same(x, y) && is_valid(x); }\n\n    /// @brief P(x) = a +\
+    \ P(y) \u3068\u306A\u308A\u5F97\u308B\u304B\u3092\u5224\u5B9A\u3059\u308B.\n \
+    \   /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param y \u9802\u70B9\u756A\
+    \u53F7\n    /// @param a P(x) \u3068 P(y) \u306E\u5DEE\n    /// @return x, y \u304C\
+    \u975E\u9023\u7D50, \u307E\u305F\u306F potential(x, y) == a \u306A\u3089\u3070\
+    \ true\n    bool is_possible(int x, int y, Pot a) { return !same(x, y) || potential(x,\
+    \ y) == a; }\n\n    /// @brief \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\u9023\u7D50\
+    \u6210\u5206\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\u3081\u308B.\n  \
+    \  /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return \u9802\u70B9\u756A\u53F7\
+    \u306E\u5217 (\u5148\u982D\u306F x, \u305D\u308C\u4EE5\u964D\u306E\u9806\u5E8F\
+    \u306F\u4E0D\u5B9A)\n    vector<int> members(int x) const {\n        vector<int>\
+    \ res{x};\n        for (int y = link[x]; y != x; y = link[y]) { res.emplace_back(y);\
+    \ }\n\n        return res;\n    }\n\n    /// @brief \u9802\u70B9 x \u304C\u5C5E\
+    \u3059\u308B\u9023\u7D50\u6210\u5206\u306E\u5404\u9802\u70B9 y \u306B\u3064\u3044\
+    \u3066, y \u306B\u5BFE\u3059\u308B x \u306E\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\
+    \u3092\u6C42\u3081\u308B.\n    /// @param x \u57FA\u6E96\u306E\u9802\u70B9\n \
+    \   /// @return (\u9802\u70B9 y, potential(y, x)) \u306E\u5217 (\u9806\u5E8F\u306F\
+    \ members(x) \u3068\u540C\u3058)\n    /// @note \u9023\u7D50\u6210\u5206\u306B\
+    \u77DB\u76FE\u304C\u3042\u308B\u5834\u5408 (is_valid(x) \u304C false), \u30DD\u30C6\
+    \u30F3\u30B7\u30E3\u30EB\u306E\u5024\u306B\u610F\u5473\u306F\u306A\u3044.\n  \
+    \  vector<pair<int, Pot>> group_potentials(int x) {\n        vector<pair<int,\
+    \ Pot>> res;\n        for (int y: members(x)) { res.emplace_back(y, potential(y,\
+    \ x)); }\n\n        return res;\n    }\n\n    /// @brief \u5168\u3066\u306E\u9023\
+    \u7D50\u6210\u5206\u306E\u4EE3\u8868\u5143\u306E\u4E00\u89A7\u3092\u6C42\u3081\
+    \u308B.\n    /// @return \u4EE3\u8868\u5143\u306E\u9802\u70B9\u756A\u53F7\u306E\
+    \u5217 (\u6607\u9806)\n    vector<int> representatives() const {\n        vector<int>\
+    \ res;\n        res.reserve(_group_number);\n        for (int x = 0; x < n; x++)\
+    \ {\n            if (par[x] < 0) { res.emplace_back(x); }\n        }\n\n     \
+    \   return res;\n    }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u3054\u3068\u306E\
+    \u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\u3081\u308B.\n    /// @return \u5404\
+    \u9023\u7D50\u6210\u5206\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u6210\u5206\
+    \u5185\u306F\u6607\u9806, \u6210\u5206\u306F\u6700\u5C0F\u306E\u9802\u70B9\u756A\
+    \u53F7\u306E\u6607\u9806)\n    vector<vector<int>> groups() {\n        vector<int>\
+    \ id(n, -1);\n        vector<vector<int>> res;\n        res.reserve(_group_number);\n\
+    \n        for (int x = 0; x < n; x++) {\n            int r = find(x);\n      \
+    \      if (id[r] == -1) {\n                id[r] = res.size();\n             \
+    \   res.emplace_back();\n                res.back().reserve(-par[r]);\n      \
+    \      }\n            res[id[r]].emplace_back(x);\n        }\n\n        return\
+    \ res;\n    }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\u3092\u6C42\
+    \u3081\u308B.\n    /// @return \u9023\u7D50\u6210\u5206\u306E\u6570\n    int group_count()\
     \ const { return _group_number; }\n};\n#line 6 \"verify/yosupo_library_checker/data_structure/Union_Find_with_Potential.test.cpp\"\
     \n\nusing mint = modint<998244353>;\n\nint main() {\n    int N, Q; cin >> N >>\
-    \ Q;\n    Potentilized_Union_Find<mint> U(N, add<mint>, mint(0), neg<mint>);\n\
+    \ Q;\n    Potentialized_Union_Find<mint> U(N, add<mint>, mint(0), neg<mint>);\n\
     \n    for (int q = 0; q < Q; q++) {\n        int t; scanf(\"%d\", &t);\n     \
     \   if (t == 0) {\n            int u, v, _x; scanf(\"%d%d%d\", &u, &v, &_x);\n\
     \            mint x = mint::raw(_x);\n\n            if (U.is_possible(u, v, x))\
@@ -328,8 +400,8 @@ data:
     ;\n            }\n        }\n    }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/unionfind_with_potential\"\
     \n\n#include\"../../../template/template.hpp\"\n#include\"../../../Algebra/modint.hpp\"\
-    \n#include\"../../../Union_Find/Potentilized_Union_Find.hpp\"\n\nusing mint =\
-    \ modint<998244353>;\n\nint main() {\n    int N, Q; cin >> N >> Q;\n    Potentilized_Union_Find<mint>\
+    \n#include\"../../../Union_Find/Potentialized_Union_Find.hpp\"\n\nusing mint =\
+    \ modint<998244353>;\n\nint main() {\n    int N, Q; cin >> N >> Q;\n    Potentialized_Union_Find<mint>\
     \ U(N, add<mint>, mint(0), neg<mint>);\n\n    for (int q = 0; q < Q; q++) {\n\
     \        int t; scanf(\"%d\", &t);\n        if (t == 0) {\n            int u,\
     \ v, _x; scanf(\"%d%d%d\", &u, &v, &_x);\n            mint x = mint::raw(_x);\n\
@@ -349,11 +421,11 @@ data:
   - template/bitop.hpp
   - template/exception.hpp
   - Algebra/modint.hpp
-  - Union_Find/Potentilized_Union_Find.hpp
+  - Union_Find/Potentialized_Union_Find.hpp
   isVerificationFile: true
   path: verify/yosupo_library_checker/data_structure/Union_Find_with_Potential.test.cpp
   requiredBy: []
-  timestamp: '2026-12-13 20:34:46+09:00'
+  timestamp: '2026-12-18 23:37:01+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Union_Find_with_Potential.test.cpp

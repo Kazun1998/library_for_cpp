@@ -309,40 +309,83 @@ data:
     \ {\n    template<typename W>\n    struct Minimum_Spanning_Tree {\n        vector<graph::Edge<W>>\
     \ edges;\n        W weight;\n    };\n}\n#line 2 \"Union_Find/Union_Find.hpp\"\n\
     \n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Union_Find.hpp\n\
-    \nclass Union_Find{\n    private:\n    int N;\n    vector<int> data;\n    int\
-    \ _group_number;\n\n    public:\n    Union_Find(int N) : N(N), data(N, -1), _group_number(N)\
-    \ {}\n\n    // x \u304C\u5C5E\u3059\u308B\u65CF\u306E\u4EE3\u8868\u5143\u3092\u6C42\
-    \u3081\u308B.\n    int find(int x) { return data[x] < 0 ? x: data[x] = find(data[x]);\
-    \ }\n\n    // \u9802\u70B9\u3092 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    int add_vertex()\
-    \ {\n      data.emplace_back(-1);\n      N++;\n      _group_number++;\n\n    \
-    \  return N - 1;\n    }\n\n    // \u9802\u70B9\u3092 k \u500B\u8FFD\u52A0\u3059\
-    \u308B.\n    vector<int> add_vertices(int k) {\n      vector<int> ids;\n     \
-    \ for (; k; k--) { ids.emplace_back(add_vertex()); }\n\n      return ids;\n  \
-    \  }\n\n    // x \u3068 y \u3092\u7D50\u5408\u3059\u308B.\n    // force \u3092\
+    \n#line 6 \"Union_Find/Union_Find.hpp\"\n\nclass Union_Find {\n    private:\n\
+    \    int N;\n    vector<int> data;\n    int _group_number;\n    vector<int> link;\
+    \ // \u540C\u3058\u65CF\u306E\u9802\u70B9\u3092\u8F2A\u72B6\u306B\u3064\u306A\u3050\
+    \u30EA\u30B9\u30C8\n\n    public:\n    /// @brief N \u9802\u70B9\u306E\u7A7A\u30B0\
+    \u30E9\u30D5\u3092\u751F\u6210\u3059\u308B.\n    /// @param N \u9802\u70B9\u6570\
+    \ (N >= 0)\n    Union_Find(int N) : N(N), data(N, -1), _group_number(N), link(N)\
+    \ {\n        iota(link.begin(), link.end(), 0);\n    }\n\n    /// @brief x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\u308B.\n  \
+    \  /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return \u4EE3\u8868\u5143\u306E\
+    \u9802\u70B9\u756A\u53F7\n    int find(int x) { return is_representative(x) ?\
+    \ x: data[x] = find(data[x]); }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4EE3\u8868\u5143\u3067\u3042\u308B\u304B\u3092\u5224\u5B9A\u3059\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u4EE3\u8868\
+    \u5143\u306A\u3089\u3070 true, \u305D\u3046\u3067\u306A\u3051\u308C\u3070 false\n\
+    \    bool is_representative(int x) const { return data[x] < 0; }\n\n    /// @brief\
+    \ \u5168\u3066\u306E\u65CF\u306E\u4EE3\u8868\u5143\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @return \u4EE3\u8868\u5143\u306E\u9802\u70B9\u756A\u53F7\
+    \u306E\u5217 (\u6607\u9806)\n    vector<int> representatives() const {\n     \
+    \   vector<int> res;\n        res.reserve(_group_number);\n        for (int x\
+    \ = 0; x < N; x++) {\n            if (is_representative(x)) { res.emplace_back(x);\
+    \ }\n        }\n\n        return res;\n    }\n\n    /// @brief \u9802\u70B9\u3092\
+    \ 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\u9802\
+    \u70B9\u306E\u756A\u53F7\n    virtual int add_vertex() {\n        data.emplace_back(-1);\n\
+    \        link.emplace_back(N);\n        N++;\n        _group_number++;\n\n   \
+    \     return N - 1;\n    }\n\n    /// @brief \u9802\u70B9\u3092 k \u500B\u8FFD\
+    \u52A0\u3059\u308B.\n    /// @param k \u8FFD\u52A0\u3059\u308B\u500B\u6570 (k\
+    \ <= 0 \u306E\u5834\u5408\u306F\u4F55\u3082\u3057\u306A\u3044)\n    /// @return\
+    \ \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\u306E\u5217\n    vector<int>\
+    \ add_vertices(int k) {\n        vector<int> ids;\n        for (; k > 0; k--)\
+    \ { ids.emplace_back(add_vertex()); }\n\n        return ids;\n    }\n\n    ///\
+    \ @brief x \u3068 y \u3092\u7D50\u5408\u3059\u308B.\n    /// @param x \u9802\u70B9\
+    \u756A\u53F7\n    /// @param y \u9802\u70B9\u756A\u53F7\n    /// @param force\
     \ true \u306B\u3059\u308B\u3068, \u5FC5\u305A find(x) \u304C\u6839\u306B\u306A\
-    \u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B.\n    // \u8FD4\u308A\u5024:\
-    \ \u5143\u3005\u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\u7D50\u306A\u3089\
-    \u3070 false\n    bool unite(int x, int y, bool force = false) {\n        x =\
-    \ find(x);\n        y = find(y);\n\n        if (x == y) { return false; }\n\n\
-    \        if (!force && (data[x] > data[y])) { swap(x, y); }\n\n        data[x]\
-    \ += data[y];\n        data[y] = x;\n\n        _group_number--;\n\n        return\
-    \ true;\n    }\n\n    // x \u304C\u5C5E\u3059\u308B\u65CF\u306B\u304A\u3051\u308B\
-    \u4F4D\u6570\u3092\u6C42\u3081\u308B.\n    int size(int x) { return -data[find(x)];\
-    \ }\n\n    // x, y \u306F\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u3042\u308B\
-    ?\n    int same(int x, int y) { return find(x) == find(y); }\n\n    // \u9023\u7D50\
-    \u6210\u5206\u306E\u6570\u3092\u6C42\u3081\u308B.\n    inline int group_count()\
-    \ const { return _group_number; }\n};\n#line 9 \"Graph/Weighted_Graph/Kruskal.hpp\"\
-    \n\nnamespace weighted_graph {\n    template<typename W>\n    Minimum_Spanning_Tree<W>\
-    \ Kruskal(const graph::Graph<W> &G) {\n        using Edge = graph::Edge<W>;\n\n\
-    \        Union_Find U(G.order());\n        vector<Edge> edges;\n        for (int\
-    \ id = G.edge_id_offset; id < G.edge_id_offset + G.size(); ++id) {\n         \
-    \   edges.emplace_back(G.get_edge(id));\n        }\n\n        vector<Edge> tree_edges;\n\
-    \        W tree_weight = 0;\n\n        sort(edges.begin(), edges.end(), [](const\
-    \ Edge &e, const Edge &f) { return e.weight < f.weight; } );\n\n        for (const\
-    \ auto &edge: edges) {\n            if (!U.unite(edge.source, edge.target)) {\
-    \ continue; }\n\n            tree_edges.emplace_back(edge);\n            tree_weight\
-    \ += edge.weight;\n        }\n\n        return Minimum_Spanning_Tree<W> { tree_edges,\
-    \ tree_weight };\n    }\n}\n#line 5 \"verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp\"\
+    \u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B.\n    /// @return \u5143\u3005\
+    \u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\u7D50\u306A\u3089\u3070 false\n\
+    \    virtual bool unite(int x, int y, bool force = false) {\n        x = find(x);\n\
+    \        y = find(y);\n\n        if (x == y) { return false; }\n\n        if (!force\
+    \ && (data[x] > data[y])) { swap(x, y); }\n\n        data[x] += data[y];\n   \
+    \     data[y] = x;\n        swap(link[x], link[y]);\n\n        _group_number--;\n\
+    \n        return true;\n    }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306B\u304A\u3051\u308B\u4F4D\u6570\u3092\u6C42\u3081\u308B.\n    /// @param\
+    \ x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4F4D\u6570\n    int size(int x) { return -data[find(x)]; }\n\n    ///\
+    \ @brief x, y \u306F\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u3042\u308B\u304B\
+    \u3092\u5224\u5B9A\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n \
+    \   /// @param y \u9802\u70B9\u756A\u53F7\n    /// @return \u540C\u3058\u9023\u7D50\
+    \u6210\u5206\u306B\u3042\u308C\u3070 true, \u306A\u3051\u308C\u3070 false\n  \
+    \  bool same(int x, int y) { return find(x) == find(y); }\n\n    /// @brief x\
+    \ \u304C\u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u5148\u982D\
+    \u306F x, \u305D\u308C\u4EE5\u964D\u306E\u9806\u5E8F\u306F\u4E0D\u5B9A)\n    vector<int>\
+    \ members(int x) const {\n        vector<int> res{x};\n        for (int y = link[x];\
+    \ y != x; y = link[y]) { res.emplace_back(y); }\n\n        return res;\n    }\n\
+    \n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\u3092\u6C42\u3081\u308B\
+    .\n    /// @return \u9023\u7D50\u6210\u5206\u306E\u6570\n    inline int group_count()\
+    \ const { return _group_number; }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u3054\
+    \u3068\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\u3081\u308B.\n    /// @return\
+    \ \u5404\u9023\u7D50\u6210\u5206\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u6210\
+    \u5206\u5185\u306F\u6607\u9806, \u6210\u5206\u306F\u6700\u5C0F\u306E\u9802\u70B9\
+    \u756A\u53F7\u306E\u6607\u9806)\n    vector<vector<int>> groups() {\n        vector<int>\
+    \ id(N, -1);\n        vector<vector<int>> res;\n        res.reserve(_group_number);\n\
+    \n        for (int x = 0; x < N; x++) {\n            int r = find(x);\n      \
+    \      if (id[r] == -1) {\n                id[r] = res.size();\n             \
+    \   res.emplace_back();\n                res.back().reserve(-data[r]);\n     \
+    \       }\n            res[id[r]].emplace_back(x);\n        }\n\n        return\
+    \ res;\n    }\n};\n#line 9 \"Graph/Weighted_Graph/Kruskal.hpp\"\n\nnamespace weighted_graph\
+    \ {\n    template<typename W>\n    Minimum_Spanning_Tree<W> Kruskal(const graph::Graph<W>\
+    \ &G) {\n        using Edge = graph::Edge<W>;\n\n        Union_Find U(G.order());\n\
+    \        vector<Edge> edges;\n        for (int id = G.edge_id_offset; id < G.edge_id_offset\
+    \ + G.size(); ++id) {\n            edges.emplace_back(G.get_edge(id));\n     \
+    \   }\n\n        vector<Edge> tree_edges;\n        W tree_weight = 0;\n\n    \
+    \    sort(edges.begin(), edges.end(), [](const Edge &e, const Edge &f) { return\
+    \ e.weight < f.weight; } );\n\n        for (const auto &edge: edges) {\n     \
+    \       if (!U.unite(edge.source, edge.target)) { continue; }\n\n            tree_edges.emplace_back(edge);\n\
+    \            tree_weight += edge.weight;\n        }\n\n        return Minimum_Spanning_Tree<W>\
+    \ { tree_edges, tree_weight };\n    }\n}\n#line 5 \"verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp\"\
     \n\nusing namespace weighted_graph;\n\nint main() {\n    int N, M; cin >> N >>\
     \ M;\n    graph::Graph<ll> G(N);\n\n    for (int j = 0; j < M; j++) {\n      \
     \  int a, b; ll c;\n        scanf(\"%d%d%lld\", &a, &b, &c);\n        G.add_edge(a,\
@@ -373,7 +416,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-18 01:04:37+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp

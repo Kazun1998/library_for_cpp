@@ -20,18 +20,22 @@ data:
   - icon: ':heavy_check_mark:'
     path: Sequence/Trie.hpp
     title: "Trie \u6728"
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: Union_Find/Coloring_Union_Find.hpp
-    title: "\u8FBA xy \u3092\u52A0\u3048\u308B. \u3053\u308C\u306B\u3088\u3063\u3066\
-      \ x, y \u304C\u9023\u7D50\u306B\u306A\u3063\u305F\u5834\u5408, \u9023\u7D50\u6210\
-      \u5206\u306E\u8272\u306E\u66F4\u65B0\u3092\u884C\u3046."
-  - icon: ':warning:'
+    title: "\u8272\u4ED8\u304D Union Find"
+  - icon: ':heavy_check_mark:'
     path: Union_Find/Group_Action_Union_Find.hpp
     title: "\u7FA4\u4F5C\u7528 Union Find"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/original/Best_Sum.test.cpp
     title: verify/original/Best_Sum.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Coloring_Union_Find.test.cpp
+    title: verify/original/Coloring_Union_Find.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Group_Action_Union_Find.test.cpp
+    title: verify/original/Group_Action_Union_Find.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/original/Trie.test.cpp
     title: verify/original/Trie.test.cpp
@@ -92,22 +96,24 @@ data:
   isVerificationFile: false
   path: template/concepts.hpp
   requiredBy:
-  - Data_Structure/Best_Sum.hpp
   - Data_Structure/Sliding_Window_Aggregation.hpp
+  - Data_Structure/Best_Sum.hpp
+  - Functional_Graph/Monoid_Functional_Graph.hpp
+  - Sequence/Ordered_Trie.hpp
+  - Sequence/Trie.hpp
+  - Math/Interval_Product.hpp
   - Union_Find/Group_Action_Union_Find.hpp
   - Union_Find/Coloring_Union_Find.hpp
-  - Sequence/Trie.hpp
-  - Sequence/Ordered_Trie.hpp
-  - Math/Interval_Product.hpp
-  - Functional_Graph/Monoid_Functional_Graph.hpp
   timestamp: '2026-10-15 23:30:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/data_structure/Deque_Operate_All_Composite.test.cpp
   - verify/yosupo_library_checker/data_structure/Static_Range_Sum-2.test.cpp
+  - verify/yosupo_library_checker/data_structure/Deque_Operate_All_Composite.test.cpp
   - verify/yosupo_library_checker/data_structure/Queue_Operate_All_Composite.test.cpp
   - verify/original/Trie.test.cpp
+  - verify/original/Coloring_Union_Find.test.cpp
   - verify/original/Best_Sum.test.cpp
+  - verify/original/Group_Action_Union_Find.test.cpp
 documentation_of: template/concepts.hpp
 layout: document
 redirect_from:

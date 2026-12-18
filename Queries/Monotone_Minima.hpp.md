@@ -285,7 +285,7 @@ Monotone Minima を満たす関数は, [2 変数関数における単調性](/li
 
 下に凸な列 $f$ と任意の列 $g$ に対して, $f(k - j) + g(j)$ は Monge 行列であるため, $(\min, +)$ 畳み込みを Monotone Minima によって計算できる.
 
-* [Min_Plus_Convolution_Convex_Arbitrary](/library_for_cpp/Convolution/Min_Plus_Convolution_Convex_Arbitrary.html)
+* [Min_Plus_Convolution_Convex_Arbitrary](/library_for_cpp/Convolution/Min_Plus_Convolution_Convex_Arbitrary.hpp.html)
 
 ## Contents
 

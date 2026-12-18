@@ -2,6 +2,9 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
+    path: Union_Find/Union_Find.hpp
+    title: Union Find
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
   - icon: ':heavy_check_mark:'
@@ -26,12 +29,17 @@ data:
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Group_Action_Union_Find.test.cpp
+    title: verify/original/Group_Action_Union_Find.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    document_title: "Group_Action_Union_Find \u3092\u69CB\u7BC9\u3059\u308B."
+    document_title: "\u5168\u3066\u306E\u9802\u70B9\u306E\u5024\u304C\u5358\u4F4D\u5143\
+      \u3067\u3042\u308B n \u9802\u70B9\u306E\u7A7A\u30B0\u30E9\u30D5\u3092\u751F\u6210\
+      \u3059\u308B."
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Group_Action_Union_Find.hpp
   bundledCode: "#line 2 \"Union_Find/Group_Action_Union_Find.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Group_Action_Union_Find.hpp\n\
@@ -242,115 +250,186 @@ data:
     \ = \n    Group_Concept<G, op, identity, inv>\n    && totally_ordered<G>;\n\n\
     // \u30CF\u30C3\u30B7\u30E5\u53EF\u80FD\u30B3\u30F3\u30BB\u30D7\u30C8\ntemplate<typename\
     \ T>\nconcept Hashable = requires(T x) {\n    { hash<T>{}(x) } -> convertible_to<size_t>;\n\
-    };\n#line 7 \"Union_Find/Group_Action_Union_Find.hpp\"\n\ntemplate<class G, auto\
-    \ op, G identity, auto inv>\nrequires Group_Concept<G, op, identity, inv>\nclass\
-    \ Group_Action_Union_Find {\n    private:\n    vector<vector<int>> groups;\n \
-    \   vector<int> belong;\n    vector<G> lazy, eager;\n\n    public:\n    /**\n\
-    \     * @brief Group_Action_Union_Find \u3092\u69CB\u7BC9\u3059\u308B.\n     *\
-    \ @param n \u9802\u70B9\u6570\n     */\n    explicit Group_Action_Union_Find(int\
-    \ n) {\n        groups.resize(n);\n        belong.resize(n);\n        lazy.assign(n,\
-    \ identity);\n        eager.assign(n, identity);\n\n        for (int i = 0; i\
-    \ < n; ++i) {\n            groups[i] = {i};\n            belong[i] = i;\n    \
-    \    }\n    }\n\n    /**\n     * @brief \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\
-    \u9023\u7D50\u6210\u5206\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\u308B.\n  \
-    \   * @param x \u9802\u70B9\n     * @return \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\
-    \u9023\u7D50\u6210\u5206\u306E\u4EE3\u8868\u5143\n     */\n    int find(int x)\
-    \ const { return belong[x]; }\n\n    /**\n     * @brief \u9802\u70B9 x \u3068\u9802\
-    \u70B9 y \u3092\u7D50\u3076.\n     * @param x \u9802\u70B9\n     * @param y \u9802\
-    \u70B9\n     * @return \u3059\u3067\u306B\u9023\u7D50\u3060\u3063\u305F\u5834\u5408\
-    \u306F false, \u65B0\u305F\u306B\u9023\u7D50\u306B\u306A\u3063\u305F\u5834\u5408\
-    \u306F true\n     */\n    bool unite(int x, int y) {\n        x = find(x);\n \
-    \       y = find(y);\n        if (x == y) return false;\n\n        // \u5C0F\u3055\
-    \u3044\u65B9\u3092\u5927\u304D\u3044\u65B9\u306B\u30DE\u30FC\u30B8 (Union by Size)\n\
-    \        if (groups[x].size() < groups[y].size()) {\n            swap(x, y);\n\
-    \        }\n\n        const G d = op(inv(lazy[x]), lazy[y]);\n\n        for (int\
-    \ z : groups[y]) {\n            belong[z] = x;\n            groups[x].push_back(z);\n\
-    \            eager[z] = op(d, eager[z]);\n        }\n\n        groups[y].clear();\n\
-    \        return true;\n    }\n\n    /**\n     * @brief \u9802\u70B9 x \u3068\u9802\
-    \u70B9 y \u304C\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u5C5E\u3059\u308B\u304B\
-    \u3092\u5224\u5B9A\u3059\u308B.\n     * @param x \u9802\u70B9\n     * @param y\
-    \ \u9802\u70B9\n     * @return \u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u5C5E\
-    \u3059\u308B\u5834\u5408\u306F true, \u305D\u3046\u3067\u306A\u3044\u5834\u5408\
-    \u306F false\n     */\n    bool same(int x, int y) const { return find(x) == find(y);\
-    \ }\n\n    /**\n     * @brief \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\u9023\u7D50\
-    \u6210\u5206\u306E\u30B5\u30A4\u30BA\u3092\u6C42\u3081\u308B.\n     * @param x\
-    \ \u9802\u70B9\n     * @return \u9023\u7D50\u6210\u5206\u306E\u30B5\u30A4\u30BA\
-    \n     */\n    int size(int x) const { return groups[find(x)].size(); }\n\n  \
-    \  /**\n     * @brief \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\u9023\u7D50\u6210\
-    \u5206\u5168\u4F53\u306B\u3001\u5DE6\u304B\u3089\u4F5C\u7528 a \u3092\u9069\u7528\
-    \u3059\u308B.\n     * @param x \u9802\u70B9\n     * @param a \u4F5C\u7528\u3055\
-    \u305B\u308B\u7FA4\u306E\u5143\n     */\n    void action(int x, G a) {\n     \
-    \   x = find(x);\n        lazy[x] = op(a, lazy[x]);\n    }\n\n    /**\n     *\
-    \ @brief \u9802\u70B9 x \u306E\u5024 V(x) \u306B\u3001\u5DE6\u304B\u3089\u4F5C\
-    \u7528 a \u3092\u9069\u7528\u3057 V(x) <- a\u30FBV(x) \u3068\u3059\u308B.\n  \
-    \   * @param x \u9802\u70B9\n     * @param a \u4F5C\u7528\u3055\u305B\u308B\u7FA4\
-    \u306E\u5143\n     */\n    void vertex_action(int x, G a) {\n        update(x,\
-    \ op(a, get(x)));\n    }\n\n    /**\n     * @brief \u9802\u70B9 x \u306E\u5024\
-    \u3092 a \u306B\u66F4\u65B0\u3059\u308B.\n     * @param x \u9802\u70B9\n     *\
-    \ @param a \u66F4\u65B0\u5F8C\u306E\u5024\n     */\n    void update(int x, const\
-    \ G& a) { eager[x] = op(inv(lazy[find(x)]), a); }\n\n    /**\n     * @brief \u9802\
-    \u70B9 x \u306E\u73FE\u5728\u306E\u5024\u3092\u53D6\u5F97\u3059\u308B.\n     *\
-    \ @param x \u9802\u70B9\n     * @return \u9802\u70B9 x \u306E\u73FE\u5728\u306E\
-    \u5024\n     */\n    G get(int x) const { return op(lazy[find(x)], eager[x]);\
-    \ }\n\n    /**\n     * @brief \u9802\u70B9 x \u306E\u73FE\u5728\u306E\u5024\u3092\
-    \u53D6\u5F97\u3059\u308B. get(x) \u306E\u30A8\u30A4\u30EA\u30A2\u30B9.\n     *\
-    \ @param x \u9802\u70B9\n     * @return \u9802\u70B9 x \u306E\u73FE\u5728\u306E\
-    \u5024\n     */\n    G operator[](int x) const { return get(x); }\n};\n"
+    };\n#line 2 \"Union_Find/Union_Find.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Union_Find.hpp\n\
+    \n#line 6 \"Union_Find/Union_Find.hpp\"\n\nclass Union_Find {\n    private:\n\
+    \    int N;\n    vector<int> data;\n    int _group_number;\n    vector<int> link;\
+    \ // \u540C\u3058\u65CF\u306E\u9802\u70B9\u3092\u8F2A\u72B6\u306B\u3064\u306A\u3050\
+    \u30EA\u30B9\u30C8\n\n    public:\n    /// @brief N \u9802\u70B9\u306E\u7A7A\u30B0\
+    \u30E9\u30D5\u3092\u751F\u6210\u3059\u308B.\n    /// @param N \u9802\u70B9\u6570\
+    \ (N >= 0)\n    Union_Find(int N) : N(N), data(N, -1), _group_number(N), link(N)\
+    \ {\n        iota(link.begin(), link.end(), 0);\n    }\n\n    /// @brief x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\u308B.\n  \
+    \  /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return \u4EE3\u8868\u5143\u306E\
+    \u9802\u70B9\u756A\u53F7\n    int find(int x) { return is_representative(x) ?\
+    \ x: data[x] = find(data[x]); }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4EE3\u8868\u5143\u3067\u3042\u308B\u304B\u3092\u5224\u5B9A\u3059\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u4EE3\u8868\
+    \u5143\u306A\u3089\u3070 true, \u305D\u3046\u3067\u306A\u3051\u308C\u3070 false\n\
+    \    bool is_representative(int x) const { return data[x] < 0; }\n\n    /// @brief\
+    \ \u5168\u3066\u306E\u65CF\u306E\u4EE3\u8868\u5143\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @return \u4EE3\u8868\u5143\u306E\u9802\u70B9\u756A\u53F7\
+    \u306E\u5217 (\u6607\u9806)\n    vector<int> representatives() const {\n     \
+    \   vector<int> res;\n        res.reserve(_group_number);\n        for (int x\
+    \ = 0; x < N; x++) {\n            if (is_representative(x)) { res.emplace_back(x);\
+    \ }\n        }\n\n        return res;\n    }\n\n    /// @brief \u9802\u70B9\u3092\
+    \ 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\u9802\
+    \u70B9\u306E\u756A\u53F7\n    virtual int add_vertex() {\n        data.emplace_back(-1);\n\
+    \        link.emplace_back(N);\n        N++;\n        _group_number++;\n\n   \
+    \     return N - 1;\n    }\n\n    /// @brief \u9802\u70B9\u3092 k \u500B\u8FFD\
+    \u52A0\u3059\u308B.\n    /// @param k \u8FFD\u52A0\u3059\u308B\u500B\u6570 (k\
+    \ <= 0 \u306E\u5834\u5408\u306F\u4F55\u3082\u3057\u306A\u3044)\n    /// @return\
+    \ \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\u306E\u5217\n    vector<int>\
+    \ add_vertices(int k) {\n        vector<int> ids;\n        for (; k > 0; k--)\
+    \ { ids.emplace_back(add_vertex()); }\n\n        return ids;\n    }\n\n    ///\
+    \ @brief x \u3068 y \u3092\u7D50\u5408\u3059\u308B.\n    /// @param x \u9802\u70B9\
+    \u756A\u53F7\n    /// @param y \u9802\u70B9\u756A\u53F7\n    /// @param force\
+    \ true \u306B\u3059\u308B\u3068, \u5FC5\u305A find(x) \u304C\u6839\u306B\u306A\
+    \u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B.\n    /// @return \u5143\u3005\
+    \u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\u7D50\u306A\u3089\u3070 false\n\
+    \    virtual bool unite(int x, int y, bool force = false) {\n        x = find(x);\n\
+    \        y = find(y);\n\n        if (x == y) { return false; }\n\n        if (!force\
+    \ && (data[x] > data[y])) { swap(x, y); }\n\n        data[x] += data[y];\n   \
+    \     data[y] = x;\n        swap(link[x], link[y]);\n\n        _group_number--;\n\
+    \n        return true;\n    }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306B\u304A\u3051\u308B\u4F4D\u6570\u3092\u6C42\u3081\u308B.\n    /// @param\
+    \ x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u4F4D\u6570\n    int size(int x) { return -data[find(x)]; }\n\n    ///\
+    \ @brief x, y \u306F\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u3042\u308B\u304B\
+    \u3092\u5224\u5B9A\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n \
+    \   /// @param y \u9802\u70B9\u756A\u53F7\n    /// @return \u540C\u3058\u9023\u7D50\
+    \u6210\u5206\u306B\u3042\u308C\u3070 true, \u306A\u3051\u308C\u3070 false\n  \
+    \  bool same(int x, int y) { return find(x) == find(y); }\n\n    /// @brief x\
+    \ \u304C\u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\
+    \u3081\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return x \u304C\
+    \u5C5E\u3059\u308B\u65CF\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u5148\u982D\
+    \u306F x, \u305D\u308C\u4EE5\u964D\u306E\u9806\u5E8F\u306F\u4E0D\u5B9A)\n    vector<int>\
+    \ members(int x) const {\n        vector<int> res{x};\n        for (int y = link[x];\
+    \ y != x; y = link[y]) { res.emplace_back(y); }\n\n        return res;\n    }\n\
+    \n    /// @brief \u9023\u7D50\u6210\u5206\u306E\u6570\u3092\u6C42\u3081\u308B\
+    .\n    /// @return \u9023\u7D50\u6210\u5206\u306E\u6570\n    inline int group_count()\
+    \ const { return _group_number; }\n\n    /// @brief \u9023\u7D50\u6210\u5206\u3054\
+    \u3068\u306E\u9802\u70B9\u306E\u4E00\u89A7\u3092\u6C42\u3081\u308B.\n    /// @return\
+    \ \u5404\u9023\u7D50\u6210\u5206\u306E\u9802\u70B9\u756A\u53F7\u306E\u5217 (\u6210\
+    \u5206\u5185\u306F\u6607\u9806, \u6210\u5206\u306F\u6700\u5C0F\u306E\u9802\u70B9\
+    \u756A\u53F7\u306E\u6607\u9806)\n    vector<vector<int>> groups() {\n        vector<int>\
+    \ id(N, -1);\n        vector<vector<int>> res;\n        res.reserve(_group_number);\n\
+    \n        for (int x = 0; x < N; x++) {\n            int r = find(x);\n      \
+    \      if (id[r] == -1) {\n                id[r] = res.size();\n             \
+    \   res.emplace_back();\n                res.back().reserve(-data[r]);\n     \
+    \       }\n            res[id[r]].emplace_back(x);\n        }\n\n        return\
+    \ res;\n    }\n};\n#line 8 \"Union_Find/Group_Action_Union_Find.hpp\"\n\ntemplate<class\
+    \ G, auto op, G identity, auto inv>\nrequires Group_Concept<G, op, identity, inv>\n\
+    class Group_Action_Union_Find : public Union_Find {\n    private:\n    // \u9802\
+    \u70B9 x \u306E\u5024\u306F lazy[find(x)]\u30FBeager[x]\n    vector<G> lazy, eager;\n\
+    \n    public:\n    /// @brief \u5168\u3066\u306E\u9802\u70B9\u306E\u5024\u304C\
+    \u5358\u4F4D\u5143\u3067\u3042\u308B n \u9802\u70B9\u306E\u7A7A\u30B0\u30E9\u30D5\
+    \u3092\u751F\u6210\u3059\u308B.\n    /// @param n \u9802\u70B9\u6570 (n >= 0)\n\
+    \    explicit Group_Action_Union_Find(int n): Union_Find(n), lazy(n, identity),\
+    \ eager(n, identity) {}\n\n    /// @brief \u5024\u304C\u5358\u4F4D\u5143\u3067\
+    \u3042\u308B\u9802\u70B9\u3092 1 \u500B\u8FFD\u52A0\u3059\u308B.\n    /// @return\
+    \ \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\n    int add_vertex()\
+    \ override {\n        lazy.emplace_back(identity);\n        eager.emplace_back(identity);\n\
+    \        return Union_Find::add_vertex();\n    }\n\n    /// @brief \u5024\u304C\
+    \ a \u3067\u3042\u308B\u9802\u70B9\u3092 1 \u500B\u8FFD\u52A0\u3059\u308B.\n \
+    \   /// @param a \u8FFD\u52A0\u3059\u308B\u9802\u70B9\u306E\u5024\n    /// @return\
+    \ \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\u756A\u53F7\n    int add_vertex(G\
+    \ a) {\n        int x = add_vertex();\n        eager[x] = a;\n        return x;\n\
+    \    }\n\n    /// @brief x \u3068 y \u3092\u7D50\u5408\u3059\u308B. \u5404\u9802\
+    \u70B9\u306E\u5024\u306F\u5909\u5316\u3057\u306A\u3044.\n    /// @param x \u9802\
+    \u70B9\u756A\u53F7\n    /// @param y \u9802\u70B9\u756A\u53F7\n    /// @param\
+    \ force true \u306B\u3059\u308B\u3068, \u5FC5\u305A find(x) \u304C\u6839\u306B\
+    \u306A\u308B\u3088\u3046\u306B\u7D50\u5408\u3059\u308B.\n    /// @return \u5143\
+    \u3005\u975E\u9023\u7D50\u306A\u3089\u3070 true, \u9023\u7D50\u306A\u3089\u3070\
+    \ false\n    bool unite(int x, int y, bool force = false) override {\n       \
+    \ x = find(x);\n        y = find(y);\n\n        if (x == y) { return false; }\n\
+    \n        // \u3069\u3061\u3089\u304C\u6839\u306B\u306A\u308B\u304B\u306B\u95A2\
+    \u308F\u3089\u305A, \u5C0F\u3055\u3044\u65B9\u306E\u65CF\u306E\u5024\u3092\u66F8\
+    \u304D\u63DB\u3048\u308B.\n        int large = x, small = y;\n        if (size(large)\
+    \ < size(small)) { swap(large, small); }\n\n        const G root_action = lazy[large];\n\
+    \        const G d = op(inv(root_action), lazy[small]);\n        for (int z: members(small))\
+    \ { eager[z] = op(d, eager[z]); }\n\n        Union_Find::unite(x, y, force);\n\
+    \        lazy[find(x)] = root_action;\n\n        return true;\n    }\n\n    ///\
+    \ @brief x \u304C\u5C5E\u3059\u308B\u65CF\u306E\u5168\u3066\u306E\u9802\u70B9\u306E\
+    \u5024\u306B, \u5DE6\u304B\u3089 a \u3092\u4F5C\u7528\u3055\u305B\u308B.\n   \
+    \ /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param a \u4F5C\u7528\u3055\u305B\
+    \u308B\u7FA4\u306E\u5143\n    void action(int x, G a) {\n        x = find(x);\n\
+    \        lazy[x] = op(a, lazy[x]);\n    }\n\n    /// @brief \u9802\u70B9 x \u306E\
+    \u5024 V(x) \u306B\u306E\u307F, \u5DE6\u304B\u3089 a \u3092\u4F5C\u7528\u3055\u305B\
+    \ V(x) <- a\u30FBV(x) \u3068\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\
+    \u53F7\n    /// @param a \u4F5C\u7528\u3055\u305B\u308B\u7FA4\u306E\u5143\n  \
+    \  void vertex_action(int x, G a) { update(x, op(a, get(x))); }\n\n    /// @brief\
+    \ \u9802\u70B9 x \u306E\u5024\u3092 a \u306B\u66F4\u65B0\u3059\u308B.\n    ///\
+    \ @param x \u9802\u70B9\u756A\u53F7\n    /// @param a \u66F4\u65B0\u5F8C\u306E\
+    \u5024\n    void update(int x, const G& a) { eager[x] = op(inv(lazy[find(x)]),\
+    \ a); }\n\n    /// @brief \u9802\u70B9 x \u306E\u73FE\u5728\u306E\u5024\u3092\u6C42\
+    \u3081\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @return \u9802\
+    \u70B9 x \u306E\u5024\n    G get(int x) {\n        int r = find(x);\n        return\
+    \ op(lazy[r], eager[x]);\n    }\n\n    /// @brief \u9802\u70B9 x \u306E\u73FE\u5728\
+    \u306E\u5024\u3092\u6C42\u3081\u308B (get(x) \u306E\u5225\u540D).\n    /// @param\
+    \ x \u9802\u70B9\u756A\u53F7\n    /// @return \u9802\u70B9 x \u306E\u5024\n  \
+    \  G operator[](int x) { return get(x); }\n\n    /// @brief \u5168\u3066\u306E\
+    \u9802\u70B9\u306E\u73FE\u5728\u306E\u5024\u3092\u6C42\u3081\u308B.\n    /// @return\
+    \ \u9802\u70B9\u756A\u53F7\u9806\u306E\u5024\u306E\u5217\n    vector<G> values()\
+    \ {\n        int n = eager.size();\n        vector<G> res;\n        res.reserve(n);\n\
+    \        for (int x = 0; x < n; x++) { res.emplace_back(get(x)); }\n\n       \
+    \ return res;\n    }\n};\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Union_Find/Group_Action_Union_Find.hpp\n\
     \n#include \"../template/template.hpp\"\n#include \"../template/concepts.hpp\"\
-    \n\ntemplate<class G, auto op, G identity, auto inv>\nrequires Group_Concept<G,\
-    \ op, identity, inv>\nclass Group_Action_Union_Find {\n    private:\n    vector<vector<int>>\
-    \ groups;\n    vector<int> belong;\n    vector<G> lazy, eager;\n\n    public:\n\
-    \    /**\n     * @brief Group_Action_Union_Find \u3092\u69CB\u7BC9\u3059\u308B\
-    .\n     * @param n \u9802\u70B9\u6570\n     */\n    explicit Group_Action_Union_Find(int\
-    \ n) {\n        groups.resize(n);\n        belong.resize(n);\n        lazy.assign(n,\
-    \ identity);\n        eager.assign(n, identity);\n\n        for (int i = 0; i\
-    \ < n; ++i) {\n            groups[i] = {i};\n            belong[i] = i;\n    \
-    \    }\n    }\n\n    /**\n     * @brief \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\
-    \u9023\u7D50\u6210\u5206\u306E\u4EE3\u8868\u5143\u3092\u6C42\u3081\u308B.\n  \
-    \   * @param x \u9802\u70B9\n     * @return \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\
-    \u9023\u7D50\u6210\u5206\u306E\u4EE3\u8868\u5143\n     */\n    int find(int x)\
-    \ const { return belong[x]; }\n\n    /**\n     * @brief \u9802\u70B9 x \u3068\u9802\
-    \u70B9 y \u3092\u7D50\u3076.\n     * @param x \u9802\u70B9\n     * @param y \u9802\
-    \u70B9\n     * @return \u3059\u3067\u306B\u9023\u7D50\u3060\u3063\u305F\u5834\u5408\
-    \u306F false, \u65B0\u305F\u306B\u9023\u7D50\u306B\u306A\u3063\u305F\u5834\u5408\
-    \u306F true\n     */\n    bool unite(int x, int y) {\n        x = find(x);\n \
-    \       y = find(y);\n        if (x == y) return false;\n\n        // \u5C0F\u3055\
-    \u3044\u65B9\u3092\u5927\u304D\u3044\u65B9\u306B\u30DE\u30FC\u30B8 (Union by Size)\n\
-    \        if (groups[x].size() < groups[y].size()) {\n            swap(x, y);\n\
-    \        }\n\n        const G d = op(inv(lazy[x]), lazy[y]);\n\n        for (int\
-    \ z : groups[y]) {\n            belong[z] = x;\n            groups[x].push_back(z);\n\
-    \            eager[z] = op(d, eager[z]);\n        }\n\n        groups[y].clear();\n\
-    \        return true;\n    }\n\n    /**\n     * @brief \u9802\u70B9 x \u3068\u9802\
-    \u70B9 y \u304C\u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u5C5E\u3059\u308B\u304B\
-    \u3092\u5224\u5B9A\u3059\u308B.\n     * @param x \u9802\u70B9\n     * @param y\
-    \ \u9802\u70B9\n     * @return \u540C\u3058\u9023\u7D50\u6210\u5206\u306B\u5C5E\
-    \u3059\u308B\u5834\u5408\u306F true, \u305D\u3046\u3067\u306A\u3044\u5834\u5408\
-    \u306F false\n     */\n    bool same(int x, int y) const { return find(x) == find(y);\
-    \ }\n\n    /**\n     * @brief \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\u9023\u7D50\
-    \u6210\u5206\u306E\u30B5\u30A4\u30BA\u3092\u6C42\u3081\u308B.\n     * @param x\
-    \ \u9802\u70B9\n     * @return \u9023\u7D50\u6210\u5206\u306E\u30B5\u30A4\u30BA\
-    \n     */\n    int size(int x) const { return groups[find(x)].size(); }\n\n  \
-    \  /**\n     * @brief \u9802\u70B9 x \u304C\u5C5E\u3059\u308B\u9023\u7D50\u6210\
-    \u5206\u5168\u4F53\u306B\u3001\u5DE6\u304B\u3089\u4F5C\u7528 a \u3092\u9069\u7528\
-    \u3059\u308B.\n     * @param x \u9802\u70B9\n     * @param a \u4F5C\u7528\u3055\
-    \u305B\u308B\u7FA4\u306E\u5143\n     */\n    void action(int x, G a) {\n     \
-    \   x = find(x);\n        lazy[x] = op(a, lazy[x]);\n    }\n\n    /**\n     *\
-    \ @brief \u9802\u70B9 x \u306E\u5024 V(x) \u306B\u3001\u5DE6\u304B\u3089\u4F5C\
-    \u7528 a \u3092\u9069\u7528\u3057 V(x) <- a\u30FBV(x) \u3068\u3059\u308B.\n  \
-    \   * @param x \u9802\u70B9\n     * @param a \u4F5C\u7528\u3055\u305B\u308B\u7FA4\
-    \u306E\u5143\n     */\n    void vertex_action(int x, G a) {\n        update(x,\
-    \ op(a, get(x)));\n    }\n\n    /**\n     * @brief \u9802\u70B9 x \u306E\u5024\
-    \u3092 a \u306B\u66F4\u65B0\u3059\u308B.\n     * @param x \u9802\u70B9\n     *\
-    \ @param a \u66F4\u65B0\u5F8C\u306E\u5024\n     */\n    void update(int x, const\
-    \ G& a) { eager[x] = op(inv(lazy[find(x)]), a); }\n\n    /**\n     * @brief \u9802\
-    \u70B9 x \u306E\u73FE\u5728\u306E\u5024\u3092\u53D6\u5F97\u3059\u308B.\n     *\
-    \ @param x \u9802\u70B9\n     * @return \u9802\u70B9 x \u306E\u73FE\u5728\u306E\
-    \u5024\n     */\n    G get(int x) const { return op(lazy[find(x)], eager[x]);\
-    \ }\n\n    /**\n     * @brief \u9802\u70B9 x \u306E\u73FE\u5728\u306E\u5024\u3092\
-    \u53D6\u5F97\u3059\u308B. get(x) \u306E\u30A8\u30A4\u30EA\u30A2\u30B9.\n     *\
-    \ @param x \u9802\u70B9\n     * @return \u9802\u70B9 x \u306E\u73FE\u5728\u306E\
-    \u5024\n     */\n    G operator[](int x) const { return get(x); }\n};"
+    \n#include \"Union_Find.hpp\"\n\ntemplate<class G, auto op, G identity, auto inv>\n\
+    requires Group_Concept<G, op, identity, inv>\nclass Group_Action_Union_Find :\
+    \ public Union_Find {\n    private:\n    // \u9802\u70B9 x \u306E\u5024\u306F\
+    \ lazy[find(x)]\u30FBeager[x]\n    vector<G> lazy, eager;\n\n    public:\n   \
+    \ /// @brief \u5168\u3066\u306E\u9802\u70B9\u306E\u5024\u304C\u5358\u4F4D\u5143\
+    \u3067\u3042\u308B n \u9802\u70B9\u306E\u7A7A\u30B0\u30E9\u30D5\u3092\u751F\u6210\
+    \u3059\u308B.\n    /// @param n \u9802\u70B9\u6570 (n >= 0)\n    explicit Group_Action_Union_Find(int\
+    \ n): Union_Find(n), lazy(n, identity), eager(n, identity) {}\n\n    /// @brief\
+    \ \u5024\u304C\u5358\u4F4D\u5143\u3067\u3042\u308B\u9802\u70B9\u3092 1 \u500B\u8FFD\
+    \u52A0\u3059\u308B.\n    /// @return \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\
+    \u756A\u53F7\n    int add_vertex() override {\n        lazy.emplace_back(identity);\n\
+    \        eager.emplace_back(identity);\n        return Union_Find::add_vertex();\n\
+    \    }\n\n    /// @brief \u5024\u304C a \u3067\u3042\u308B\u9802\u70B9\u3092 1\
+    \ \u500B\u8FFD\u52A0\u3059\u308B.\n    /// @param a \u8FFD\u52A0\u3059\u308B\u9802\
+    \u70B9\u306E\u5024\n    /// @return \u8FFD\u52A0\u3057\u305F\u9802\u70B9\u306E\
+    \u756A\u53F7\n    int add_vertex(G a) {\n        int x = add_vertex();\n     \
+    \   eager[x] = a;\n        return x;\n    }\n\n    /// @brief x \u3068 y \u3092\
+    \u7D50\u5408\u3059\u308B. \u5404\u9802\u70B9\u306E\u5024\u306F\u5909\u5316\u3057\
+    \u306A\u3044.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param y \u9802\
+    \u70B9\u756A\u53F7\n    /// @param force true \u306B\u3059\u308B\u3068, \u5FC5\
+    \u305A find(x) \u304C\u6839\u306B\u306A\u308B\u3088\u3046\u306B\u7D50\u5408\u3059\
+    \u308B.\n    /// @return \u5143\u3005\u975E\u9023\u7D50\u306A\u3089\u3070 true,\
+    \ \u9023\u7D50\u306A\u3089\u3070 false\n    bool unite(int x, int y, bool force\
+    \ = false) override {\n        x = find(x);\n        y = find(y);\n\n        if\
+    \ (x == y) { return false; }\n\n        // \u3069\u3061\u3089\u304C\u6839\u306B\
+    \u306A\u308B\u304B\u306B\u95A2\u308F\u3089\u305A, \u5C0F\u3055\u3044\u65B9\u306E\
+    \u65CF\u306E\u5024\u3092\u66F8\u304D\u63DB\u3048\u308B.\n        int large = x,\
+    \ small = y;\n        if (size(large) < size(small)) { swap(large, small); }\n\
+    \n        const G root_action = lazy[large];\n        const G d = op(inv(root_action),\
+    \ lazy[small]);\n        for (int z: members(small)) { eager[z] = op(d, eager[z]);\
+    \ }\n\n        Union_Find::unite(x, y, force);\n        lazy[find(x)] = root_action;\n\
+    \n        return true;\n    }\n\n    /// @brief x \u304C\u5C5E\u3059\u308B\u65CF\
+    \u306E\u5168\u3066\u306E\u9802\u70B9\u306E\u5024\u306B, \u5DE6\u304B\u3089 a \u3092\
+    \u4F5C\u7528\u3055\u305B\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n \
+    \   /// @param a \u4F5C\u7528\u3055\u305B\u308B\u7FA4\u306E\u5143\n    void action(int\
+    \ x, G a) {\n        x = find(x);\n        lazy[x] = op(a, lazy[x]);\n    }\n\n\
+    \    /// @brief \u9802\u70B9 x \u306E\u5024 V(x) \u306B\u306E\u307F, \u5DE6\u304B\
+    \u3089 a \u3092\u4F5C\u7528\u3055\u305B V(x) <- a\u30FBV(x) \u3068\u3059\u308B\
+    .\n    /// @param x \u9802\u70B9\u756A\u53F7\n    /// @param a \u4F5C\u7528\u3055\
+    \u305B\u308B\u7FA4\u306E\u5143\n    void vertex_action(int x, G a) { update(x,\
+    \ op(a, get(x))); }\n\n    /// @brief \u9802\u70B9 x \u306E\u5024\u3092 a \u306B\
+    \u66F4\u65B0\u3059\u308B.\n    /// @param x \u9802\u70B9\u756A\u53F7\n    ///\
+    \ @param a \u66F4\u65B0\u5F8C\u306E\u5024\n    void update(int x, const G& a)\
+    \ { eager[x] = op(inv(lazy[find(x)]), a); }\n\n    /// @brief \u9802\u70B9 x \u306E\
+    \u73FE\u5728\u306E\u5024\u3092\u6C42\u3081\u308B.\n    /// @param x \u9802\u70B9\
+    \u756A\u53F7\n    /// @return \u9802\u70B9 x \u306E\u5024\n    G get(int x) {\n\
+    \        int r = find(x);\n        return op(lazy[r], eager[x]);\n    }\n\n  \
+    \  /// @brief \u9802\u70B9 x \u306E\u73FE\u5728\u306E\u5024\u3092\u6C42\u3081\u308B\
+    \ (get(x) \u306E\u5225\u540D).\n    /// @param x \u9802\u70B9\u756A\u53F7\n  \
+    \  /// @return \u9802\u70B9 x \u306E\u5024\n    G operator[](int x) { return get(x);\
+    \ }\n\n    /// @brief \u5168\u3066\u306E\u9802\u70B9\u306E\u73FE\u5728\u306E\u5024\
+    \u3092\u6C42\u3081\u308B.\n    /// @return \u9802\u70B9\u756A\u53F7\u9806\u306E\
+    \u5024\u306E\u5217\n    vector<G> values() {\n        int n = eager.size();\n\
+    \        vector<G> res;\n        res.reserve(n);\n        for (int x = 0; x <\
+    \ n; x++) { res.emplace_back(get(x)); }\n\n        return res;\n    }\n};\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -360,12 +439,14 @@ data:
   - template/bitop.hpp
   - template/exception.hpp
   - template/concepts.hpp
+  - Union_Find/Union_Find.hpp
   isVerificationFile: false
   path: Union_Find/Group_Action_Union_Find.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  timestamp: '2026-12-18 01:07:04+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/original/Group_Action_Union_Find.test.cpp
 documentation_of: Union_Find/Group_Action_Union_Find.hpp
 layout: document
 title: "\u7FA4\u4F5C\u7528 Union Find"
@@ -373,130 +454,208 @@ title: "\u7FA4\u4F5C\u7528 Union Find"
 
 ## Outline
 
-無向グラフ $X = (V, E)$ と群 $G$ に対して,
+各頂点が群 $G$ の元を値として持つ [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) である. 無向グラフ $X = (V, E)$ と群 $G$ に対して,
 
 * 辺の追加
-* $2$ 頂点 $x, y \in V$ に対する連結判定
-* 頂点 $x$ の属する連結成分全ての頂点に対して, $a \in G$ を作用させる
-* 頂点 $x$ の値を取得する
+* 頂点 $x$ が属する連結成分の全ての頂点の値に, $a \in G$ を左から掛ける
+* $1$ 頂点の値の取得, 更新
 
-を高速に行うことができるデータ構造
+を高速に行うことができる. 頂点数を $N$ とし, 群の演算が $O(1)$ 時間であれば, 辺の追加はならし $O(\log N)$ 時間, その他はならし $O(\alpha(N))$ 時間である.
+
+## Theory
+
+<div class="definition" markdown="1">
+
+定義 1
+---
+
+$G$ を群, $X = (V, E)$ を無向グラフとする. 写像 $f \colon V \to G$ を頂点の値といい, $f(v)$ を頂点 $v$ の値という.
+
+</div>
+
+値は, グラフに対する次の操作に合わせて更新する. ここで, $\Gamma_x$ は頂点 $x$ が属する連結成分である.
+
+* **頂点の追加**: 追加した頂点の値を, 指定した元 (指定がなければ単位元 $e$) にする.
+* **辺の追加**: 全ての頂点の値を変えない.
+* **連結成分への作用**: $a \in G$ に対して, 全ての $v \in \Gamma_x$ の値 $f(v)$ を $a f(v)$ にする.
+* **頂点への作用**: $a \in G$ に対して, $f(x)$ を $a f(x)$ にする.
+* **値の更新**: $a \in G$ に対して, $f(x)$ を $a$ にする.
+
+### アルゴリズム
+
+連結成分への作用を, 各頂点の値を書き換えずに行うために, 値を $2$ つの部分に分けて持つ. 各連結成分の代表元 $r$ に $\lambda(r) \in G$ を, 各頂点 $v$ に $\eta(v) \in G$ を持たせ, $r(v)$ を $v$ が属する連結成分の代表元として,
+
+$$ f(v) = \lambda(r(v)) ~ \eta(v) $$
+
+と表す. このとき, 各操作は次のようになる.
+
+* 連結成分 $\Gamma_x$ への $a$ の作用は, $\lambda(r(x))$ を $a \lambda(r(x))$ にすればよい.
+* $f(x)$ を $a$ にするには, $\eta(x)$ を $\lambda(r(x))^{-1} a$ にすればよい.
+
+連結成分を併合するときは, 次の命題に従って, 一方の連結成分の $\eta$ を書き換える.
+
+<div class="proposition" markdown="1">
+
+命題 2
+---
+
+異なる連結成分の代表元を $r, s$ とし, それぞれの連結成分を $\Gamma_r, \Gamma_s$ とする. 併合後の代表元を $t$ とし, $\lambda(t)$ を併合前の $\lambda(r)$ にする. さらに, 全ての $v \in \Gamma_s$ について $\eta(v)$ を $\lambda(r)^{-1} \lambda(s) ~ \eta(v)$ にする. このとき, $\Gamma_r \cup \Gamma_s$ の全ての頂点の値は変化しない.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+併合後の値を $\tilde{f}$ とする.
+
+$v \in \Gamma_r$ のとき, $\eta(v)$ は変わらないので,
+
+$$ \tilde{f}(v) = \lambda(r) ~ \eta(v) = f(v) $$
+
+である.
+
+$v \in \Gamma_s$ のとき,
+
+$$ \tilde{f}(v) = \lambda(r) \left( \lambda(r)^{-1} \lambda(s) ~ \eta(v) \right) = \lambda(s) ~ \eta(v) = f(v) $$
+
+である.
+
+</div>
+
+命題 2 の $t$ は $r, s$ のどちらでもよい. そこで, 代表元の選び方とは関係なく, 常に頂点数が少ない方の連結成分の代表元を $s$ とする. 書き換えられた頂点が属する連結成分の頂点数は $2$ 倍以上になるので, 各頂点が書き換えられる回数は $O(\log N)$ 回である. よって, 辺の追加はならし $O(\log N)$ 時間である.
+
+書き換える連結成分の頂点の列挙には, [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) の `members` を使う.
 
 ## Contents
+
+`Group_Action_Union_Find` は `Union_Find` の派生クラスである. ここに挙げていないメソッド (`members`, `groups`, `representatives`, `group_count` など) は [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) と同じである.
+
+以下では, 頂点数を $N$ とする. 計算量は, 群の演算が $O(1)$ 時間であるとした場合のものである.
+
+### テンプレート引数
+
+```cpp
+template<class G, auto op, G identity, auto inv>
+```
+
+* `G`: 群の元の型.
+* `op`: 群の演算. `op(a, b)` が $ab$ を表す.
+* `identity`: 単位元 $e$.
+* `inv`: `inv(a)` が $a^{-1}$ を表す.
+* **制約**
+  * `(G, op, identity, inv)` は群である. 可換でなくてもよい.
+  * `identity` をテンプレート引数にするので, `G` は非型テンプレート引数にできる型である必要がある.
 
 ### Constructor
 
 ```cpp
-Group_Action_Union_Find(int n)
+Group_Action_Union_Find<G, op, identity, inv> U(int n)
 ```
 
-* $n$ 頂点の空グラフを生成する.
+* 全ての頂点の値が単位元である $n$ 頂点の空グラフを生成する.
+* **制約**
+  * $n \geq 0$.
+* **計算量**
+  * $O(n)$ 時間.
 
-### find
+### add_vertex
 
 ```cpp
-int find(int x)
+int U.add_vertex()
+int U.add_vertex(G a)
 ```
 
-* 頂点 $x$ が属する連結成分の代表元を求める.
-* **制約**
-  * $0 \leq x \lt n$.
+* 孤立点を $1$ 個追加する. 値は, 前者は単位元, 後者は $a$ である.
+* **返り値**
+  * 追加した頂点の番号.
 * **計算量**
-  * ならし $O(\alpha(n))$ 時間.
+  * ならし $O(1)$ 時間.
+
+`add_vertices(k)` で追加した頂点の値は単位元である.
 
 ### unite
 
 ```cpp
-bool unite(int x, int y)
+bool U.unite(int x, int y, bool force = false)
 ```
 
-* 無向辺 $xy$ を追加する.
+* 無向辺 $xy$ を追加する. 各頂点の値は変化しない.
+* **引数**
+  * `force`: [Union Find](/library_for_cpp/Union_Find/Union_Find.hpp.html) の `unite` と同じ.
 * **制約**
-  * $0 \leq x \lt n$.
-  * $0 \leq y \lt n$.
+  * $0 \leq x \lt N$.
+  * $0 \leq y \lt N$.
 * **返り値**
   * $x, y$ が元々非連結ならば `true`, 元々連結ならば `false`.
 * **計算量**
-  * ならし $O(\alpha(n))$ 時間.
-
-### size
-```cpp
-int size(int x)
-```
-
-* 頂点 $x$ が属する連結成分における頂点数を求める.
-* **制約**
-  * $0 \leq x \lt n$.
-* **計算量**
-  * ならし $O(\alpha(n))$ 時間.
-
-### same
-
-```cpp
-bool same(int x, int y)
-```
-
-* 頂点 $x, y$ が連結かどうかを判定する.
-* **制約**
-  * $0 \leq x \lt n$.
-  * $0 \leq y \lt n$.
-* **計算量**
-  * ならし $O(\alpha(n))$ 時間.
+  * ならし $O(\log N)$ 時間.
+* **注意**
+  * `force = true` を使うと, 以降の代表元を求める計算量はならし $O(\log N)$ 時間になり, `find` の再帰の深さが最悪で $O(N)$ になる.
 
 ### action
 
 ```cpp
-void action(int x, G a)
+void U.action(int x, G a)
 ```
 
-* 頂点 $x$ が属する連結成分全てに左から $a$ を作用させる.
+* 頂点 $x$ が属する連結成分の全ての頂点の値に, 左から $a$ を掛ける.
 * **制約**
-  * $0 \leq x \lt n$.
-  * $a \in G$.
+  * $0 \leq x \lt N$.
 * **計算量**
-  * ならし $O(\alpha(n))$ 時間.
+  * ならし $O(\alpha(N))$ 時間.
 
 ### vertex_action
 
 ```cpp
-void vertex_action(int x, G a)
+void U.vertex_action(int x, G a)
 ```
 
-* 頂点 $x$ に左から $a$ を作用させる.
+* 頂点 $x$ の値にのみ, 左から $a$ を掛ける.
 * **制約**
-  * $0 \leq x \lt n$.
-  * $a \in G$.
+  * $0 \leq x \lt N$.
 * **計算量**
-  * ならし $O(1)$ 時間.
+  * ならし $O(\alpha(N))$ 時間.
 
 ### update
 
 ```cpp
-void update(int x, const G& a)
+void U.update(int x, const G &a)
 ```
 
-* 頂点 $x$ を $a$ に更新する.
+* 頂点 $x$ の値を $a$ にする.
 * **制約**
-  * $0 \leq x \lt n$.
-  * $a \in G$.
+  * $0 \leq x \lt N$.
 * **計算量**
-  * ならし $O(1)$ 時間.
+  * ならし $O(\alpha(N))$ 時間.
 
 ### get
 
 ```cpp
-G get(int x)
-G operator[](int x)
+G U.get(int x)
+G U[x]
 ```
 
-* 頂点 $x$ の値を取得する.
+* 頂点 $x$ の値を求める.
 * **制約**
-  * $0 \leq x \lt n$.
+  * $0 \leq x \lt N$.
 * **計算量**
-  * ならし $O(\alpha(n))$ 時間.
+  * ならし $O(\alpha(N))$ 時間.
+
+### values
+
+```cpp
+vector<G> U.values()
+```
+
+* 全ての頂点の値を, 頂点番号の順に並べた列を求める.
+* **計算量**
+  * ならし $O(N \alpha(N))$ 時間.
 
 ## History
 
 |日付|内容|
 |:---:|:---:|
-|2026/03/22| Group_Action_Union_Find 実装 |
+|2026/12/18|`Union_Find` の派生クラスに変更 <br> `add_vertex(a)`, `values` を追加|
+|2026/03/22|群作用 Union Find の実装|
