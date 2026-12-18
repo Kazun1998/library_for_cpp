@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Algebra/Permutaion.hpp
+    path: Algebra/Permutation.hpp
     title: "\u7F6E\u63DB"
   - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
@@ -226,9 +226,9 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 2 \"Algebra/Permutaion.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Permutaion.hpp\n\
-    \n#line 6 \"Algebra/Permutaion.hpp\"\n\nclass Permutation {\n    private:\n  \
-    \  vector<int> perm, ind;\n\n    public:\n    constexpr Permutation(const int\
+    \    }\n};\n#line 2 \"Algebra/Permutation.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Permutation.hpp\n\
+    \n#line 6 \"Algebra/Permutation.hpp\"\n\nclass Permutation {\n    private:\n \
+    \   vector<int> perm, ind;\n\n    public:\n    constexpr Permutation(const int\
     \ n) {\n        perm.resize(n);\n        ind.resize(n);\n        iota(perm.begin(),\
     \ perm.end(), 0);\n        iota(ind.begin(), ind.end(), 0);\n    }\n\n    constexpr\
     \ Permutation(const vector<int> &vec) : perm(vec) {\n        ind.resize(perm.size());\n\
@@ -328,7 +328,7 @@ data:
     \ p.end()));\n        }\n    }\n}\n\nint main() {\n    verify();\n    cout <<\
     \ \"Hello World\" << endl;\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
-    \n\n#include\"../../template/template.hpp\"\n#include\"../../Algebra/Permutaion.hpp\"\
+    \n\n#include\"../../template/template.hpp\"\n#include\"../../Algebra/Permutation.hpp\"\
     \n\nvoid verify() {\n    // Constructor & Identity\n    {\n        Permutation\
     \ p(5);\n        assert(p.inversion() == 0);\n        assert(p.sign() == 1);\n\
     \        auto cycles = p.cycle_division();\n        assert(cycles.size() == 5);\n\
@@ -384,11 +384,11 @@ data:
   - template/macro.hpp
   - template/bitop.hpp
   - template/exception.hpp
-  - Algebra/Permutaion.hpp
+  - Algebra/Permutation.hpp
   isVerificationFile: true
   path: verify/original/Permutation.test.cpp
   requiredBy: []
-  timestamp: '2026-12-06 01:19:00+09:00'
+  timestamp: '2026-12-19 00:07:42+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/Permutation.test.cpp

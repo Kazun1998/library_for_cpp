@@ -16,7 +16,7 @@ data:
       path: Algebra/Nimber.hpp
       title: Nimber
     - icon: ':heavy_check_mark:'
-      path: Algebra/Permutaion.hpp
+      path: Algebra/Permutation.hpp
       title: "\u7F6E\u63DB"
     - icon: ':heavy_check_mark:'
       path: Algebra/Semiring_Matrix.hpp

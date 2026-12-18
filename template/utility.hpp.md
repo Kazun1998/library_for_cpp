@@ -15,7 +15,7 @@ data:
     path: Algebra/Nimber.hpp
     title: Nimber
   - icon: ':heavy_check_mark:'
-    path: Algebra/Permutaion.hpp
+    path: Algebra/Permutation.hpp
     title: "\u7F6E\u63DB"
   - icon: ':heavy_check_mark:'
     path: Algebra/Semiring_Matrix.hpp
@@ -1335,13 +1335,13 @@ data:
   - Counting/Combination_Calculator.hpp
   - template/template.hpp
   - Others/Topological_Sort.hpp
+  - Algebra/Permutation.hpp
   - Algebra/Semiring_Matrix.hpp
   - Algebra/Nimber.hpp
   - Algebra/modint.hpp
   - Algebra/Extended_Algebra.hpp
   - Algebra/dynamic_modint.hpp
   - Algebra/Gaussian_Integer.hpp
-  - Algebra/Permutaion.hpp
   - Algebra/Fraction.hpp
   - Algebra/Todd_Coxeter.hpp
   - Binary_Indexed_Tree/Range_Binary_Indexed_Tree.hpp

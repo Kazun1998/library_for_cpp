@@ -34,8 +34,8 @@ data:
     document_title: "n \u8981\u7D20\u306E\u6052\u7B49\u7F6E\u63DB\u3092\u751F\u6210\
       \u3059\u308B."
     links:
-    - https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Permutaion.hpp
-  bundledCode: "#line 2 \"Algebra/Permutaion.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Permutaion.hpp\n\
+    - https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Permutation.hpp
+  bundledCode: "#line 2 \"Algebra/Permutation.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Permutation.hpp\n\
     \n#line 2 \"template/template.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/template/template.hpp\n\
     \nusing namespace std;\n\n// intrinstic\n#include <immintrin.h>\n\n#include <algorithm>\n\
     #include <array>\n#include <bitset>\n#include <cassert>\n#include <cctype>\n#include\
@@ -225,7 +225,7 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 6 \"Algebra/Permutaion.hpp\"\n\nclass Permutation {\n    private:\n\
+    \    }\n};\n#line 6 \"Algebra/Permutation.hpp\"\n\nclass Permutation {\n    private:\n\
     \    vector<int> perm, ind;\n\n    public:\n    constexpr Permutation(const int\
     \ n) {\n        perm.resize(n);\n        ind.resize(n);\n        iota(perm.begin(),\
     \ perm.end(), 0);\n        iota(ind.begin(), ind.end(), 0);\n    }\n\n    constexpr\
@@ -278,7 +278,7 @@ data:
     \ p(n);\n    for (int i = 0; i < n; i++) {\n        if (dic[B[i]].empty()) return\
     \ nullopt;\n\n        p[i] = dic[B[i]].back();\n        dic[B[i]].pop_back();\n\
     \    }\n\n    return Permutation(p).inversion();\n}\n"
-  code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Permutaion.hpp\n\
+  code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Permutation.hpp\n\
     \n#include\"../template/template.hpp\"\n\nclass Permutation {\n    private:\n\
     \    vector<int> perm, ind;\n\n    public:\n    constexpr Permutation(const int\
     \ n) {\n        perm.resize(n);\n        ind.resize(n);\n        iota(perm.begin(),\
@@ -341,13 +341,13 @@ data:
   - template/bitop.hpp
   - template/exception.hpp
   isVerificationFile: false
-  path: Algebra/Permutaion.hpp
+  path: Algebra/Permutation.hpp
   requiredBy: []
-  timestamp: '2026-12-06 01:19:00+09:00'
+  timestamp: '2026-12-19 00:07:42+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/original/Permutation.test.cpp
-documentation_of: Algebra/Permutaion.hpp
+documentation_of: Algebra/Permutation.hpp
 layout: document
 title: "\u7F6E\u63DB"
 ---
