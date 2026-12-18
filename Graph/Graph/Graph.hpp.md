@@ -40,7 +40,7 @@ data:
     title: "\u5168\u57DF\u6728\u306E\u8A08\u4E0A"
   - icon: ':heavy_check_mark:'
     path: Graph/Graph/Enumerate_Cliques.hpp
-    title: Graph/Graph/Enumerate_Cliques.hpp
+    title: "Clique \u306B\u95A2\u3059\u308B\u8A08\u7B97"
   - icon: ':heavy_check_mark:'
     path: Graph/Graph/Enumerate_Triangles.hpp
     title: Graph/Graph/Enumerate_Triangles.hpp
@@ -434,32 +434,32 @@ data:
   path: Graph/Graph/Graph.hpp
   requiredBy:
   - Graph/Weighted_Graph/Minimum_Spanning_Tree.hpp
-  - Graph/Weighted_Graph/Prim.hpp
   - Graph/Weighted_Graph/Kruskal.hpp
-  - Graph/Graph/Bipartition.hpp
-  - Graph/Graph/Connected_Components.hpp
-  - Graph/Graph/Count_Spanning_Trees.hpp
-  - Graph/Graph/Path.hpp
-  - Graph/Graph/Two_Edge_Connected_Components.hpp
-  - Graph/Graph/Enumerate_Triangles.hpp
-  - Graph/Graph/Enumerate_Cliques.hpp
-  - Graph/Graph/Chromatic_Number.hpp
-  - Graph/Graph/Lowlink.hpp
+  - Graph/Weighted_Graph/Prim.hpp
   - Graph/Graph/Eulerian_Trail.hpp
+  - Graph/Graph/Chromatic_Number.hpp
+  - Graph/Graph/Bipartition.hpp
+  - Graph/Graph/Lowlink.hpp
+  - Graph/Graph/Two_Edge_Connected_Components.hpp
+  - Graph/Graph/Path.hpp
+  - Graph/Graph/Enumerate_Cliques.hpp
+  - Graph/Graph/Enumerate_Triangles.hpp
+  - Graph/Graph/Count_Spanning_Trees.hpp
+  - Graph/Graph/Connected_Components.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/aizu_online_judge/grl/3B.test.cpp
   - verify/aizu_online_judge/grl/3A.test.cpp
+  - verify/aizu_online_judge/grl/3B.test.cpp
   - verify/aizu_online_judge/alds1/11D.test.cpp
-  - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
   - verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
+  - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
   - verify/yosupo_library_checker/graph/Two_Edge_Connected_Components.test.cpp
-  - verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
-  - verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
-  - verify/yosupo_library_checker/graph/Enumerate_Cliques.test.cpp
-  - verify/yosupo_library_checker/graph/Enumerate_Triangles.test.cpp
   - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
+  - verify/yosupo_library_checker/graph/Enumerate_Cliques.test.cpp
+  - verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
+  - verify/yosupo_library_checker/graph/Enumerate_Triangles.test.cpp
+  - verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
 documentation_of: Graph/Graph/Graph.hpp
 layout: document
 title: "\u7121\u5411 Graph"

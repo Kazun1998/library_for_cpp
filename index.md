@@ -309,7 +309,7 @@ data:
       title: "\u5168\u57DF\u6728\u306E\u8A08\u4E0A"
     - icon: ':heavy_check_mark:'
       path: Graph/Graph/Enumerate_Cliques.hpp
-      title: Graph/Graph/Enumerate_Cliques.hpp
+      title: "Clique \u306B\u95A2\u3059\u308B\u8A08\u7B97"
     - icon: ':heavy_check_mark:'
       path: Graph/Graph/Enumerate_Triangles.hpp
       title: Graph/Graph/Enumerate_Triangles.hpp

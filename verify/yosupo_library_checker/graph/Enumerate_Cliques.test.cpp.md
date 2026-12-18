@@ -9,7 +9,7 @@ data:
     title: "\u91CD\u307F\u306A\u3057\u3092\u8868\u3059\u578B"
   - icon: ':heavy_check_mark:'
     path: Graph/Graph/Enumerate_Cliques.hpp
-    title: Graph/Graph/Enumerate_Cliques.hpp
+    title: "Clique \u306B\u95A2\u3059\u308B\u8A08\u7B97"
   - icon: ':heavy_check_mark:'
     path: Graph/Graph/Graph.hpp
     title: "\u7121\u5411 Graph"
