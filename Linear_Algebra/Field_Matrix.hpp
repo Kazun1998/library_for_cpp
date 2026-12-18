@@ -239,16 +239,9 @@ template<typename F>
 Field_Matrix<F> power(Field_Matrix<F> A, int64_t n){
     assert (A.is_square());
 
-    if (n == 0) { return Field_Matrix<F>::Identity_Matrix(A.row); }
     if (n < 0) { return power(A.inverse(), -n); }
 
-    if (n % 2 == 0){
-        Field_Matrix<F> B = power(A, n / 2);
-        return B * B;
-    } else {
-        Field_Matrix<F> B = power(A, (n - 1) / 2);
-        return A * B * B;
-    }
+    return binary_power(A, n, Field_Matrix<F>::Identity_Matrix(A.row));
 }
 
 // 行列 A の行列式を求める

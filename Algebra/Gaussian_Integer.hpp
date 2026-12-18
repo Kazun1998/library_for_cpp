@@ -89,6 +89,13 @@ class Gaussian_Integer {
     constexpr bool is_zero() const { return re == 0 && im == 0; }
 };
 
+// alpha の n 乗を求める (n >= 0).
+template<typename R>
+constexpr Gaussian_Integer<R> pow(const Gaussian_Integer<R> &alpha, long long n) {
+    assert(n >= 0);
+    return binary_power(alpha, n, Gaussian_Integer<R>(1));
+}
+
 template<typename R>
 Gaussian_Integer<R> gcd(Gaussian_Integer<R> alpha, Gaussian_Integer<R> beta) {
     until(beta.is_zero()) {

@@ -18,9 +18,8 @@ uint64_t Find_Prime_Factor_by_Pollard_Rho(uint64_t n) {
         uint64_t mc = calc.form(c);
         auto f = [&](uint64_t x) -> uint64_t {
             uint64_t y = calc.multiply(x, x);
-            uint64_t z = y + mc;
-            if (z >= n) z -= n;
-            return z;
+            // y + mc は 64 bit を超えうるので, 引き算に直して計算する.
+            return y >= n - mc ? y - (n - mc) : y + mc;
         };
         
         // form で変換した後の整数で gcd を取っているが,

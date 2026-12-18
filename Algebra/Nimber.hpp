@@ -206,13 +206,7 @@ Nimber pow(Nimber x, T n) {
         if (n < 0) return pow(x.inverse(), -n);
     }
 
-    Nimber res(1);
-    while (n > 0) {
-        if (n & 1) res *= x;
-        x = x.square();
-        n >>= 1;
-    }
-    return res;
+    return binary_power(x, n, Nimber(1), std::multiplies<>(), [](const Nimber &a) { return a.square(); });
 }
 
 inline Nimber Nimber::inverse() const {

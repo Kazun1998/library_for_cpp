@@ -117,7 +117,7 @@ class Permutation {
 };
 
 long long permutation_inversion(const Permutation &P, const Permutation &Q) {
-    return (Q * P.inverse()).inversion();
+    return (P.inverse() * Q).inversion();
 }
 
 template<typename T>

@@ -95,6 +95,38 @@ void verify() {
         vector<int> F = {1, 3};
         assert(!list_inversion(E, F).has_value());
     }
+
+    // permutation_inversion
+    {
+        assert(permutation_inversion(Permutation(vector<int>{0, 2, 1}), Permutation(vector<int>{1, 2, 0})) == 3);
+
+        // 隣り合う項の交換による幅優先探索の結果と比較する.
+        for (int n = 1; n <= 5; ++n) {
+            vector<int> p(n);
+            iota(p.begin(), p.end(), 0);
+            do {
+                map<vector<int>, int> dist{{p, 0}};
+                queue<vector<int>> que;
+                que.push(p);
+                while (!que.empty()) {
+                    auto x = que.front();
+                    que.pop();
+                    for (int k = 0; k + 1 < n; ++k) {
+                        auto y = x;
+                        swap(y[k], y[k + 1]);
+                        if (dist.contains(y)) continue;
+                        dist[y] = dist[x] + 1;
+                        que.push(y);
+                    }
+                }
+
+                for (auto &[q, d] : dist) {
+                    assert(permutation_inversion(Permutation(p), Permutation(q)) == d);
+                    assert(list_inversion(p, q).value() == d);
+                }
+            } while (next_permutation(p.begin(), p.end()));
+        }
+    }
 }
 
 int main() {
