@@ -138,6 +138,8 @@ optional<pair<T, T>> Find_Particular_Solution(const T a, const T b, const T c)
 
 * 整数方程式 $ax+by=c$ を満たす整数解 $(x, y)$ の一例を求める.
 * `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 拡張 Euclid の互除法を省略できる.
+* **制約**
+  * `hint` の $(p, q)$ は $ap+bq=\gcd(a,b)$ を満たさなければならない. 満たさない場合の動作は保証しない (誤った結果が返る, または $0$ 除算になる).
 * **返り値**
   * 解が存在しない場合は `nullopt` (命題 2).
   * 解が存在する場合は解 $(x, y) = (x_0, y_0)$.
@@ -149,15 +151,17 @@ optional<pair<T, T>> Find_Particular_Solution(const T a, const T b, const T c)
 
 ```cpp
 template<integral T>
-optional<tuple<T, T, T, T, T, T>> Solve(T a, T b, T c, const T lx, const T rx, const T ly, const T ry, const pair<T, T> &hint)
+optional<tuple<T, T, T, T, T, T>> Solve(const T a, const T b, const T c, const T lx, const T rx, const T ly, const T ry, const pair<T, T> &hint)
 ```
 ```cpp
 template<integral T>
-optional<tuple<T, T, T, T, T, T>> Solve(T a, T b, T c, const T lx, const T rx, const T ly, const T ry)
+optional<tuple<T, T, T, T, T, T>> Solve(const T a, const T b, const T c, const T lx, const T rx, const T ly, const T ry)
 ```
 
 * 整数方程式 $ax+by=c$, $l_x \leq x \leq r_x$, $l_y \leq y \leq r_y$ を満たす整数解 $(x, y)$ 全体を, パラメータ $k$ で表す.
 * `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 拡張 Euclid の互除法を省略できる.
+* **制約**
+  * `hint` の $(p, q)$ は $ap+bq=\gcd(a,b)$ を満たさなければならない. 満たさない場合の動作は保証しない (誤った結果が返る, または $0$ 除算になる).
 * **返り値**
   * 解が存在しない場合は `nullopt`.
   * 解が存在する場合, 6-tuple $(x_0, d_x, y_0, d_y, k_l, k_r)$ が返される. 解全体は, 以下で表される (命題 3, 命題 4).
@@ -181,6 +185,8 @@ T Count_Solutions(const T a, const T b, const T c, const T lx, const T rx, const
 
 * 整数方程式 $ax+by=c$, $l_x \leq x \leq r_x$, $l_y \leq y \leq r_y$ を満たす整数解 $(x, y)$ の**個数**を求める.
 * `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 拡張 Euclid の互除法を省略できる.
+* **制約**
+  * `hint` の $(p, q)$ は $ap+bq=\gcd(a,b)$ を満たさなければならない. 満たさない場合の動作は保証しない (誤った結果が返る, または $0$ 除算になる).
 * **返り値**
   * `Solve` が `nullopt` のときは $0$.
   * そうでなければ $k_r - k_l + 1$ (命題 4).
@@ -200,6 +206,8 @@ optional<pair<T, T>> Find_Non_Negative_Solution(const T a, const T b, const T c)
 * 整数方程式 $ax+by=c$ を満たす**非負の**整数解 $(x, y)$ の一例を求める.
 * $x \geq 0$, $y \geq 0$ から, 命題 4 と同様に $k$ の下限 $k_l$, 上限 $k_r$ を求める (上限を設けないので, どちらかは存在しないことがある). $k_l$ が存在すれば $k = k_l$, そうでなければ $k = k_r$ に対応する解を返す. $a = b = 0$ のときは $c = 0$ ならば $(0, 0)$, そうでなければ解なし.
 * `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 拡張 Euclid の互除法を省略できる.
+* **制約**
+  * `hint` の $(p, q)$ は $ap+bq=\gcd(a,b)$ を満たさなければならない. 満たさない場合の動作は保証しない (誤った結果が返る, または $0$ 除算になる).
 * **返り値**
   * 解が存在しない場合は `nullopt`.
   * 解が存在する場合は非負整数解 $(x, y)$.
