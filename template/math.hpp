@@ -168,7 +168,7 @@ tuple<T, T, T> Extended_Euclid(T a, T b) {
 }
 
 // floor(sqrt(N)) を求める (N < 0 のときは, 0 とする).
-ll isqrt(const ll &N) { 
+ll isqrt(const ll &N) {
     if (N <= 0) { return 0; }
 
     // N が LLONG_MAX に近いと (x + 1)^2 が ll に収まらないので, 正の整数 a について
