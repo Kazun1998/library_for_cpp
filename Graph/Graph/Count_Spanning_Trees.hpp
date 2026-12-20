@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Graph/Count_Spanning_Trees.hpp
+
 #include "../../template/template.hpp"
 #include "../../Linear_Algebra/Field_Matrix.hpp"
 #include "Graph.hpp"
@@ -12,8 +14,8 @@ namespace graph {
      * @param G 対象となる無向グラフ
      * @return F 全域木の個数
      */
-    template<typename F>
-    F Count_Spanning_Trees(const Graph &G) {
+    template<typename F, typename W>
+    F Count_Spanning_Trees(const Graph<W> &G) {
         vector<vector<int>> L_pre = G.laplacian_matrix();
 
         const int n = G.order();

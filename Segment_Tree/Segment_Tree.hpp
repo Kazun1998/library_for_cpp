@@ -1,17 +1,19 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Segment_Tree/Segment_Tree.hpp
+
 #include "../template/template.hpp"
 
 template<typename M, typename Op = function<M(M, M)>>
 class Segment_Tree{
     private:
-    int n;
+    int n, _size;
     vector<M> data;
     const Op op;
     const M unit;
 
     public:
-    Segment_Tree(int size, Op op, const M unit): n(), op(op), unit(unit) {
+    Segment_Tree(int size, Op op, const M unit): n(), _size(size), op(op), unit(unit) {
         int m = 1;
         while (m < size) { m *= 2; }
 
@@ -66,7 +68,7 @@ class Segment_Tree{
     template<typename Func>
     int max_right(int l, const Func &cond) {
         assert(cond(unit));
-        if (l == n) return n;
+        if (l == _size) return _size;
 
         l += n;
         M sm = unit;
@@ -86,9 +88,10 @@ class Segment_Tree{
                     ++l;
                 }
             }
-            return l - n;
+            // 内部では 2 冪に切り上げているので, 要素数で打ち切る.
+            return min(l - n, _size);
         } while ((l & -l) != l);
-        return n;
+        return _size;
     }
 
     template<typename Func>
