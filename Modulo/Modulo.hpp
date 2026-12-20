@@ -127,12 +127,6 @@ namespace modulo {
     Modulo pow(Modulo x, long long n) {
         if (n < 0) { return pow(x, -n).inverse(); }
 
-        auto res = Modulo(1, x.n);
-        for (; n; n >>= 1) {
-            if (n & 1) { res *= x; }
-            x *= x;
-        }
-
-        return res;
+        return binary_power(x, n, Modulo(1, x.n));
     }
 }

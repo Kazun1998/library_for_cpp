@@ -107,14 +107,13 @@ struct Todd_Coxeter {
         vector<int> id(N, -1);
         int m = 0;
         id[UF.find(0)] = m++;
-        for (int alpha = 0; alpha < N; ++alpha) {
-            if (UF.find(alpha) == alpha && id[alpha] == -1) { id[alpha] = m++; }
+        const vector<int> reps = UF.representatives();
+        for (int alpha: reps) {
+            if (id[alpha] == -1) { id[alpha] = m++; }
         }
 
         vector<vector<int>> S(m, vector<int>(K));
-        for (int alpha = 0; alpha < N; ++alpha) {
-            unless (UF.find(alpha) == alpha) { continue; }
-
+        for (int alpha: reps) {
             for (int x = 0; x < K; ++x) {
                 S[id[alpha]][x] = id[UF.find(T[alpha][x])];
             }

@@ -11,7 +11,7 @@ void verify() {
 
     auto X = Convex_Hull(points);
 
-    cout << X.n << "\n";
+    cout << X.size() << "\n";
     for (auto point: X.vertices) { cout << point << "\n"; }
 }
 
