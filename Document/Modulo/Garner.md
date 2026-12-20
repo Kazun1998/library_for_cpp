@@ -102,4 +102,5 @@ optional<ll> First_Garner(vector<Modulo> X, const ll R, bool positive = false)
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/21| 法が $2^{31}$ を超えるときに誤る不具合と, 途中の積がオーバーフローする不具合を修正 |
 |2026/03/15| Garner のアルゴリズム実装 |
