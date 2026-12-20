@@ -150,21 +150,6 @@ T gcd(const T x, const T y) {
     return y == 0 ? x : gcd(y, x % y);
 }
 
-// a x + b y = gcd(a, b) を満たす整数の組 (a, b) に対して, (x, y, gcd(a, b)) を求める.
-template<integral T>
-tuple<T, T, T> Extended_Euclid(T a, T b) {
-    T s = 1, t = 0, u = 0, v = 1;
-    while (b) {
-        auto [q, r] = divmod(a, b);
-        a = b;
-        b = r;
-        tie(s, t) = make_pair(t, s - q * t);
-        tie(u, v) = make_pair(v, u - q * v);
-    }
-
-    return make_tuple(s, u, a);
-}
-
 // floor(sqrt(N)) を求める (N < 0 のときは, 0 とする).
 ll isqrt(const ll &N) { 
     if (N <= 0) { return 0; }
