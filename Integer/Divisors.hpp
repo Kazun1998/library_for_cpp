@@ -6,15 +6,16 @@
 
 // N 以下の約数を列挙
 vector<ll> Divisors(ll N) {
-    vector<ll> divisors;
+    vector<ll> small, large;
     for (ll x = 1; x * x <= N; x++){
         unless(N % x == 0) { continue; }
 
-        divisors.emplace_back(x);
-        if (N / x != x) { divisors.emplace_back(N / x); }
+        small.emplace_back(x);
+        if (N / x != x) { large.emplace_back(N / x); }
     }
 
-    sort(all(divisors));
+    // small は昇順, large は降順なので, large を逆順に連結すれば整列済み
+    small.insert(small.end(), large.rbegin(), large.rend());
 
-    return divisors;
+    return small;
 }
