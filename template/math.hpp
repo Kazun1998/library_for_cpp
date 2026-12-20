@@ -116,7 +116,9 @@ constexpr T binary_power(T x, U n, T res, Mul mul = {}) {
 // x の y 乗を求める.
 constexpr ll intpow(ll x, ll y) { return binary_power(x, y, 1ll); }
 
-constexpr ll pow(ll x, ll y) { return intpow(x, y); }
+// 整数どうしの pow(3, 2) などで std::pow (浮動小数点) が選ばれないように, 任意の整数型を受け取る.
+template<std::integral X, std::integral Y>
+constexpr ll pow(X x, Y y) { return intpow(x, y); }
 
 // x の y 乗を z で割った余り (0 以上 z 未満) を求める (y >= 0, 1 <= z < 2^64).
 template<std::integral X, std::integral Y, std::integral Z>
@@ -169,9 +171,10 @@ tuple<T, T, T> Extended_Euclid(T a, T b) {
 ll isqrt(const ll &N) { 
     if (N <= 0) { return 0; }
 
+    // N が LLONG_MAX に近いと (x + 1)^2 が ll に収まらないので, __int128_t で比較する.
     ll x = sqrtl(N);
-    while ((x + 1) * (x + 1) <= N) { x++; }
-    while (x * x > N) { x--; }
+    while (static_cast<__int128_t>(x + 1) * (x + 1) <= N) { x++; }
+    while (static_cast<__int128_t>(x) * x > N) { x--; }
 
     return x;
 }
@@ -181,6 +184,8 @@ ll floor_sqrt(const ll &N) { return isqrt(N); }
 
 // ceil(sqrt(N)) を求める (N < 0 のときは, 0 とする).
 ll ceil_sqrt(const ll &N) {
+    if (N <= 0) { return 0; }
+
     ll x = isqrt(N);
     return x * x == N ? x : x + 1;
 }
