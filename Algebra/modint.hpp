@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/modint.hpp
+
 #include"../template/template.hpp"
 
 template<int M>
@@ -106,11 +108,5 @@ requires is_modint<Mint>::value
 Mint pow(Mint x, long long n) {
     if (n < 0) { return pow(x, -n).inverse(); }
 
-    Mint res(1);
-    for (; n; n >>= 1) {
-        if (n & 1) { res *= x; }
-        x *= x;
-    }
-
-    return res;
+    return binary_power(x, n, Mint(1));
 }

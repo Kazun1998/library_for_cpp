@@ -1,6 +1,8 @@
 #pragma once
 
-#include"../template/bitop.hpp"
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Data_Structure/Disjoint_Sparse_Table.hpp
+
+#include"../template/template.hpp"
 
 template<typename M>
 class Disjoint_Sparse_Table {
@@ -11,7 +13,7 @@ class Disjoint_Sparse_Table {
     const M unit;
 
     public:
-    Disjoint_Sparse_Table(const std::vector<M> &data, const std::function<M(M, M)> op, const M unit): n(data.size()), op(op), unit(unit), height(n > 0 ? ceil_log2(n) : 0) {
+    Disjoint_Sparse_Table(const std::vector<M> &data, const std::function<M(M, M)> op, const M unit): n(data.size()), op(op), unit(unit), height(n > 0 ? max<int>(1, ceil_log2(n)) : 0) {
         table = std::vector<std::vector<M>>(height, std::vector<M>(n, unit));
 
         if (n == 0) { return; }

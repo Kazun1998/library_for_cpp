@@ -1,4 +1,7 @@
 #pragma once
+
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Odd_Montgomery_Multiplication.hpp
+
 #include "../template/template.hpp"
 
 struct Odd_Montgomery_Multiplication {
@@ -27,9 +30,12 @@ struct Odd_Montgomery_Multiplication {
     /// @return T * R^{-1} mod N
     u64 reduce(u128 T) const {
         u64 m = u64(T) * neg_inv;
-        u64 t = (T + (u128)m * mod) >> 64;
+        u128 mn = (u128)m * mod;
+
+        // T + mn は 128 bit を超えうるので, 上位 64 bit 同士を足す. 下位 64 bit の和は 0 か 2^64 なので, 繰り上がりは T の下位が非零のときに限る.
+        u128 t = (T >> 64) + (mn >> 64) + (u64(T) != 0);
         if (t >= mod) { t -= mod; }
-        return t;
+        return u64(t);
     }
 
     /// @brief 通常の整数 a をモンゴメリ表現 aR mod N に変換する.
@@ -54,13 +60,7 @@ struct Odd_Montgomery_Multiplication {
     /// @param b 指数
     /// @return a^b mod N
     u64 modpow(u64 a, u64 b) const {
-        u64 res = form(1);
-        u64 mont_a = form(a);
-        while (b > 0) {
-            if (b & 1) res = multiply(res, mont_a);
-            mont_a = multiply(mont_a, mont_a);
-            b >>= 1;
-        }
-        return reduce(res);
+        auto mul = [this](u64 x, u64 y) { return multiply(x, y); };
+        return reduce(binary_power(form(a), b, form(1), mul));
     }
 };

@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Data_Structure/Interval_Set.hpp
+
 #include"../template/template.hpp"
 
 // Reference: https://github.com/drken1215/algorithm/blob/master/DataStructure/intervals_management.cpp
@@ -111,12 +113,11 @@ class Interval_Set {
     V operator[](const T &p) const { return get_value(p); }
 
     constexpr T get_mex(const T &p = 0) {
-        auto it = intervals.upper_bound(Interval(p, numeric_limits<T>::max(), 0));
-        if (it == intervals.begin()) { return p; }
+        // 値の異なる区間は隣接していても併合されないので, 途切れるまで辿る.
+        T res = p;
+        for (auto it = get(p); it != intervals.end() && it->l <= res; ++it) { res = it->r; }
 
-        it = prev(it);
-
-        return it->contains(p) ? it->r : p;
+        return res;
     }
 
     /// @brief val が紐づいた, 右半開区間 [l, r) を追加または更新する. その際, 発生する差分を add, del 関数で処理する.
@@ -128,9 +129,11 @@ class Interval_Set {
     /// @param del 削除差分が発生した場合の処理 (引数: T left, T right, V value)
     template<class ADDFUNC, class DELFUNC>
     void update(T l, T r, const V &val, const ADDFUNC &add, const DELFUNC &del) {
+        if (l >= r) { return; }
+
         // 新しく追加または更新する区間 [l, r) の開始点 l 以上で最も近い区間を見つける.
         // これにより,既存の区間との重複チェックを開始する適切な位置を特定する.
-        auto it = intervals.lower_bound(Interval(l, 0, val));
+        auto it = intervals.lower_bound(Interval(l, numeric_limits<T>::lowest(), val));
 
         // 新しい区間 [l, r) と重なる可能性のある既存の区間を全て処理する.
         // it->l <= r は,現在の区間 it の左端が新しい区間 [l, r) の右端 r 以下であることを示す.
@@ -254,9 +257,11 @@ class Interval_Set {
     /// @param del 削除差分が発生した場合の処理 (引数: T left, T right, V value)
     template<class ADDFUNC, class DELFUNC>
     void erase(T l, T r, const ADDFUNC &add, const DELFUNC &del) {
+        if (l >= r) { return; }
+
         // 削除しようとしている区間 [l, r) の開始点 l 以上で最も近い区間を見つける.
         // これにより,既存の区間との重複チェックを開始する適切な位置を特定する.
-        auto it = intervals.lower_bound(Interval(l, 0, V()));
+        auto it = intervals.lower_bound(Interval(l, numeric_limits<T>::lowest(), V()));
 
         // 新しい区間 [l, r) と重なる可能性のある既存の区間を全て処理する.
         // it->l <= r は,現在の区間 it の左端が削除区間 [l, r) の右端 r 以下であることを示す.
