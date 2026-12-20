@@ -13,12 +13,12 @@ int main() {
     auto X = Convex_Hull(points, false);
 
     int argmin = 0;
-    for (int i = 1; i < X.n; i++) {
+    for (int i = 1; i < X.size(); i++) {
         if (compare_y(X.vertices[i], X.vertices[argmin])) { argmin = i; }
     }
 
-    cout << X.n << endl;
-    for (int k = 0; k < X.n; k++) {
-        cout << X.vertices[(k + argmin) % X.n] << endl;
+    cout << X.size() << endl;
+    for (int k = 0; k < X.size(); k++) {
+        cout << X.vertices[(k + argmin) % X.size()] << endl;
     }
 }

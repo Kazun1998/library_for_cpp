@@ -4,78 +4,81 @@
 
 #include"../template/template.hpp"
 #include"../template/concepts.hpp"
+#include"Union_Find.hpp"
 
 template<class Color, auto merge, auto unit>
 requires Monoid_Concept<Color, merge, unit>
-class Coloring_Union_Find {
-    int n, _group_number;
-    vector<int> parents, rank;
-    vector<Color> data;
+class Coloring_Union_Find : public Union_Find {
+    private:
+    vector<Color> colors; // colors[r]: 代表元 r の族の色
 
     public:
-    explicit Coloring_Union_Find(int n): n(n), parents(n, -1), data(n, unit), rank(n, 0), _group_number(n) {}
-    explicit Coloring_Union_Find(vector<Color> &colors):
-        n(colors.size()), parents(n, -1), data(move(colors)), rank(n, 0), _group_number(n) {}
+    /// @brief 色が全て単位元である n 頂点の空グラフを生成する.
+    /// @param n 頂点数 (n >= 0)
+    explicit Coloring_Union_Find(int n): Union_Find(n), colors(n, unit) {}
 
-    int find(int x) {
-        return parents[x] < 0 ? x : parents[x] = find(parents[x]);
+    /// @brief 頂点 i の色が colors[i] である空グラフを生成する.
+    /// @param colors 各頂点の色
+    explicit Coloring_Union_Find(vector<Color> colors): Union_Find(colors.size()), colors(move(colors)) {}
+
+    /// @brief 色が単位元である頂点を 1 個追加する.
+    /// @return 追加した頂点の番号
+    int add_vertex() override {
+        colors.emplace_back(unit);
+        return Union_Find::add_vertex();
     }
 
-    /// @brief 辺 xy を加える. これによって x, y が連結になった場合, 連結成分の色の更新を行う.
-    /// @param x 頂点 1
-    /// @param y 頂点 2
-    /// @return 連結成分の数が減ったら true.
-    bool unite(int x, int y) {
+    /// @brief 色が color である頂点を 1 個追加する.
+    /// @param color 追加する頂点の色
+    /// @return 追加した頂点の番号
+    int add_vertex(Color color) {
+        int x = add_vertex();
+        colors[x] = move(color);
+        return x;
+    }
+
+    /// @brief x と y を結合し, 連結になった場合は色を merge(x 側の色, y 側の色) に更新する.
+    /// @param x 頂点番号
+    /// @param y 頂点番号
+    /// @param force true にすると, 必ず find(x) が根になるように結合する.
+    /// @return 元々非連結ならば true, 連結ならば false
+    bool unite(int x, int y, bool force = false) override {
         x = find(x);
         y = find(y);
 
-        if (x == y) { return false; }
+        if (!Union_Find::unite(x, y, force)) { return false; }
 
-        if (rank[x] < rank[y]) { swap(x, y); }
-
-        data[x] = merge(data[x], data[y]);
-
-        parents[x] += parents[y];
-        parents[y] = x;
-
-        _group_number--;
-
-        if (rank[x] == rank[y]) { rank[x]++; }
+        Color merged = merge(colors[x], colors[y]);
+        colors[find(x)] = move(merged);
 
         return true;
     }
 
-    inline int size(int x) { return -parents[find(x)]; }
+    /// @brief x が属する族の色を求める.
+    /// @param x 頂点番号
+    /// @return x が属する族の色
+    Color get(int x) { return colors[find(x)]; }
 
-    inline bool same(int x, int y) { return find(x) == find(y); }
+    /// @brief x が属する族の色を color に変更する.
+    /// @param x 頂点番号
+    /// @param color 変更後の色
+    void set(int x, Color color) { colors[find(x)] = move(color); }
 
-    /// @brief x が属する頂点の色を求める.
-    /// @param x 頂点
-    inline Color get(int x) { return data[find(x)]; }
-
-    /// @brief x が属する連結成分の色を c に変更する.
-    /// @param x 色を変更する頂点
-    /// @param c 変更後の色
-    inline void set(int x, Color c) { data[find(x)] = c; }
-
-    inline int group_count() const { return _group_number; }
-
-    vector<vector<int>> groups() {
-        unordered_map<int, vector<int>> current_groups;
-        for (int i = 0; i < parents.size(); i++) {
-            current_groups[find(i)].emplace_back(i);
-        }
-
-        vector<vector<int>> res;
-        for (auto group: current_groups) res.emplace_back(group.second);
-
-        return res;
+    /// @brief x が属する族の色に, 右から color を結合する.
+    /// @param x 頂点番号
+    /// @param color 結合する色
+    void merge_color(int x, const Color &color) {
+        int r = find(x);
+        colors[r] = merge(colors[r], color);
     }
 
+    /// @brief 連結成分ごとの頂点の一覧と色の組を求める.
+    /// @return (頂点番号の列, 色) の列 (順序は groups() と同じ)
     vector<pair<vector<int>, Color>> group_colors() {
         vector<pair<vector<int>, Color>> res;
-        for (auto group: groups()) {
-            res.emplace_back(group, get(group[0]));
+        for (auto &group: groups()) {
+            Color color = get(group[0]);
+            res.emplace_back(move(group), move(color));
         }
 
         return res;

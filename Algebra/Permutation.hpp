@@ -1,6 +1,6 @@
 #pragma once
 
-// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Permutaion.hpp
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Permutation.hpp
 
 #include"../template/template.hpp"
 
@@ -117,7 +117,7 @@ class Permutation {
 };
 
 long long permutation_inversion(const Permutation &P, const Permutation &Q) {
-    return (Q * P.inverse()).inversion();
+    return (P.inverse() * Q).inversion();
 }
 
 template<typename T>
