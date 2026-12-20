@@ -965,6 +965,9 @@ data:
       path: verify/original/Disjoint_Sparse_Table.test.cpp
       title: verify/original/Disjoint_Sparse_Table.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Divisors.test.cpp
+      title: verify/original/Divisors.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Double_Add_Convolution.test.cpp
       title: verify/original/Double_Add_Convolution.test.cpp
     - icon: ':heavy_check_mark:'

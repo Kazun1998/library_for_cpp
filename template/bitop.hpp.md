@@ -821,6 +821,9 @@ data:
     path: verify/original/Disjoint_Sparse_Table.test.cpp
     title: verify/original/Disjoint_Sparse_Table.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Divisors.test.cpp
+    title: verify/original/Divisors.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Double_Add_Convolution.test.cpp
     title: verify/original/Double_Add_Convolution.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1664,6 +1667,7 @@ data:
   - verify/original/Group_Action_Union_Find.test.cpp
   - verify/original/Max_Flow.test.cpp
   - verify/original/Digit.test.cpp
+  - verify/original/Divisors.test.cpp
   - verify/original/Knapsack_Limitation.test.cpp
   - verify/original/Interval_Set.test.cpp
   - verify/original/Partition_Q.test.cpp

@@ -28,6 +28,9 @@ data:
     title: "\u5270\u4F59\u985E\u306E\u6307\u6570"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Divisors.test.cpp
+    title: verify/original/Divisors.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/Modulo_Order.test.cpp
     title: verify/yukicoder/Modulo_Order.test.cpp
   _isVerificationFailed: false
@@ -227,16 +230,22 @@ data:
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
     \    }\n};\n#line 6 \"Integer/Divisors.hpp\"\n\n// N \u4EE5\u4E0B\u306E\u7D04\u6570\
-    \u3092\u5217\u6319\nvector<ll> Divisors(ll N) {\n    vector<ll> divisors;\n  \
-    \  for (int x = 1; x * x <= N; x++){\n        unless(N % x == 0) { continue; }\n\
-    \n        divisors.emplace_back(x);\n        if (N / x != x) { divisors.emplace_back(N\
-    \ / x); }\n    }\n\n    sort(all(divisors));\n\n    return divisors;\n}\n"
+    \u3092\u5217\u6319\nvector<ll> Divisors(ll N) {\n    vector<ll> small, large;\n\
+    \    for (ll x = 1; x * x <= N; x++){\n        unless(N % x == 0) { continue;\
+    \ }\n\n        small.emplace_back(x);\n        if (N / x != x) { large.emplace_back(N\
+    \ / x); }\n    }\n\n    // small \u306F\u6607\u9806, large \u306F\u964D\u9806\u306A\
+    \u306E\u3067, large \u3092\u9006\u9806\u306B\u9023\u7D50\u3059\u308C\u3070\u6574\
+    \u5217\u6E08\u307F\n    small.insert(small.end(), large.rbegin(), large.rend());\n\
+    \n    return small;\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Divisors.hpp\n\
     \n#include\"../template/template.hpp\"\n\n// N \u4EE5\u4E0B\u306E\u7D04\u6570\u3092\
-    \u5217\u6319\nvector<ll> Divisors(ll N) {\n    vector<ll> divisors;\n    for (int\
-    \ x = 1; x * x <= N; x++){\n        unless(N % x == 0) { continue; }\n\n     \
-    \   divisors.emplace_back(x);\n        if (N / x != x) { divisors.emplace_back(N\
-    \ / x); }\n    }\n\n    sort(all(divisors));\n\n    return divisors;\n}\n"
+    \u5217\u6319\nvector<ll> Divisors(ll N) {\n    vector<ll> small, large;\n    for\
+    \ (ll x = 1; x * x <= N; x++){\n        unless(N % x == 0) { continue; }\n\n \
+    \       small.emplace_back(x);\n        if (N / x != x) { large.emplace_back(N\
+    \ / x); }\n    }\n\n    // small \u306F\u6607\u9806, large \u306F\u964D\u9806\u306A\
+    \u306E\u3067, large \u3092\u9006\u9806\u306B\u9023\u7D50\u3059\u308C\u3070\u6574\
+    \u5217\u6E08\u307F\n    small.insert(small.end(), large.rbegin(), large.rend());\n\
+    \n    return small;\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -249,9 +258,10 @@ data:
   path: Integer/Divisors.hpp
   requiredBy:
   - Modulo/Order.hpp
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-20 13:52:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/original/Divisors.test.cpp
   - verify/yukicoder/Modulo_Order.test.cpp
 documentation_of: Integer/Divisors.hpp
 layout: document

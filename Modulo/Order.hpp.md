@@ -343,17 +343,20 @@ data:
     \ = 0; k < e - 1; k++) { phi *= p; }\n    }\n\n    return phi;\n}\n#line 2 \"\
     Integer/Divisors.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Divisors.hpp\n\
     \n#line 6 \"Integer/Divisors.hpp\"\n\n// N \u4EE5\u4E0B\u306E\u7D04\u6570\u3092\
-    \u5217\u6319\nvector<ll> Divisors(ll N) {\n    vector<ll> divisors;\n    for (int\
-    \ x = 1; x * x <= N; x++){\n        unless(N % x == 0) { continue; }\n\n     \
-    \   divisors.emplace_back(x);\n        if (N / x != x) { divisors.emplace_back(N\
-    \ / x); }\n    }\n\n    sort(all(divisors));\n\n    return divisors;\n}\n#line\
-    \ 8 \"Modulo/Order.hpp\"\n\nnamespace modulo {\n    // X \u306E\u4F4D\u6570\u3092\
-    \u6C42\u3081\u308B\n    ll Order(const Modulo &X, ll irreversible = -1) { \n \
-    \       ll phi = Euler_Totient(X.n);\n\n        ll a = X.n + 1;\n        for (ll\
-    \ k = 1; k * k <= phi; k++) {\n            unless(phi % k == 0) { continue; }\n\
-    \n            if (k < a && pow(X, k).is_member(1)) { return k; }\n\n         \
-    \   if (phi / k < a && pow(X, phi / k).is_member(1)) { a = phi / k; }\n      \
-    \  }\n\n        return a < X.n + 1 ? a : irreversible;\n    }\n}\n"
+    \u5217\u6319\nvector<ll> Divisors(ll N) {\n    vector<ll> small, large;\n    for\
+    \ (ll x = 1; x * x <= N; x++){\n        unless(N % x == 0) { continue; }\n\n \
+    \       small.emplace_back(x);\n        if (N / x != x) { large.emplace_back(N\
+    \ / x); }\n    }\n\n    // small \u306F\u6607\u9806, large \u306F\u964D\u9806\u306A\
+    \u306E\u3067, large \u3092\u9006\u9806\u306B\u9023\u7D50\u3059\u308C\u3070\u6574\
+    \u5217\u6E08\u307F\n    small.insert(small.end(), large.rbegin(), large.rend());\n\
+    \n    return small;\n}\n#line 8 \"Modulo/Order.hpp\"\n\nnamespace modulo {\n \
+    \   // X \u306E\u4F4D\u6570\u3092\u6C42\u3081\u308B\n    ll Order(const Modulo\
+    \ &X, ll irreversible = -1) { \n        ll phi = Euler_Totient(X.n);\n\n     \
+    \   ll a = X.n + 1;\n        for (ll k = 1; k * k <= phi; k++) {\n           \
+    \ unless(phi % k == 0) { continue; }\n\n            if (k < a && pow(X, k).is_member(1))\
+    \ { return k; }\n\n            if (phi / k < a && pow(X, phi / k).is_member(1))\
+    \ { a = phi / k; }\n        }\n\n        return a < X.n + 1 ? a : irreversible;\n\
+    \    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Order.hpp\n\
     \n#include\"Modulo.hpp\"\n#include\"../Integer/Euler_Totient.hpp\"\n#include\"\
     ../Integer/Divisors.hpp\"\n\nnamespace modulo {\n    // X \u306E\u4F4D\u6570\u3092\
@@ -378,7 +381,7 @@ data:
   isVerificationFile: false
   path: Modulo/Order.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-20 13:52:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yukicoder/Modulo_Order.test.cpp
