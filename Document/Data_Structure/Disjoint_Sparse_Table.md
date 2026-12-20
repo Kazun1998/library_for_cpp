@@ -39,3 +39,9 @@ M S.product(int l, int r, bool left_close = true, bool right_close = true)
 * **制約**
   * 積を取る区間が $[0, N)$ に含まれる.
 * **計算量** : $O(1)$ 時間
+
+## History
+
+|日付|内容|
+|:---:|:---|
+|2026/12/13| 要素数が 1 のときに範囲外アクセスする不具合と, 単体で include できない不具合を修正 |

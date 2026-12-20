@@ -1,6 +1,6 @@
 ---
 title: 置換
-documentation_of: //Algebra/Permutaion.hpp
+documentation_of: //Algebra/Permutation.hpp
 ---
 
 ## Outline
