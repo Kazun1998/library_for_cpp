@@ -4,25 +4,25 @@ data:
   - icon: ':heavy_check_mark:'
     path: Math/Floor_Linear_Sum.hpp
     title: Floor Linear Sum
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
@@ -227,22 +227,67 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 6 \"Math/Floor_Linear_Sum.hpp\"\n\ntemplate<typename T>\nT Floor_Linear_Sum(T\
-    \ a, T b, T m, T n) {\n    T total = 0;\n    T x, y;\n    while (true) {\n   \
-    \     total += (n - 1) * n / 2 *  div_floor(a, m);\n        a = safe_mod(a, m);\n\
-    \n        total += n * div_floor(b, m);\n        b = safe_mod(b, m);\n\n     \
-    \   y = div_floor(a * n + b, m);\n        x = b - y * m;\n\n        if (y == 0)\
-    \ { return total; }\n\n        total += (n + div_floor(x, a)) * y;\n        tie(a,\
-    \ b, m, n) = make_tuple(m, safe_mod(x, a), a, y);\n    }\n}\n\ntemplate<typename\
+    \    }\n};\n#line 6 \"Math/Floor_Linear_Sum.hpp\"\n\n/**\n * @brief sum_{k=0}^{n-1}\
+    \ floor((a k + b) / m) \u3092\u6C42\u3081\u308B\n * @tparam T \u7B26\u53F7\u4ED8\
+    \u304D\u6574\u6570\u578B\n * @param a 1 \u6B21\u306E\u4FC2\u6570 (\u8CA0\u3067\
+    \u3082\u3088\u3044)\n * @param b \u5B9A\u6570\u9805 (\u8CA0\u3067\u3082\u3088\u3044\
+    )\n * @param m \u6CD5 (m >= 1)\n * @param n \u9805\u6570 (n >= 0)\n * @return\
+    \ sum_{k=0}^{n-1} floor((a k + b) / m)\n * @note \u8A08\u7B97\u91CF\u306F O(log\
+    \ m)\n * @note \u9014\u4E2D\u306E\u5024\u3068\u7B54\u3048\u304C T \u306E\u7BC4\
+    \u56F2\u306B\u53CE\u307E\u308B\u5FC5\u8981\u304C\u3042\u308B (\u76EE\u5B89: n^2,\
+    \ m (n + 1) \u3082\u53CE\u307E\u308B\u3053\u3068)\n */\ntemplate<typename T>\n\
+    T Floor_Linear_Sum(T a, T b, T m, T n) {\n    static_assert(T(-1) < T(0), \"Floor_Linear_Sum:\
+    \ \u7B26\u53F7\u4ED8\u304D\u6574\u6570\u578B\u304C\u5FC5\u8981\");\n\n    T total\
+    \ = 0;\n    T x, y;\n    while (true) {\n        total += (n - 1) * n / 2 *  div_floor(a,\
+    \ m);\n        a = safe_mod(a, m);\n\n        total += n * div_floor(b, m);\n\
+    \        b = safe_mod(b, m);\n\n        y = div_floor(a * n + b, m);\n       \
+    \ x = b - y * m;\n\n        if (y == 0) { return total; }\n\n        total +=\
+    \ (n + div_floor(x, a)) * y;\n        tie(a, b, m, n) = make_tuple(m, safe_mod(x,\
+    \ a), a, y);\n    }\n}\n\n/**\n * @brief sum_{k=l}^{r} floor((a k + b) / m) \u3092\
+    \u6C42\u3081\u308B\n * @tparam T \u7B26\u53F7\u4ED8\u304D\u6574\u6570\u578B\n\
+    \ * @param a 1 \u6B21\u306E\u4FC2\u6570 (\u8CA0\u3067\u3082\u3088\u3044)\n * @param\
+    \ b \u5B9A\u6570\u9805 (\u8CA0\u3067\u3082\u3088\u3044)\n * @param m \u6CD5 (m\
+    \ >= 1)\n * @param l \u7DCF\u548C\u306E\u4E0B\u9650\n * @param r \u7DCF\u548C\u306E\
+    \u4E0A\u9650 (l <= r + 1)\n * @return sum_{k=l}^{r} floor((a k + b) / m)\n * @note\
+    \ \u8A08\u7B97\u91CF\u306F O(log m)\n * @note a l + b \u304C T \u306E\u7BC4\u56F2\
+    \u306B\u53CE\u307E\u308B\u5FC5\u8981\u304C\u3042\u308B\n */\ntemplate<typename\
     \ T>\nT Floor_Linear_Sum(T a, T b, T m, T l, T r) {\n    return Floor_Linear_Sum(a,\
-    \ a * l + b, m, r - l + 1);\n}\n\ntemplate<typename T>\nT Min_of_Mod_of_Linear(T\
-    \ a, T b, T m, T n) {\n    T l = 0, r = m;\n    T target = Floor_Linear_Sum(a,\
-    \ b, m, n);\n    while (r - l > 1) {\n        T x = l + (r - l) / 2;\n       \
-    \ if (target == Floor_Linear_Sum(a, b - x, m, n)) {\n            l = x;\n    \
-    \    } else {\n            r = x;\n        }\n    }\n\n    return l;\n}\n#line\
-    \ 4 \"verify/yosupo_library_checker/number_theory/Floor_Linear_Sum.test.cpp\"\n\
-    \nint main(){\n  int T; cin >> T;\n  for (int t = 1; t <= T; t++) {\n    ll N,\
-    \ M, A, B; scanf(\"%lld%lld%lld%lld\", &N, &M, &A, &B);\n    cout << Floor_Linear_Sum(A,\
+    \ a * l + b, m, r - l + 1);\n}\n\n/**\n * @brief sum_{k=0}^{n-1} floor((a k +\
+    \ b) / m) \u3092\u6C42\u3081\u308B (\u5F15\u6570\u306E\u578B\u304C\u7570\u306A\
+    \u3063\u3066\u3082\u3088\u3044)\n * @note \u5171\u901A\u306E\u578B (common_type_t)\
+    \ \u306B\u5909\u63DB\u3057\u3066, \u540C\u3058\u578B\u306E\u7248\u306B\u51E6\u7406\
+    \u3092\u59D4\u306D\u308B\n * @see Floor_Linear_Sum(T, T, T, T)\n */\ntemplate<typename\
+    \ A, typename B, typename M, typename N>\nauto Floor_Linear_Sum(A a, B b, M m,\
+    \ N n) {\n    using T = common_type_t<A, B, M, N>;\n    return Floor_Linear_Sum<T>(T(a),\
+    \ T(b), T(m), T(n));\n}\n\n/**\n * @brief sum_{k=l}^{r} floor((a k + b) / m) \u3092\
+    \u6C42\u3081\u308B (\u5F15\u6570\u306E\u578B\u304C\u7570\u306A\u3063\u3066\u3082\
+    \u3088\u3044)\n * @note \u5171\u901A\u306E\u578B (common_type_t) \u306B\u5909\u63DB\
+    \u3057\u3066, \u540C\u3058\u578B\u306E\u7248\u306B\u51E6\u7406\u3092\u59D4\u306D\
+    \u308B\n * @see Floor_Linear_Sum(T, T, T, T, T)\n */\ntemplate<typename A, typename\
+    \ B, typename M, typename L, typename R>\nauto Floor_Linear_Sum(A a, B b, M m,\
+    \ L l, R r) {\n    using T = common_type_t<A, B, M, L, R>;\n    return Floor_Linear_Sum<T>(T(a),\
+    \ T(b), T(m), T(l), T(r));\n}\n\n/**\n * @brief min_{0 <= k < n} ((a k + b) mod\
+    \ m) \u3092\u6C42\u3081\u308B\n * @tparam T \u7B26\u53F7\u4ED8\u304D\u6574\u6570\
+    \u578B\n * @param a 1 \u6B21\u306E\u4FC2\u6570 (\u8CA0\u3067\u3082\u3088\u3044\
+    )\n * @param b \u5B9A\u6570\u9805 (\u8CA0\u3067\u3082\u3088\u3044)\n * @param\
+    \ m \u6CD5 (m >= 1)\n * @param n \u9805\u6570 (n >= 1)\n * @return 0 \u4EE5\u4E0A\
+    \ m \u672A\u6E80\u306E\u6700\u5C0F\u5024\n * @note \u8A08\u7B97\u91CF\u306F O((log\
+    \ m)^2)\n */\ntemplate<typename T>\nT Min_of_Mod_of_Linear(T a, T b, T m, T n)\
+    \ {\n    static_assert(T(-1) < T(0), \"Min_of_Mod_of_Linear: \u7B26\u53F7\u4ED8\
+    \u304D\u6574\u6570\u578B\u304C\u5FC5\u8981\");\n\n    T l = 0, r = m;\n    T target\
+    \ = Floor_Linear_Sum(a, b, m, n);\n    while (r - l > 1) {\n        T x = l +\
+    \ (r - l) / 2;\n        if (target == Floor_Linear_Sum(a, b - x, m, n)) {\n  \
+    \          l = x;\n        } else {\n            r = x;\n        }\n    }\n\n\
+    \    return l;\n}\n\n/**\n * @brief min_{0 <= k < n} ((a k + b) mod m) \u3092\u6C42\
+    \u3081\u308B (\u5F15\u6570\u306E\u578B\u304C\u7570\u306A\u3063\u3066\u3082\u3088\
+    \u3044)\n * @note \u5171\u901A\u306E\u578B (common_type_t) \u306B\u5909\u63DB\u3057\
+    \u3066, \u540C\u3058\u578B\u306E\u7248\u306B\u51E6\u7406\u3092\u59D4\u306D\u308B\
+    \n * @see Min_of_Mod_of_Linear(T, T, T, T)\n */\ntemplate<typename A, typename\
+    \ B, typename M, typename N>\nauto Min_of_Mod_of_Linear(A a, B b, M m, N n) {\n\
+    \    using T = common_type_t<A, B, M, N>;\n    return Min_of_Mod_of_Linear<T>(T(a),\
+    \ T(b), T(m), T(n));\n}\n#line 4 \"verify/yosupo_library_checker/number_theory/Floor_Linear_Sum.test.cpp\"\
+    \n\nint main(){\n  int T; cin >> T;\n  for (int t = 1; t <= T; t++) {\n    ll\
+    \ N, M, A, B; scanf(\"%lld%lld%lld%lld\", &N, &M, &A, &B);\n    cout << Floor_Linear_Sum(A,\
     \ B, M, N) << \"\\n\";\n  }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/sum_of_floor_of_linear\"\
     \n\n#include\"../../../Math/Floor_Linear_Sum.hpp\"\n\nint main(){\n  int T; cin\

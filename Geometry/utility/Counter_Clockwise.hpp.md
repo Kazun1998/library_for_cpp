@@ -1,31 +1,31 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Geometry/base.hpp
     title: Geometry/base.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Geometry/object/Point.hpp
     title: "\u70B9"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
@@ -62,7 +62,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Geometry/triangle_center/Circumcircle.hpp
     title: "\u4E09\u89D2\u5F62\u306E\u5916\u63A5\u5186"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Geometry/utility/Convex_Hull.hpp
     title: Geometry/utility/Convex_Hull.hpp
   - icon: ':heavy_check_mark:'
@@ -99,12 +99,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/aizu_online_judge/cgl/7G.test.cpp
     title: verify/aizu_online_judge/cgl/7G.test.cpp
+  - icon: ':x:'
+    path: verify/original/Polygon.test.cpp
+    title: verify/original/Polygon.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
     title: verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Geometry/utility/Counter_Clockwise.hpp
@@ -409,7 +412,7 @@ data:
   - Geometry/utility/Perpendicular_Bisector.hpp
   - Geometry/utility/Convex_Hull.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/aizu_online_judge/cgl/1C.test.cpp
   - verify/aizu_online_judge/cgl/4A.test.cpp
@@ -422,6 +425,7 @@ data:
   - verify/aizu_online_judge/cgl/2C.test.cpp
   - verify/aizu_online_judge/cgl/2A.test.cpp
   - verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
+  - verify/original/Polygon.test.cpp
 documentation_of: Geometry/utility/Counter_Clockwise.hpp
 layout: document
 redirect_from:

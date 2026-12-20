@@ -2,27 +2,32 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Segment_Tree/Persistent_Segment_Tree.hpp
-    title: "\u6C38\u7D9A Segment Tree"
+    path: Data_Structure/Succinct_Bit_Vector.hpp
+    title: "\u5B8C\u5099\u8F9E\u66F8"
   - icon: ':heavy_check_mark:'
+    path: Data_Structure/Wavelet_Matrix.hpp
+    title: "\u5EA7\u6A19\u5727\u7E2E\u306E\u8F9E\u66F8. \u5217\u306B\u73FE\u308C\u308B\
+      \u5024\u3092\u6607\u9806\u306B\u91CD\u8907\u306A\u304F\u4E26\u3079\u305F\u3082\
+      \u306E."
+  - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
@@ -226,223 +231,317 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 2 \"Segment_Tree/Persistent_Segment_Tree.hpp\"\n\n// Source:\
-    \ https://github.com/Kazun1998/library_for_cpp/blob/main/Segment_Tree/Persistent_Segment_Tree.hpp\n\
-    \n#line 6 \"Segment_Tree/Persistent_Segment_Tree.hpp\"\n\ntemplate<typename M>\n\
-    class Persistent_Segment_Tree {\n    private:\n    struct Node {\n        M x;\n\
-    \        Node *left_child, *right_child;\n\n        Node(M x) : x(x), left_child(nullptr),\
-    \ right_child(nullptr) {}\n        Node(M x, Node* left, Node* right) : x(x),\
-    \ left_child(left), right_child(right) {}\n    };\n\n    int n;\n    const function<M(M,\
-    \ M)> op;\n    const M identity;\n    vector<Node*> roots;\n    vector<Node*>\
-    \ nodes_pool;\n    int version;\n\n    Node* new_node(M x, Node* l = nullptr,\
-    \ Node* r = nullptr) {\n        Node* res = new Node(x, l, r);\n        nodes_pool.push_back(res);\n\
-    \        return res;\n    }\n\n    Node* build(const int l, const int r, const\
-    \ vector<M> &data) {\n        if (l >= r) return nullptr;\n        // 1 \u8981\
-    \u7D20\u533A\u9593\u3092\u8868\u3059\u9802\u70B9 \u2192 \u8449\n        if (r\
-    \ - l == 1) return new_node(data[l]);\n\n        // \u305D\u3046\u3067\u306A\u3044\
-    \u5834\u5408, 2 \u8981\u7D20\u4EE5\u4E0A\u306E\u533A\u9593\u306A\u306E\u3067,\
-    \ \u5DE6\u3068\u53F3\u306B\u5206\u5272\u3067\u304D\u308B.\n        int m = (l\
-    \ + r) / 2;\n\n        Node* left = build(l, m, data);\n        Node* right =\
-    \ build(m, r, data);\n\n        return new_node(op(left->x, right->x), left, right);\n\
-    \    }\n\n    void build_up(const vector<M> &data) {\n        if (n > 0) roots.emplace_back(build(0,\
-    \ n, data));\n        else roots.emplace_back(nullptr);\n    }\n\n    Node* _update(const\
-    \ Node* node, const int l, const int r, const int k, const M x) {\n        //\
-    \ \u8449\u306B\u5230\u9054\u3057\u305F\u5834\u5408, \u65B0\u3057\u3044\u5024\u3092\
-    \u4FDD\u6301\u3059\u308B\u30CE\u30FC\u30C9\u3092\u4F5C\u6210\u3057\u3066\u8FD4\
-    \u3059.\n        if (r - l == 1) return new_node(x);\n\n        int m = (l + r)\
-    \ / 2;\n        Node *left = node->left_child, *right = node->right_child;\n\n\
-    \        // \u66F4\u65B0\u5BFE\u8C61\u306E\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
-    \u306B\u5FDC\u3058\u3066, \u5DE6\u307E\u305F\u306F\u53F3\u306E\u5B50\u3092\u518D\
-    \u5E30\u7684\u306B\u65B0\u3057\u304F\u4F5C\u6210\u3059\u308B\n        if (k <\
-    \ m) left = _update(left, l, m, k, x);\n        else right = _update(right, m,\
-    \ r, k, x);\n\n        // \u65B0\u3057\u304F\u4F5C\u6210\u3057\u305F\u5B50\uFF08\
-    \u7247\u65B9\uFF09\u3068, \u65E2\u5B58\u306E\u3082\u3046\u7247\u65B9\u306E\u5B50\
-    \u3092\u7D44\u307F\u5408\u308F\u305B\u3066,\u73FE\u5728\u306E\u9AD8\u3055\u306E\
-    \u30CE\u30FC\u30C9\u3092\u65B0\u3057\u304F\u4F5C\u6210\u3059\u308B\n        return\
-    \ new_node(op(left->x, right->x), left, right);\n    }\n\n    // \u534A\u958B\u533A\
-    \u9593 [l, r) \u3092\u8A08\u7B97\u3059\u308B. \u73FE\u5728\u898B\u3066\u3044\u308B\
-    \u30CE\u30FC\u30C9\u306F\u534A\u958B\u533A\u9593 [a, b) \u3092\u8868\u3059.\n\
-    \    M _product(const Node* node, const int l, const int r, const int a, const\
-    \ int b) const {\n        // [l, r) \u3068 [a, b) \u304C\u4E92\u3044\u306B\u7D20\
-    \u306A\u3089\u3070, \u5358\u4F4D\u5143\u3092\u8FD4\u3059.\n        if (b <= l\
-    \ || r <= a) return identity;\n        \n        // [a, b) \u304C [l, r) \u306B\
-    \u542B\u307E\u308C\u3066\u3044\u308B\u306A\u3089\u3070, \u30CE\u30FC\u30C9\u306E\
-    \u5024\u3092\u305D\u306E\u307E\u307E\u8FD4\u3059.\n        if (l <= a && b <=\
-    \ r) return node->x;\n\n        int m = (a + b) / 2;\n\n        M vl = _product(node->left_child,\
-    \ l, r, a, m);\n        M vr = _product(node->right_child, l, r, m, b);\n\n  \
-    \      return op(vl, vr);\n    }\n\n    M _get(const Node* node, const int l,\
-    \ const int r, const int k) const {\n        if (r - l == 1) return node->x;\n\
-    \        int m = (l + r) / 2;\n        if (k < m) return _get(node->left_child,\
-    \ l, m, k);\n        else return _get(node->right_child, m, r, k);\n    }\n\n\
-    \    Node* _copy(const Node* node_curr, const Node* node_src, const int l, const\
-    \ int r, const int a, const int b) {\n        if (b <= l || r <= a) return const_cast<Node*>(node_curr);\n\
-    \        if (l <= a && b <= r) return const_cast<Node*>(node_src);\n\n       \
-    \ int m = (a + b) / 2;\n        Node *left = _copy(node_curr->left_child, node_src->left_child,\
-    \ l, r, a, m);\n        Node *right = _copy(node_curr->right_child, node_src->right_child,\
-    \ l, r, m, b);\n\n        return new_node(op(left->x, right->x), left, right);\n\
-    \    }\n\n    public:\n    /// @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF\
-    . \u914D\u5217 data \u3067\u521D\u671F\u5316\u3059\u308B.\n    /// @param data\
-    \ \u521D\u671F\u30C7\u30FC\u30BF\n    /// @param op \u4E8C\u9805\u6F14\u7B97\u5B50\
-    \n    /// @param identity \u5358\u4F4D\u5143\n    Persistent_Segment_Tree(const\
-    \ vector<M> &data, const function<M(M, M)> op, const M identity): n(data.size()),\
-    \ op(op), identity(identity), version(0) {\n        build_up(data);\n    }\n\n\
-    \    /// @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF. \u30B5\u30A4\u30BA\
-    \ n, \u5168\u8981\u7D20 identity \u3067\u521D\u671F\u5316\u3059\u308B.\n    ///\
-    \ @param n \u914D\u5217\u30B5\u30A4\u30BA\n    /// @param op \u4E8C\u9805\u6F14\
-    \u7B97\u5B50\n    /// @param identity \u5358\u4F4D\u5143\n    Persistent_Segment_Tree(const\
-    \ int n, const function<M(M, M)> op, const M identity): n(n), op(op), identity(identity),\
-    \ version(0) {\n        build_up(vector<M>(n, identity));\n    }\n\n    ~Persistent_Segment_Tree()\
-    \ {\n        for (Node* node : nodes_pool) delete node;\n    }\n\n    /// @brief\
-    \ \u30D0\u30FC\u30B8\u30E7\u30F3 t \u3092\u30B3\u30D4\u30FC\u3057\u3066\u65B0\u3057\
-    \u3044\u30D0\u30FC\u30B8\u30E7\u30F3\u3092\u4F5C\u6210\u3057, \u305D\u306E\u30A4\
-    \u30F3\u30C7\u30C3\u30AF\u30B9\u3092\u8FD4\u3059.\n    /// @param t \u30D9\u30FC\
-    \u30B9\u3068\u3059\u308B\u30D0\u30FC\u30B8\u30E7\u30F3 (\u30C7\u30D5\u30A9\u30EB\
-    \u30C8\u306F\u6700\u65B0\u30D0\u30FC\u30B8\u30E7\u30F3)\n    /// @return \u65B0\
-    \u3057\u3044\u30D0\u30FC\u30B8\u30E7\u30F3\u756A\u53F7\n    int increment(int\
-    \ t = -1) {\n        if (t == -1) t = version;\n        assert(t <= version);\n\
-    \        roots.emplace_back(roots[t]);\n        return ++version;\n    }\n\n \
-    \   /// @brief \u30D0\u30FC\u30B8\u30E7\u30F3 s \u3092\u30D9\u30FC\u30B9\u306B\
-    \u7B2C k \u8981\u7D20\u3092 x \u306B\u66F4\u65B0\u3057\u305F\u72B6\u614B\u3092\
-    \u4F5C\u6210\u3057, \u30D0\u30FC\u30B8\u30E7\u30F3 t \u306B\u4EE3\u5165\u3059\u308B\
-    .\n    /// @param s \u5143\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n    /// @param\
-    \ t \u4FDD\u5B58\u5148\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n    /// @param k \u66F4\
-    \u65B0\u3059\u308B\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9 (0-indexed)\n    /// @param\
-    \ x \u66F4\u65B0\u5F8C\u306E\u5024\n    /// @return \u30D0\u30FC\u30B8\u30E7\u30F3\
-    \ t\n    int update(const int s, const int t, const int k, const M x) {\n    \
-    \    assert(s <= version);\n        assert(t <= version);\n        assert(0 <=\
-    \ k && k < n);\n\n        roots[t] = _update(roots[s], 0, n, k, x);\n        return\
-    \ t;\n    }\n\n    /// @brief \u30D0\u30FC\u30B8\u30E7\u30F3 t \u3092\u30D9\u30FC\
-    \u30B9\u306B\u7B2C k \u8981\u7D20\u3092 x \u306B\u66F4\u65B0\u3057\u305F\u65B0\
-    \u3057\u3044\u72B6\u614B\u3092\u4F5C\u6210\u3059\u308B. \u73FE\u5728\u306E\u6700\
-    \u65B0\u30D0\u30FC\u30B8\u30E7\u30F3\u3092\u4E0A\u66F8\u304D\u3059\u308B.\n  \
-    \  /// @param t \u30D9\u30FC\u30B9\u3068\u3059\u308B\u30D0\u30FC\u30B8\u30E7\u30F3\
-    \n    /// @param k \u66F4\u65B0\u3059\u308B\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
-    \ (0-indexed)\n    /// @param x \u66F4\u65B0\u5F8C\u306E\u5024\n    /// @return\
-    \ \u6700\u65B0\u30D0\u30FC\u30B8\u30E7\u30F3\u756A\u53F7\n    int update(const\
-    \ int t, const int k, const M x) { return update(t, version, k, x); }\n\n    ///\
-    \ @brief \u6700\u65B0\u30D0\u30FC\u30B8\u30E7\u30F3\u3092\u30D9\u30FC\u30B9\u306B\
-    \u7B2C k \u8981\u7D20\u3092 x \u306B\u66F4\u65B0\u3057\u305F\u65B0\u3057\u3044\
-    \u72B6\u614B\u3092\u4F5C\u6210\u3057\u3001\u6700\u65B0\u30D0\u30FC\u30B8\u30E7\
-    \u30F3\u3092\u4E0A\u66F8\u304D\u3059\u308B.\n    /// @param k \u66F4\u65B0\u3059\
-    \u308B\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9 (0-indexed)\n    /// @param x \u66F4\
-    \u65B0\u5F8C\u306E\u5024\n    /// @return \u6700\u65B0\u30D0\u30FC\u30B8\u30E7\
-    \u30F3\u756A\u53F7\n    int update(const int k, const M x) { return update(version,\
-    \ k, x); }\n\n    /// @brief \u30D0\u30FC\u30B8\u30E7\u30F3 t \u3092\u305D\u306E\
-    \u5834\u3067\u66F4\u65B0\uFF08\u4E0A\u66F8\u304D\uFF09\u3059\u308B (update(t,\
-    \ t, k, x) \u306E\u30B7\u30CE\u30CB\u30E0).\n    /// @param t \u66F4\u65B0\u5BFE\
-    \u8C61\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n    /// @param k \u30A4\u30F3\u30C7\
-    \u30C3\u30AF\u30B9\n    /// @param x \u5024\n    /// @return \u30D0\u30FC\u30B8\
-    \u30E7\u30F3\u756A\u53F7 t\n    int amend(const int t, const int k, const M x)\
-    \ { return update(t, t, k, x); }\n\n    /// @brief \u30D0\u30FC\u30B8\u30E7\u30F3\
-    \ s \u306E [l, r] \u306E\u7BC4\u56F2\u3092\u30D0\u30FC\u30B8\u30E7\u30F3 t \u306B\
-    \u30B3\u30D4\u30FC\uFF08\u30DE\u30FC\u30B8\uFF09\u3057\u305F\u3082\u306E\u3092\
-    \u30D0\u30FC\u30B8\u30E7\u30F3 u \u306B\u4FDD\u5B58\u3059\u308B.\n    /// @param\
-    \ s \u30B3\u30D4\u30FC\u5143\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n    /// @param\
-    \ t \u30B3\u30D4\u30FC\u5148\u306E\u30D9\u30FC\u30B9\u3068\u306A\u308B\u30D0\u30FC\
-    \u30B8\u30E7\u30F3\n    /// @param u \u7D50\u679C\u306E\u4FDD\u5B58\u5148\u30D0\
-    \u30FC\u30B8\u30E7\u30F3\n    /// @param l \u5DE6\u7AEF (\u9589\u533A\u9593)\n\
-    \    /// @param r \u53F3\u7AEF (\u9589\u533A\u9593)\n    /// @return \u30D0\u30FC\
-    \u30B8\u30E7\u30F3 u\n    int copy(const int s, const int t, const int u, const\
-    \ int l, const int r) {\n        assert(s <= version);\n        assert(t <= version);\n\
-    \        assert(u <= version);\n        if (n == 0 || l > r) return u;\n     \
-    \   assert(0 <= l && r < n);\n\n        roots[u] = _copy(roots[t], roots[s], l,\
-    \ r + 1, 0, n);\n        return u;\n    }\n\n    /// @brief \u30D0\u30FC\u30B8\
-    \u30E7\u30F3 s \u306E [l, r] \u306E\u7BC4\u56F2\u3092\u30D0\u30FC\u30B8\u30E7\u30F3\
-    \ t \u306B\u30B3\u30D4\u30FC\uFF08\u30DE\u30FC\u30B8\uFF09\u3059\u308B.\n    ///\
-    \ @param s \u30B3\u30D4\u30FC\u5143\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n    ///\
-    \ @param t \u30B3\u30D4\u30FC\u5148\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n    ///\
-    \ @param l \u5DE6\u7AEF (\u9589\u533A\u9593)\n    /// @param r \u53F3\u7AEF (\u9589\
-    \u533A\u9593)\n    /// @return \u30D0\u30FC\u30B8\u30E7\u30F3 t\n    int copy(const\
-    \ int s, const int t, const int l, const int r) { return copy(s, t, t, l, r);\
-    \ }\n\n    /// @brief \u30D0\u30FC\u30B8\u30E7\u30F3 t \u306E [l, r] \u306E\u7BC4\
-    \u56F2\u3092\u6700\u65B0\u30D0\u30FC\u30B8\u30E7\u30F3\u306B\u30B3\u30D4\u30FC\
-    \u3059\u308B.\n    /// @param t \u30B3\u30D4\u30FC\u5143\u306E\u30D0\u30FC\u30B8\
-    \u30E7\u30F3\n    /// @param l \u5DE6\u7AEF (\u9589\u533A\u9593)\n    /// @param\
-    \ r \u53F3\u7AEF (\u9589\u533A\u9593)\n    /// @return \u6700\u65B0\u30D0\u30FC\
-    \u30B8\u30E7\u30F3\u756A\u53F7\n    int copy(const int t, const int l, const int\
-    \ r) { return copy(t, version, version, l, r); }\n\n    /// @brief \u30D0\u30FC\
-    \u30B8\u30E7\u30F3 s \u306E\u5185\u5BB9\u3092\u30D0\u30FC\u30B8\u30E7\u30F3 t\
-    \ \u306B\u305D\u306E\u307E\u307E\u30B3\u30D4\u30FC\u3059\u308B.\n    /// @param\
-    \ s \u30B3\u30D4\u30FC\u5143\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n    /// @param\
-    \ t \u30B3\u30D4\u30FC\u5148\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n    /// @return\
-    \ \u30D0\u30FC\u30B8\u30E7\u30F3 t\n    int clone(const int s, const int t) {\n\
-    \        assert(s <= version);\n        assert(t <= version);\n        roots[t]\
-    \ = roots[s];\n        return t;\n    }\n\n    /// @brief \u30D0\u30FC\u30B8\u30E7\
-    \u30F3 t \u306E\u5185\u5BB9\u3092\u73FE\u5728\u306E\u6700\u65B0\u30D0\u30FC\u30B8\
-    \u30E7\u30F3\u306B\u305D\u306E\u307E\u307E\u30B3\u30D4\u30FC\u3059\u308B.\n  \
-    \  /// @param t \u30B3\u30D4\u30FC\u5143\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n\
-    \    /// @return \u6700\u65B0\u30D0\u30FC\u30B8\u30E7\u30F3\u756A\u53F7\n    int\
-    \ clone(const int t) { return clone(t, version); }\n\n    /// @brief \u30D0\u30FC\
-    \u30B8\u30E7\u30F3 t \u306B\u304A\u3051\u308B [l, r] \u306E\u7BC4\u56F2\u306E\u7DCF\
-    \u7A4D\u3092\u6C42\u3081\u308B.\n    /// @param t \u53D6\u5F97\u5BFE\u8C61\u306E\
-    \u30D0\u30FC\u30B8\u30E7\u30F3\n    /// @param l \u5DE6\u7AEF (\u9589\u533A\u9593\
-    )\n    /// @param r \u53F3\u7AEF (\u9589\u533A\u9593)\n    /// @return \u533A\u9593\
-    \u306E\u7DCF\u7A4D\n    M product(const int t, const int l, const int r) const\
-    \ {\n        assert(t <= version);\n        if (l > r || n == 0) return identity;\n\
-    \        return _product(roots[t], l, r + 1, 0, n);\n    }\n\n    /// @brief \u6700\
-    \u65B0\u30D0\u30FC\u30B8\u30E7\u30F3\u306B\u304A\u3051\u308B [l, r] \u306E\u7BC4\
-    \u56F2\u306E\u7DCF\u7A4D\u3092\u6C42\u3081\u308B.\n    /// @param l \u5DE6\u7AEF\
-    \ (\u9589\u533A\u9593)\n    /// @param r \u53F3\u7AEF (\u9589\u533A\u9593)\n \
-    \   /// @return \u533A\u9593\u306E\u7DCF\u7A4D\n    M product(const int l, const\
-    \ int r) const {\n        return product(version, l, r);\n    }\n\n    /// @brief\
-    \ \u30D0\u30FC\u30B8\u30E7\u30F3 t \u306B\u304A\u3051\u308B\u5168\u533A\u9593\u306E\
-    \u7DCF\u7A4D\u3092\u6C42\u3081\u308B.\n    /// @param t \u53D6\u5F97\u5BFE\u8C61\
-    \u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n    /// @return \u5168\u533A\u9593\u306E\
-    \u7DCF\u7A4D\n    M all_product(const int t) const {\n        assert(t <= version);\n\
-    \        return (n == 0 || !roots[t]) ? identity : roots[t]->x;\n    }\n\n   \
-    \ /// @brief \u6700\u65B0\u30D0\u30FC\u30B8\u30E7\u30F3\u306B\u304A\u3051\u308B\
-    \u5168\u533A\u9593\u306E\u7DCF\u7A4D\u3092\u6C42\u3081\u308B.\n    /// @return\
-    \ \u5168\u533A\u9593\u306E\u7DCF\u7A4D\n    M all_product() const { return all_product(version);\
-    \ }\n\n    /// @brief \u30D0\u30FC\u30B8\u30E7\u30F3 t \u306B\u304A\u3051\u308B\
-    \u7B2C k \u8981\u7D20\u306E\u5024\u3092\u53D6\u5F97\u3059\u308B.\n    /// @param\
-    \ t \u53D6\u5F97\u5BFE\u8C61\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\n    /// @param\
-    \ k \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9 (0-indexed)\n    /// @return \u8981\u7D20\
-    \u306E\u5024\n    M get(const int t, const int k) const {\n        assert(t <=\
-    \ version);\n        if (n == 0) return identity;\n        assert(0 <= k && k\
-    \ < n);\n\n        return _get(roots[t], 0, n, k);\n    }\n\n    /// @brief \u6700\
-    \u65B0\u30D0\u30FC\u30B8\u30E7\u30F3\u306B\u304A\u3051\u308B\u7B2C k \u8981\u7D20\
-    \u306E\u5024\u3092\u53D6\u5F97\u3059\u308B.\n    /// @param k \u30A4\u30F3\u30C7\
-    \u30C3\u30AF\u30B9 (0-indexed)\n    /// @return \u8981\u7D20\u306E\u5024\n   \
-    \ M get(const int k) const { return get(version, k); }\n\n    /// @brief \u6700\
-    \u65B0\u30D0\u30FC\u30B8\u30E7\u30F3\u306B\u304A\u3051\u308B\u7B2C k \u8981\u7D20\
-    \u306E\u5024\u3092\u53D6\u5F97\u3059\u308B.\n    M operator[](const int k) const\
-    \ { return get(version, k); }\n\n    /// @brief \u73FE\u5728\u306E\u6700\u65B0\
-    \u30D0\u30FC\u30B8\u30E7\u30F3\u756A\u53F7\u3092\u53D6\u5F97\u3059\u308B.\n  \
-    \  int current_version() const { return version; }\n\n    /// @brief \u30BB\u30B0\
-    \u30E1\u30F3\u30C8\u6728\u306B\u304A\u3051\u308B\u8981\u7D20\u6570\u3092\u53D6\
-    \u5F97\u3059\u308B.\n    size_t size() const { return n; }\n};\n#line 5 \"verify/yosupo_library_checker/data_structure/Static_Range_Frequency.test.cpp\"\
-    \n\nvector<int> get_uniques(vector<int> a) {\n    sort(a.begin(), a.end());\n\
-    \    a.erase(unique(a.begin(), a.end()), a.end());\n    return a;\n}\n\nint get_index(const\
-    \ vector<int>& uniques, int x) {\n    auto it = lower_bound(uniques.begin(), uniques.end(),\
-    \ x);\n    if (it == uniques.end() || *it != x) return -1;\n    return distance(uniques.begin(),\
-    \ it);\n}\n\nvector<int> verify() {\n    int N, Q; cin >> N >> Q;\n    vector<int>\
-    \ a(N);\n    for (int i = 0; i < N; ++i) scanf(\"%d\", &a[i]);\n\n    auto uniques\
-    \ = get_uniques(a);\n\n    Persistent_Segment_Tree<int> S(vector<int>(uniques.size(),\
-    \ 0), add<int>, 0);\n    for (int i = 0; i < N; ++i) {\n        int val_idx =\
-    \ get_index(uniques, a[i]);\n        S.increment();\n        S.update(val_idx,\
-    \ S.get(i, val_idx) + 1);\n    }\n\n    vector<int> ans(Q);\n    for (int q =\
-    \ 0; q < Q; ++q) {\n        int l, r, x; scanf(\"%d%d%d\", &l, &r, &x);\n    \
-    \    int val_idx = get_index(uniques, x);\n        if (val_idx == -1) continue;\n\
-    \n        ans[q] = S.get(r, val_idx) - S.get(l, val_idx);\n    }\n\n    return\
-    \ ans;\n}\n\nint main() {\n    for (int a: verify()) {\n        cout << a << endl;\n\
-    \    }\n}\n"
+    \    }\n};\n#line 2 \"Data_Structure/Wavelet_Matrix.hpp\"\n\n#line 2 \"Data_Structure/Succinct_Bit_Vector.hpp\"\
+    \n\n#line 4 \"Data_Structure/Succinct_Bit_Vector.hpp\"\n\n// \u5B8C\u5099\u8F9E\
+    \u66F8 (\u9759\u7684)\n// \u69CB\u7BC9: set \u3067 1 \u3092\u7ACB\u3066\u305F\u5F8C\
+    \u306B build_up \u3092\u547C\u3076\n// \u8A08\u7B97\u91CF: build_up O(n / 64),\
+    \ access / rank / count O(1), select / previous / next O(log n)\nclass Succinct_Bit_Vector\
+    \ {\n    private:\n    /// @brief 1 \u30D0\u30B1\u30C3\u30C8\u3042\u305F\u308A\
+    \u306E\u30D3\u30C3\u30C8\u6570 \u306E log_2 (= 6)\n    static constexpr int BUCKET_SHIFT\
+    \ = 6;\n\n    /// @brief 1 \u30D0\u30B1\u30C3\u30C8\u3042\u305F\u308A\u306E\u30D3\
+    \u30C3\u30C8\u6570 (= 64)\n    static constexpr int BUCKET_SIZE = 1 << BUCKET_SHIFT;\n\
+    \n    /// @brief \u30D0\u30B1\u30C3\u30C8\u5185\u30AA\u30D5\u30BB\u30C3\u30C8\u3092\
+    \u53D6\u308A\u51FA\u3059\u305F\u3081\u306E\u30DE\u30B9\u30AF (= 63)\n    static\
+    \ constexpr int OFFSET_MASK = BUCKET_SIZE - 1;\n\n    /// @brief \u30D3\u30C3\u30C8\
+    \u5217\u306E\u9577\u3055\n    int n;\n\n    /// @brief \u7B2C j \u30D0\u30B1\u30C3\
+    \u30C8\u306B\u304A\u3051\u308B 0/1 \u306E\u5217\n    vector<uint64_t> bits;\n\n\
+    \    /// @brief \u7B2C j \u30D0\u30B1\u30C3\u30C8\u3088\u308A\u524D (0, 1, ...,\
+    \ j - 1) \u306B\u3042\u308B 1 \u306E\u7D2F\u7A4D\u500B\u6570\n    vector<int>\
+    \ acc;\n\n    /// @brief \u524D\u8A08\u7B97 (acc) \u304C\u6700\u65B0\u306E\u72B6\
+    \u614B\u3067\u3042\u308B\u304B\n    bool built;\n\n    /// @brief \u7B2C i \u8981\
+    \u7D20\u3092\u30D0\u30B1\u30C3\u30C8\u756A\u53F7\u3068\u30D0\u30B1\u30C3\u30C8\
+    \u5185\u30AA\u30D5\u30BB\u30C3\u30C8\u306B\u5206\u5272\u3059\u308B\n    /// @param\
+    \ i \u5168\u4F53\u306E\u8981\u7D20\u756A\u53F7\n    /// @return {\u30D0\u30B1\u30C3\
+    \u30C8\u756A\u53F7, \u30D0\u30B1\u30C3\u30C8\u5185\u30AA\u30D5\u30BB\u30C3\u30C8\
+    }\n    static pair<int, int> split_bucket_and_offset(const int i) {\n        return\
+    \ { i >> BUCKET_SHIFT, i & OFFSET_MASK };\n    }\n\n    /// @brief \u4E0B\u304B\
+    \u3089 offset \u30D3\u30C3\u30C8\u76EE\u3060\u3051\u304C 1 \u3067\u3042\u308B\u30DE\
+    \u30B9\u30AF\u3092\u6C42\u3081\u308B\n    /// @param offset \u30D0\u30B1\u30C3\
+    \u30C8\u5185\u30AA\u30D5\u30BB\u30C3\u30C8\n    static uint64_t single_bit_mask(const\
+    \ int offset) {\n        return 1ULL << offset;\n    }\n\n    /// @brief \u4E0B\
+    \u304B\u3089 offset \u30D3\u30C3\u30C8\u672A\u6E80 (0, 1, ..., offset - 1 \u30D3\
+    \u30C3\u30C8\u76EE) \u304C\u5168\u3066 1 \u3067\u3042\u308B\u30DE\u30B9\u30AF\u3092\
+    \u6C42\u3081\u308B\n    /// @param offset \u30D0\u30B1\u30C3\u30C8\u5185\u30AA\
+    \u30D5\u30BB\u30C3\u30C8 (0 <= offset < BUCKET_SIZE)\n    static uint64_t lower_bits_mask(const\
+    \ int offset) {\n        return single_bit_mask(offset) - 1;\n    }\n\n    public:\n\
+    \    /// @brief \u9577\u3055 size \u306E 0 \u3060\u3051\u306E\u30D3\u30C3\u30C8\
+    \u5217\u3092\u69CB\u7BC9\u3059\u308B.\n    explicit Succinct_Bit_Vector(int size\
+    \ = 0): n(size), bits((size >> BUCKET_SHIFT) + 1, 0), acc((size >> BUCKET_SHIFT)\
+    \ + 2, 0), built(true) {\n        assert(0 <= size);\n    }\n\n    /// @brief\
+    \ vec \u3068\u540C\u3058\u5185\u5BB9\u306E\u30D3\u30C3\u30C8\u5217\u3092\u69CB\
+    \u7BC9\u3057, \u524D\u8A08\u7B97\u307E\u3067\u884C\u3046.\n    Succinct_Bit_Vector(const\
+    \ vector<bool> &vec): Succinct_Bit_Vector(vec.size()) {\n        for (int i =\
+    \ 0; i < n; i++) { if (vec[i]) { set(i); } }\n        build_up();\n    }\n\n \
+    \   /// @brief \u30D3\u30C3\u30C8\u5217\u306E\u9577\u3055\u3092\u53D6\u5F97\u3059\
+    \u308B.\n    int size() const { return n; }\n\n    /// @brief \u3053\u306E Bit_Vector\
+    \ \u3092\u78BA\u5B9A\u3055\u305B, \u524D\u8A08\u7B97\u3092\u884C\u3046.\n    void\
+    \ build_up() {\n        for (int j = 0; j + 1 < int(acc.size()); ++j) {\n    \
+    \        acc[j + 1] = acc[j] + __builtin_popcountll(bits[j]);\n        }\n   \
+    \     built = true;\n    }\n\n    /// @brief \u7B2C i \u8981\u7D20\u3092 b \u306B\
+    \u3059\u308B. (rank / select \u3092\u4F7F\u3046\u524D\u306B build_up \u304C\u5FC5\
+    \u8981)\n    /// @param i \u8981\u7D20\u756A\u53F7\n    /// @param b \u8A2D\u5B9A\
+    \u3059\u308B\u5024\n    void set(const int i, const bool b = true) {\n       \
+    \ assert(0 <= i && i < n);\n\n        auto [bucket_id, offset] = split_bucket_and_offset(i);\n\
+    \n        if (b) {\n            bits[bucket_id] |= single_bit_mask(offset);\n\
+    \        } else {\n            bits[bucket_id] &= ~single_bit_mask(offset);\n\
+    \        }\n\n        built = false;\n    }\n\n    /// @brief \u7B2C i \u8981\u7D20\
+    \u3092\u53D6\u5F97\u3059\u308B.\n    bool access(const int i) const {\n      \
+    \  assert(0 <= i && i < n);\n\n        auto [bucket_id, offset] = split_bucket_and_offset(i);\n\
+    \        return (bits[bucket_id] >> offset) & 1;\n    }\n\n    /// @brief [0,\
+    \ i) \u306B\u304A\u3051\u308B b \u306E\u6570\u3092\u6C42\u3081\u308B.\n    ///\
+    \ @param i \u53F3\u7AEF (\u958B\u533A\u9593)\n    /// @param b \u691C\u7D22\u8981\
+    \u7D20\n    int rank(const int i, const bool b) const {\n        assert(built);\n\
+    \        assert(0 <= i && i <= n);\n\n        // b = false \u306E\u5834\u5408\u306F\
+    , (false \u306E\u6570) = i - (true \u306E\u6570) \u3088\u308A (true \u306E\u6570\
+    ) \u306B\u5E30\u7740\u3055\u308C\u308B.\n        if (!b) { return i - rank(i,\
+    \ true); }\n\n        auto [bucket_id, offset] = split_bucket_and_offset(i);\n\
+    \        return acc[bucket_id] + __builtin_popcountll(bits[bucket_id] & lower_bits_mask(offset));\n\
+    \    }\n\n    /// @brief \u5168\u4F53\u306B\u304A\u3051\u308B b \u306E\u6570\u3092\
+    \u6C42\u3081\u308B.\n    /// @param b \u691C\u7D22\u8981\u7D20\n    int count(const\
+    \ bool b) const { return rank(n, b); }\n\n    /// @brief [l, r) \u306B\u304A\u3051\
+    \u308B b \u306E\u6570\u3092\u6C42\u3081\u308B.\n    /// @param l \u5DE6\u7AEF\
+    \ (\u9589\u533A\u9593)\n    /// @param r \u53F3\u7AEF (\u958B\u533A\u9593)\n \
+    \   /// @param b \u691C\u7D22\u8981\u7D20\n    int rank(const int l, const int\
+    \ r, const bool b) const {\n        assert(0 <= l && l <= r && r <= n);\n\n  \
+    \      return rank(r, b) - rank(l, b);\n    }\n\n    /// @brief k \u56DE\u76EE\
+    \ (0-indexed) \u306B b \u304C\u73FE\u308C\u308B\u5834\u6240\u3092\u6C42\u3081\u308B\
+    .\n    /// @param k \u56DE\u6570 (0-indexed)\n    /// @param b \u691C\u7D22\u8981\
+    \u7D20\n    /// @return k \u56DE\u76EE\u306E b \u304C\u5B58\u5728\u3057\u306A\u3044\
+    \u5834\u5408 (b \u304C k \u500B\u4EE5\u4E0B) \u306E\u8FD4\u308A\u5024\u306F -1\
+    \ \u3068\u3059\u308B.\n    int select(const int k, const bool b) const {\n   \
+    \     assert(built);\n        assert(0 <= k);\n\n        if (rank(n, b) <= k)\
+    \ return -1;\n\n        // \u300C[0, i) \u306B\u304A\u3051\u308B b \u306E\u500B\
+    \u6570\u304C k \u500B\u3088\u308A\u5927\u304D\u3044\u300D\u3068\u3044\u3046\u547D\
+    \u984C\u3092\u6E80\u305F\u3059\u6700\u5C0F\u306E\u975E\u8CA0\u6574\u6570\u3092\
+    \u6C42\u3081\u308B\n        int left = 0, right = n;\n        while (right - left\
+    \ > 1) {\n            int middle = midpoint(left, right);\n            (rank(middle,\
+    \ b) > k ? right : left) = middle;\n        }\n\n        return left;\n    }\n\
+    \n    /// @brief \u4F4D\u7F6E l \u4EE5\u964D ([l, n)) \u3067 k \u56DE\u76EE (0-indexed)\
+    \ \u306B b \u304C\u73FE\u308C\u308B\u5834\u6240\u3092\u6C42\u3081\u308B.\n   \
+    \ /// @param k \u56DE\u6570 (0-indexed)\n    /// @param b \u691C\u7D22\u8981\u7D20\
+    \n    /// @param l \u5DE6\u7AEF (\u9589\u533A\u9593)\n    /// @return \u5B58\u5728\
+    \u3057\u306A\u3044\u5834\u5408\u306E\u8FD4\u308A\u5024\u306F -1 \u3068\u3059\u308B\
+    .\n    int select(const int k, const bool b, const int l) const {\n        assert(0\
+    \ <= l && l <= n);\n\n        return select(rank(l, b) + k, b);\n    }\n\n   \
+    \ /// @brief \u4F4D\u7F6E i \u4EE5\u524D ([0, i]) \u3067\u6700\u5F8C\u306B b \u304C\
+    \u73FE\u308C\u308B\u5834\u6240\u3092\u6C42\u3081\u308B.\n    /// @param i \u53F3\
+    \u7AEF (\u9589\u533A\u9593)\n    /// @param b \u691C\u7D22\u8981\u7D20\n    ///\
+    \ @return \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306E\u8FD4\u308A\u5024\u306F\
+    \ -1 \u3068\u3059\u308B.\n    int previous(const int i, const bool b) const {\n\
+    \        assert(0 <= i && i < n);\n\n        const int c = rank(i + 1, b);\n \
+    \       return c == 0 ? -1 : select(c - 1, b);\n    }\n\n    /// @brief \u4F4D\
+    \u7F6E i \u4EE5\u964D ([i, n)) \u3067\u6700\u521D\u306B b \u304C\u73FE\u308C\u308B\
+    \u5834\u6240\u3092\u6C42\u3081\u308B.\n    /// @param i \u5DE6\u7AEF (\u9589\u533A\
+    \u9593)\n    /// @param b \u691C\u7D22\u8981\u7D20\n    /// @return \u5B58\u5728\
+    \u3057\u306A\u3044\u5834\u5408\u306E\u8FD4\u308A\u5024\u306F -1 \u3068\u3059\u308B\
+    .\n    int next(const int i, const bool b) const {\n        assert(0 <= i && i\
+    \ <= n);\n\n        return select(rank(i, b), b);\n    }\n\n    /// @brief \u7B2C\
+    \ i \u8981\u7D20\u3092\u53D6\u5F97\u3059\u308B. (access \u3068\u540C\u3058)\n\
+    \    bool operator[](const int i) const { return access(i); }\n};\n#line 4 \"\
+    Data_Structure/Wavelet_Matrix.hpp\"\n\n// \u30A6\u30A7\u30FC\u30D6\u30EC\u30C3\
+    \u30C8\u884C\u5217 (\u9759\u7684)\n// \u5217\u306B\u73FE\u308C\u308B\u5024\u3092\
+    \u5EA7\u6A19\u5727\u7E2E (\u6607\u9806\u306B 0, 1, ..., M - 1) \u3057\u305F\u4E0A\
+    \u3067\u69CB\u7BC9\u3059\u308B.\n// \u4EFB\u610F\u306E\u6BD4\u8F03\u53EF\u80FD\
+    \u306A\u578B T (\u8CA0\u306E\u5024\u3084\u5DE8\u5927\u306A\u5024\u3092\u542B\u3080\
+    ) \u3092\u6271\u3048\u308B.\ntemplate<typename T>\nclass Wavelet_Matrix {\n  \
+    \  private:\n    int n;\n\n    /// @brief \u5EA7\u6A19\u5727\u7E2E\u306E\u8F9E\
+    \u66F8. \u5217\u306B\u73FE\u308C\u308B\u5024\u3092\u6607\u9806\u306B\u91CD\u8907\
+    \u306A\u304F\u4E26\u3079\u305F\u3082\u306E.\n    vector<T> dictionary;\n\n   \
+    \ /// @brief \u5727\u7E2E\u5F8C\u306E\u5024 (0, 1, ..., dictionary.size() - 1)\
+    \ \u306E 2 \u9032\u6570\u8868\u8A18\u306B\u304A\u3051\u308B\u6841\u6570\n    int\
+    \ height;\n\n    /// @brief \u7B2C lv \u6BB5\u306B\u304A\u3051\u308B 0 \u306E\u500B\
+    \u6570\n    vector<int> zeros;\n\n    /// @brief \u7B2C lv \u6BB5\u306F, \u4E0B\
+    \u304B\u3089 (height - 1 - lv) \u30D3\u30C3\u30C8\u76EE\u3092\u4E26\u3079\u305F\
+    \u3082\u306E\n    vector<Succinct_Bit_Vector> bit_vectors;\n\n    /// @brief \u5024\
+    \ c \u3092\u5727\u7E2E\u3057\u305F\u5024\u3092\u6C42\u3081\u308B.\n    /// @return\
+    \ c \u304C\u5217\u306B\u73FE\u308C\u306A\u3044\u5834\u5408\u306F -1\n    int get_id(const\
+    \ T &c) const {\n        const auto it = lower_bound(dictionary.begin(), dictionary.end(),\
+    \ c);\n        if (it == dictionary.end() || *it != c) { return -1; }\n\n    \
+    \    return int(it - dictionary.begin());\n    }\n\n    /// @brief \u5727\u7E2E\
+    \u5F8C\u306E\u5217 ids \u304B\u3089 zeros, bit_vectors \u3092\u69CB\u7BC9\u3059\
+    \u308B.\n    /// @param ids \u5217 (\u5404\u8981\u7D20\u306F 0 \u4EE5\u4E0A 2^height\
+    \ \u672A\u6E80)\n    void build_up(const vector<int> &ids) {\n        zeros.reserve(height);\n\
+    \        bit_vectors.reserve(height);\n\n        vector<int> current = ids, next(n);\n\
+    \n        // \u7B2C d \u6BB5 (d = 0, 1, ..., height - 1) \u3067\u306F, \u4E0B\u304B\
+    \u3089 (height - 1 - d) \u30D3\u30C3\u30C8\u76EE\u3092\u898B\u308B.\n        for\
+    \ (int d = height - 1; d >= 0; --d) {\n            vector<bool> bits(n);\n   \
+    \         for (int i = 0; i < n; ++i) { bits[i] = (current[i] >> d) & 1; }\n\n\
+    \            Succinct_Bit_Vector bit_vector(bits);\n            const int zero_count\
+    \ = bit_vector.count(false);\n\n            // 0 \u306E\u30D3\u30C3\u30C8\u3092\
+    \u6301\u3064\u8981\u7D20\u3092\u524D\u306B, 1 \u306E\u30D3\u30C3\u30C8\u3092\u6301\
+    \u3064\u8981\u7D20\u3092\u5F8C\u308D\u306B, \u305D\u308C\u305E\u308C\u5143\u306E\
+    \u9806\u5E8F\u3092\u4FDD\u3063\u3066\u79FB\u52D5\u3059\u308B.\n            int\
+    \ p0 = 0, p1 = zero_count;\n            for (int i = 0; i < n; ++i) {\n      \
+    \          next[bits[i] ? p1++ : p0++] = current[i];\n            }\n        \
+    \    swap(current, next);\n\n            zeros.push_back(zero_count);\n      \
+    \      bit_vectors.push_back(move(bit_vector));\n        }\n    }\n\n    /// @brief\
+    \ \u7B2C i \u8981\u7D20\u3092\u5727\u7E2E\u3057\u305F\u5024\u3092\u6C42\u3081\u308B\
+    .\n    int access_id(const int i) const {\n        int res = 0;\n        int index\
+    \ = i;\n        for (int lv = 0; lv < height; ++lv) {\n            const auto\
+    \ &bit_vector = bit_vectors[lv];\n            const bool bit = bit_vector.access(index);\n\
+    \n            res = (res << 1) | bit;\n            index = bit ? zeros[lv] + bit_vector.rank(index,\
+    \ true) : bit_vector.rank(index, false);\n        }\n\n        return res;\n \
+    \   }\n\n    /// @brief \u5727\u7E2E\u3057\u305F\u5024 id \u306B\u3064\u3044\u3066\
+    , [l, r) \u306B\u304A\u3051\u308B\u500B\u6570\u3092\u6C42\u3081\u308B.\n    int\
+    \ rank_id(int l, int r, const int id) const {\n        // \u5404\u6BB5\u3067,\
+    \ id \u306E\u5024\u3092\u6301\u3064\u8981\u7D20\u304C\u4E26\u3076\u533A\u9593\
+    \ [l, r) \u3092\u8FFD\u8DE1\u3059\u308B.\n        for (int lv = 0; lv < height;\
+    \ ++lv) {\n            const auto &bit_vector = bit_vectors[lv];\n           \
+    \ const bool bit = (id >> (height - 1 - lv)) & 1;\n\n            if (bit) {\n\
+    \                l = zeros[lv] + bit_vector.rank(l, true);\n                r\
+    \ = zeros[lv] + bit_vector.rank(r, true);\n            } else {\n            \
+    \    l = bit_vector.rank(l, false);\n                r = bit_vector.rank(r, false);\n\
+    \            }\n        }\n\n        return r - l;\n    }\n\n    /// @brief \u5727\
+    \u7E2E\u3057\u305F\u5024 id \u304C k \u56DE\u76EE (0-indexed) \u306B\u73FE\u308C\
+    \u308B\u5834\u6240\u3092\u6C42\u3081\u308B. \u5B58\u5728\u3057\u306A\u3044\u5834\
+    \u5408\u306F -1.\n    int select_id(const int k, const int id) const {\n     \
+    \   // \u4E0A\u304B\u3089\u4E0B\u3078\u964D\u308A\u306A\u304C\u3089, \u6700\u4E0B\
+    \u6BB5\u306B\u304A\u3044\u3066 id \u306E\u5024\u3092\u6301\u3064\u8981\u7D20\u304C\
+    \u4E26\u3076\u533A\u9593 [l, r) \u3092\u6C42\u3081\u308B.\n        int l = 0,\
+    \ r = n;\n        for (int lv = 0; lv < height; ++lv) {\n            const auto\
+    \ &bit_vector = bit_vectors[lv];\n            const bool bit = (id >> (height\
+    \ - 1 - lv)) & 1;\n\n            if (bit) {\n                l = zeros[lv] + bit_vector.rank(l,\
+    \ true);\n                r = zeros[lv] + bit_vector.rank(r, true);\n        \
+    \    } else {\n                l = bit_vector.rank(l, false);\n              \
+    \  r = bit_vector.rank(r, false);\n            }\n        }\n\n        if (r -\
+    \ l <= k) { return -1; }\n\n        // \u6700\u4E0B\u6BB5\u306B\u304A\u3051\u308B\
+    \ k \u56DE\u76EE\u306E id \u306E\u4F4D\u7F6E\u304B\u3089, \u4E0B\u304B\u3089\u4E0A\
+    \u3078\u767B\u3063\u3066\u5143\u306E\u4F4D\u7F6E\u3092\u6C42\u3081\u308B.\n  \
+    \      int pos = l + k;\n        for (int lv = height - 1; lv >= 0; --lv) {\n\
+    \            const auto &bit_vector = bit_vectors[lv];\n            const bool\
+    \ bit = (id >> (height - 1 - lv)) & 1;\n\n            pos = bit ? bit_vector.select(pos\
+    \ - zeros[lv], true) : bit_vector.select(pos, false);\n        }\n\n        return\
+    \ pos;\n    }\n\n    /// @brief [l, r) \u306E\u8981\u7D20\u306E\u3046\u3061, k\
+    \ \u756A\u76EE (0-indexed) \u306B\u5C0F\u3055\u3044\u5024\u3092\u5727\u7E2E\u3057\
+    \u305F\u5024\u3092\u6C42\u3081\u308B.\n    int quantile_id(int l, int r, int k)\
+    \ const {\n        int res = 0;\n        for (int lv = 0; lv < height; ++lv) {\n\
+    \            const auto &bit_vector = bit_vectors[lv];\n\n            // [l, r)\
+    \ \u306E\u3046\u3061, \u3053\u306E\u6BB5\u306E\u30D3\u30C3\u30C8\u304C 0 \u3067\
+    \u3042\u308B\u8981\u7D20\u306E\u4F4D\u7F6E (\u6B21\u306E\u6BB5\u306B\u304A\u3051\
+    \u308B\u4F4D\u7F6E) \u3068\u500B\u6570\n            const int zero_l = bit_vector.rank(l,\
+    \ false);\n            const int zero_r = bit_vector.rank(r, false);\n       \
+    \     const int zero_count = zero_r - zero_l;\n\n            if (k < zero_count)\
+    \ {\n                l = zero_l;\n                r = zero_r;\n            } else\
+    \ {\n                k -= zero_count;\n                res |= 1 << (height - 1\
+    \ - lv);\n                l = zeros[lv] + (l - zero_l);\n                r = zeros[lv]\
+    \ + (r - zero_r);\n            }\n        }\n\n        return res;\n    }\n\n\
+    \    /// @brief [l, r) \u306E\u8981\u7D20\u306E\u3046\u3061, \u5727\u7E2E\u3057\
+    \u305F\u5024\u304C id \u672A\u6E80\u3067\u3042\u308B\u3082\u306E\u306E\u500B\u6570\
+    \u3092\u6C42\u3081\u308B.\n    /// @param id \u5727\u7E2E\u3057\u305F\u5024 (0\
+    \ <= id < dictionary.size())\n    int count_less_id(int l, int r, const int id)\
+    \ const {\n        int res = 0;\n        for (int lv = 0; lv < height; ++lv) {\n\
+    \            const auto &bit_vector = bit_vectors[lv];\n            const bool\
+    \ bit = (id >> (height - 1 - lv)) & 1;\n\n            const int zero_l = bit_vector.rank(l,\
+    \ false);\n            const int zero_r = bit_vector.rank(r, false);\n\n     \
+    \       if (bit) {\n                // \u3053\u306E\u6BB5\u306E\u30D3\u30C3\u30C8\
+    \u304C 0 \u306E\u8981\u7D20\u306F, (\u4E0A\u4F4D\u30D3\u30C3\u30C8\u304C id \u3068\
+    \u4E00\u81F4\u3057\u3066\u3044\u308B\u9650\u308A) id \u3088\u308A\u5C0F\u3055\u3044\
+    .\n                res += zero_r - zero_l;\n                l = zeros[lv] + (l\
+    \ - zero_l);\n                r = zeros[lv] + (r - zero_r);\n            } else\
+    \ {\n                l = zero_l;\n                r = zero_r;\n            }\n\
+    \        }\n\n        return res;\n    }\n\n    public:\n    /// @brief data \u304B\
+    \u3089\u30A6\u30A7\u30FC\u30D6\u30EC\u30C3\u30C8\u884C\u5217\u3092\u69CB\u7BC9\
+    \u3059\u308B.\n    /// @param data \u5217\n    Wavelet_Matrix(const vector<T>\
+    \ &data): n(data.size()), dictionary(data), height(0) {\n        sort(dictionary.begin(),\
+    \ dictionary.end());\n        dictionary.erase(unique(dictionary.begin(), dictionary.end()),\
+    \ dictionary.end());\n\n        // \u5727\u7E2E\u5F8C\u306E\u5024\u306F 0, 1,\
+    \ ..., M - 1 (M = dictionary.size()) \u306A\u306E\u3067, M - 1 \u306E\u30D3\u30C3\
+    \u30C8\u9577\u304C\u6841\u6570\u3068\u306A\u308B.\n        for (int v = int(dictionary.size())\
+    \ - 1; v > 0; v >>= 1) { ++height; }\n\n        vector<int> ids(n);\n        for\
+    \ (int i = 0; i < n; ++i) { ids[i] = get_id(data[i]); }\n\n        build_up(ids);\n\
+    \    }\n\n    /// @brief \u5217\u306E\u9577\u3055\u3092\u53D6\u5F97\u3059\u308B\
+    .\n    int size() const { return n; }\n\n    /// @brief \u7B2C i \u8981\u7D20\u3092\
+    \u53D6\u5F97\u3059\u308B\n    /// @param i \u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\
+    \n    /// @return \u7B2C i \u8981\u7D20\n    T access(const int i) const {\n \
+    \       assert(0 <= i && i < n);\n\n        return dictionary[access_id(i)];\n\
+    \    }\n\n    T operator[](const int i) const { return access(i); }\n\n    ///\
+    \ @brief [0, k) \u306B\u304A\u3051\u308B c \u306E\u500B\u6570\u3092\u6C42\u3081\
+    \u308B.\n    /// @param k \u53F3\u7AEF (\u958B\u533A\u9593)\n    /// @param c\
+    \ \u691C\u7D22\u3059\u308B\u5024\n    int rank(const int k, const T &c) const\
+    \ {\n        assert(0 <= k && k <= n);\n\n        return rank(0, k, c);\n    }\n\
+    \n    /// @brief [l, r) \u306B\u304A\u3051\u308B c \u306E\u500B\u6570\u3092\u6C42\
+    \u3081\u308B.\n    /// @param l \u5DE6\u7AEF (\u9589\u533A\u9593)\n    /// @param\
+    \ r \u53F3\u7AEF (\u958B\u533A\u9593)\n    /// @param c \u691C\u7D22\u3059\u308B\
+    \u5024\n    int rank(const int l, const int r, const T &c) const {\n        assert(0\
+    \ <= l && l <= r && r <= n);\n\n        const int id = get_id(c);\n        return\
+    \ id == -1 ? 0 : rank_id(l, r, id);\n    }\n\n    /// @brief [l, r) \u306E\u8981\
+    \u7D20\u306E\u3046\u3061, x \u672A\u6E80\u3067\u3042\u308B\u3082\u306E\u306E\u500B\
+    \u6570\u3092\u6C42\u3081\u308B.\n    /// @param l \u5DE6\u7AEF (\u9589\u533A\u9593\
+    )\n    /// @param r \u53F3\u7AEF (\u958B\u533A\u9593)\n    /// @param x \u4E0A\
+    \u9650 (\u3053\u306E\u5024\u306F\u542B\u307E\u306A\u3044)\n    int count_less(const\
+    \ int l, const int r, const T &x) const {\n        assert(0 <= l && l <= r &&\
+    \ r <= n);\n\n        // x \u672A\u6E80\u306E\u5024\u306F, \u8F9E\u66F8\u306E\u5148\
+    \u982D\u304B\u3089 id \u500B\n        const int id = int(lower_bound(dictionary.begin(),\
+    \ dictionary.end(), x) - dictionary.begin());\n\n        if (id == 0) { return\
+    \ 0; }\n        if (id == int(dictionary.size())) { return r - l; }\n\n      \
+    \  return count_less_id(l, r, id);\n    }\n\n    /// @brief [l, r) \u306E\u8981\
+    \u7D20\u306E\u3046\u3061, lower \u4EE5\u4E0A upper \u672A\u6E80\u3067\u3042\u308B\
+    \u3082\u306E\u306E\u500B\u6570\u3092\u6C42\u3081\u308B.\n    /// @param l \u5DE6\
+    \u7AEF (\u9589\u533A\u9593)\n    /// @param r \u53F3\u7AEF (\u958B\u533A\u9593\
+    )\n    /// @param lower \u5024\u306E\u4E0B\u9650 (\u3053\u306E\u5024\u3092\u542B\
+    \u3080)\n    /// @param upper \u5024\u306E\u4E0A\u9650 (\u3053\u306E\u5024\u306F\
+    \u542B\u307E\u306A\u3044)\n    /// @note lower >= upper \u306E\u5834\u5408\u306F\
+    \ 0 \u3092\u8FD4\u3059.\n    int range_freq(const int l, const int r, const T\
+    \ &lower, const T &upper) const {\n        assert(0 <= l && l <= r && r <= n);\n\
+    \n        if (!(lower < upper)) { return 0; }\n\n        return count_less(l,\
+    \ r, upper) - count_less(l, r, lower);\n    }\n\n    /// @brief \u5217\u5168\u4F53\
+    \u306B\u304A\u3051\u308B c \u306E\u500B\u6570\u3092\u6C42\u3081\u308B.\n    ///\
+    \ @param c \u691C\u7D22\u3059\u308B\u5024\n    int count(const T &c) const { return\
+    \ rank(0, n, c); }\n\n    /// @brief k \u56DE\u76EE (0-indexed) \u306B c \u304C\
+    \u73FE\u308C\u308B\u5834\u6240\u3092\u6C42\u3081\u308B.\n    /// @param k \u56DE\
+    \u6570 (0-indexed)\n    /// @param c \u691C\u7D22\u3059\u308B\u5024\n    /// @return\
+    \ k \u56DE\u76EE\u306E c \u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306E\
+    \u8FD4\u308A\u5024\u306F -1 \u3068\u3059\u308B.\n    int select(const int k, const\
+    \ T &c) const {\n        assert(0 <= k);\n\n        const int id = get_id(c);\n\
+    \        return id == -1 ? -1 : select_id(k, id);\n    }\n\n    /// @brief \u4F4D\
+    \u7F6E l \u4EE5\u964D ([l, n)) \u3067 k \u56DE\u76EE (0-indexed) \u306B c \u304C\
+    \u73FE\u308C\u308B\u5834\u6240\u3092\u6C42\u3081\u308B.\n    /// @param k \u56DE\
+    \u6570 (0-indexed)\n    /// @param c \u691C\u7D22\u3059\u308B\u5024\n    /// @param\
+    \ l \u5DE6\u7AEF (\u9589\u533A\u9593)\n    /// @return k \u56DE\u76EE\u306E c\
+    \ \u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306E\u8FD4\u308A\u5024\u306F\
+    \ -1 \u3068\u3059\u308B.\n    int select(const int k, const T &c, const int l)\
+    \ const {\n        assert(0 <= k);\n        assert(0 <= l && l <= n);\n\n    \
+    \    return select(rank(0, l, c) + k, c);\n    }\n\n    /// @brief [l, r) \u306E\
+    \u8981\u7D20\u306E\u3046\u3061, k \u756A\u76EE (0-indexed) \u306B\u5C0F\u3055\u3044\
+    \u5024\u3092\u6C42\u3081\u308B.\n    /// @param l \u5DE6\u7AEF (\u9589\u533A\u9593\
+    )\n    /// @param r \u53F3\u7AEF (\u958B\u533A\u9593)\n    /// @param k \u5C0F\
+    \u3055\u3044\u65B9\u304B\u3089\u306E\u9806\u4F4D (0-indexed)\n    T quantile(const\
+    \ int l, const int r, const int k) const {\n        assert(0 <= l && l < r &&\
+    \ r <= n);\n        assert(0 <= k && k < r - l);\n\n        return dictionary[quantile_id(l,\
+    \ r, k)];\n    }\n\n    /// @brief [l, r) \u306E\u8981\u7D20\u306E\u3046\u3061\
+    , k \u756A\u76EE (0-indexed) \u306B\u5C0F\u3055\u3044\u5024\u3092\u6C42\u3081\u308B\
+    . (quantile \u3068\u540C\u3058)\n    /// @param l \u5DE6\u7AEF (\u9589\u533A\u9593\
+    )\n    /// @param r \u53F3\u7AEF (\u958B\u533A\u9593)\n    /// @param k \u5C0F\
+    \u3055\u3044\u65B9\u304B\u3089\u306E\u9806\u4F4D (0-indexed)\n    T kth_min(const\
+    \ int l, const int r, const int k) const { return quantile(l, r, k); }\n\n   \
+    \ /// @brief [l, r) \u306E\u8981\u7D20\u306E\u3046\u3061, k \u756A\u76EE (0-indexed)\
+    \ \u306B\u5927\u304D\u3044\u5024\u3092\u6C42\u3081\u308B.\n    /// @param l \u5DE6\
+    \u7AEF (\u9589\u533A\u9593)\n    /// @param r \u53F3\u7AEF (\u958B\u533A\u9593\
+    )\n    /// @param k \u5927\u304D\u3044\u65B9\u304B\u3089\u306E\u9806\u4F4D (0-indexed)\n\
+    \    T kth_max(const int l, const int r, const int k) const {\n        assert(0\
+    \ <= l && l < r && r <= n);\n        assert(0 <= k && k < r - l);\n\n        return\
+    \ quantile(l, r, (r - l) - 1 - k);\n    }\n\n    /// @brief [l, r) \u306E\u8981\
+    \u7D20\u306E\u3046\u3061, \u6700\u5C0F\u306E\u5024\u3092\u6C42\u3081\u308B.\n\
+    \    /// @param l \u5DE6\u7AEF (\u9589\u533A\u9593)\n    /// @param r \u53F3\u7AEF\
+    \ (\u958B\u533A\u9593)\n    T minimum(const int l, const int r) const {\n    \
+    \    assert(0 <= l && l < r && r <= n);\n\n        return quantile(l, r, 0);\n\
+    \    }\n\n    /// @brief [l, r) \u306E\u8981\u7D20\u306E\u3046\u3061, \u6700\u5927\
+    \u306E\u5024\u3092\u6C42\u3081\u308B.\n    /// @param l \u5DE6\u7AEF (\u9589\u533A\
+    \u9593)\n    /// @param r \u53F3\u7AEF (\u958B\u533A\u9593)\n    T maximum(const\
+    \ int l, const int r) const {\n        assert(0 <= l && l < r && r <= n);\n\n\
+    \        return quantile(l, r, r - l - 1);\n    }\n};\n#line 5 \"verify/yosupo_library_checker/data_structure/Static_Range_Frequency.test.cpp\"\
+    \n\nvector<int> verify() {\n    int N, Q; cin >> N >> Q;\n    auto a = input_vector<int>(N);\n\
+    \    auto W = Wavelet_Matrix<int>(a);\n\n    vector<int> ans(Q);\n    for (int\
+    \ q = 0; q < Q; ++q) {\n        int l, r, x; cin >> l >> r >> x;\n        ans[q]\
+    \ = W.rank(l, r, x);\n    }\n\n    return ans;\n}\n\nint main(){\n    for (int\
+    \ freq: verify()) {\n        cout << freq << \"\\n\";\n    }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/static_range_frequency\"\
-    \n\n#include \"../../../template/template.hpp\"\n#include \"../../../Segment_Tree/Persistent_Segment_Tree.hpp\"\
-    \n\nvector<int> get_uniques(vector<int> a) {\n    sort(a.begin(), a.end());\n\
-    \    a.erase(unique(a.begin(), a.end()), a.end());\n    return a;\n}\n\nint get_index(const\
-    \ vector<int>& uniques, int x) {\n    auto it = lower_bound(uniques.begin(), uniques.end(),\
-    \ x);\n    if (it == uniques.end() || *it != x) return -1;\n    return distance(uniques.begin(),\
-    \ it);\n}\n\nvector<int> verify() {\n    int N, Q; cin >> N >> Q;\n    vector<int>\
-    \ a(N);\n    for (int i = 0; i < N; ++i) scanf(\"%d\", &a[i]);\n\n    auto uniques\
-    \ = get_uniques(a);\n\n    Persistent_Segment_Tree<int> S(vector<int>(uniques.size(),\
-    \ 0), add<int>, 0);\n    for (int i = 0; i < N; ++i) {\n        int val_idx =\
-    \ get_index(uniques, a[i]);\n        S.increment();\n        S.update(val_idx,\
-    \ S.get(i, val_idx) + 1);\n    }\n\n    vector<int> ans(Q);\n    for (int q =\
-    \ 0; q < Q; ++q) {\n        int l, r, x; scanf(\"%d%d%d\", &l, &r, &x);\n    \
-    \    int val_idx = get_index(uniques, x);\n        if (val_idx == -1) continue;\n\
-    \n        ans[q] = S.get(r, val_idx) - S.get(l, val_idx);\n    }\n\n    return\
-    \ ans;\n}\n\nint main() {\n    for (int a: verify()) {\n        cout << a << endl;\n\
-    \    }\n}"
+    \n\n#include \"../../../template/template.hpp\"\n#include \"../../../Data_Structure/Wavelet_Matrix.hpp\"\
+    \n\nvector<int> verify() {\n    int N, Q; cin >> N >> Q;\n    auto a = input_vector<int>(N);\n\
+    \    auto W = Wavelet_Matrix<int>(a);\n\n    vector<int> ans(Q);\n    for (int\
+    \ q = 0; q < Q; ++q) {\n        int l, r, x; cin >> l >> r >> x;\n        ans[q]\
+    \ = W.rank(l, r, x);\n    }\n\n    return ans;\n}\n\nint main(){\n    for (int\
+    \ freq: verify()) {\n        cout << freq << \"\\n\";\n    }\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -451,11 +550,12 @@ data:
   - template/macro.hpp
   - template/bitop.hpp
   - template/exception.hpp
-  - Segment_Tree/Persistent_Segment_Tree.hpp
+  - Data_Structure/Wavelet_Matrix.hpp
+  - Data_Structure/Succinct_Bit_Vector.hpp
   isVerificationFile: true
   path: verify/yosupo_library_checker/data_structure/Static_Range_Frequency.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-10-11 19:37:04+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Static_Range_Frequency.test.cpp

@@ -157,8 +157,16 @@ data:
       path: Data_Structure/Sliding_Window_Aggregation.hpp
       title: Sliding Window Aggregation
     - icon: ':heavy_check_mark:'
+      path: Data_Structure/Succinct_Bit_Vector.hpp
+      title: "\u5B8C\u5099\u8F9E\u66F8"
+    - icon: ':heavy_check_mark:'
       path: Data_Structure/Treap.hpp
       title: Treap
+    - icon: ':heavy_check_mark:'
+      path: Data_Structure/Wavelet_Matrix.hpp
+      title: "\u5EA7\u6A19\u5727\u7E2E\u306E\u8F9E\u66F8. \u5217\u306B\u73FE\u308C\
+        \u308B\u5024\u3092\u6607\u9806\u306B\u91CD\u8907\u306A\u304F\u4E26\u3079\u305F\
+        \u3082\u306E."
   - name: Functional_Graph
     pages:
     - icon: ':heavy_check_mark:'
@@ -169,7 +177,7 @@ data:
       title: "Monoid \u91CD\u307F\u4ED8\u304D Functional Graph"
   - name: Geometry
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: Geometry/base.hpp
       title: Geometry/base.hpp
   - name: Geometry/distance
@@ -199,12 +207,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: Geometry/object/Line.hpp
       title: Geometry/object/Line.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: Geometry/object/Point.hpp
       title: "\u70B9"
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: Geometry/object/Polygon.hpp
-      title: Geometry/object/Polygon.hpp
+      title: "\u591A\u89D2\u5F62"
     - icon: ':heavy_check_mark:'
       path: Geometry/object/Segment.hpp
       title: Geometry/object/Segment.hpp
@@ -262,10 +270,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: Geometry/utility/Argument_Sort.hpp
       title: Geometry/utility/Argument_Sort.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: Geometry/utility/Convex_Hull.hpp
       title: Geometry/utility/Convex_Hull.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: Geometry/utility/Counter_Clockwise.hpp
       title: Geometry/utility/Counter_Clockwise.hpp
     - icon: ':heavy_check_mark:'
@@ -669,7 +677,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Segment_Tree/Lazy_Segment_Tree.hpp
       title: "\u9045\u5EF6\u8A55\u4FA1 Segment Tree"
-    - icon: ':heavy_check_mark:'
+    - icon: ':warning:'
       path: Segment_Tree/Persistent_Segment_Tree.hpp
       title: "\u6C38\u7D9A Segment Tree"
     - icon: ':heavy_check_mark:'
@@ -766,6 +774,9 @@ data:
       path: Tree/Generator.hpp
       title: Tree/Generator.hpp
     - icon: ':heavy_check_mark:'
+      path: Tree/Heavy_Light_Decomposition.hpp
+      title: "\u91CD\u8EFD\u5206\u89E3 (Heavy-Light Decomposition)"
+    - icon: ':heavy_check_mark:'
       path: Tree/Lowest_Common_Ancestor.hpp
       title: "\u6700\u8FD1\u5171\u901A\u7956\u5148 (Lowest Common Ancestor)"
     - icon: ':heavy_check_mark:'
@@ -799,7 +810,7 @@ data:
       title: Union Find
   - name: template
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/bitop.hpp
       title: template/bitop.hpp
     - icon: ':heavy_check_mark:'
@@ -808,22 +819,22 @@ data:
     - icon: ':heavy_check_mark:'
       path: template/enumerable.hpp
       title: enumerable
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/exception.hpp
       title: template/exception.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/inout.hpp
       title: template/inout.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/macro.hpp
       title: template/macro.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/math.hpp
       title: template/math.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/template.hpp
       title: template/template.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/utility.hpp
       title: template/utility.hpp
   verificationCategories:
@@ -1009,6 +1020,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/original/Pollard_Rho.test.cpp
       title: verify/original/Pollard_Rho.test.cpp
+    - icon: ':x:'
+      path: verify/original/Polygon.test.cpp
+      title: verify/original/Polygon.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/original/Potentialized_Union_Find.test.cpp
       title: verify/original/Potentialized_Union_Find.test.cpp
@@ -1097,6 +1111,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Range_Affine_Range_Sum.test.cpp
       title: verify/yosupo_library_checker/data_structure/Range_Affine_Range_Sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/yosupo_library_checker/data_structure/Range_Kth_Smallest.test.cpp
+      title: verify/yosupo_library_checker/data_structure/Range_Kth_Smallest.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp
       title: verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp
@@ -1365,6 +1382,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/tree/Jump_on_tree.test.cpp
       title: verify/yosupo_library_checker/tree/Jump_on_tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/yosupo_library_checker/tree/Jump_on_tree_HLD.test.cpp
+      title: verify/yosupo_library_checker/tree/Jump_on_tree_HLD.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/tree/Lowest_Common_Ancestor.test.cpp
       title: verify/yosupo_library_checker/tree/Lowest_Common_Ancestor.test.cpp

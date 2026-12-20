@@ -1,40 +1,40 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Geometry/base.hpp
     title: Geometry/base.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Geometry/object/Point.hpp
     title: "\u70B9"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Geometry/object/Polygon.hpp
-    title: Geometry/object/Polygon.hpp
-  - icon: ':heavy_check_mark:'
+    title: "\u591A\u89D2\u5F62"
+  - icon: ':question:'
     path: Geometry/utility/Convex_Hull.hpp
     title: Geometry/utility/Convex_Hull.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: Geometry/utility/Counter_Clockwise.hpp
     title: Geometry/utility/Counter_Clockwise.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
@@ -313,15 +313,19 @@ data:
     \ < norm_2(C)) { return ONLINE_FRONT; }\n        return ON_SEGMENT;\n    }\n}\n\
     #line 2 \"Geometry/object/Polygon.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Geometry/object/Polygon.hpp\n\
     \n#line 6 \"Geometry/object/Polygon.hpp\"\n\nnamespace geometry {\n    template<typename\
-    \ R>\n    struct Polygon {\n        vector<Point<R>> vertices;\n        int n;\n\
-    \n        Polygon() = default;\n        Polygon(const vector<Point<R>> &_vertices):\
-    \ vertices(_vertices), n(_vertices.size()) {}\n    };\n\n    template<typename\
-    \ R>\n    R Area(const Polygon<R> &X) {\n        R area = cross(X.vertices[X.n\
-    \ - 1], X.vertices[0]);\n        for (int i = 0; i < X.n - 1; i++) {\n       \
-    \     area += cross(X.vertices[i], X.vertices[i + 1]);\n        }\n\n        return\
-    \ abs(area) / 2;\n    }\n}\n#line 7 \"Geometry/utility/Convex_Hull.hpp\"\n\nnamespace\
-    \ geometry {\n    template<typename R>\n    Polygon<R> Convex_Hull(vector<Point<R>>\
-    \ points, bool strict = true) {\n        // \u524D\u51E6\u7406\n        sort(points.begin(),\
+    \ R>\n    struct Polygon {\n        vector<Point<R>> vertices;\n\n        Polygon()\
+    \ = default;\n        Polygon(const vector<Point<R>> &_vertices): vertices(_vertices)\
+    \ {}\n\n        int size() const { return vertices.size(); }\n    };\n\n    //\
+    \ \u7B26\u53F7\u4ED8\u304D\u9762\u7A4D\u306E 2 \u500D (\u9802\u70B9\u304C\u53CD\
+    \u6642\u8A08\u56DE\u308A\u306A\u3089\u3070\u6B63, \u6642\u8A08\u56DE\u308A\u306A\
+    \u3089\u3070\u8CA0)\n    template<typename R>\n    R Double_Signed_Area(const\
+    \ Polygon<R> &X) {\n        R area = 0;\n        for (int i = 0; i < X.size();\
+    \ i++) {\n            area += cross(X.vertices[i], X.vertices[(i + 1) % X.size()]);\n\
+    \        }\n\n        return area;\n    }\n\n    template<typename R>\n    Real\
+    \ Area(const Polygon<R> &X) {\n        return abs(static_cast<Real>(Double_Signed_Area(X)))\
+    \ / 2;\n    }\n}\n#line 7 \"Geometry/utility/Convex_Hull.hpp\"\n\nnamespace geometry\
+    \ {\n    template<typename R>\n    Polygon<R> Convex_Hull(vector<Point<R>> points,\
+    \ bool strict = true) {\n        // \u524D\u51E6\u7406\n        sort(points.begin(),\
     \ points.end(), compare_x<R>);\n        points.erase(unique(points.begin(), points.end()),\
     \ points.end());\n\n        int n = points.size();\n\n        if (n <= 2) { return\
     \ Polygon(points); }\n\n        int k = 0;\n        vector<Point<R>> vertices(2\
@@ -338,14 +342,16 @@ data:
     \ 1);\n        return Polygon(vertices);\n    }\n}\n#line 5 \"verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp\"\
     \n\nusing namespace geometry;\n\nvoid verify() {\n    int N; cin >> N;\n    vector<Point<ll>>\
     \ points(N); cin >> points;\n\n    auto X = Convex_Hull(points);\n\n    cout <<\
-    \ X.n << \"\\n\";\n    for (auto point: X.vertices) { cout << point << \"\\n\"\
-    ; }\n}\n\nint main() {\n    int T; cin >> T;\n    rep(T) { verify(); }\n}\n"
+    \ X.size() << \"\\n\";\n    for (auto point: X.vertices) { cout << point << \"\
+    \\n\"; }\n}\n\nint main() {\n    int T; cin >> T;\n    rep(T) { verify(); }\n\
+    }\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/static_convex_hull\"\n\n\
     #include\"../../../template/template.hpp\"\n#include\"../../../Geometry/utility/Convex_Hull.hpp\"\
     \n\nusing namespace geometry;\n\nvoid verify() {\n    int N; cin >> N;\n    vector<Point<ll>>\
     \ points(N); cin >> points;\n\n    auto X = Convex_Hull(points);\n\n    cout <<\
-    \ X.n << \"\\n\";\n    for (auto point: X.vertices) { cout << point << \"\\n\"\
-    ; }\n}\n\nint main() {\n    int T; cin >> T;\n    rep(T) { verify(); }\n}\n"
+    \ X.size() << \"\\n\";\n    for (auto point: X.vertices) { cout << point << \"\
+    \\n\"; }\n}\n\nint main() {\n    int T; cin >> T;\n    rep(T) { verify(); }\n\
+    }\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp

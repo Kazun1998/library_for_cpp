@@ -1,25 +1,25 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
@@ -32,6 +32,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: Tree/Generator.hpp
     title: Tree/Generator.hpp
+  - icon: ':heavy_check_mark:'
+    path: Tree/Heavy_Light_Decomposition.hpp
+    title: "\u91CD\u8EFD\u5206\u89E3 (Heavy-Light Decomposition)"
   - icon: ':heavy_check_mark:'
     path: Tree/Lowest_Common_Ancestor.hpp
     title: "\u6700\u8FD1\u5171\u901A\u7956\u5148 (Lowest Common Ancestor)"
@@ -54,6 +57,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/tree/Jump_on_tree.test.cpp
     title: verify/yosupo_library_checker/tree/Jump_on_tree.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/yosupo_library_checker/tree/Jump_on_tree_HLD.test.cpp
+    title: verify/yosupo_library_checker/tree/Jump_on_tree_HLD.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/tree/Lowest_Common_Ancestor.test.cpp
     title: verify/yosupo_library_checker/tree/Lowest_Common_Ancestor.test.cpp
@@ -430,6 +436,7 @@ data:
   - Tree/Tree_DP.hpp
   - Tree/Euler_Tour.hpp
   - Tree/Subtree_Monoid_Vertex_Query.hpp
+  - Tree/Heavy_Light_Decomposition.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -439,6 +446,7 @@ data:
   - verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
   - verify/yosupo_library_checker/tree/Frequency_Table_of_Tree_Distance.test.cpp
   - verify/yosupo_library_checker/tree/Lowest_Common_Ancestor.test.cpp
+  - verify/yosupo_library_checker/tree/Jump_on_tree_HLD.test.cpp
   - verify/yosupo_library_checker/tree/Jump_on_tree.test.cpp
   - verify/yukicoder/763.test.cpp
 documentation_of: Tree/Tree.hpp
