@@ -1018,6 +1018,9 @@ data:
       path: verify/original/Knapsack_Limitation.test.cpp
       title: verify/original/Knapsack_Limitation.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Lazy_Segment_Tree_Binary_Search.test.cpp
+      title: verify/original/Lazy_Segment_Tree_Binary_Search.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Max_Flow.test.cpp
       title: verify/original/Max_Flow.test.cpp
     - icon: ':heavy_check_mark:'

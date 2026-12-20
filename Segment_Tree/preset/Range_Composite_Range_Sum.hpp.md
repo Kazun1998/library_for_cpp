@@ -251,17 +251,17 @@ data:
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
     \    }\n};\n#line 29 \"Segment_Tree/Lazy_Segment_Tree.hpp\"\n\ntemplate<typename\
-    \ M, typename F>\nclass Lazy_Segment_Tree {\n    public:\n    int n, depth;\n\
+    \ M, typename F>\nclass Lazy_Segment_Tree {\n    public:\n    int n, depth, size;\n\
     \    const function<M(M, M)> op;\n    const function<M(F, M)> act;\n    const\
     \ function<F(F, F)> comp;\n    vector<M> data; const M unit;\n    vector<F> lazy;\
     \ const F id;\n\n    public:\n    Lazy_Segment_Tree(int size, const function<M(M,\
     \ M)> op, const M unit, const function<M(F, M)> act, const function<F(F, F)> comp,\
     \ const F id):\n        n(), op(op), unit(unit), act(act), comp(comp), id(id),\
-    \ depth(0) {\n            int m = 1;\n            while (size > m) { depth++,\
-    \ m *= 2; }\n            n = m;\n            data.assign(2 * m, unit);\n     \
-    \       lazy.assign(2 * m, id);\n        }\n\n    Lazy_Segment_Tree(const vector<M>\
-    \ &vec, const function<M(M, M)> op, const M unit, const function<M(F, M)> act,\
-    \ const function<F(F, F)> comp, const F id):\n        Lazy_Segment_Tree(vec.size(),\
+    \ depth(0), size(size) {\n            int m = 1;\n            while (size > m)\
+    \ { depth++, m *= 2; }\n            n = m;\n            data.assign(2 * m, unit);\n\
+    \            lazy.assign(2 * m, id);\n        }\n\n    Lazy_Segment_Tree(const\
+    \ vector<M> &vec, const function<M(M, M)> op, const M unit, const function<M(F,\
+    \ M)> act, const function<F(F, F)> comp, const F id):\n        Lazy_Segment_Tree(vec.size(),\
     \ op, unit, act, comp, id){\n            for (int k = 0; k < vec.size(); k++)\
     \ { data[k+n] = vec[k]; }\n            for (int k = n - 1; k > 0; k--) { data[k]\
     \ = op(data[k << 1], data[k << 1 | 1]); }\n        }\n\n    private:\n    inline\
@@ -318,13 +318,49 @@ data:
     \ 1; R >>= 1;\n        }\n\n        return op(vL, vR);\n    }\n\n    /// @brief\
     \ \u5168\u8981\u7D20\u306B\u304A\u3051\u308B\u533A\u9593\u7A4D\u3092\u6C42\u3081\
     \u308B.\n    /// @return \u6B8B\u8981\u7D20\u306B\u304A\u3051\u308B\u533A\u9593\
-    \u7A4D\n    inline M all_product() {return product(0, n - 1);}\n\n    void refresh()\
-    \ {\n        for (int m = 1; m < 2 * n; m++){\n            data[m] = evaluate_at(m);\n\
-    \            if ((m < n) && (lazy[m] != id)){\n                int left = m <<\
-    \ 1;\n                lazy[left] = (lazy[left] == id) ? lazy[m] : comp(lazy[m],\
-    \ lazy[left]);\n\n                int right = m << 1 | 1;\n                lazy[right]\
-    \ = (lazy[right] == id) ? lazy[m] : comp(lazy[m], lazy[m << 1 | 1]);\n       \
-    \     }\n            lazy[m] = id;\n        }\n    }\n};\n#line 6 \"Segment_Tree/preset/Range_Composite_Range_Sum.hpp\"\
+    \u7A4D\n    inline M all_product() {return product(0, n - 1);}\n\n    /// @brief\
+    \ cond(x[l] * ... * x[r - 1]) \u304C\u771F\u3068\u306A\u308B\u6700\u5927\u306E\
+    \ r \u3092 (cond \u304C\u5358\u8ABF\u306A\u5834\u5408\u306B) \u6C42\u3081\u308B\
+    .\n    /// @param l \u533A\u9593\u306E\u5DE6\u7AEF\n    /// @param cond M \u4E0A\
+    \u306E\u8FF0\u8A9E. cond(unit) \u306F\u771F\u3067\u306A\u304F\u3066\u306F\u306A\
+    \u3089\u306A\u3044.\n    /// @return r = l \u307E\u305F\u306F cond(x[l] * ...\
+    \ * x[r - 1]) \u304C\u771F, \u304B\u3064 r = size \u307E\u305F\u306F cond(x[l]\
+    \ * ... * x[r]) \u304C\u507D \u3068\u306A\u308B r\n    template<typename Func>\n\
+    \    int max_right(int l, const Func &cond) {\n        assert(0 <= l && l <= size);\n\
+    \        assert(cond(unit));\n        if (l == size) { return size; }\n\n    \
+    \    l += n;\n        propagate_above(l);\n        M sm = unit;\n        do {\n\
+    \            while (is_even(l)) { l >>= 1; }\n\n            M next = op(sm, evaluate_at(l));\n\
+    \            if (cond(next)) {\n                sm = next;\n                l++;\n\
+    \                continue;\n            }\n\n            while (l < n) {\n   \
+    \             push(l);\n                l <<= 1;\n                next = op(sm,\
+    \ evaluate_at(l));\n                if (cond(next)) {\n                    sm\
+    \ = next;\n                    l++;\n                }\n            }\n      \
+    \      return l - n;\n        } while ((l & -l) != l);\n\n        return size;\n\
+    \    }\n\n    /// @brief cond(x[l] * ... * x[r - 1]) \u304C\u771F\u3068\u306A\u308B\
+    \u6700\u5C0F\u306E l \u3092 (cond \u304C\u5358\u8ABF\u306A\u5834\u5408\u306B)\
+    \ \u6C42\u3081\u308B.\n    /// @param r \u533A\u9593\u306E\u53F3\u7AEF (r \u81EA\
+    \u8EAB\u306F\u542B\u307E\u306A\u3044)\n    /// @param cond M \u4E0A\u306E\u8FF0\
+    \u8A9E. cond(unit) \u306F\u771F\u3067\u306A\u304F\u3066\u306F\u306A\u3089\u306A\
+    \u3044.\n    /// @return l = r \u307E\u305F\u306F cond(x[l] * ... * x[r - 1])\
+    \ \u304C\u771F, \u304B\u3064 l = 0 \u307E\u305F\u306F cond(x[l - 1] * ... * x[r\
+    \ - 1]) \u304C\u507D \u3068\u306A\u308B l\n    template<typename Func>\n    int\
+    \ min_left(int r, const Func &cond) {\n        assert(0 <= r && r <= size);\n\
+    \        assert(cond(unit));\n        if (r == 0) { return 0; }\n\n        r +=\
+    \ n;\n        propagate_above(r - 1);\n        M sm = unit;\n        do {\n  \
+    \          r--;\n            while (r > 1 && is_odd(r)) { r >>= 1; }\n\n     \
+    \       M next = op(evaluate_at(r), sm);\n            if (cond(next)) {\n    \
+    \            sm = next;\n                continue;\n            }\n\n        \
+    \    while (r < n) {\n                push(r);\n                r = r << 1 | 1;\n\
+    \                next = op(evaluate_at(r), sm);\n                if (cond(next))\
+    \ {\n                    sm = next;\n                    r--;\n              \
+    \  }\n            }\n            return r + 1 - n;\n        } while ((r & -r)\
+    \ != r);\n\n        return 0;\n    }\n\n    void refresh() {\n        for (int\
+    \ m = 1; m < 2 * n; m++){\n            data[m] = evaluate_at(m);\n           \
+    \ if ((m < n) && (lazy[m] != id)){\n                int left = m << 1;\n     \
+    \           lazy[left] = (lazy[left] == id) ? lazy[m] : comp(lazy[m], lazy[left]);\n\
+    \n                int right = m << 1 | 1;\n                lazy[right] = (lazy[right]\
+    \ == id) ? lazy[m] : comp(lazy[m], lazy[m << 1 | 1]);\n            }\n       \
+    \     lazy[m] = id;\n        }\n    }\n};\n#line 6 \"Segment_Tree/preset/Range_Composite_Range_Sum.hpp\"\
     \n\n/**\n * @brief \u533A\u9593\u30A2\u30D5\u30A3\u30F3\u5909\u63DB\u30FB\u533A\
     \u9593\u548C\u53D6\u5F97\u3092\u884C\u3046\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\
     \u30C8\u6728\n * @tparam T \u5024\u306E\u578B\n * @note \u4F5C\u7528\u7D20 (a,\
@@ -410,7 +446,7 @@ data:
   isVerificationFile: false
   path: Segment_Tree/preset/Range_Composite_Range_Sum.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-20 23:50:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Range_Affine_Range_Sum.test.cpp
