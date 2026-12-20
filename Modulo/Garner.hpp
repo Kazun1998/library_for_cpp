@@ -19,7 +19,7 @@ namespace modulo {
             ll m_product = 1;
             ll left = 0;
             for (int j = 0; j < i; ++j) {
-                left = (Modulo(left, m[i]) + mul_mod(m_product, s[j], m[i])).a;
+                left = (Modulo(left, m[i]) + mul_mod(m_product, s[j] % m[i], m[i])).a;
                 m_product = mul_mod(m_product, m[j] % m[i], m[i]);
             }
 

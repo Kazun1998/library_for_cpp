@@ -15,8 +15,11 @@ namespace modulo {
         const char* what() const noexcept override { return "可逆ではない元の逆元を求めようとしました"; }
     };
 
-    // a * b を m で割った余りを求める (0 <= a, b < m). 積は __int128 で計算するので, m < 2^63 で正しい.
+    // a * b を m で割った余りを求める (0 <= a, b < m < 2^63).
     ll mul_mod(const ll a, const ll b, const ll m) {
+        // a, b < m <= 2^32 ならば積が 64 bit に収まるので, 遅い 128 bit の剰余を避ける.
+        if (m <= (1LL << 32)) { return static_cast<ll>(static_cast<uint64_t>(a) * static_cast<uint64_t>(b) % static_cast<uint64_t>(m)); }
+
         return static_cast<ll>(static_cast<__int128>(a) * b % m);
     }
 
