@@ -1,25 +1,25 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
@@ -31,8 +31,9 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    document_title: "1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3\
-      \ (x, y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B."
+    document_title: "a x + b y = c \u306E\u89E3\u306E 1 \u3064 (x0, y0) \u3068, a'\
+      \ = a / g, b' = b / g \u3092\u6C42\u3081\u308B. \u4E00\u822C\u89E3\u306F x =\
+      \ x0 + b' k, y = y0 - a' k (k \u306F\u6574\u6570)."
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Bezout.hpp
   bundledCode: "#line 2 \"Math/Bezout.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Bezout.hpp\n\
@@ -225,17 +226,66 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 6 \"Math/Bezout.hpp\"\n\nnamespace bezout {\n    /// @brief\
-    \ 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3 (x, y) \u3092\
-    \ 1 \u7D44\u898B\u3064\u3051\u308B.\n    /// @param hint (p, q) \u306F a p + b\
-    \ q = gcd(a, b) \u3092\u6E80\u305F\u3059.\n    /// @return \u89E3 (x, y). \u89E3\
-    \u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n    template<integral\
-    \ T>\n    optional<pair<T, T>> Find_Particular_Solution(const T a, const T b,\
-    \ const T c, const pair<T, T> &hint) {\n        T p, q;\n        tie (p, q) =\
-    \ hint;\n\n        const T g = a * p + b * q;\n\n        if (g == 0) {\n     \
-    \       if (c == 0) { return pair<T, T>(0, 0); }\n            return nullopt;\n\
-    \        }\n\n        if (safe_mod(c, g) != 0) { return nullopt; }\n\n       \
-    \ const T k = c / g;\n        return pair<T, T>(p * k, q * k);\n    }\n\n    ///\
+    \    }\n};\n#line 6 \"Math/Bezout.hpp\"\n\nnamespace bezout {\n    namespace detail\
+    \ {\n        /// @brief a x + b y = c \u306E\u89E3\u306E 1 \u3064 (x0, y0) \u3068\
+    , a' = a / g, b' = b / g \u3092\u6C42\u3081\u308B. \u4E00\u822C\u89E3\u306F x\
+    \ = x0 + b' k, y = y0 - a' k (k \u306F\u6574\u6570).\n        /// @note c' p,\
+    \ c' q \u304C T \u306B\u53CE\u307E\u308B\u3068\u304D\u306F (x0, y0) = (c' p, c'\
+    \ q). \u53CE\u307E\u3089\u306A\u3044\u3068\u304D\u306F x0 \u3092 [0, |b'|) \u306B\
+    \u6B63\u898F\u5316\u3057\u3066\u8A08\u7B97\u3059\u308B (\u4E2D\u9593\u8A08\u7B97\
+    \u306F __int128). (a, b) != (0, 0) \u3068\u3059\u308B.\n        /// @param hint\
+    \ (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059.\n        /// @return\
+    \ {x0, y0, a', b'}. \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F\
+    \ std::nullopt.\n        template<integral T>\n        optional<tuple<T, T, T,\
+    \ T>> particular(const T a, const T b, const T c, const pair<T, T> &hint) {\n\
+    \            const auto [p, q] = hint;\n            // \u901A\u5E38\u306F T \u306E\
+    \u307E\u307E\u8A08\u7B97\u3057, \u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3059\
+    \u308B\u3068\u304D\u3060\u3051 __int128 \u3092\u4F7F\u3046.\n            T g,\
+    \ ap, bq;\n            if (__builtin_mul_overflow(a, p, &ap) || __builtin_mul_overflow(b,\
+    \ q, &bq) || __builtin_add_overflow(ap, bq, &g)) {\n                g = static_cast<T>(static_cast<__int128>(a)\
+    \ * p + static_cast<__int128>(b) * q);\n            }\n\n            if (safe_mod(c,\
+    \ g) != 0) { return nullopt; }\n\n            const T a1 = a / g, b1 = b / g,\
+    \ c1 = c / g;\n\n            T x0, y0;\n            if (b1 == 0) {\n         \
+    \       // a1 = \xB11 \u306A\u306E\u3067, x = c1 / a1 = c1 * a1 \u3067\u56FA\u5B9A\
+    .\n                x0 = c1 * a1; y0 = 0;\n            } else if (a1 == 0) {\n\
+    \                // b1 = \xB11 \u306A\u306E\u3067, y = c1 / b1 = c1 * b1 \u3067\
+    \u56FA\u5B9A.\n                x0 = 0; y0 = c1 * b1;\n            } else if (T\
+    \ cp, cq; !__builtin_mul_overflow(c1, p, &cp) && !__builtin_mul_overflow(c1, q,\
+    \ &cq)) {\n                // \u6EA2\u308C\u306A\u3044\u3068\u304D\u306F, \u305D\
+    \u306E\u307E\u307E x0 = c1 p, y0 = c1 q \u3068\u3059\u308B.\n                x0\
+    \ = cp; y0 = cq;\n            } else {\n                // \u6EA2\u308C\u308B\u3068\
+    \u304D\u306F, x0 \u3092 [0, |b1|) \u306B\u6B63\u898F\u5316\u3057\u3066, y0 = (c1\
+    \ - a1 x0) / b1 \u3068\u3059\u308B.\n                const T m = b1 > 0 ? b1 :\
+    \ -b1;\n\n                __int128 r = (static_cast<__int128>(c1) * p) % m;\n\
+    \                if (r < 0) { r += m; }\n                x0 = static_cast<T>(r);\n\
+    \                y0 = static_cast<T>((static_cast<__int128>(c1) - static_cast<__int128>(a1)\
+    \ * x0) / b1);\n            }\n\n            return make_tuple(x0, y0, a1, b1);\n\
+    \        }\n\n        /// @brief lo <= s + d k <= hi \u3092\u6E80\u305F\u3059\u6574\
+    \u6570 k \u306E\u7BC4\u56F2\u3092 [kl, kr] \u306B\u5236\u9650\u3059\u308B. lo,\
+    \ hi \u304C nullopt \u306E\u3068\u304D\u306F, \u305D\u306E\u5074\u306E\u5236\u9650\
+    \u306F\u306A\u3044. kl, kr \u304C nullopt \u306E\u3068\u304D\u306F, \u305D\u306E\
+    \u5074\u304C\u975E\u6709\u754C\u3067\u3042\u308B\u3053\u3068\u3092\u8868\u3059\
+    .\n        /// @return d = 0 \u306E\u3068\u304D, \u6761\u4EF6 lo <= s <= hi \u304C\
+    \u6210\u308A\u7ACB\u3064\u304B. d != 0 \u306E\u3068\u304D, \u5E38\u306B true.\n\
+    \        template<integral T>\n        bool restrict_range(optional<T> &kl, optional<T>\
+    \ &kr, const optional<T> lo, const optional<T> hi, const T s, const T d) {\n \
+    \           if (d == 0) { return (!lo || *lo <= s) && (!hi || s <= *hi); }\n\n\
+    \            optional<T> l, r;\n            if (d > 0) {\n                if (lo)\
+    \ { l = div_ceil<T, T>(*lo - s, d); }\n                if (hi) { r = div_floor<T,\
+    \ T>(*hi - s, d); }\n            } else {\n                if (hi) { l = div_ceil<T,\
+    \ T>(s - *hi, -d); }\n                if (lo) { r = div_floor<T, T>(s - *lo, -d);\
+    \ }\n            }\n\n            if (l && (!kl || *kl < *l)) { kl = l; }\n  \
+    \          if (r && (!kr || *r < *kr)) { kr = r; }\n            return true;\n\
+    \        }\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x\
+    \ + b y = c \u306E\u89E3 (x, y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B.\n   \
+    \ /// @param hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059\
+    .\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\
+    \u5408\u306F std::nullopt.\n    template<integral T>\n    optional<pair<T, T>>\
+    \ Find_Particular_Solution(const T a, const T b, const T c, const pair<T, T> &hint)\
+    \ {\n        if (a == 0 && b == 0) {\n            if (c == 0) { return pair<T,\
+    \ T>(0, 0); }\n            return nullopt;\n        }\n\n        auto res = detail::particular<T>(a,\
+    \ b, c, hint);\n        if (!res) { return nullopt; }\n\n        auto [x0, y0,\
+    \ a1, b1] = res.value();\n        return pair<T, T>(x0, y0);\n    }\n\n    ///\
     \ @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3 (x,\
     \ y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B.\n    /// @return \u89E3 (x, y).\
     \ \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n\
@@ -244,54 +294,71 @@ data:
     \ b);\n        return Find_Particular_Solution<T>(a, b, c, {p, q});\n    }\n\n\
     \    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3\
     \ (x, y) \u3067, lx <= x <= rx, ly <= y <= ry \u3092\u6E80\u305F\u3059\u3082\u306E\
-    \u306E\u30D1\u30E9\u30E1\u30FC\u30BF\u3092\u6C42\u3081\u308B.\n    /// @return\
-    \ {x0, dx, y0, dy, kl, kr}. \u89E3\u306F x = x0 + k * dx, y = y0 + k * dy (kl\
-    \ <= k <= kr) \u3068\u8868\u3055\u308C\u308B. \u89E3\u304C\u5B58\u5728\u3057\u306A\
-    \u3044\u5834\u5408\u306F std::nullopt.\n    template<integral T>\n    optional<tuple<T,\
-    \ T, T, T, T, T>> Solve(T a, T b, T c, const T lx, const T rx, const T ly, const\
-    \ T ry, const pair<T, T> &hint) {\n        T p, q;\n        tie (p, q) = hint;\n\
-    \        const T g = a * p + b * q;\n\n        if (safe_mod(c, g) != 0) { return\
-    \ nullopt; }\n\n        a /= g; b /= g; c /= g;\n\n        T tmp_l, tmp_r;\n \
-    \       if (b > 0) {\n            tmp_l = lx - c * p;\n            tmp_r = rx\
-    \ - c * p;\n        } else {\n            tmp_l = -(rx - c * p);\n           \
-    \ tmp_r = -(lx - c * p);\n        }\n\n        T klx = div_ceil(tmp_l, abs<T>(b));\n\
-    \        T krx = div_floor(tmp_r, abs<T>(b));\n\n        if (a > 0) {\n      \
-    \      tmp_l = -ry + c * q;\n            tmp_r = -ly + c * q;\n        } else\
-    \ {\n            tmp_l = -(-ly + c * q);\n            tmp_r = -(-ry + c * q);\n\
-    \        }\n\n        T kly = div_ceil(tmp_l, abs<T>(a));\n        T kry = div_floor(tmp_r,\
-    \ abs<T>(a));\n\n        T kl = max<T>(klx, kly), kr = min<T>(krx, kry);\n\n \
-    \       if (kl > kr) return nullopt;\n\n        return make_tuple(c * p, b, c\
-    \ * q, -a, kl, kr);\n    };\n\n    template<integral T>\n    optional<tuple<T,\
-    \ T, T, T, T, T>> Solve(T a, T b, T c, const T lx, const T rx, const T ly, const\
-    \ T ry) {\n        auto [p, q, g] = Extended_Euclid<T>(a, b);\n        return\
-    \ Solve<T>(a, b, c, lx, rx, ly, ry, make_pair(p, q));\n    };\n\n    /// @brief\
-    \ 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3 (x, y) \u3067\
-    , lx <= x <= rx, ly <= y <= ry \u3092\u6E80\u305F\u3059\u3082\u306E\u306E\u500B\
-    \u6570\u3092\u6C42\u3081\u308B.\n    /// @return \u89E3\u306E\u500B\u6570.\n \
-    \   template<integral T>\n    T Count_Solutions(const T a, const T b, const T\
-    \ c, const T lx, const T rx, const T ly, const T ry, const pair<T, T> &hint) {\n\
-    \        auto res = Solve<T>(a, b, c, lx, rx, ly, ry, hint);\n        if (!res)\
-    \ return 0;\n        auto [x0, dx, y0, dy, kl, kr] = res.value();\n        return\
-    \ kr - kl + 1;\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F\
+    \u306E\u30D1\u30E9\u30E1\u30FC\u30BF\u3092\u6C42\u3081\u308B.\n    /// @param\
+    \ hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059.\n    ///\
+    \ @return {x0, dx, y0, dy, kl, kr}. \u89E3\u306F x = x0 + k * dx, y = y0 + k *\
+    \ dy (kl <= k <= kr) \u3068\u8868\u3055\u308C\u308B. \u89E3\u304C\u5B58\u5728\u3057\
+    \u306A\u3044\u5834\u5408\u306F std::nullopt.\n    /// @note (a, b) = (0, 0) \u306E\
+    \u3068\u304D, c != 0 \u306A\u3089\u3070 std::nullopt. c = 0 \u306A\u3089\u3070\
+    \u89E3\u306F 1 \u30D1\u30E9\u30E1\u30FC\u30BF\u3067\u8868\u305B\u306A\u3044\u306E\
+    \u3067, std::invalid_argument \u3092\u9001\u51FA\u3059\u308B.\n    template<integral\
+    \ T>\n    optional<tuple<T, T, T, T, T, T>> Solve(const T a, const T b, const\
+    \ T c, const T lx, const T rx, const T ly, const T ry, const pair<T, T> &hint)\
+    \ {\n        if (a == 0 && b == 0) {\n            if (c != 0) { return nullopt;\
+    \ }\n            throw invalid_argument(\"bezout::Solve: a = b = 0 and c = 0\"\
+    );\n        }\n\n        auto res = detail::particular<T>(a, b, c, hint);\n  \
+    \      if (!res) { return nullopt; }\n\n        auto [x0, y0, a1, b1] = res.value();\n\
+    \n        optional<T> kl, kr;\n        if (!detail::restrict_range<T>(kl, kr,\
+    \ lx, rx, x0, b1)) { return nullopt; }\n        if (!detail::restrict_range<T>(kl,\
+    \ kr, ly, ry, y0, -a1)) { return nullopt; }\n\n        // (a, b) != (0, 0) \u3088\
+    \u308A, kl, kr \u306F\u3068\u3082\u306B\u6709\u9650\u3067\u3042\u308B.\n     \
+    \   if (*kl > *kr) { return nullopt; }\n\n        return make_tuple(x0, b1, y0,\
+    \ -a1, *kl, *kr);\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F\
     \ a x + b y = c \u306E\u89E3 (x, y) \u3067, lx <= x <= rx, ly <= y <= ry \u3092\
-    \u6E80\u305F\u3059\u3082\u306E\u306E\u500B\u6570\u3092\u6C42\u3081\u308B.\n  \
-    \  /// @return \u89E3\u306E\u500B\u6570.\n    template<integral T>\n    T Count_Solutions(const\
-    \ T a, const T b, const T c, const T lx, const T rx, const T ly, const T ry) {\n\
-    \        auto [p, q, g] = Extended_Euclid<T>(a, b);\n        return Count_Solutions<T>(a,\
-    \ b, c, lx, rx, ly, ry, {p, q});\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\
-    \u7A0B\u5F0F a x + b y = c \u306E\u975E\u8CA0\u6574\u6570\u89E3 (x, y) \u3092\
-    \ 1 \u7D44\u898B\u3064\u3051\u308B.\n    /// @return \u89E3 (x, y). \u89E3\u304C\
-    \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n    template<integral\
+    \u6E80\u305F\u3059\u3082\u306E\u306E\u30D1\u30E9\u30E1\u30FC\u30BF\u3092\u6C42\
+    \u3081\u308B.\n    /// @return {x0, dx, y0, dy, kl, kr}. \u89E3\u306F x = x0 +\
+    \ k * dx, y = y0 + k * dy (kl <= k <= kr) \u3068\u8868\u3055\u308C\u308B. \u89E3\
+    \u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n    template<integral\
+    \ T>\n    optional<tuple<T, T, T, T, T, T>> Solve(const T a, const T b, const\
+    \ T c, const T lx, const T rx, const T ly, const T ry) {\n        auto [p, q,\
+    \ g] = Extended_Euclid<T>(a, b);\n        return Solve<T>(a, b, c, lx, rx, ly,\
+    \ ry, make_pair(p, q));\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\
+    \u5F0F a x + b y = c \u306E\u89E3 (x, y) \u3067, lx <= x <= rx, ly <= y <= ry\
+    \ \u3092\u6E80\u305F\u3059\u3082\u306E\u306E\u500B\u6570\u3092\u6C42\u3081\u308B\
+    .\n    /// @param hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059\
+    .\n    /// @return \u89E3\u306E\u500B\u6570.\n    template<integral T>\n    T\
+    \ Count_Solutions(const T a, const T b, const T c, const T lx, const T rx, const\
+    \ T ly, const T ry, const pair<T, T> &hint) {\n        if (a == 0 && b == 0) {\n\
+    \            if (c != 0 || lx > rx || ly > ry) { return 0; }\n            return\
+    \ (rx - lx + 1) * (ry - ly + 1);\n        }\n\n        auto res = Solve<T>(a,\
+    \ b, c, lx, rx, ly, ry, hint);\n        if (!res) { return 0; }\n        auto\
+    \ [x0, dx, y0, dy, kl, kr] = res.value();\n        return kr - kl + 1;\n    }\n\
+    \n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3\
+    \ (x, y) \u3067, lx <= x <= rx, ly <= y <= ry \u3092\u6E80\u305F\u3059\u3082\u306E\
+    \u306E\u500B\u6570\u3092\u6C42\u3081\u308B.\n    /// @return \u89E3\u306E\u500B\
+    \u6570.\n    template<integral T>\n    T Count_Solutions(const T a, const T b,\
+    \ const T c, const T lx, const T rx, const T ly, const T ry) {\n        auto [p,\
+    \ q, g] = Extended_Euclid<T>(a, b);\n        return Count_Solutions<T>(a, b, c,\
+    \ lx, rx, ly, ry, {p, q});\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\
+    \u5F0F a x + b y = c \u306E\u975E\u8CA0\u6574\u6570\u89E3 (x, y) \u3092 1 \u7D44\
+    \u898B\u3064\u3051\u308B.\n    /// @param hint (p, q) \u306F a p + b q = gcd(a,\
+    \ b) \u3092\u6E80\u305F\u3059.\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\
+    \u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n    template<integral\
     \ T>\n    optional<pair<T, T>> Find_Non_Negative_Solution(const T a, const T b,\
     \ const T c, const pair<T, T> &hint) {\n        if (a == 0 && b == 0) {\n    \
-    \        if (c == 0) return pair<T, T>(0, 0);\n            return nullopt;\n \
-    \       }\n        if (a == 0) {\n            if (safe_mod(c, b) == 0 && c / b\
-    \ >= 0) return pair<T, T>(0, c / b);\n            return nullopt;\n        }\n\
-    \        if (b == 0) {\n            if (safe_mod(c, a) == 0 && c / a >= 0) return\
-    \ pair<T, T>(c / a, 0);\n            return nullopt;\n        }\n\n        auto\
-    \ res = Solve<T>(a, b, c, 0, numeric_limits<T>::max(), 0, numeric_limits<T>::max(),\
-    \ hint);\n        if (!res) { return nullopt; }\n\n        auto [x0, dx, y0, dy,\
-    \ kl, kr] = res.value();\n        return pair<T, T>(x0 + kl * dx, y0 + kl * dy);\n\
+    \        if (c == 0) { return pair<T, T>(0, 0); }\n            return nullopt;\n\
+    \        }\n\n        auto res = detail::particular<T>(a, b, c, hint);\n     \
+    \   if (!res) { return nullopt; }\n\n        auto [x0, y0, a1, b1] = res.value();\n\
+    \n        // \u4E0A\u9650\u306F\u8A2D\u5B9A\u305B\u305A, \u4E0B\u9650 0 \u306E\
+    \u307F\u3092\u8AB2\u3059 (\u6700\u5927\u5024\u3092\u5883\u754C\u306B\u4F7F\u3046\
+    \u3068\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3059\u308B).\n        const\
+    \ optional<T> lower = T(0), upper = nullopt;\n        optional<T> kl, kr;\n  \
+    \      if (!detail::restrict_range<T>(kl, kr, lower, upper, x0, b1)) { return\
+    \ nullopt; }\n        if (!detail::restrict_range<T>(kl, kr, lower, upper, y0,\
+    \ -a1)) { return nullopt; }\n\n        if (kl && kr && *kl > *kr) { return nullopt;\
+    \ }\n\n        // kl \u304C\u5B58\u5728\u3059\u308C\u3070\u6700\u5C0F\u306E k,\
+    \ \u306A\u3051\u308C\u3070\u6700\u5927\u306E k \u3092\u53D6\u308B.\n        const\
+    \ T k = kl ? *kl : *kr;\n        return pair<T, T>(x0 + k * b1, y0 - k * a1);\n\
     \    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\
     \u975E\u8CA0\u6574\u6570\u89E3 (x, y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B\
     .\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\
@@ -300,17 +367,66 @@ data:
     \ [p, q, g] = Extended_Euclid<T>(a, b);\n        return Find_Non_Negative_Solution<T>(a,\
     \ b, c, {p, q});\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Bezout.hpp\n\
-    \n#include\"../template/template.hpp\"\n\nnamespace bezout {\n    /// @brief 1\u6B21\
-    \u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3 (x, y) \u3092 1 \u7D44\
-    \u898B\u3064\u3051\u308B.\n    /// @param hint (p, q) \u306F a p + b q = gcd(a,\
-    \ b) \u3092\u6E80\u305F\u3059.\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\
-    \u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n    template<integral\
-    \ T>\n    optional<pair<T, T>> Find_Particular_Solution(const T a, const T b,\
-    \ const T c, const pair<T, T> &hint) {\n        T p, q;\n        tie (p, q) =\
-    \ hint;\n\n        const T g = a * p + b * q;\n\n        if (g == 0) {\n     \
-    \       if (c == 0) { return pair<T, T>(0, 0); }\n            return nullopt;\n\
-    \        }\n\n        if (safe_mod(c, g) != 0) { return nullopt; }\n\n       \
-    \ const T k = c / g;\n        return pair<T, T>(p * k, q * k);\n    }\n\n    ///\
+    \n#include\"../template/template.hpp\"\n\nnamespace bezout {\n    namespace detail\
+    \ {\n        /// @brief a x + b y = c \u306E\u89E3\u306E 1 \u3064 (x0, y0) \u3068\
+    , a' = a / g, b' = b / g \u3092\u6C42\u3081\u308B. \u4E00\u822C\u89E3\u306F x\
+    \ = x0 + b' k, y = y0 - a' k (k \u306F\u6574\u6570).\n        /// @note c' p,\
+    \ c' q \u304C T \u306B\u53CE\u307E\u308B\u3068\u304D\u306F (x0, y0) = (c' p, c'\
+    \ q). \u53CE\u307E\u3089\u306A\u3044\u3068\u304D\u306F x0 \u3092 [0, |b'|) \u306B\
+    \u6B63\u898F\u5316\u3057\u3066\u8A08\u7B97\u3059\u308B (\u4E2D\u9593\u8A08\u7B97\
+    \u306F __int128). (a, b) != (0, 0) \u3068\u3059\u308B.\n        /// @param hint\
+    \ (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059.\n        /// @return\
+    \ {x0, y0, a', b'}. \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F\
+    \ std::nullopt.\n        template<integral T>\n        optional<tuple<T, T, T,\
+    \ T>> particular(const T a, const T b, const T c, const pair<T, T> &hint) {\n\
+    \            const auto [p, q] = hint;\n            // \u901A\u5E38\u306F T \u306E\
+    \u307E\u307E\u8A08\u7B97\u3057, \u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3059\
+    \u308B\u3068\u304D\u3060\u3051 __int128 \u3092\u4F7F\u3046.\n            T g,\
+    \ ap, bq;\n            if (__builtin_mul_overflow(a, p, &ap) || __builtin_mul_overflow(b,\
+    \ q, &bq) || __builtin_add_overflow(ap, bq, &g)) {\n                g = static_cast<T>(static_cast<__int128>(a)\
+    \ * p + static_cast<__int128>(b) * q);\n            }\n\n            if (safe_mod(c,\
+    \ g) != 0) { return nullopt; }\n\n            const T a1 = a / g, b1 = b / g,\
+    \ c1 = c / g;\n\n            T x0, y0;\n            if (b1 == 0) {\n         \
+    \       // a1 = \xB11 \u306A\u306E\u3067, x = c1 / a1 = c1 * a1 \u3067\u56FA\u5B9A\
+    .\n                x0 = c1 * a1; y0 = 0;\n            } else if (a1 == 0) {\n\
+    \                // b1 = \xB11 \u306A\u306E\u3067, y = c1 / b1 = c1 * b1 \u3067\
+    \u56FA\u5B9A.\n                x0 = 0; y0 = c1 * b1;\n            } else if (T\
+    \ cp, cq; !__builtin_mul_overflow(c1, p, &cp) && !__builtin_mul_overflow(c1, q,\
+    \ &cq)) {\n                // \u6EA2\u308C\u306A\u3044\u3068\u304D\u306F, \u305D\
+    \u306E\u307E\u307E x0 = c1 p, y0 = c1 q \u3068\u3059\u308B.\n                x0\
+    \ = cp; y0 = cq;\n            } else {\n                // \u6EA2\u308C\u308B\u3068\
+    \u304D\u306F, x0 \u3092 [0, |b1|) \u306B\u6B63\u898F\u5316\u3057\u3066, y0 = (c1\
+    \ - a1 x0) / b1 \u3068\u3059\u308B.\n                const T m = b1 > 0 ? b1 :\
+    \ -b1;\n\n                __int128 r = (static_cast<__int128>(c1) * p) % m;\n\
+    \                if (r < 0) { r += m; }\n                x0 = static_cast<T>(r);\n\
+    \                y0 = static_cast<T>((static_cast<__int128>(c1) - static_cast<__int128>(a1)\
+    \ * x0) / b1);\n            }\n\n            return make_tuple(x0, y0, a1, b1);\n\
+    \        }\n\n        /// @brief lo <= s + d k <= hi \u3092\u6E80\u305F\u3059\u6574\
+    \u6570 k \u306E\u7BC4\u56F2\u3092 [kl, kr] \u306B\u5236\u9650\u3059\u308B. lo,\
+    \ hi \u304C nullopt \u306E\u3068\u304D\u306F, \u305D\u306E\u5074\u306E\u5236\u9650\
+    \u306F\u306A\u3044. kl, kr \u304C nullopt \u306E\u3068\u304D\u306F, \u305D\u306E\
+    \u5074\u304C\u975E\u6709\u754C\u3067\u3042\u308B\u3053\u3068\u3092\u8868\u3059\
+    .\n        /// @return d = 0 \u306E\u3068\u304D, \u6761\u4EF6 lo <= s <= hi \u304C\
+    \u6210\u308A\u7ACB\u3064\u304B. d != 0 \u306E\u3068\u304D, \u5E38\u306B true.\n\
+    \        template<integral T>\n        bool restrict_range(optional<T> &kl, optional<T>\
+    \ &kr, const optional<T> lo, const optional<T> hi, const T s, const T d) {\n \
+    \           if (d == 0) { return (!lo || *lo <= s) && (!hi || s <= *hi); }\n\n\
+    \            optional<T> l, r;\n            if (d > 0) {\n                if (lo)\
+    \ { l = div_ceil<T, T>(*lo - s, d); }\n                if (hi) { r = div_floor<T,\
+    \ T>(*hi - s, d); }\n            } else {\n                if (hi) { l = div_ceil<T,\
+    \ T>(s - *hi, -d); }\n                if (lo) { r = div_floor<T, T>(s - *lo, -d);\
+    \ }\n            }\n\n            if (l && (!kl || *kl < *l)) { kl = l; }\n  \
+    \          if (r && (!kr || *r < *kr)) { kr = r; }\n            return true;\n\
+    \        }\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x\
+    \ + b y = c \u306E\u89E3 (x, y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B.\n   \
+    \ /// @param hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059\
+    .\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\
+    \u5408\u306F std::nullopt.\n    template<integral T>\n    optional<pair<T, T>>\
+    \ Find_Particular_Solution(const T a, const T b, const T c, const pair<T, T> &hint)\
+    \ {\n        if (a == 0 && b == 0) {\n            if (c == 0) { return pair<T,\
+    \ T>(0, 0); }\n            return nullopt;\n        }\n\n        auto res = detail::particular<T>(a,\
+    \ b, c, hint);\n        if (!res) { return nullopt; }\n\n        auto [x0, y0,\
+    \ a1, b1] = res.value();\n        return pair<T, T>(x0, y0);\n    }\n\n    ///\
     \ @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3 (x,\
     \ y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B.\n    /// @return \u89E3 (x, y).\
     \ \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n\
@@ -319,54 +435,71 @@ data:
     \ b);\n        return Find_Particular_Solution<T>(a, b, c, {p, q});\n    }\n\n\
     \    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3\
     \ (x, y) \u3067, lx <= x <= rx, ly <= y <= ry \u3092\u6E80\u305F\u3059\u3082\u306E\
-    \u306E\u30D1\u30E9\u30E1\u30FC\u30BF\u3092\u6C42\u3081\u308B.\n    /// @return\
-    \ {x0, dx, y0, dy, kl, kr}. \u89E3\u306F x = x0 + k * dx, y = y0 + k * dy (kl\
-    \ <= k <= kr) \u3068\u8868\u3055\u308C\u308B. \u89E3\u304C\u5B58\u5728\u3057\u306A\
-    \u3044\u5834\u5408\u306F std::nullopt.\n    template<integral T>\n    optional<tuple<T,\
-    \ T, T, T, T, T>> Solve(T a, T b, T c, const T lx, const T rx, const T ly, const\
-    \ T ry, const pair<T, T> &hint) {\n        T p, q;\n        tie (p, q) = hint;\n\
-    \        const T g = a * p + b * q;\n\n        if (safe_mod(c, g) != 0) { return\
-    \ nullopt; }\n\n        a /= g; b /= g; c /= g;\n\n        T tmp_l, tmp_r;\n \
-    \       if (b > 0) {\n            tmp_l = lx - c * p;\n            tmp_r = rx\
-    \ - c * p;\n        } else {\n            tmp_l = -(rx - c * p);\n           \
-    \ tmp_r = -(lx - c * p);\n        }\n\n        T klx = div_ceil(tmp_l, abs<T>(b));\n\
-    \        T krx = div_floor(tmp_r, abs<T>(b));\n\n        if (a > 0) {\n      \
-    \      tmp_l = -ry + c * q;\n            tmp_r = -ly + c * q;\n        } else\
-    \ {\n            tmp_l = -(-ly + c * q);\n            tmp_r = -(-ry + c * q);\n\
-    \        }\n\n        T kly = div_ceil(tmp_l, abs<T>(a));\n        T kry = div_floor(tmp_r,\
-    \ abs<T>(a));\n\n        T kl = max<T>(klx, kly), kr = min<T>(krx, kry);\n\n \
-    \       if (kl > kr) return nullopt;\n\n        return make_tuple(c * p, b, c\
-    \ * q, -a, kl, kr);\n    };\n\n    template<integral T>\n    optional<tuple<T,\
-    \ T, T, T, T, T>> Solve(T a, T b, T c, const T lx, const T rx, const T ly, const\
-    \ T ry) {\n        auto [p, q, g] = Extended_Euclid<T>(a, b);\n        return\
-    \ Solve<T>(a, b, c, lx, rx, ly, ry, make_pair(p, q));\n    };\n\n    /// @brief\
-    \ 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3 (x, y) \u3067\
-    , lx <= x <= rx, ly <= y <= ry \u3092\u6E80\u305F\u3059\u3082\u306E\u306E\u500B\
-    \u6570\u3092\u6C42\u3081\u308B.\n    /// @return \u89E3\u306E\u500B\u6570.\n \
-    \   template<integral T>\n    T Count_Solutions(const T a, const T b, const T\
-    \ c, const T lx, const T rx, const T ly, const T ry, const pair<T, T> &hint) {\n\
-    \        auto res = Solve<T>(a, b, c, lx, rx, ly, ry, hint);\n        if (!res)\
-    \ return 0;\n        auto [x0, dx, y0, dy, kl, kr] = res.value();\n        return\
-    \ kr - kl + 1;\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F\
+    \u306E\u30D1\u30E9\u30E1\u30FC\u30BF\u3092\u6C42\u3081\u308B.\n    /// @param\
+    \ hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059.\n    ///\
+    \ @return {x0, dx, y0, dy, kl, kr}. \u89E3\u306F x = x0 + k * dx, y = y0 + k *\
+    \ dy (kl <= k <= kr) \u3068\u8868\u3055\u308C\u308B. \u89E3\u304C\u5B58\u5728\u3057\
+    \u306A\u3044\u5834\u5408\u306F std::nullopt.\n    /// @note (a, b) = (0, 0) \u306E\
+    \u3068\u304D, c != 0 \u306A\u3089\u3070 std::nullopt. c = 0 \u306A\u3089\u3070\
+    \u89E3\u306F 1 \u30D1\u30E9\u30E1\u30FC\u30BF\u3067\u8868\u305B\u306A\u3044\u306E\
+    \u3067, std::invalid_argument \u3092\u9001\u51FA\u3059\u308B.\n    template<integral\
+    \ T>\n    optional<tuple<T, T, T, T, T, T>> Solve(const T a, const T b, const\
+    \ T c, const T lx, const T rx, const T ly, const T ry, const pair<T, T> &hint)\
+    \ {\n        if (a == 0 && b == 0) {\n            if (c != 0) { return nullopt;\
+    \ }\n            throw invalid_argument(\"bezout::Solve: a = b = 0 and c = 0\"\
+    );\n        }\n\n        auto res = detail::particular<T>(a, b, c, hint);\n  \
+    \      if (!res) { return nullopt; }\n\n        auto [x0, y0, a1, b1] = res.value();\n\
+    \n        optional<T> kl, kr;\n        if (!detail::restrict_range<T>(kl, kr,\
+    \ lx, rx, x0, b1)) { return nullopt; }\n        if (!detail::restrict_range<T>(kl,\
+    \ kr, ly, ry, y0, -a1)) { return nullopt; }\n\n        // (a, b) != (0, 0) \u3088\
+    \u308A, kl, kr \u306F\u3068\u3082\u306B\u6709\u9650\u3067\u3042\u308B.\n     \
+    \   if (*kl > *kr) { return nullopt; }\n\n        return make_tuple(x0, b1, y0,\
+    \ -a1, *kl, *kr);\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F\
     \ a x + b y = c \u306E\u89E3 (x, y) \u3067, lx <= x <= rx, ly <= y <= ry \u3092\
-    \u6E80\u305F\u3059\u3082\u306E\u306E\u500B\u6570\u3092\u6C42\u3081\u308B.\n  \
-    \  /// @return \u89E3\u306E\u500B\u6570.\n    template<integral T>\n    T Count_Solutions(const\
-    \ T a, const T b, const T c, const T lx, const T rx, const T ly, const T ry) {\n\
-    \        auto [p, q, g] = Extended_Euclid<T>(a, b);\n        return Count_Solutions<T>(a,\
-    \ b, c, lx, rx, ly, ry, {p, q});\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\
-    \u7A0B\u5F0F a x + b y = c \u306E\u975E\u8CA0\u6574\u6570\u89E3 (x, y) \u3092\
-    \ 1 \u7D44\u898B\u3064\u3051\u308B.\n    /// @return \u89E3 (x, y). \u89E3\u304C\
-    \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n    template<integral\
+    \u6E80\u305F\u3059\u3082\u306E\u306E\u30D1\u30E9\u30E1\u30FC\u30BF\u3092\u6C42\
+    \u3081\u308B.\n    /// @return {x0, dx, y0, dy, kl, kr}. \u89E3\u306F x = x0 +\
+    \ k * dx, y = y0 + k * dy (kl <= k <= kr) \u3068\u8868\u3055\u308C\u308B. \u89E3\
+    \u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n    template<integral\
+    \ T>\n    optional<tuple<T, T, T, T, T, T>> Solve(const T a, const T b, const\
+    \ T c, const T lx, const T rx, const T ly, const T ry) {\n        auto [p, q,\
+    \ g] = Extended_Euclid<T>(a, b);\n        return Solve<T>(a, b, c, lx, rx, ly,\
+    \ ry, make_pair(p, q));\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\
+    \u5F0F a x + b y = c \u306E\u89E3 (x, y) \u3067, lx <= x <= rx, ly <= y <= ry\
+    \ \u3092\u6E80\u305F\u3059\u3082\u306E\u306E\u500B\u6570\u3092\u6C42\u3081\u308B\
+    .\n    /// @param hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059\
+    .\n    /// @return \u89E3\u306E\u500B\u6570.\n    template<integral T>\n    T\
+    \ Count_Solutions(const T a, const T b, const T c, const T lx, const T rx, const\
+    \ T ly, const T ry, const pair<T, T> &hint) {\n        if (a == 0 && b == 0) {\n\
+    \            if (c != 0 || lx > rx || ly > ry) { return 0; }\n            return\
+    \ (rx - lx + 1) * (ry - ly + 1);\n        }\n\n        auto res = Solve<T>(a,\
+    \ b, c, lx, rx, ly, ry, hint);\n        if (!res) { return 0; }\n        auto\
+    \ [x0, dx, y0, dy, kl, kr] = res.value();\n        return kr - kl + 1;\n    }\n\
+    \n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3\
+    \ (x, y) \u3067, lx <= x <= rx, ly <= y <= ry \u3092\u6E80\u305F\u3059\u3082\u306E\
+    \u306E\u500B\u6570\u3092\u6C42\u3081\u308B.\n    /// @return \u89E3\u306E\u500B\
+    \u6570.\n    template<integral T>\n    T Count_Solutions(const T a, const T b,\
+    \ const T c, const T lx, const T rx, const T ly, const T ry) {\n        auto [p,\
+    \ q, g] = Extended_Euclid<T>(a, b);\n        return Count_Solutions<T>(a, b, c,\
+    \ lx, rx, ly, ry, {p, q});\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\
+    \u5F0F a x + b y = c \u306E\u975E\u8CA0\u6574\u6570\u89E3 (x, y) \u3092 1 \u7D44\
+    \u898B\u3064\u3051\u308B.\n    /// @param hint (p, q) \u306F a p + b q = gcd(a,\
+    \ b) \u3092\u6E80\u305F\u3059.\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\
+    \u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n    template<integral\
     \ T>\n    optional<pair<T, T>> Find_Non_Negative_Solution(const T a, const T b,\
     \ const T c, const pair<T, T> &hint) {\n        if (a == 0 && b == 0) {\n    \
-    \        if (c == 0) return pair<T, T>(0, 0);\n            return nullopt;\n \
-    \       }\n        if (a == 0) {\n            if (safe_mod(c, b) == 0 && c / b\
-    \ >= 0) return pair<T, T>(0, c / b);\n            return nullopt;\n        }\n\
-    \        if (b == 0) {\n            if (safe_mod(c, a) == 0 && c / a >= 0) return\
-    \ pair<T, T>(c / a, 0);\n            return nullopt;\n        }\n\n        auto\
-    \ res = Solve<T>(a, b, c, 0, numeric_limits<T>::max(), 0, numeric_limits<T>::max(),\
-    \ hint);\n        if (!res) { return nullopt; }\n\n        auto [x0, dx, y0, dy,\
-    \ kl, kr] = res.value();\n        return pair<T, T>(x0 + kl * dx, y0 + kl * dy);\n\
+    \        if (c == 0) { return pair<T, T>(0, 0); }\n            return nullopt;\n\
+    \        }\n\n        auto res = detail::particular<T>(a, b, c, hint);\n     \
+    \   if (!res) { return nullopt; }\n\n        auto [x0, y0, a1, b1] = res.value();\n\
+    \n        // \u4E0A\u9650\u306F\u8A2D\u5B9A\u305B\u305A, \u4E0B\u9650 0 \u306E\
+    \u307F\u3092\u8AB2\u3059 (\u6700\u5927\u5024\u3092\u5883\u754C\u306B\u4F7F\u3046\
+    \u3068\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3059\u308B).\n        const\
+    \ optional<T> lower = T(0), upper = nullopt;\n        optional<T> kl, kr;\n  \
+    \      if (!detail::restrict_range<T>(kl, kr, lower, upper, x0, b1)) { return\
+    \ nullopt; }\n        if (!detail::restrict_range<T>(kl, kr, lower, upper, y0,\
+    \ -a1)) { return nullopt; }\n\n        if (kl && kr && *kl > *kr) { return nullopt;\
+    \ }\n\n        // kl \u304C\u5B58\u5728\u3059\u308C\u3070\u6700\u5C0F\u306E k,\
+    \ \u306A\u3051\u308C\u3070\u6700\u5927\u306E k \u3092\u53D6\u308B.\n        const\
+    \ T k = kl ? *kl : *kr;\n        return pair<T, T>(x0 + k * b1, y0 - k * a1);\n\
     \    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\
     \u975E\u8CA0\u6574\u6570\u89E3 (x, y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B\
     .\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\
@@ -385,7 +518,7 @@ data:
   isVerificationFile: false
   path: Math/Bezout.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-19 01:23:37+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yukicoder/1358.test.cpp
@@ -396,32 +529,128 @@ title: "Bezout \u306E\u7B49\u5F0F"
 
 ## Outline
 
-整数 $a, b, c \in \mathbb{Z}$ に関して, $x, y \in \mathbb{Z}$ に関する方程式 $ax+by=c$ に関する計算を行う.
+整数 $a, b, c \in \mathbb{Z}$ に対して, $x, y \in \mathbb{Z}$ に関する $1$ 次不定方程式 $ax+by=c$ を扱う.
+
+* 解の存在判定と, 解の一例の構成.
+* $l_x \leq x \leq r_x$, $l_y \leq y \leq r_y$ を満たす解全体の, $1$ 変数 $k$ によるパラメータ表示と, その個数.
+* 非負整数解の一例の構成.
+
+いずれの関数も, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を `hint` として渡すことで, 拡張 Euclid の互除法による計算を省略できる (同じ $a, b$ に対して多数の計算を行うときに有効).
 
 ## Theory
 
-整数 $a, b, c \in \mathbb{Z}$ に関して, 以下は同値になる.
+以下, $a, b$ は少なくとも一方が $0$ でないとし, $g = \gcd(a, b)$ とおく.
+
+<div class="proposition" markdown="1">
+
+命題 1 (Bezout の等式)
+---
+
+$ap + bq = g$ を満たす整数の組 $(p, q)$ が存在する.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$S = \lbrace ax + by \mid x, y \in \mathbb{Z} \rbrace$ とおく. $S$ は $a, b$ を含むので, 正の元を持つ. その最小のものを $d = ap + bq$ とする.
+
+$S$ の任意の元 $s$ を $d$ で割った余りを $r ~ (0 \leq r < d)$ とすると, $r = s - d \cdot \lfloor s/d \rfloor$ も $S$ の元である. $d$ の最小性より $r = 0$ なので, $S$ の元は全て $d$ の倍数である. 特に $a, b$ は $d$ の倍数なので $d \mid g$ である. 一方, $g \mid a, b$ より $g \mid d$ である. よって $d = g$ である.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 2
+---
+
+整数 $c$ に対して, 以下は同値である.
 
 * (a) $x, y \in \mathbb{Z}$ に関する不定方程式 $ax+by=c$ は解を持つ.
-* (b) $g := \gcd(a, b)$ とすると, $c$ は $g$ の倍数である.
+* (b) $c$ は $g$ の倍数である.
 
-特に, $a, b$ が互いに素ならば, $ax+by=1$ は整数解 $(x, y) = (x_0, y_0)$ を持つ. このとき, $ax+by=1, ax_0+by_0=1$ を両辺引くと
+さらに, (b) のとき, $ap+bq=g$ を満たす整数の組 $(p, q)$ に対して, $\left(\frac{c}{g}p, \frac{c}{g}q\right)$ は解である.
 
-$$ a (x-x_0) + b(y-y_0) = 0 \quad \therefore a(x-x_0) = -b(y-y_0)$$
+</div>
 
-となる. このとき, $a,b$ は互いに素なので, $x-x_0$ は $b$ の倍数にならなければならない.
+<div class="proof" markdown="1">
 
-つまり, ある整数 $k$ を用いて, $x-x_0 = bk$ と表せる. これを代入して, 整理すると, $y-y_0=-ak$ も導ける.
+証明
+---
 
-よって,
+**(a) ならば (b)**
 
-$$ x = x_0 + bk, \quad y = y_0 - ak \quad (k \in \mathbb{Z}) $$
+$g \mid a, b$ なので, $g \mid ax+by = c$ である.
 
-となる. 逆に, こう表せる整数の組 $(x, y)$ は不定方程式の解になる.
+**(b) ならば (a)**
+
+$c = gc'$ とすると, $a(c'p) + b(c'q) = c'g = c$ なので, $(c'p, c'q)$ は解である. これは後半の主張も示している.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 3
+---
+
+$c$ は $g$ の倍数であるとし, $a' = \frac{a}{g}$, $b' = \frac{b}{g}$ とおく. また, $ax+by=c$ の整数解 $(x_0, y_0)$ を $1$ つ取る. このとき, $ax+by=c$ の整数解全体は
+
+$$ x = x_0 + b'k, \quad y = y_0 - a'k \quad (k \in \mathbb{Z}) $$
+
+で表され, 異なる $k$ には異なる解が対応する.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$(x, y)$ を任意の解とすると, 辺々引いて
+
+$$ a(x - x_0) + b(y - y_0) = 0 $$
+
+となる. 両辺を $g$ で割って $a'(x - x_0) = -b'(y - y_0)$ を得る. $a', b'$ は互いに素なので, $x - x_0$ は $b'$ の倍数である. $x - x_0 = b'k$ とおくと, $a'b'k = -b'(y-y_0)$ である. $b' \neq 0$ の場合は, 両辺を $b'$ で割って $y - y_0 = -a'k$ を得る. $b' = 0$ の場合は, $a', b'$ が互いに素であることから $a' = \pm 1$ であり, $a'(x-x_0) = 0$ より $x = x_0 = x_0 + b'k$ である. このとき $k = -a'(y - y_0)$ とおくと $a'^2 = 1$ より $y - y_0 = -a'k$ となる. いずれの場合も, 解は上の形で表される.
+
+逆に, 任意の整数 $k$ について $a(x_0 + b'k) + b(y_0 - a'k) = ax_0 + by_0 + (ab' - ba')k = c$ であり ($ab' = ba' = \frac{ab}{g}$), 上の形の組は解である. 最後に, $b' \neq 0$ なら $x$ から, $b' = 0$ なら $a' \neq 0$ なので $y$ から $k$ が定まるので, 異なる $k$ には異なる解が対応する.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 4
+---
+
+命題 3 の記号のもとで, 整数 $l_x, r_x, l_y, r_y$ に対して, 解 $(x, y) = (x_0 + b'k, y_0 - a'k)$ が $l_x \leq x \leq r_x$ かつ $l_y \leq y \leq r_y$ を満たすことは, $k$ が以下の $(1)$, $(2)$ をともに満たすことと同値である. ただし, $a' \neq 0$ または $b' \neq 0$ であり, 以下の (1) は $b' \neq 0$ のとき, (2) は $a' \neq 0$ のときの条件とする. $b' = 0$ のときは $l_x \leq x_0 \leq r_x$ であることが (1) の代わりの条件であり, $a' = 0$ のときは $l_y \leq y_0 \leq r_y$ であることが (2) の代わりの条件である.
+
+* (1) $l_x \leq x_0 + b'k \leq r_x$ を満たす.
+  * $b' > 0$ のとき: $\left\lceil \frac{l_x - x_0}{b'} \right\rceil \leq k \leq \left\lfloor \frac{r_x - x_0}{b'} \right\rfloor$.
+  * $b' < 0$ のとき: $\left\lceil \frac{-(r_x - x_0)}{\lvert b' \rvert} \right\rceil \leq k \leq \left\lfloor \frac{-(l_x - x_0)}{\lvert b' \rvert} \right\rfloor$.
+* (2) $l_y \leq y_0 - a'k \leq r_y$ を満たす.
+  * $a' > 0$ のとき: $\left\lceil \frac{-r_y + y_0}{a'} \right\rceil \leq k \leq \left\lfloor \frac{-l_y + y_0}{a'} \right\rfloor$.
+  * $a' < 0$ のとき: $\left\lceil \frac{-(-l_y + y_0)}{\lvert a' \rvert} \right\rceil \leq k \leq \left\lfloor \frac{-(-r_y + y_0)}{\lvert a' \rvert} \right\rfloor$.
+
+したがって, これらの区間の共通部分を $[k_l, k_r]$ とすると, 条件を満たす解の個数は $\max(0, k_r - k_l + 1)$ である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$b' > 0$ のとき, $l_x \leq x_0 + b'k \leq r_x$ は $l_x - x_0 \leq b'k \leq r_x - x_0$ と同値であり, $k$ が整数であることから, $b'$ で割って切り上げ・切り下げた不等式と同値になる. $b' < 0$ のときは, 各辺に $-1$ を掛けて $-(r_x - x_0) \leq \lvert b' \rvert k \leq -(l_x - x_0)$ とすれば, 同様である. $y$ についても, $l_y \leq y_0 - a'k \leq r_y$ を $-r_y + y_0 \leq a'k \leq -l_y + y_0$ と変形すれば, 同様に示せる.
+
+命題 3 より異なる $k$ は異なる解を与えるので, 個数は $[k_l, k_r]$ に含まれる整数の個数に等しい.
+
+</div>
 
 ## Contents
 
 ### Find_Particular_Solution
+
 ```cpp
 template<integral T>
 optional<pair<T, T>> Find_Particular_Solution(const T a, const T b, const T c, const pair<T, T> &hint)
@@ -431,29 +660,44 @@ template<integral T>
 optional<pair<T, T>> Find_Particular_Solution(const T a, const T b, const T c)
 ```
 
-* $x, y$ に関する整数方程式 $ax+by=c$ を満たす整数解 $(x, y)$ の一例を求める.
-* `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 一部の計算をスキップできる (同じ $a, b$ に関する沢山の計算を行う場合に有効).
+* 整数方程式 $ax+by=c$ を満たす整数解 $(x, y)$ の一例を求める.
+* `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 拡張 Euclid の互除法を省略できる.
+* **制約**
+  * `hint` の $(p, q)$ は $ap+bq=\gcd(a,b)$ を満たさなければならない. 満たさない場合の動作は保証しない (誤った結果が返る, または $0$ 除算になる).
+* **返り値**
+  * 解が存在しない場合は `nullopt` (命題 2).
+  * 解が存在する場合は解 $(x, y) = (x_0, y_0)$.
+    * $c'p$, $c'q$ が $T$ に収まるときは $(x_0, y_0) = (c'p, c'q)$ (命題 2).
+    * 収まらないときは, $x_0$ を $c'p$ を $\lvert b' \rvert$ で割った余り (非負) とし, $y_0 = \frac{c' - a'x_0}{b'}$ とする. 中間計算は `__int128` で行うので, 解が $T$ に収まる限りオーバーフローしない.
+    * $b' = 0$ のときは $(x_0, y_0) = (c'a', 0)$, $a' = 0$ のときは $(x_0, y_0) = (0, c'b')$ である.
 
 ### Solve
+
 ```cpp
 template<integral T>
-optional<tuple<T, T, T, T, T, T>> Solve(T a, T b, T c, const T lx, const T rx, const T ly, const T ry, const pair<T, T> &hint)
+optional<tuple<T, T, T, T, T, T>> Solve(const T a, const T b, const T c, const T lx, const T rx, const T ly, const T ry, const pair<T, T> &hint)
 ```
 ```cpp
 template<integral T>
-optional<tuple<T, T, T, T, T, T>> Solve(T a, T b, T c, const T lx, const T rx, const T ly, const T ry)
+optional<tuple<T, T, T, T, T, T>> Solve(const T a, const T b, const T c, const T lx, const T rx, const T ly, const T ry)
 ```
 
-* $x, y$ に関する整数方程式 $ax+by=c$ を満たす整数解 $(x, y)$ の解を求める.
+* 整数方程式 $ax+by=c$, $l_x \leq x \leq r_x$, $l_y \leq y \leq r_y$ を満たす整数解 $(x, y)$ 全体を, パラメータ $k$ で表す.
+* `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 拡張 Euclid の互除法を省略できる.
+* **制約**
+  * `hint` の $(p, q)$ は $ap+bq=\gcd(a,b)$ を満たさなければならない. 満たさない場合の動作は保証しない (誤った結果が返る, または $0$ 除算になる).
 * **返り値**
   * 解が存在しない場合は `nullopt`.
-  * 解が存在する場合, 6-tuple $(x_0, x_1, y_0, y_1, k_l, k_r)$ が返される. これは以下を意味している.
-    * $x = x_0 + k x_1$.
-    * $y = y_0 + k y_1$.
+  * 解が存在する場合, 6-tuple $(x_0, d_x, y_0, d_y, k_l, k_r)$ が返される. 解全体は, 以下で表される (命題 3, 命題 4).
+    * $x = x_0 + k d_x$ (ただし $d_x = b'$).
+    * $y = y_0 + k d_y$ (ただし $d_y = -a'$).
     * $k_l \leq k \leq k_r$.
-* `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 一部の計算をスキップできる (同じ $a, b$ に関する沢山の計算を行う場合に有効).
+  * $(x_0, y_0)$ は `Find_Particular_Solution` の返す解である.
+* **制約**
+  * $(a, b) = (0, 0)$ かつ $c = 0$ のとき, 解は $1$ パラメータで表せないので `std::invalid_argument` が送出される. ($c \neq 0$ のときは `nullopt`.)
 
 ### Count_Solutions
+
 ```cpp
 template<integral T>
 T Count_Solutions(const T a, const T b, const T c, const T lx, const T rx, const T ly, const T ry, const pair<T, T> &hint)
@@ -463,13 +707,17 @@ template<integral T>
 T Count_Solutions(const T a, const T b, const T c, const T lx, const T rx, const T ly, const T ry)
 ```
 
-* $x, y$ に関する以下の整数方程式を満たす整数解 $(x, y)$ の解を求める.
-  * $ax+by=c$.
-  * $l_x \leq x \leq r_x$.
-  * $l_y \leq y \leq r_y$.
-* `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 一部の計算をスキップできる (同じ $a, b$ に関する沢山の計算を行う場合に有効).
+* 整数方程式 $ax+by=c$, $l_x \leq x \leq r_x$, $l_y \leq y \leq r_y$ を満たす整数解 $(x, y)$ の**個数**を求める.
+* `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 拡張 Euclid の互除法を省略できる.
+* **制約**
+  * `hint` の $(p, q)$ は $ap+bq=\gcd(a,b)$ を満たさなければならない. 満たさない場合の動作は保証しない (誤った結果が返る, または $0$ 除算になる).
+* **返り値**
+  * `Solve` が `nullopt` のときは $0$.
+  * そうでなければ $k_r - k_l + 1$ (命題 4).
+  * $(a, b) = (0, 0)$ のとき, $c \neq 0$ ならば $0$, $c = 0$ ならば $(r_x - l_x + 1)(r_y - l_y + 1)$ ($l_x \leq r_x$ かつ $l_y \leq r_y$ のとき. そうでなければ $0$).
 
 ### Find_Non_Negative_Solution
+
 ```cpp
 template<integral T>
 optional<pair<T, T>> Find_Non_Negative_Solution(const T a, const T b, const T c, const pair<T, T> &hint)
@@ -479,14 +727,18 @@ template<integral T>
 optional<pair<T, T>> Find_Non_Negative_Solution(const T a, const T b, const T c)
 ```
 
-* $x, y$ に関する整数方程式 $ax+by=c$ を満たす**非負の**整数解 $(x, y)$ の一例を求める.
-* `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 一部の計算をスキップできる (同じ $a, b$ に関する沢山の計算を行う場合に有効).
+* 整数方程式 $ax+by=c$ を満たす**非負の**整数解 $(x, y)$ の一例を求める.
+* $x \geq 0$, $y \geq 0$ から, 命題 4 と同様に $k$ の下限 $k_l$, 上限 $k_r$ を求める (上限を設けないので, どちらかは存在しないことがある). $k_l$ が存在すれば $k = k_l$, そうでなければ $k = k_r$ に対応する解を返す. $a = b = 0$ のときは $c = 0$ ならば $(0, 0)$, そうでなければ解なし.
+* `hint` として, $ap+bq=\gcd(a,b)$ を満たす整数の組 $(p, q)$ を与えると, 拡張 Euclid の互除法を省略できる.
+* **制約**
+  * `hint` の $(p, q)$ は $ap+bq=\gcd(a,b)$ を満たさなければならない. 満たさない場合の動作は保証しない (誤った結果が返る, または $0$ 除算になる).
 * **返り値**
   * 解が存在しない場合は `nullopt`.
   * 解が存在する場合は非負整数解 $(x, y)$.
 
-## History 
+## History
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/19| ドキュメントの整理 (Theory の追加, 記号の統一) |
 |2026/01/24| Bezout の等式に関する実装 |

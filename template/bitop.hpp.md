@@ -44,6 +44,12 @@ data:
     title: "\u5B9F\u6570\u4E0A\u306E\u4E8C\u5206\u63A2\u7D22\u306B\u3088\u308B\u5883\
       \u76EE\u306E\u8A08\u7B97"
   - icon: ':warning:'
+    path: Binary_Search/Ternary_Search.hpp
+    title: "\u4E09\u5206\u63A2\u7D22\u306B\u3088\u3063\u3066, \u6574\u6570\u3092\u5B9A\
+      \u7FA9\u57DF\u3068\u3059\u308B\u95A2\u6570 f \u306E [L,R] \u306B\u304A\u3051\
+      \u308B\u6700\u5C0F\u5024\u3068\u305D\u306E\u5F15\u6570\u3092\u6C42\u3081\u308B\
+      ."
+  - icon: ':warning:'
     path: Binary_Search/Value.hpp
     title: Binary_Search/Value.hpp
   - icon: ':heavy_check_mark:'
@@ -154,7 +160,7 @@ data:
   - icon: ':warning:'
     path: Functional_Graph/Monoid_Functional_Graph.hpp
     title: "Monoid \u91CD\u307F\u4ED8\u304D Functional Graph"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Geometry/base.hpp
     title: Geometry/base.hpp
   - icon: ':heavy_check_mark:'
@@ -178,10 +184,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: Geometry/object/Line.hpp
     title: Geometry/object/Line.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Geometry/object/Point.hpp
     title: "\u70B9"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Geometry/object/Polygon.hpp
     title: "\u591A\u89D2\u5F62"
   - icon: ':heavy_check_mark:'
@@ -229,10 +235,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: Geometry/utility/Argument_Sort.hpp
     title: Geometry/utility/Argument_Sort.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Geometry/utility/Convex_Hull.hpp
     title: Geometry/utility/Convex_Hull.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Geometry/utility/Counter_Clockwise.hpp
     title: Geometry/utility/Counter_Clockwise.hpp
   - icon: ':heavy_check_mark:'
@@ -704,7 +710,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Union_Find/Union_Find.hpp
     title: Union Find
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
   _extendedVerifiedWith:
@@ -876,7 +882,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/original/Pollard_Rho.test.cpp
     title: verify/original/Pollard_Rho.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/original/Polygon.test.cpp
     title: verify/original/Polygon.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1251,9 +1257,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yukicoder/Modulo_Order.test.cpp
     title: verify/yukicoder/Modulo_Order.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/template/bitop.hpp
@@ -1330,6 +1336,7 @@ data:
   - Convolution/Min_Plus_Convolution_Convex_Arbitrary.hpp
   - Convolution/Gcd_Convolution.hpp
   - Binary_Search/Count.hpp
+  - Binary_Search/Ternary_Search.hpp
   - Binary_Search/General_Integer.hpp
   - Binary_Search/General_Real.hpp
   - Binary_Search/Value.hpp
@@ -1528,7 +1535,7 @@ data:
   - Tree/Heavy_Light_Decomposition.hpp
   - Tree/Tree.hpp
   timestamp: '2026-10-15 23:30:06+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/aizu_online_judge/cgl/7A.test.cpp
   - verify/aizu_online_judge/cgl/1C.test.cpp

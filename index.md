@@ -52,6 +52,12 @@ data:
       title: "\u5B9F\u6570\u4E0A\u306E\u4E8C\u5206\u63A2\u7D22\u306B\u3088\u308B\u5883\
         \u76EE\u306E\u8A08\u7B97"
     - icon: ':warning:'
+      path: Binary_Search/Ternary_Search.hpp
+      title: "\u4E09\u5206\u63A2\u7D22\u306B\u3088\u3063\u3066, \u6574\u6570\u3092\
+        \u5B9A\u7FA9\u57DF\u3068\u3059\u308B\u95A2\u6570 f \u306E [L,R] \u306B\u304A\
+        \u3051\u308B\u6700\u5C0F\u5024\u3068\u305D\u306E\u5F15\u6570\u3092\u6C42\u3081\
+        \u308B."
+    - icon: ':warning:'
       path: Binary_Search/Value.hpp
       title: Binary_Search/Value.hpp
   - name: Calculate
@@ -177,7 +183,7 @@ data:
       title: "Monoid \u91CD\u307F\u4ED8\u304D Functional Graph"
   - name: Geometry
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/base.hpp
       title: Geometry/base.hpp
   - name: Geometry/distance
@@ -207,10 +213,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: Geometry/object/Line.hpp
       title: Geometry/object/Line.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/object/Point.hpp
       title: "\u70B9"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/object/Polygon.hpp
       title: "\u591A\u89D2\u5F62"
     - icon: ':heavy_check_mark:'
@@ -270,10 +276,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: Geometry/utility/Argument_Sort.hpp
       title: Geometry/utility/Argument_Sort.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/utility/Convex_Hull.hpp
       title: Geometry/utility/Convex_Hull.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/utility/Counter_Clockwise.hpp
       title: Geometry/utility/Counter_Clockwise.hpp
     - icon: ':heavy_check_mark:'
@@ -810,7 +816,7 @@ data:
       title: Union Find
   - name: template
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/bitop.hpp
       title: template/bitop.hpp
     - icon: ':heavy_check_mark:'
@@ -819,22 +825,22 @@ data:
     - icon: ':heavy_check_mark:'
       path: template/enumerable.hpp
       title: enumerable
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/exception.hpp
       title: template/exception.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/inout.hpp
       title: template/inout.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/macro.hpp
       title: template/macro.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/math.hpp
       title: template/math.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/template.hpp
       title: template/template.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template/utility.hpp
       title: template/utility.hpp
   verificationCategories:
@@ -1020,7 +1026,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/original/Pollard_Rho.test.cpp
       title: verify/original/Pollard_Rho.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/original/Polygon.test.cpp
       title: verify/original/Polygon.test.cpp
     - icon: ':heavy_check_mark:'
@@ -1434,6 +1440,8 @@ layout: toppage
 ## Documents
 
 - [2 変数関数における単調性](/library_for_cpp/Monge.html)
-- [グラフ理論](/library_for_cpp/Graph.html)
+- グラフ理論
+  - [グラフ理論の定義](/library_for_cpp/Graph.html)
+  - [木](/library_for_cpp/Tree.html)
 - [代数的構造](/library_for_cpp/Algebra.html)
 - [列/文字列](/library_for_cpp/String.html)
