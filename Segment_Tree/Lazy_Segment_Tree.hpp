@@ -28,7 +28,7 @@ M: Monoid, F = {f: F x M → M: 作用素} に対して, 以下が成立する.
 template<typename M, typename F>
 class Lazy_Segment_Tree {
     public:
-    int n, depth;
+    int n, depth, size;
     const function<M(M, M)> op;
     const function<M(F, M)> act;
     const function<F(F, F)> comp;
@@ -37,7 +37,7 @@ class Lazy_Segment_Tree {
 
     public:
     Lazy_Segment_Tree(int size, const function<M(M, M)> op, const M unit, const function<M(F, M)> act, const function<F(F, F)> comp, const F id):
-        n(), op(op), unit(unit), act(act), comp(comp), id(id), depth(0) {
+        n(), op(op), unit(unit), act(act), comp(comp), id(id), depth(0), size(size) {
             int m = 1;
             while (size > m) { depth++, m *= 2; }
             n = m;
@@ -175,32 +175,80 @@ class Lazy_Segment_Tree {
     /// @return 残要素における区間積
     inline M all_product() {return product(0, n - 1);}
 
+    /// @brief cond(x[l] * ... * x[r - 1]) が真となる最大の r を (cond が単調な場合に) 求める.
+    /// @param l 区間の左端
+    /// @param cond M 上の述語. cond(unit) は真でなくてはならない.
+    /// @return r = l または cond(x[l] * ... * x[r - 1]) が真, かつ r = size または cond(x[l] * ... * x[r]) が偽 となる r
     template<typename Func>
     int max_right(int l, const Func &cond) {
+        assert(0 <= l && l <= size);
         assert(cond(unit));
-        if (l == n) return n;
+        if (l == size) { return size; }
 
         l += n;
         propagate_above(l);
         M sm = unit;
         do {
-            while (l % 2 == 0) l >>= 1;
+            while (is_even(l)) { l >>= 1; }
 
-            if (!cond(op(sm, evaluate_at(l)))) {
-                while (l < n) {
-                    push(l);
-                    l <<= 1;
-                    if (cond(op(sm, evaluate_at(l)))) {
-                        sm = op(sm, evaluate_at(l));
-                        l++;
-                    }
-                }
-                return l - n;
+            M next = op(sm, evaluate_at(l));
+            if (cond(next)) {
+                sm = next;
+                l++;
+                continue;
             }
-            sm = op(sm, evaluate_at(l));
-            l++;
+
+            while (l < n) {
+                push(l);
+                l <<= 1;
+                next = op(sm, evaluate_at(l));
+                if (cond(next)) {
+                    sm = next;
+                    l++;
+                }
+            }
+            return l - n;
         } while ((l & -l) != l);
-        return n;
+
+        return size;
+    }
+
+    /// @brief cond(x[l] * ... * x[r - 1]) が真となる最小の l を (cond が単調な場合に) 求める.
+    /// @param r 区間の右端 (r 自身は含まない)
+    /// @param cond M 上の述語. cond(unit) は真でなくてはならない.
+    /// @return l = r または cond(x[l] * ... * x[r - 1]) が真, かつ l = 0 または cond(x[l - 1] * ... * x[r - 1]) が偽 となる l
+    template<typename Func>
+    int min_left(int r, const Func &cond) {
+        assert(0 <= r && r <= size);
+        assert(cond(unit));
+        if (r == 0) { return 0; }
+
+        r += n;
+        propagate_above(r - 1);
+        M sm = unit;
+        do {
+            r--;
+            while (r > 1 && is_odd(r)) { r >>= 1; }
+
+            M next = op(evaluate_at(r), sm);
+            if (cond(next)) {
+                sm = next;
+                continue;
+            }
+
+            while (r < n) {
+                push(r);
+                r = r << 1 | 1;
+                next = op(evaluate_at(r), sm);
+                if (cond(next)) {
+                    sm = next;
+                    r--;
+                }
+            }
+            return r + 1 - n;
+        } while ((r & -r) != r);
+
+        return 0;
     }
 
     void refresh() {

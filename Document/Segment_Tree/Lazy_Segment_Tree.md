@@ -103,3 +103,41 @@ M all_product()
 ```
 - $S$ の全ての要素に対する積 $S_0 * S_1 * \dots * S_{N-1}$ を求める
 - **計算量** : $O(\log N)$ Time.
+
+### max_right
+
+```cpp
+int max_right(int l, const Func &cond)
+```
+
+* $M$ の部分集合 $T$ を $T := \{x \in M \mid \textrm{cond}(x)\}$ で定義する. このとき, 以下の条件を両方満たす $r$ (のいずれか 1 つ) 返す.
+  * $r = l$ もしくは $S_l * S_{l + 1} * \dots * S_{r-1} \in T$.
+  * $r = N$ もしくは $S_l * S_{l + 1} * \dots * S_r \not \in T$.
+* $\textrm{cond}$ が単調だとすれば, $S_l * S_{l + 1} \dots * S_{r - 1} \in T$ となる最大の $r$ と解釈することが可能である.
+* **制約**
+  * $0 \leq l \leq N$.
+  * $e_M \in T$.
+* **計算量**
+  * $O(\log N)$ 時間.
+
+### min_left
+
+```cpp
+int min_left(int r, const Func &cond)
+```
+
+* $M$ の部分集合 $T$ を $T := \{x \in M \mid \textrm{cond}(x)\}$ で定義する. このとき, 以下の条件を両方満たす $l$ (のいずれか 1 つ) 返す.
+  * $l = r$ もしくは $S_l * S_{l + 1} * \dots * S_{r-1} \in T$.
+  * $l = 0$ もしくは $S_{l-1} * S_l * \dots * S_{r-1} \not \in T$.
+* $\textrm{cond}$ が単調だとすれば, $S_l * S_{l + 1} \dots * S_{r - 1} \in T$ となる最小の $l$ と解釈することが可能である.
+* **制約**
+  * $0 \leq r \leq N$.
+  * $e_M \in T$.
+* **計算量**
+  * $O(\log N)$ 時間.
+
+## History
+
+|日付|内容|
+|:---:|:---|
+|2026/12/20|max_right, min_left の実装|
