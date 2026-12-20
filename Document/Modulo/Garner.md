@@ -90,7 +90,7 @@ $$ x \equiv t_0 + m_0 t_1 + \dots + m_0 \dots m_{n-2} t_{n-1} \pmod{m_0 \dots m_
 ### First_Garner
 
 ```cpp
-optional<ll> First_Garner(vector<Modulo> X, const ll R, bool positive = false)
+optional<ll> First_Garner(const vector<Modulo> &X, const ll R, const bool positive = false)
 ```
 
 * $X$ を全て満たす非負整数 $x_0$ を $R$ で割った余りを求める.

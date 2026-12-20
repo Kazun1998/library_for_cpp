@@ -101,7 +101,7 @@ $$ x \equiv a + mc'p_0 \pmod{\operatorname{lcm}(m, n)} $$
 
 #### 2 要素版
 ```cpp
-Modulo Composite(Modulo A, Modulo B)
+Modulo Composite(const Modulo &A, const Modulo &B)
 ```
 
 * 剰余類 $A, B$ の共通部分を求める.

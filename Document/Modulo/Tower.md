@@ -12,7 +12,7 @@ documentation_of: //Modulo/Tower.hpp
 ### Power_Tower
 
 ```cpp
-Modulo Power_Tower(vector<ll> tower, ll m)
+Modulo Power_Tower(const vector<ll> &tower, const ll m)
 ```
 
 * `tower` を $(a_0, a_1, \dots, a_{n-1})$ とする. このとき, ${a_0}^{a_1^{\dots^{a_{k-1}}}}$ を $m$ で割った余りを求める.
@@ -21,7 +21,7 @@ Modulo Power_Tower(vector<ll> tower, ll m)
 ### Tetration
 
 ```cpp
-Modulo Tetration(ll a, ll k, ll m)
+Modulo Tetration(const ll a, ll k, const ll m)
 ```
 
 * Tetration $a \uparrow\uparrow k$ を $m$ で割った余りを求める. ただし, $a \uparrow\uparrow k = \underbrace{a^{a^{\dots^{a}}}}_{k} $ である.

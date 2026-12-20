@@ -34,7 +34,7 @@ $pq \geq M$ の条件下では, $p = q = \left \lceil \sqrt{M} \right \rceil$ �
 ## Contents
 
 ```cpp
-long long Discrete_Log(const Modulo &X, const Modulo &Y, long long not_exist = -1)
+long long Discrete_Log(const Modulo &X, const Modulo &Y, const long long not_exist = -1)
 ```
 
 * $X^K = Y$ を満たす最小の非負整数 $K$ を求める. ただし, そのような $K$ が存在しない場合は `not_exist` を返り値とする.

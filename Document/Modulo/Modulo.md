@@ -136,7 +136,7 @@ $n = mq$ を満たす整数 $q$ をとる. $x \in a + n \mathbb{Z}$ とすると
 
 ```cpp
 Modulo()
-Modulo(long long a, long long n)
+explicit Modulo(long long a, long long n)
 ```
 
 * 引数なしの場合, $0 + 1 \mathbb{Z}$ を表す.
@@ -189,7 +189,7 @@ Modulo inverse() const
 ### is_member, is_zero
 
 ```cpp
-bool is_member(ll x) const
+bool is_member(const ll x) const
 bool is_zero() const
 ```
 
@@ -212,7 +212,7 @@ bool operator==(const Modulo &x, const long long &a)
 ### pow
 
 ```cpp
-Modulo pow(const Modulo &x, long long k)
+Modulo pow(const Modulo &x, const long long k)
 ```
 
 * $x^k$ を求める. $k \lt 0$ の場合は $(x^{-1})^{-k}$ を求める.
