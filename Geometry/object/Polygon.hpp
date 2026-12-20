@@ -8,19 +8,26 @@ namespace geometry {
     template<typename R>
     struct Polygon {
         vector<Point<R>> vertices;
-        int n;
 
         Polygon() = default;
-        Polygon(const vector<Point<R>> &_vertices): vertices(_vertices), n(_vertices.size()) {}
+        Polygon(const vector<Point<R>> &_vertices): vertices(_vertices) {}
+
+        int size() const { return vertices.size(); }
     };
 
+    // 符号付き面積の 2 倍 (頂点が反時計回りならば正, 時計回りならば負)
     template<typename R>
-    R Area(const Polygon<R> &X) {
-        R area = cross(X.vertices[X.n - 1], X.vertices[0]);
-        for (int i = 0; i < X.n - 1; i++) {
-            area += cross(X.vertices[i], X.vertices[i + 1]);
+    R Double_Signed_Area(const Polygon<R> &X) {
+        R area = 0;
+        for (int i = 0; i < X.size(); i++) {
+            area += cross(X.vertices[i], X.vertices[(i + 1) % X.size()]);
         }
 
-        return abs(area) / 2;
+        return area;
+    }
+
+    template<typename R>
+    Real Area(const Polygon<R> &X) {
+        return abs(static_cast<Real>(Double_Signed_Area(X))) / 2;
     }
 }
