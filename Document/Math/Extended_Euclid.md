@@ -11,14 +11,18 @@ documentation_of: //Math/Extended_Euclid.hpp
 
 ## Theory
 
-以下, $\gcd(0, 0) = 0$ とする. まず, $a, b \geq 0$ の場合を考える.
+以下, $\gcd(0, 0) = 0$ とする. まず $a, b \geq 0$ の場合のみを考え, 負の整数を含む場合は最後に考える.
+
+### 非負整数の場合
+
+この節では, $a, b \geq 0$ とする.
 
 <div class="definition" markdown="1">
 
 定義 1 (拡張 Euclid の互除法)
 ---
 
-$a, b \geq 0$ とする. 整数の列 $r_i, s_i, t_i$ と $q_i$ を次のように定める.
+整数の列 $r_i, s_i, t_i$ と $q_i$ を次のように定める.
 
 $$ r_0 = a, \quad r_1 = b, \quad s_0 = 1, \quad s_1 = 0, \quad t_0 = 0, \quad t_1 = 1. $$
 
@@ -35,7 +39,7 @@ $$ \begin{aligned} q_i &= \left\lfloor \frac{r_{i-1}}{r_i} \right\rfloor, & r_{i
 命題 2
 ---
 
-$a, b \geq 0$ とし, 定義 1 の列を考える.
+定義 1 の列を考える.
 
 * (1) $r_{i+1} = 0$ を満たす $i \geq 0$ が存在する. 以下, その最小のものを $n$ とする.
 * (2) $0 \leq i \leq n + 1$ について, $a s_i + b t_i = r_i$ である.
@@ -79,7 +83,7 @@ $$ \gcd(a, b) = \gcd(r_0, r_1) = \gcd(r_n, r_{n+1}) = \gcd(r_n, 0) = r_n $$
 命題 3
 ---
 
-$a, b \geq 0$ とし, 命題 2 の $n$ を取る.
+命題 2 の $n$ を取る.
 
 * (1) $0 \leq i \leq n + 1$ について, $(-1)^i s_i \geq 0$, $(-1)^{i+1} t_i \geq 0$ である.
 * (2) $1 \leq i \leq n$ について, $\lvert s_{i+1} \rvert = \lvert s_{i-1} \rvert + q_i \lvert s_i \rvert$, $\lvert t_{i+1} \rvert = \lvert t_{i-1} \rvert + q_i \lvert t_i \rvert$ である.
@@ -115,7 +119,7 @@ $$ \begin{aligned} s_{i+1} t_{i+2} - s_{i+2} t_{i+1} &= s_{i+1} (t_i - q_{i+1} t
 定理 4
 ---
 
-$a, b > 0$ とし, $g = \gcd(a, b)$ とおく. 命題 2 の $n$ を取る.
+さらに $a, b > 0$ とし, $g = \gcd(a, b)$ とおく. 命題 2 の $n$ を取る.
 
 * (1) ある $\varepsilon \in \lbrace 1, -1 \rbrace$ について, $s_{n+1} = \varepsilon \frac{b}{g}$, $t_{n+1} = -\varepsilon \frac{a}{g}$ である.
 * (2) $0 \leq i \leq n + 1$ について, $\lvert s_i \rvert \leq \frac{b}{g}$, $\lvert t_i \rvert \leq \frac{a}{g}$ である.
@@ -152,7 +156,7 @@ $t_i$ についても同様である ($\lvert t_0 \rvert = 0$, $\lvert t_1 \rver
 命題 5
 ---
 
-$a, b > 0$ とし, $m = \min(a, b)$ とおく. 命題 2 の $n$ について, $n \leq 2 \log_2 m + 3$ である.
+さらに $a, b > 0$ とし, $m = \min(a, b)$ とおく. 命題 2 の $n$ について, $n \leq 2 \log_2 m + 3$ である.
 
 </div>
 
@@ -175,7 +179,9 @@ $j + 2k \leq n$ を満たす最大の整数 $k \geq 0$ を取る. このとき $
 
 </div>
 
-最後に, 負の整数を含む場合は, 絶対値に対する結果から符号を調整すればよい.
+### 負の整数を含む場合
+
+負の整数を含む場合は, 絶対値に対して前節の結果を適用し, 符号を調整すればよい.
 
 <div class="corollary" markdown="1">
 
