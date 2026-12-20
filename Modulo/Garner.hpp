@@ -8,7 +8,7 @@
 
 namespace modulo {
     vector<ll> Garner_Base(const vector<Modulo> &X) {
-        int n = X.size();
+        const int n = X.size();
         vector<ll> a(n), m(n);
         for (int i = 0; i < n; ++i) {
             a[i] = X[i].a, m[i] = X[i].n;
@@ -30,20 +30,20 @@ namespace modulo {
     }
 
     optional<vector<Modulo>> Preprocess_Garner(vector<Modulo> X) {
-        int n = X.size();
+        const int n = X.size();
         map<ll, pair<int, int>> champions;
 
         for (int i = 0; i < n; ++i) {
-            for (auto [p, e]: prime::prime_factorization(X[i].n)) {
+            for (const auto [p, e]: prime::prime_factorization(X[i].n)) {
 
                 if (champions.count(p) == 0) {
                     champions[p] = {i, e};
                     continue;
                 }
 
-                auto [j, f] = champions[p];
+                const auto [j, f] = champions[p];
 
-                ll q = intpow(p, min<int>(e, f));
+                const ll q = intpow(p, min<int>(e, f));
 
                 unless (X[i].a % q == X[j].a % q) return nullopt;
 
@@ -60,25 +60,26 @@ namespace modulo {
         return X;
     }
 
-    optional<ll> First_Garner(vector<Modulo> X, const ll R, bool positive = false) {
-        auto preprocessed = Preprocess_Garner(X);
+    optional<ll> First_Garner(const vector<Modulo> &X, const ll R, const bool positive = false) {
+        const auto preprocessed = Preprocess_Garner(X);
         unless (preprocessed) return nullopt;
 
-        X = *preprocessed;
+        // 法がどの 2 つも互いに素になるように前処理した連立合同式
+        const auto &Y = *preprocessed;
 
-        auto s = Garner_Base(X);
-        int n = X.size();
+        const auto s = Garner_Base(Y);
+        const int n = Y.size();
 
         if (positive && ranges::count(s, 0) == n) {
             ll res = 1;
-            for (const auto &x: X) res = mul_mod(res, safe_mod(x.n, R), R);
+            for (const auto &y: Y) res = mul_mod(res, safe_mod(y.n, R), R);
 
             return res;
         }
 
         ll res = 0;
         for (int i = n - 1; i >=0 ; --i) {
-            res = (Modulo(mul_mod(safe_mod(X[i].n, R), res, R), R) + s[i]).a;
+            res = (Modulo(mul_mod(safe_mod(Y[i].n, R), res, R), R) + s[i]).a;
         }
 
         return res;

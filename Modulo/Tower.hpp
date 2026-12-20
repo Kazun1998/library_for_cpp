@@ -7,18 +7,18 @@
 #include "../Integer/Euler_Totient.hpp"
 
 namespace modulo {
-    Modulo Power_Tower(vector<ll> tower, ll m) {
+    Modulo Power_Tower(const vector<ll> &tower, const ll m) {
         auto helper_mod = [](const ll a, const ll m) -> ll { return a < 2 * m ? a : safe_mod(a, m) + m; };
         auto helper_mul = [](const ll a, const ll b, const ll m) -> ll {
             const __int128 c = static_cast<__int128>(a) * b;
             return c < 2 * m ? static_cast<ll>(c) : static_cast<ll>(c % m) + m;
         };
-        auto helper_power = [&helper_mul](ll a, ll k, const ll m) -> ll {
-            return binary_power(a, k, 1ll, [&helper_mul, m](ll x, ll y) { return helper_mul(x, y, m); });
+        auto helper_power = [&helper_mul](const ll a, const ll k, const ll m) -> ll {
+            return binary_power(a, k, 1ll, [&helper_mul, m](const ll x, const ll y) { return helper_mul(x, y, m); });
         };
 
         // 再帰ラムダ (C++23 の型推論を利用)
-        auto solve = [&](auto self, size_t idx, ll current_m) -> ll {
+        auto solve = [&](auto self, const size_t idx, const ll current_m) -> ll {
             // 基底条件1: 法が1になれば、拡張オイラーの性質上、以降の値は常に「mod 1 + 1 = 1」扱い
             // ただし, 値が 0 かどうかは親の結果に影響するので区別する.
             if (current_m == 1) {
@@ -32,8 +32,8 @@ namespace modulo {
 
             // 再帰ステップ:
             // 一つ上の階層（指数部分）を、phi(current_m) を法として計算
-            ll phi = Euler_Totient(current_m);
-            ll exponent = self(self, idx + 1, phi);
+            const ll phi = Euler_Totient(current_m);
+            const ll exponent = self(self, idx + 1, phi);
             
             // 現在の底を計算した指数で累乗する
             return helper_power(tower[idx], exponent, current_m);
@@ -45,7 +45,7 @@ namespace modulo {
         return Modulo(solve(solve, 0, m), m);
     }
 
-    Modulo Tetration(ll a, ll k, ll m) {
+    Modulo Tetration(const ll a, ll k, const ll m) {
         // 特別ケース
         if (k == 0) return Modulo(1, m);
         if (a == 0) return is_even(k) ? Modulo(1, m) : Modulo(0, m);

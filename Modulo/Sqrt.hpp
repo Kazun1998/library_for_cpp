@@ -20,7 +20,7 @@ namespace modulo {
     optional<Modulo> Sqrt(const Modulo &A) {
         if (Legendre(A) == -1) return nullopt;
 
-        ll p = A.n;
+        const ll p = A.n;
         if (A.is_zero()) return A;
         else if (p == 2) return A;
         else if (p % 4 == 3) return pow(A, (p + 1) / 4);

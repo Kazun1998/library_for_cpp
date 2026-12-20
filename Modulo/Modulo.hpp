@@ -28,7 +28,7 @@ namespace modulo {
 
         // 初期化
         Modulo(): a(0), n(1) {}
-        Modulo(long long a, long long n): a(safe_mod(a, n)), n(n) {}
+        explicit Modulo(long long a, long long n): a(safe_mod(a, n)), n(n) {}
 
         // マイナス元
         Modulo operator-() const { return Modulo(0, n) -= *this; }
@@ -104,12 +104,12 @@ namespace modulo {
         Modulo inverse() const {
             unless (invertible()) { throw NotInvertible(); }
 
-            auto [s, _, g] = Extended_Euclid(a, n);
+            const auto [s, _, g] = Extended_Euclid(a, n);
             return Modulo(s, n);
         }
 
         // x がこの剰余類に属するか?
-        bool is_member(ll x) const { return safe_mod(x, n) == a; }
+        bool is_member(const ll x) const { return safe_mod(x, n) == a; }
 
         bool is_zero() const { return a == 0; }
 
@@ -129,7 +129,7 @@ namespace modulo {
         friend ostream &operator<<(ostream &os, const Modulo &x) { return os << x.a << " (mod " << x.n << ")"; }
     };
 
-    Modulo pow(const Modulo &x, long long n) {
+    Modulo pow(const Modulo &x, const long long n) {
         if (n < 0) { return pow(x.inverse(), -n); }
 
         return binary_power(x, n, Modulo(1, x.n));
