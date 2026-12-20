@@ -171,10 +171,11 @@ tuple<T, T, T> Extended_Euclid(T a, T b) {
 ll isqrt(const ll &N) { 
     if (N <= 0) { return 0; }
 
-    // N が LLONG_MAX に近いと (x + 1)^2 が ll に収まらないので, __int128_t で比較する.
+    // N が LLONG_MAX に近いと (x + 1)^2 が ll に収まらないので, 正の整数 a について
+    // a^2 <= N と a <= floor(N / a) が同値であることを使い, 積を作らずに比較する.
     ll x = sqrtl(N);
-    while (static_cast<__int128_t>(x + 1) * (x + 1) <= N) { x++; }
-    while (static_cast<__int128_t>(x) * x > N) { x--; }
+    while (x + 1 <= N / (x + 1)) { x++; }
+    while (x > N / x) { x--; }
 
     return x;
 }
