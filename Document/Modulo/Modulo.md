@@ -92,6 +92,42 @@ Bézout の等式より, $ax + ny = \gcd(a, n) = 1$ を満たす整数 $x, y$ �
 
 命題 3 の (b) ならば (a) の証明から, 逆元は拡張 Euclid の互除法で $ax + ny = 1$ を満たす $x$ を求めることで計算できる. この計算は $O(\log n)$ 時間である.
 
+法を小さくする操作 (退化) が意味を持つ条件は, 次の命題で与えられる.
+
+<div class="proposition" markdown="1">
+
+命題 4
+---
+
+$n, m$ を正の整数とする. 以下は同値である.
+
+* (a) 任意の整数 $a$ に対して, $a + n \mathbb{Z} \subset a + m \mathbb{Z}$ である.
+* (b) 写像 $\mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/m\mathbb{Z}, ~ a + n \mathbb{Z} \mapsto a + m \mathbb{Z}$ が代表元 $a$ の取り方によらずに定まる. 即ち, 任意の整数 $a, a'$ に対して, $a \equiv a' \pmod{n}$ ならば $a \equiv a' \pmod{m}$ である.
+* (c) $m \mid n$ である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+* (a) ならば (b)
+
+$a \equiv a' \pmod{n}$ とすると, $a' \in a + n \mathbb{Z}$ である. (a) より $a' \in a + m \mathbb{Z}$ であるから, $a \equiv a' \pmod{m}$ である.
+
+* (b) ならば (c)
+
+$n \equiv 0 \pmod{n}$ であるから, (b) より $n \equiv 0 \pmod{m}$ である. 即ち, $m \mid n$ である.
+
+* (c) ならば (a)
+
+$n = mq$ を満たす整数 $q$ をとる. $x \in a + n \mathbb{Z}$ とすると, 整数 $k$ を用いて $x = a + nk = a + m(qk)$ と書けるので, $x \in a + m \mathbb{Z}$ である.
+
+</div>
+
+命題 4 (b) より, $m \mid n$ のとき, $a + n \mathbb{Z}$ の代表元 $a ~ (0 \leq a \lt n)$ を $m$ で割った余りが $a + m \mathbb{Z}$ の代表元になる. また, $m \mid n$ でないときは, 代表元の取り方によって結果が変わるので, 退化は定まらない.
+
 ## Contents
 
 以下, `Modulo` の値 $a + n \mathbb{Z}$ について, 代表元 $a ~ (0 \leq a \lt n)$ をメンバ `a` に, 法 $n$ をメンバ `n` に持つ.
@@ -132,9 +168,9 @@ Modulo operator/(const Modulo &x, const Modulo &y)
 Modulo& degenerate(const long long m)
 ```
 
-* 法を $n$ の約数 $m$ に落とす. 即ち, $a + n \mathbb{Z}$ を $a + m \mathbb{Z}$ に置き換える.
+* 法を $n$ の約数 $m$ に落とす. 即ち, $a + n \mathbb{Z}$ を $a + m \mathbb{Z}$ に置き換える. 命題 4 より, 置き換えた後の剰余類は元の剰余類を含む.
 * **制約**
-    * $m \geq 1$ かつ $m \mid n$ (満たさない場合は `assert` で停止する).
+    * $m \geq 1$ かつ $m \mid n$ (満たさない場合は `assert` で停止する). $m \mid n$ は, 退化が定まるための必要十分条件である (命題 4).
 * **計算量**: $O(1)$ 時間.
 
 ### invertible, inverse
