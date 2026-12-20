@@ -1,7 +1,10 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Tree/Path_Group_Vertex_Query.hpp
+
 #include "../template/template.hpp"
 #include "Tree.hpp"
+#include "Euler_Tour.hpp"
 #include "Lowest_Common_Ancestor.hpp"
 #include "../Segment_Tree/Segment_Tree.hpp"
 
@@ -9,6 +12,7 @@ template<typename G>
 class Path_Group_Vertex_Query {
     private:
     Tree T;
+    Euler_Tour ET;
     Lowest_Common_Ancestor LCA;
     function<G(G, G)> op;
     G unit;
@@ -18,10 +22,10 @@ class Path_Group_Vertex_Query {
     unique_ptr<Segment_Tree<G>> Sb; // 葉方向 -> 根方向の順に演算する.
 
     // 根から頂点 `x` までのパス上の総積を, 根側から `x` 側の順に求める.
-    G to_root(const int &x) const { return Sf->product(0, T.in_time[x]); }
+    G to_root(const int &x) const { return Sf->product(0, ET.in_time[x]); }
 
     // 頂点 `x` から根までのパス上の総積を, `x` 側から根側の順に求める.
-    G from_root(const int &x) const { return Sb->product(0, T.in_time[x]); }
+    G from_root(const int &x) const { return Sb->product(0, ET.in_time[x]); }
 
     public:
     /// @brief コンストラクタ. 頂点集合に群 `G` の値を割り当て, パスクエリの準備を行う.
@@ -31,13 +35,13 @@ class Path_Group_Vertex_Query {
     /// @param unit `G` の単位元.
     /// @param neg `G` における逆元を求める関数.
     Path_Group_Vertex_Query(Tree &tree, const vector<G> &data, const function<G(G, G)> op, const G unit, const function<G(G)> neg):
-        T(tree), LCA(T), op(op), unit(unit), neg(neg) {
-        T.calculate_euler_tour_vertex();
+        T(tree), ET(T), LCA(T), op(op), unit(unit), neg(neg) {
+        ET.calculate_euler_tour_vertex();
 
-        vector<G> tour(T.euler_tour_vertex.size(), unit);
+        vector<G> tour(ET.euler_tour_vertex.size(), unit);
         for (int v = T.offset(); v < T.vector_size(); v++) {
-            tour[T.in_time[v]] = data[v];
-            unless(T.is_root(v)) { tour[T.out_time[v] + 1] = neg(data[v]); }
+            tour[ET.in_time[v]] = data[v];
+            unless(T.is_root(v)) { tour[ET.out_time[v] + 1] = neg(data[v]); }
         }
 
         function<G(G, G)> rev_op = [op](const G &x, const G &y) -> G { return op(y, x); };
@@ -50,12 +54,12 @@ class Path_Group_Vertex_Query {
     /// @param v 頂点
     /// @param x 変更後の `G` の頂点 `v` における値
     void update(const int &v, const G &x) {
-        Sf->update(T.in_time[v], x);
-        Sb->update(T.in_time[v], x);
+        Sf->update(ET.in_time[v], x);
+        Sb->update(ET.in_time[v], x);
 
         unless(T.is_root(v)) {
-            Sf->update(T.out_time[v] + 1, neg(x));
-            Sb->update(T.out_time[v] + 1, neg(x));
+            Sf->update(ET.out_time[v] + 1, neg(x));
+            Sb->update(ET.out_time[v] + 1, neg(x));
         }
     }
 
