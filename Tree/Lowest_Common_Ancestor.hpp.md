@@ -25,7 +25,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: Tree/Path_Group_Vertex_Query.hpp
+    title: "\u9802\u70B9\u306B\u95A2\u3059\u308B\u30D1\u30B9\u30AF\u30A8\u30EA"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/tree/Jump_on_tree.test.cpp
@@ -33,6 +36,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/tree/Lowest_Common_Ancestor.test.cpp
     title: verify/yosupo_library_checker/tree/Lowest_Common_Ancestor.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
+    title: verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -433,10 +439,12 @@ data:
   - Tree/Tree.hpp
   isVerificationFile: false
   path: Tree/Lowest_Common_Ancestor.hpp
-  requiredBy: []
+  requiredBy:
+  - Tree/Path_Group_Vertex_Query.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
   - verify/yosupo_library_checker/tree/Lowest_Common_Ancestor.test.cpp
   - verify/yosupo_library_checker/tree/Jump_on_tree.test.cpp
 documentation_of: Tree/Lowest_Common_Ancestor.hpp

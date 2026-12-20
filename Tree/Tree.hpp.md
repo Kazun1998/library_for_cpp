@@ -39,6 +39,9 @@ data:
     path: Tree/Lowest_Common_Ancestor.hpp
     title: "\u6700\u8FD1\u5171\u901A\u7956\u5148 (Lowest Common Ancestor)"
   - icon: ':heavy_check_mark:'
+    path: Tree/Path_Group_Vertex_Query.hpp
+    title: "\u9802\u70B9\u306B\u95A2\u3059\u308B\u30D1\u30B9\u30AF\u30A8\u30EA"
+  - icon: ':heavy_check_mark:'
     path: Tree/Rerooting.hpp
     title: "\u5168\u65B9\u4F4D\u6728 DP (Rerooting DP)"
   - icon: ':heavy_check_mark:'
@@ -72,6 +75,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/tree/Tree_Path_Composite_Sum.test.cpp
     title: verify/yosupo_library_checker/tree/Tree_Path_Composite_Sum.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
+    title: verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
     title: verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
@@ -433,6 +439,7 @@ data:
   - Tree/Centroid_Decomposition.hpp
   - Tree/Lowest_Common_Ancestor.hpp
   - Tree/Generator.hpp
+  - Tree/Path_Group_Vertex_Query.hpp
   - Tree/Tree_DP.hpp
   - Tree/Euler_Tour.hpp
   - Tree/Subtree_Monoid_Vertex_Query.hpp
@@ -443,6 +450,7 @@ data:
   - verify/yosupo_library_checker/tree/Rooted_Tree_Isomorphism_Classification.test.cpp
   - verify/yosupo_library_checker/tree/Tree_Path_Composite_Sum.test.cpp
   - verify/yosupo_library_checker/tree/Tree_Diameter.test.cpp
+  - verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
   - verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
   - verify/yosupo_library_checker/tree/Frequency_Table_of_Tree_Distance.test.cpp
   - verify/yosupo_library_checker/tree/Lowest_Common_Ancestor.test.cpp

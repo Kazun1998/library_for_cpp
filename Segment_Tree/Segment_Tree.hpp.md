@@ -33,6 +33,9 @@ data:
     path: Segment_Tree/preset/Range_Sum.hpp
     title: Segment_Tree/preset/Range_Sum.hpp
   - icon: ':heavy_check_mark:'
+    path: Tree/Path_Group_Vertex_Query.hpp
+    title: "\u9802\u70B9\u306B\u95A2\u3059\u308B\u30D1\u30B9\u30AF\u30A8\u30EA"
+  - icon: ':heavy_check_mark:'
     path: Tree/Subtree_Monoid_Vertex_Query.hpp
     title: "\u90E8\u5206\u6728\u306B\u95A2\u3059\u308B\u30AF\u30A8\u30EA"
   _extendedVerifiedWith:
@@ -51,6 +54,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Segment_Tree_2.test.cpp
     title: verify/yosupo_library_checker/data_structure/Segment_Tree_2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
+    title: verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
     title: verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
@@ -353,10 +359,12 @@ data:
   - Segment_Tree/preset/Range_Min.hpp
   - Segment_Tree/preset/Range_Sum.hpp
   - Segment_Tree/preset/Range_Max.hpp
+  - Tree/Path_Group_Vertex_Query.hpp
   - Tree/Subtree_Monoid_Vertex_Query.hpp
   timestamp: '2026-12-13 20:34:50+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
   - verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
   - verify/yosupo_library_checker/data_structure/Segment_Tree_2.test.cpp
   - verify/yosupo_library_checker/data_structure/Segment_Tree.test.cpp

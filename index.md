@@ -789,6 +789,9 @@ data:
       path: Tree/Lowest_Common_Ancestor.hpp
       title: "\u6700\u8FD1\u5171\u901A\u7956\u5148 (Lowest Common Ancestor)"
     - icon: ':heavy_check_mark:'
+      path: Tree/Path_Group_Vertex_Query.hpp
+      title: "\u9802\u70B9\u306B\u95A2\u3059\u308B\u30D1\u30B9\u30AF\u30A8\u30EA"
+    - icon: ':heavy_check_mark:'
       path: Tree/Rerooting.hpp
       title: "\u5168\u65B9\u4F4D\u6728 DP (Rerooting DP)"
     - icon: ':heavy_check_mark:'
@@ -1409,6 +1412,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/tree/Tree_Path_Composite_Sum.test.cpp
       title: verify/yosupo_library_checker/tree/Tree_Path_Composite_Sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
+      title: verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
       title: verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
