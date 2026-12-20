@@ -19,12 +19,11 @@ namespace modulo {
             ll m_product = 1;
             ll left = 0;
             for (int j = 0; j < i; ++j) {
-                left = safe_mod(left + safe_mod(m_product * s[j], m[i]), m[i]);
-                m_product = safe_mod(m_product * m[j], m[i]);
+                left = (Modulo(left, m[i]) + mul_mod(m_product, s[j], m[i])).a;
+                m_product = mul_mod(m_product, m[j] % m[i], m[i]);
             }
 
-            auto [right, _1, _2] = Extended_Euclid<ll>(m_product, m[i]);
-            s[i] = safe_mod((a[i] - left) * right, m[i]);
+            s[i] = ((Modulo(a[i], m[i]) - left) / m_product).a;
         }
 
         return s;
@@ -63,7 +62,7 @@ namespace modulo {
 
     optional<ll> First_Garner(vector<Modulo> X, const ll R, bool positive = false) {
         auto preprocessed = Preprocess_Garner(X);
-        if (!preprocessed) return nullopt;
+        unless (preprocessed) return nullopt;
 
         X = *preprocessed;
 
@@ -72,14 +71,14 @@ namespace modulo {
 
         if (positive && ranges::count(s, 0) == n) {
             ll res = 1;
-            for (const auto &x: X) res = safe_mod(res * x.n, R);
+            for (const auto &x: X) res = mul_mod(res, safe_mod(x.n, R), R);
 
             return res;
         }
 
         ll res = 0;
         for (int i = n - 1; i >=0 ; --i) {
-            res = safe_mod(X[i].n * res + s[i], R);
+            res = (Modulo(mul_mod(safe_mod(X[i].n, R), res, R), R) + s[i]).a;
         }
 
         return res;

@@ -35,9 +35,9 @@ namespace modulo {
         return Composite(first, Composite(rest...));
     }
 
-    Modulo Composite(vector<Modulo> As) {
+    Modulo Composite(const vector<Modulo> &As) {
         auto res = Modulo(0, 1);
-        for (auto A: As) { res = Composite(res, A); }
+        for (const auto &A: As) { res = Composite(res, A); }
 
         return res;
     }

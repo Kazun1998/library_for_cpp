@@ -9,6 +9,6 @@ int main() {
     int T; cin >> T;
     for (int t = 0; t < T; ++t) {
         ll a, b, m; cin >> a >> b >> m;
-        cout << Tetoration(a, b, m).a << endl;
+        cout << Tetration(a, b, m).a << endl;
     }
 }

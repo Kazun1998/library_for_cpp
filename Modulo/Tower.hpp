@@ -45,10 +45,10 @@ namespace modulo {
         return Modulo(solve(solve, 0, m), m);
     }
 
-    Modulo Tetoration(ll a, ll k, ll m) {
+    Modulo Tetration(ll a, ll k, ll m) {
         // 特別ケース
         if (k == 0) return Modulo(1, m);
-        if (a == 0) return (k % 2 == 0) ? Modulo(1, m) : Modulo(0, m);
+        if (a == 0) return is_even(k) ? Modulo(1, m) : Modulo(0, m);
 
         k = min<ll>(k, ceil_log2(m) + 1);
         return Power_Tower(vector<ll>(k, a), m);
