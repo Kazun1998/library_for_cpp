@@ -40,6 +40,7 @@
 "verify/original/Composite.test.cpp": "2026-12-13 20:35:25 +0900",
 "verify/original/Digit.test.cpp": "2026-12-04 00:00:35 +0900",
 "verify/original/Disjoint_Sparse_Table.test.cpp": "2026-12-13 20:35:07 +0900",
+"verify/original/Divisors.test.cpp": "2026-12-20 13:55:04 +0900",
 "verify/original/Double_Add_Convolution.test.cpp": "2026-12-04 00:00:35 +0900",
 "verify/original/Fraction.test.cpp": "2026-12-04 00:00:35 +0900",
 "verify/original/Functional_Graph.test.cpp": "2026-12-04 00:00:35 +0900",
@@ -177,5 +178,5 @@
 "verify/yukicoder/2654.test.cpp": "2026-12-04 00:00:35 +0900",
 "verify/yukicoder/3166.test.cpp": "2026-12-13 20:58:52 +0900",
 "verify/yukicoder/763.test.cpp": "2026-12-04 00:00:35 +0900",
-"verify/yukicoder/Modulo_Order.test.cpp": "2026-12-04 00:00:35 +0900"
+"verify/yukicoder/Modulo_Order.test.cpp": "2026-12-20 13:52:46 +0900"
 }
