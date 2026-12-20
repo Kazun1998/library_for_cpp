@@ -3,16 +3,17 @@
 #include"../../template/template.hpp"
 
 // x = floor(sqrt(N)) であるか (N >= 0) を, 定義 x^2 <= N < (x + 1)^2 から判定する.
+// x <= 3037000500 のとき (x + 1)^2 < 2^64 なので, unsigned long long で積を計算できる.
 bool is_floor_sqrt(ll N, ll x) {
-    if (x < 0) { return false; }
-    __int128_t n = N, y = x;
+    if (x < 0 || x > 3037000500) { return false; }
+    unsigned long long n = N, y = x;
     return y * y <= n && n < (y + 1) * (y + 1);
 }
 
 // x = ceil(sqrt(N)) であるか (N >= 1) を, 定義 (x - 1)^2 < N <= x^2 から判定する.
 bool is_ceil_sqrt(ll N, ll x) {
-    if (x < 1) { return false; }
-    __int128_t n = N, y = x;
+    if (x < 1 || x > 3037000500) { return false; }
+    unsigned long long n = N, y = x;
     return (y - 1) * (y - 1) < n && n <= y * y;
 }
 
