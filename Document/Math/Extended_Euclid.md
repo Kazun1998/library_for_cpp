@@ -22,15 +22,25 @@ documentation_of: //Math/Extended_Euclid.hpp
 定義 1 (拡張 Euclid の互除法)
 ---
 
-整数の列 $r_i, s_i, t_i$ と $q_i$ を次のように定める.
+整数の列 $r_i, q_i$ を, $r_0 = a$, $r_1 = b$ とし, $i \geq 1$ について $r_i > 0$ である限り
 
-$$ r_0 = a, \quad r_1 = b, \quad s_0 = 1, \quad s_1 = 0, \quad t_0 = 0, \quad t_1 = 1. $$
+$$ q_i = \left\lfloor \frac{r_{i-1}}{r_i} \right\rfloor, \quad r_{i+1} = r_{i-1} - q_i r_i $$
 
-$i \geq 1$ について, $r_i > 0$ である限り,
+として定める. すなわち, $r_{i+1}$ は $r_{i-1}$ を $r_i$ で割った余りである.
 
-$$ \begin{aligned} q_i &= \left\lfloor \frac{r_{i-1}}{r_i} \right\rfloor, & r_{i+1} &= r_{i-1} - q_i r_i, \\ s_{i+1} &= s_{i-1} - q_i s_i, & t_{i+1} &= t_{i-1} - q_i t_i \end{aligned} $$
+さらに, $q_i$ が定まる $i$ について
 
-とする. すなわち, $r_{i+1}$ は $r_{i-1}$ を $r_i$ で割った余りである.
+$$ Q_i = \begin{pmatrix} 0 & 1 \\ 1 & -q_i \end{pmatrix} $$
+
+とおき, $2$ 次正方行列の列 $P_i$ を
+
+$$ P_0 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad P_i = Q_i P_{i-1} $$
+
+で定める. $P_i$ の成分を
+
+$$ P_i = \begin{pmatrix} s_i & t_i \\ s_{i+1} & t_{i+1} \end{pmatrix} $$
+
+と書く. $Q_i P_{i-1}$ の $1$ 行目は $P_{i-1}$ の $2$ 行目に等しいので, この書き方は矛盾しない. $2$ 行目を比べると, $s_{i+1} = s_{i-1} - q_i s_i$, $t_{i+1} = t_{i-1} - q_i t_i$ である.
 
 </div>
 
@@ -42,7 +52,12 @@ $$ \begin{aligned} q_i &= \left\lfloor \frac{r_{i-1}}{r_i} \right\rfloor, & r_{i
 定義 1 の列を考える.
 
 * (1) $r_{i+1} = 0$ を満たす $i \geq 0$ が存在する. 以下, その最小のものを $n$ とする.
-* (2) $0 \leq i \leq n + 1$ について, $a s_i + b t_i = r_i$ である.
+* (2) $0 \leq i \leq n$ について, 次が成り立つ.
+
+  $$ P_i \begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} r_i \\ r_{i+1} \end{pmatrix} $$
+
+  特に, $0 \leq i \leq n + 1$ について $a s_i + b t_i = r_i$ である.
+
 * (3) $r_n = \gcd(a, b)$ である.
 
 特に, $(x, y) = (s_n, t_n)$ は $ax + by = \gcd(a, b)$ を満たす.
@@ -60,19 +75,23 @@ $b = 0$ ならば $i = 0$ とすればよい. $b > 0$ とする. $r_i > 0$ な�
 
 **(2)**
 
-$i$ に関する帰納法で示す. $i = 0, 1$ のときは $a \cdot 1 + b \cdot 0 = a = r_0$, $a \cdot 0 + b \cdot 1 = b = r_1$ である. $1 \leq i \leq n$ について, $i - 1, i$ で成り立つとすると,
+$1 \leq i \leq n$ について,
 
-$$ a s_{i+1} + b t_{i+1} = (a s_{i-1} + b t_{i-1}) - q_i (a s_i + b t_i) = r_{i-1} - q_i r_i = r_{i+1} $$
+$$ Q_i \begin{pmatrix} r_{i-1} \\ r_i \end{pmatrix} = \begin{pmatrix} r_i \\ r_{i-1} - q_i r_i \end{pmatrix} = \begin{pmatrix} r_i \\ r_{i+1} \end{pmatrix} $$
 
-である.
+である. $P_0$ は単位行列なので, $P_i = Q_i Q_{i-1} \cdots Q_1$ であり, $i$ に関する帰納法により成り立つ.
 
 **(3)**
 
-$1 \leq i \leq n$ について, $r_{i+1} = r_{i-1} - q_i r_i$ なので, $r_{i-1}, r_i$ の公約数と $r_i, r_{i+1}$ の公約数は一致する. よって $\gcd(r_{i-1}, r_i) = \gcd(r_i, r_{i+1})$ であり,
+(2) より
 
-$$ \gcd(a, b) = \gcd(r_0, r_1) = \gcd(r_n, r_{n+1}) = \gcd(r_n, 0) = r_n $$
+$$ P_n \begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} r_n \\ 0 \end{pmatrix} $$
 
-である.
+である. $\det Q_i = -1$ なので $\det P_n = \pm 1$ であり, $P_n^{-1}$ は整数を成分とする行列である. よって
+
+$$ \begin{pmatrix} a \\ b \end{pmatrix} = P_n^{-1} \begin{pmatrix} r_n \\ 0 \end{pmatrix} $$
+
+の各成分は $r_n$ の倍数なので, $r_n$ は $a, b$ の公約数である. 一方, $a s_n + b t_n = r_n$ なので, $a, b$ の公約数は全て $r_n$ を割り切る. $r_n \geq 0$ なので, $r_n = \gcd(a, b)$ である.
 
 </div>
 
@@ -87,7 +106,7 @@ $$ \gcd(a, b) = \gcd(r_0, r_1) = \gcd(r_n, r_{n+1}) = \gcd(r_n, 0) = r_n $$
 
 * (1) $0 \leq i \leq n + 1$ について, $(-1)^i s_i \geq 0$, $(-1)^{i+1} t_i \geq 0$ である.
 * (2) $1 \leq i \leq n$ について, $\lvert s_{i+1} \rvert = \lvert s_{i-1} \rvert + q_i \lvert s_i \rvert$, $\lvert t_{i+1} \rvert = \lvert t_{i-1} \rvert + q_i \lvert t_i \rvert$ である.
-* (3) $0 \leq i \leq n$ について, $s_i t_{i+1} - s_{i+1} t_i = (-1)^i$ である.
+* (3) $0 \leq i \leq n$ について, $\det P_i = s_i t_{i+1} - s_{i+1} t_i = (-1)^i$ である.
 
 </div>
 
@@ -106,11 +125,7 @@ $$ (-1)^{i+1} s_{i+1} = (-1)^{i-1} s_{i-1} + q_i \cdot (-1)^i s_i = \lvert s_{i-
 
 **(3)**
 
-$i$ に関する帰納法で示す. $i = 0$ のときは $s_0 t_1 - s_1 t_0 = 1$ である. $i$ で成り立つとすると,
-
-$$ \begin{aligned} s_{i+1} t_{i+2} - s_{i+2} t_{i+1} &= s_{i+1} (t_i - q_{i+1} t_{i+1}) - (s_i - q_{i+1} s_{i+1}) t_{i+1} \\ &= -(s_i t_{i+1} - s_{i+1} t_i) = (-1)^{i+1} \end{aligned} $$
-
-である.
+$\det P_0 = 1$, $\det Q_i = -1$ であり, $P_i = Q_i Q_{i-1} \cdots Q_1$ なので, $\det P_i = (-1)^i$ である.
 
 </div>
 
@@ -121,7 +136,7 @@ $$ \begin{aligned} s_{i+1} t_{i+2} - s_{i+2} t_{i+1} &= s_{i+1} (t_i - q_{i+1} t
 
 さらに $a, b > 0$ とし, $g = \gcd(a, b)$ とおく. 命題 2 の $n$ を取る.
 
-* (1) ある $\varepsilon \in \lbrace 1, -1 \rbrace$ について, $s_{n+1} = \varepsilon \frac{b}{g}$, $t_{n+1} = -\varepsilon \frac{a}{g}$ である.
+* (1) $s_{n+1} = (-1)^{n+1} \frac{b}{g}$, $t_{n+1} = (-1)^n \frac{a}{g}$ である.
 * (2) $0 \leq i \leq n + 1$ について, $\lvert s_i \rvert \leq \frac{b}{g}$, $\lvert t_i \rvert \leq \frac{a}{g}$ である.
 
 特に, $(x, y) = (s_n, t_n)$ は $\lvert x \rvert \leq \frac{b}{g}$, $\lvert y \rvert \leq \frac{a}{g}$ を満たす.
@@ -135,9 +150,15 @@ $$ \begin{aligned} s_{i+1} t_{i+2} - s_{i+2} t_{i+1} &= s_{i+1} (t_i - q_{i+1} t
 
 **(1)**
 
-$a = g a'$, $b = g b'$ とおくと, $a', b'$ は互いに素である. 命題 2 (2) より $a s_{n+1} + b t_{n+1} = r_{n+1} = 0$ なので, $a' s_{n+1} = -b' t_{n+1}$ である. $b' \mid a' s_{n+1}$ と $\gcd(a', b') = 1$ より $b' \mid s_{n+1}$ なので, $s_{n+1} = k b'$ とおける. これを代入すると $t_{n+1} = -k a'$ である.
+命題 3 (3) より $\det P_n = (-1)^n$ なので,
 
-命題 3 (3) より $s_n t_{n+1} - s_{n+1} t_n = (-1)^n$ であり, 左辺は $k$ の倍数なので $k \mid 1$, すなわち $k = \pm 1$ である.
+$$ P_n^{-1} = (-1)^n \begin{pmatrix} t_{n+1} & -t_n \\ -s_{n+1} & s_n \end{pmatrix} $$
+
+である. 命題 2 (2), (3) より $P_n (a, b)^\top = (g, 0)^\top$ なので,
+
+$$ \begin{pmatrix} a \\ b \end{pmatrix} = P_n^{-1} \begin{pmatrix} g \\ 0 \end{pmatrix} = (-1)^n g \begin{pmatrix} t_{n+1} \\ -s_{n+1} \end{pmatrix} $$
+
+である. $g > 0$ なので, 成分を比べて $t_{n+1} = (-1)^n \frac{a}{g}$, $s_{n+1} = (-1)^{n+1} \frac{b}{g}$ を得る.
 
 **(2)**
 
