@@ -172,6 +172,7 @@
 "verify/yosupo_library_checker/tree/Rooted_Tree_Isomorphism_Classification.test.cpp": "2026-12-04 00:00:35 +0900",
 "verify/yosupo_library_checker/tree/Tree_Diameter.test.cpp": "2026-12-04 00:00:35 +0900",
 "verify/yosupo_library_checker/tree/Tree_Path_Composite_Sum.test.cpp": "2026-12-04 00:00:35 +0900",
+"verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp": "2026-12-20 16:55:38 +0900",
 "verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp": "2026-12-13 20:34:50 +0900",
 "verify/yukicoder/1358.test.cpp": "2026-12-19 01:23:37 +0900",
 "verify/yukicoder/1780.test.cpp": "2026-12-04 00:00:35 +0900",
