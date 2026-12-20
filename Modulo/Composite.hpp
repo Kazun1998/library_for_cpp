@@ -1,11 +1,13 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Composite.hpp
+
 #include"Modulo.hpp"
 
 namespace modulo {
-    class IncompatibleModuloComposite : public exception {
-      public: // publicに指定
-      const char* what() const noexcept override { return "合成が存在しません"; }
+    class IncompatibleModuloComposite : public std::exception {
+        public:
+        const char* what() const noexcept override { return "合成が存在しません"; }
     };
 
     Modulo Composite(Modulo A, Modulo B) {
@@ -20,11 +22,10 @@ namespace modulo {
 
         ll s = Modulo(n, m).inverse().a;
 
-        auto alpha = Modulo(a, n * m * g);
-        auto beta = Modulo(n * g, n * m * g);
-        auto gamma = Modulo(d * s, n * m * g);
+        // x = a + (n g) t (t = d s mod m) とすると, 0 <= x < n m g なので, 法 n m g での剰余は不要.
+        ll t = safe_mod(static_cast<ll>(static_cast<__int128>(d) * s % m), m);
 
-        return alpha + beta * gamma;
+        return Modulo(a + (n * g) * t, n * m * g);
     }
 
     Modulo Composite() { return Modulo(0, 1); }

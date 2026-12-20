@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Data_Structure/Best_Sum.hpp
+
 #include "../template/template.hpp"
 #include "../template/concepts.hpp"
 
@@ -118,6 +120,8 @@ class Best_Sum {
     /// @param x 判定する要素.
     /// @return 含まれているなら true, そうでないなら false.
     bool contains(G x) const {
+        if (reversal) x = neg(x);
+
         return more.find(x) != more.end() || less.find(x) != less.end();
     }
 
