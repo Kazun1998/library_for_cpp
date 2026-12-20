@@ -748,6 +748,9 @@ data:
       title: "Longest Common Substring (\u6700\u9577\u5171\u901A\u90E8\u5206\u6587\
         \u5B57\u5217)"
     - icon: ':heavy_check_mark:'
+      path: String/Manacher.hpp
+      title: Manacher
+    - icon: ':heavy_check_mark:'
       path: String/Number_of_Substrings.hpp
       title: "\u9023\u7D9A\u90E8\u5206\u5217\u306E\u7A2E\u985E\u6570"
     - icon: ':heavy_check_mark:'
@@ -1360,6 +1363,9 @@ data:
       title: verify/yosupo_library_checker/sample/a_plus_b.test.cpp
   - name: verify/yosupo_library_checker/string
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/yosupo_library_checker/string/Enumerate_Palindromes.test.cpp
+      title: verify/yosupo_library_checker/string/Enumerate_Palindromes.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/string/Longest_Common_Substring.test.cpp
       title: verify/yosupo_library_checker/string/Longest_Common_Substring.test.cpp
