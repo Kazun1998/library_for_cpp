@@ -443,13 +443,13 @@ data:
   path: Segment_Tree/Lazy_Segment_Tree.hpp
   requiredBy:
   - Segment_Tree/preset/Range_Add_Range_Sum.hpp
-  - Segment_Tree/preset/Range_Composite_Range_Sum.hpp
   - Segment_Tree/preset/Range_Add_Range_Min.hpp
+  - Segment_Tree/preset/Range_Composite_Range_Sum.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/aizu_online_judge/dsl/2H.test.cpp
   - verify/aizu_online_judge/dsl/2G_2.test.cpp
+  - verify/aizu_online_judge/dsl/2H.test.cpp
   - verify/yosupo_library_checker/data_structure/Range_Affine_Range_Sum.test.cpp
 documentation_of: Segment_Tree/Lazy_Segment_Tree.hpp
 layout: document

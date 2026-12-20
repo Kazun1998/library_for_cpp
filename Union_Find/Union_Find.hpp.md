@@ -398,19 +398,19 @@ data:
   isVerificationFile: false
   path: Union_Find/Union_Find.hpp
   requiredBy:
+  - Algebra/Todd_Coxeter.hpp
   - Graph/Weighted_Graph/Kruskal.hpp
   - Union_Find/Group_Action_Union_Find.hpp
   - Union_Find/Coloring_Union_Find.hpp
-  - Algebra/Todd_Coxeter.hpp
   timestamp: '2026-12-18 01:04:37+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
   - verify/yosupo_library_checker/data_structure/Union_Find.test.cpp
-  - verify/original/Union_Find.test.cpp
-  - verify/original/Coloring_Union_Find.test.cpp
+  - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
   - verify/original/Group_Action_Union_Find.test.cpp
   - verify/original/Todd_Coxeter.test.cpp
+  - verify/original/Union_Find.test.cpp
+  - verify/original/Coloring_Union_Find.test.cpp
 documentation_of: Union_Find/Union_Find.hpp
 layout: document
 title: Union Find

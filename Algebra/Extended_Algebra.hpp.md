@@ -28,7 +28,7 @@ data:
     title: "\u534A\u74B0\u4E0A\u306E\u884C\u5217"
   - icon: ':heavy_check_mark:'
     path: Max_Flow/Project_Selection_Problem.hpp
-    title: Max_Flow/Project_Selection_Problem.hpp
+    title: Project Selection Problem
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/yukicoder/1780.test.cpp
@@ -422,8 +422,8 @@ data:
   isVerificationFile: false
   path: Algebra/Extended_Algebra.hpp
   requiredBy:
-  - Max_Flow/Project_Selection_Problem.hpp
   - Algebra/Semiring_Matrix.hpp
+  - Max_Flow/Project_Selection_Problem.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

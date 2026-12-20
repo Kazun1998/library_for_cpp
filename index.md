@@ -551,7 +551,7 @@ data:
       title: "\u6700\u5927\u6D41"
     - icon: ':heavy_check_mark:'
       path: Max_Flow/Project_Selection_Problem.hpp
-      title: Max_Flow/Project_Selection_Problem.hpp
+      title: Project Selection Problem
   - name: Min_Cost_Flow
     pages:
     - icon: ':warning:'
