@@ -137,9 +137,7 @@ $\det P_0 = 1$, $\det Q_i = -1$ であり, $P_i = Q_i Q_{i-1} \cdots Q_1$ なの
 さらに $a, b > 0$ とし, $g = \gcd(a, b)$ とおく. 命題 2 の $n$ を取る.
 
 * (1) $s_{n+1} = (-1)^{n+1} \frac{b}{g}$, $t_{n+1} = (-1)^n \frac{a}{g}$ である.
-* (2) $0 \leq i \leq n + 1$ について, $\lvert s_i \rvert \leq \frac{b}{g}$, $\lvert t_i \rvert \leq \frac{a}{g}$ である.
-
-特に, $(x, y) = (s_n, t_n)$ は $\lvert x \rvert \leq \frac{b}{g}$, $\lvert y \rvert \leq \frac{a}{g}$ を満たす.
+* (2) $(x, y) = (s_n, t_n)$ は $\lvert x \rvert \leq \frac{b}{g}$, $\lvert y \rvert \leq \frac{a}{g}$ を満たす.
 
 </div>
 
@@ -162,13 +160,14 @@ $$ \begin{pmatrix} a \\ b \end{pmatrix} = P_n^{-1} \begin{pmatrix} g \\ 0 \end{p
 
 **(2)**
 
-$b > 0$ なので $n \geq 1$ である. $2 \leq i \leq n$ について, $r_i$ は $r_{i-2}$ を $r_{i-1}$ で割った余りなので $0 < r_i < r_{i-1}$ であり, $q_i \geq 1$ である. よって, 命題 3 (2) より
+$b > 0$ なので $n \geq 1$ である.
 
-$$ \lvert s_{i+1} \rvert = \lvert s_{i-1} \rvert + q_i \lvert s_i \rvert \geq \lvert s_i \rvert \quad (2 \leq i \leq n) $$
+* $n = 1$ のとき: $s_1 = 0$, $t_1 = 1$ であり, $\frac{a}{g}$ は正の整数なので成り立つ.
+* $n \geq 2$ のとき: $r_n$ は $r_{n-2}$ を $r_{n-1}$ で割った余りなので $0 < r_n < r_{n-1}$ であり, $q_n \geq 1$ である. よって, 命題 3 (2) と, この定理の (1) より
 
-なので, $\lvert s_2 \rvert, \lvert s_3 \rvert, \dots, \lvert s_{n+1} \rvert$ は広義単調増加である. (1) と合わせて, $2 \leq i \leq n + 1$ について $\lvert s_i \rvert \leq \lvert s_{n+1} \rvert = \frac{b}{g}$ である. また, $\frac{b}{g}$ は正の整数なので, $\lvert s_0 \rvert = 1 \leq \frac{b}{g}$, $\lvert s_1 \rvert = 0 \leq \frac{b}{g}$ である.
+  $$ \lvert s_n \rvert \leq \lvert s_{n-1} \rvert + q_n \lvert s_n \rvert = \lvert s_{n+1} \rvert = \frac{b}{g} $$
 
-$t_i$ についても同様である ($\lvert t_0 \rvert = 0$, $\lvert t_1 \rvert = 1$ である).
+  である. $t_n$ についても同様に $\lvert t_n \rvert \leq \lvert t_{n+1} \rvert = \frac{a}{g}$ である.
 
 </div>
 
@@ -186,7 +185,7 @@ $t_i$ についても同様である ($\lvert t_0 \rvert = 0$, $\lvert t_1 \rver
 証明
 ---
 
-まず, $2 \leq i \leq n$ について $r_{i+1} < \frac{r_{i-1}}{2}$ であることを示す. 定理 4 の証明と同様に $r_i < r_{i-1}$ である.
+まず, $2 \leq i \leq n$ について $r_{i+1} < \frac{r_{i-1}}{2}$ であることを示す. $r_i$ は $r_{i-2}$ を $r_{i-1}$ で割った余りなので, $r_i < r_{i-1}$ である.
 
 * $r_i \leq \frac{r_{i-1}}{2}$ のとき: $r_{i+1} < r_i \leq \frac{r_{i-1}}{2}$ である.
 * $r_i > \frac{r_{i-1}}{2}$ のとき: $q_i = 1$ なので, $r_{i+1} = r_{i-1} - r_i < \frac{r_{i-1}}{2}$ である.
@@ -248,7 +247,6 @@ tuple<T, T, T> Extended_Euclid(T a, T b)
 * **制約**
   * `T` は符号付き整数型.
   * $a, b$ は `T` の最小値ではない ($\lvert a \rvert, \lvert b \rvert$ が `T` で表せる).
-  * この制約の下で, 途中計算はオーバーフローしない. 実際, 定理 4 より $\lvert s_i \rvert \leq \lvert b \rvert$, $\lvert t_i \rvert \leq \lvert a \rvert$ であり, 命題 3 (2) より $\lvert q_i s_i \rvert \leq \lvert s_{i+1} \rvert$, $\lvert q_i t_i \rvert \leq \lvert t_{i+1} \rvert$ である. また, $q_i r_i \leq r_{i-1}$ である.
 * **計算量**
   * $a, b \neq 0$ のとき, $O(1 + \log \min(\lvert a \rvert, \lvert b \rvert))$ (命題 5).
   * $a = 0$ または $b = 0$ のとき, $O(1)$.
