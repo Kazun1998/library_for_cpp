@@ -136,6 +136,11 @@ tuple<T, T, T> Extended_Euclid(T a, T b)
 
 * $ax + by = \gcd(a, b)$ を満たす整数の組 $(x, y)$ と $g = \gcd(a, b)$ を求める.
 * 系 3 の $(x, y)$ を求める. すなわち, $\lvert a \rvert, \lvert b \rvert$ に対して拡張 Euclid の互除法を行い, 最後に $x, y$ の符号を $a, b$ の符号に合わせる.
+* 実装では, 行列 $P_i$ の各成分と $r_i, r_{i+1}$ を変数として持ち, ループのたびに $P_{i+1} = Q_{i+1} P_i$ と更新する. 変数との対応は次のとおりである (`a`, `b` は $\lvert a \rvert, \lvert b \rvert$ に置き換えたあとの変数).
+
+  $$ P_i = \begin{pmatrix} s_i & t_i \\ s_{i+1} & t_{i+1} \end{pmatrix} = \begin{pmatrix} \mathtt{s} & \mathtt{u} \\ \mathtt{t} & \mathtt{v} \end{pmatrix}, \quad \begin{pmatrix} r_i \\ r_{i+1} \end{pmatrix} = \begin{pmatrix} \mathtt{a} \\ \mathtt{b} \end{pmatrix} $$
+
+  ループを抜けるのは $r_{i+1} = 0$, すなわち $i = n$ のときなので, そのときの `s`, `u`, `a` が $s_n, t_n, r_n = \gcd(a, b)$ である.
 * **返り値**
   * 組 $(x, y, g)$. $g \geq 0$ である.
   * $b = 0$ のときは $(\varepsilon_a, 0, \lvert a \rvert)$, $a = 0, b \neq 0$ のときは $(0, \varepsilon_b, \lvert b \rvert)$ である. 特に, $a = b = 0$ のときは $(1, 0, 0)$ である.
