@@ -129,7 +129,9 @@ $$ ax + by = \lvert a \rvert s_n + \lvert b \rvert t_n = g $$
 
 実装では, $a, b$ をそれぞれ $\lvert a \rvert, \lvert b \rvert$ に置き換えたうえで, 行列 $P_i$ の各成分と $r_i, r_{i+1}$ を変数として持ち, ループのたびに $P_{i+1} = Q_{i+1} P_i$ と更新する. 変数との対応は次のとおりである.
 
-$$ P_i = \begin{pmatrix} s_i & t_i \\ s_{i+1} & t_{i+1} \end{pmatrix} = \begin{pmatrix} \mathtt{s} & \mathtt{u} \\ \mathtt{t} & \mathtt{v} \end{pmatrix}, \quad \begin{pmatrix} r_i \\ r_{i+1} \end{pmatrix} = \begin{pmatrix} \mathtt{a} \\ \mathtt{b} \end{pmatrix} $$
+* `s`, `u`: $P_i$ の $1$ 行目の成分 $s_i, t_i$.
+* `t`, `v`: $P_i$ の $2$ 行目の成分 $s_{i+1}, t_{i+1}$.
+* `a`, `b`: $r_i, r_{i+1}$.
 
 ループを抜けるのは $r_{i+1} = 0$, すなわち $i = n$ のときなので, そのときの `s`, `u`, `a` が $s_n, t_n, r_n = \gcd(a, b)$ である. 最後に, 系 3 に従って `s`, `u` の符号を元の $a, b$ の符号に合わせる.
 
