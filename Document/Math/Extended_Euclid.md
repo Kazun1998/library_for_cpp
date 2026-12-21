@@ -7,7 +7,7 @@ documentation_of: //Math/Extended_Euclid.hpp
 
 整数 $a, b$ に対して, $ax + by = \gcd(a, b)$ を満たす整数の組 $(x, y)$ と $\gcd(a, b)$ を, 拡張 Euclid の互除法により求める.
 
-返す $(x, y)$ は, $a, b \neq 0$ のとき $\lvert x \rvert \leq \frac{\lvert b \rvert}{\gcd(a, b)}$, $\lvert y \rvert \leq \frac{\lvert a \rvert}{\gcd(a, b)}$ を満たす. 計算量は $a, b \neq 0$ のとき $O(1 + \log \min(\lvert a \rvert, \lvert b \rvert))$ である.
+計算量は $a, b \neq 0$ のとき $O(1 + \log \min(\lvert a \rvert, \lvert b \rvert))$ である.
 
 ## Theory
 
@@ -95,124 +95,20 @@ $$ \begin{pmatrix} a \\ b \end{pmatrix} = P_n^{-1} \begin{pmatrix} r_n \\ 0 \end
 
 </div>
 
-次の命題は, 係数 $s_i, t_i$ の大きさを評価するための準備である.
-
-<div class="proposition" markdown="1">
-
-命題 3
----
-
-命題 2 の $n$ を取る.
-
-* (1) $0 \leq i \leq n + 1$ について, $(-1)^i s_i \geq 0$, $(-1)^{i+1} t_i \geq 0$ である.
-* (2) $1 \leq i \leq n$ について, $\lvert s_{i+1} \rvert = \lvert s_{i-1} \rvert + q_i \lvert s_i \rvert$, $\lvert t_{i+1} \rvert = \lvert t_{i-1} \rvert + q_i \lvert t_i \rvert$ である.
-* (3) $0 \leq i \leq n$ について, $\det P_i = s_i t_{i+1} - s_{i+1} t_i = (-1)^i$ である.
-
-</div>
-
-<div class="proof" markdown="1">
-
-証明
----
-
-**(1), (2)**
-
-$i = 0, 1$ のとき, $s_0 = 1, s_1 = 0, t_0 = 0, t_1 = 1$ なので (1) は成り立つ. $1 \leq i \leq n$ について, $i - 1, i$ で (1) が成り立つとする. $q_i \geq 0$ なので,
-
-$$ (-1)^{i+1} s_{i+1} = (-1)^{i-1} s_{i-1} + q_i \cdot (-1)^i s_i = \lvert s_{i-1} \rvert + q_i \lvert s_i \rvert \geq 0 $$
-
-である. 同様に $(-1)^{i+2} t_{i+1} = \lvert t_{i-1} \rvert + q_i \lvert t_i \rvert \geq 0$ である. よって, 帰納法により (1) が成り立ち, この等式から (2) が従う.
-
-**(3)**
-
-$\det P_0 = 1$, $\det Q_i = -1$ であり, $P_i = Q_i Q_{i-1} \cdots Q_1$ なので, $\det P_i = (-1)^i$ である.
-
-</div>
-
-<div class="theorem" markdown="1">
-
-定理 4
----
-
-さらに $a, b > 0$ とし, $g = \gcd(a, b)$ とおく. 命題 2 の $n$ を取る.
-
-* (1) $s_{n+1} = (-1)^{n+1} \frac{b}{g}$, $t_{n+1} = (-1)^n \frac{a}{g}$ である.
-* (2) $(x, y) = (s_n, t_n)$ は $\lvert x \rvert \leq \frac{b}{g}$, $\lvert y \rvert \leq \frac{a}{g}$ を満たす.
-
-</div>
-
-<div class="proof" markdown="1">
-
-証明
----
-
-**(1)**
-
-命題 3 (3) より $\det P_n = (-1)^n$ なので,
-
-$$ P_n^{-1} = (-1)^n \begin{pmatrix} t_{n+1} & -t_n \\ -s_{n+1} & s_n \end{pmatrix} $$
-
-である. 命題 2 (2), (3) より $P_n (a, b)^\top = (g, 0)^\top$ なので,
-
-$$ \begin{pmatrix} a \\ b \end{pmatrix} = P_n^{-1} \begin{pmatrix} g \\ 0 \end{pmatrix} = (-1)^n g \begin{pmatrix} t_{n+1} \\ -s_{n+1} \end{pmatrix} $$
-
-である. $g > 0$ なので, 成分を比べて $t_{n+1} = (-1)^n \frac{a}{g}$, $s_{n+1} = (-1)^{n+1} \frac{b}{g}$ を得る.
-
-**(2)**
-
-$b > 0$ なので $n \geq 1$ である.
-
-* $n = 1$ のとき: $s_1 = 0$, $t_1 = 1$ であり, $\frac{a}{g}$ は正の整数なので成り立つ.
-* $n \geq 2$ のとき: $r_n$ は $r_{n-2}$ を $r_{n-1}$ で割った余りなので $0 < r_n < r_{n-1}$ であり, $q_n \geq 1$ である. よって, 命題 3 (2) と, この定理の (1) より
-
-  $$ \lvert s_n \rvert \leq \lvert s_{n-1} \rvert + q_n \lvert s_n \rvert = \lvert s_{n+1} \rvert = \frac{b}{g} $$
-
-  である. $t_n$ についても同様に $\lvert t_n \rvert \leq \lvert t_{n+1} \rvert = \frac{a}{g}$ である.
-
-</div>
-
-<div class="proposition" markdown="1">
-
-命題 5
----
-
-さらに $a, b > 0$ とし, $m = \min(a, b)$ とおく. 命題 2 の $n$ について, $n \leq 2 \log_2 m + 3$ である.
-
-</div>
-
-<div class="proof" markdown="1">
-
-証明
----
-
-まず, $2 \leq i \leq n$ について $r_{i+1} < \frac{r_{i-1}}{2}$ であることを示す. $r_i$ は $r_{i-2}$ を $r_{i-1}$ で割った余りなので, $r_i < r_{i-1}$ である.
-
-* $r_i \leq \frac{r_{i-1}}{2}$ のとき: $r_{i+1} < r_i \leq \frac{r_{i-1}}{2}$ である.
-* $r_i > \frac{r_{i-1}}{2}$ のとき: $q_i = 1$ なので, $r_{i+1} = r_{i-1} - r_i < \frac{r_{i-1}}{2}$ である.
-
-次に, $r_j = m$ を満たす $j \in \lbrace 1, 2 \rbrace$ を取る. $a \geq b$ ならば $j = 1$ である. $a < b$ ならば $q_1 = 0$ なので $r_2 = a$ であり, $j = 2$ である. いずれの場合も $r_j > 0$ なので $j \leq n$ である.
-
-$j + 2k \leq n$ を満たす最大の整数 $k \geq 0$ を取る. このとき $n \leq j + 2k + 1$ である.
-
-* $k = 0$ のとき: $n \leq j + 1 \leq 3 \leq 2 \log_2 m + 3$ である.
-* $k \geq 1$ のとき: 前半の結果を $i = j + 1, j + 3, \dots, j + 2k - 1$ に適用すると, $r_{j+2k} < \frac{m}{2^k}$ である. $j + 2k \leq n$ より $r_{j+2k} \geq 1$ なので $2^k < m$, すなわち $k < \log_2 m$ である. よって, $n \leq j + 2k + 1 < 2 \log_2 m + 3$ である.
-
-</div>
-
 ### 負の整数を含む場合
 
 負の整数を含む場合は, 絶対値に対して前節の結果を適用し, 符号を調整すればよい.
 
 <div class="corollary" markdown="1">
 
-系 6
+系 3
 ---
 
 $a, b$ を整数とし, $g = \gcd(a, b)$ とおく. $\lvert a \rvert, \lvert b \rvert$ に対して定義 1 の列を作り, 命題 2 の $n$ を取る. $\varepsilon_a, \varepsilon_b$ を, $a \geq 0$ ならば $\varepsilon_a = 1$, $a < 0$ ならば $\varepsilon_a = -1$ と定める ($\varepsilon_b$ も同様). このとき,
 
 $$ (x, y) = (\varepsilon_a s_n, \varepsilon_b t_n) $$
 
-は $ax + by = g$ を満たす. さらに, $a, b \neq 0$ ならば $\lvert x \rvert \leq \frac{\lvert b \rvert}{g}$, $\lvert y \rvert \leq \frac{\lvert a \rvert}{g}$ である.
+は $ax + by = g$ を満たす.
 
 </div>
 
@@ -225,7 +121,7 @@ $a = \varepsilon_a \lvert a \rvert$, $b = \varepsilon_b \lvert b \rvert$ であ�
 
 $$ ax + by = \lvert a \rvert s_n + \lvert b \rvert t_n = g $$
 
-である. 後半は, $\lvert x \rvert = \lvert s_n \rvert$, $\lvert y \rvert = \lvert t_n \rvert$ と定理 4 から従う.
+である.
 
 </div>
 
@@ -239,16 +135,15 @@ tuple<T, T, T> Extended_Euclid(T a, T b)
 ```
 
 * $ax + by = \gcd(a, b)$ を満たす整数の組 $(x, y)$ と $g = \gcd(a, b)$ を求める.
-* 系 6 の $(x, y)$ を求める. すなわち, $\lvert a \rvert, \lvert b \rvert$ に対して拡張 Euclid の互除法を行い, 最後に $x, y$ の符号を $a, b$ の符号に合わせる.
+* 系 3 の $(x, y)$ を求める. すなわち, $\lvert a \rvert, \lvert b \rvert$ に対して拡張 Euclid の互除法を行い, 最後に $x, y$ の符号を $a, b$ の符号に合わせる.
 * **返り値**
   * 組 $(x, y, g)$. $g \geq 0$ である.
-  * $a, b \neq 0$ のとき, $\lvert x \rvert \leq \frac{\lvert b \rvert}{g}$, $\lvert y \rvert \leq \frac{\lvert a \rvert}{g}$ である (系 6).
   * $b = 0$ のときは $(\varepsilon_a, 0, \lvert a \rvert)$, $a = 0, b \neq 0$ のときは $(0, \varepsilon_b, \lvert b \rvert)$ である. 特に, $a = b = 0$ のときは $(1, 0, 0)$ である.
 * **制約**
   * `T` は符号付き整数型.
   * $a, b$ は `T` の最小値ではない ($\lvert a \rvert, \lvert b \rvert$ が `T` で表せる).
 * **計算量**
-  * $a, b \neq 0$ のとき, $O(1 + \log \min(\lvert a \rvert, \lvert b \rvert))$ (命題 5).
+  * $a, b \neq 0$ のとき, $O(1 + \log \min(\lvert a \rvert, \lvert b \rvert))$.
   * $a = 0$ または $b = 0$ のとき, $O(1)$.
 
 ## History
