@@ -105,6 +105,28 @@ namespace digraph {
         }
     };
 
+    /// @brief 有向グラフ D を強連結成分に縮約する.
+    /// @param D 有向グラフ
+    /// @return (D の強連結成分分解 S, 縮約した有向グラフ (DAG) C) の組. C の頂点 i は S.components[i] に対応する.
+    /// 両端が異なる強連結成分に属する D の弧を, 重みを保ったまま, 始点の頂点番号の小さい順 (同じ始点では successors の順) に C に追加する (多重弧は残す).
+    /// @note 計算量: O(N + M) 時間 (N: 位数, M: サイズ)
+    template<typename W>
+    pair<Strongly_Connected_Components, Digraph<W>> condensation(const Digraph<W> &D) {
+        Strongly_Connected_Components S(D);
+
+        Digraph<W> C(S.component_count());
+        for (int u = 0; u < D.order(); u++) {
+            for (int id: D.successors(u)) {
+                const auto &arc = D.get_arc(id);
+                if (S.same(arc.source, arc.target)) { continue; }
+
+                C.add_arc(S.component_ids[arc.source], S.component_ids[arc.target], arc.weight);
+            }
+        }
+
+        return {move(S), move(C)};
+    }
+
     /// @brief 有向グラフ D が強連結かどうかを判定する.
     /// @param D 有向グラフ
     /// @return 強連結成分がちょうど 1 個であるとき true. 特に, 位数 0 のときは false.
