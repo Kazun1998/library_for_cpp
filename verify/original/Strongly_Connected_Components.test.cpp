@@ -56,6 +56,34 @@ void check(int n, const vector<pair<int, int>> &arcs) {
         assert(S.component_ids[u] <= S.component_ids[v]);
     }
 
+    // 縮約: 両端が異なる成分の弧だけが, 始点の頂点番号順 (同じ始点では追加順) に残る.
+    {
+        auto [S2, C] = condensation(D);
+        assert(S2.component_ids == S.component_ids);
+        assert(C.order() == S.component_count());
+
+        vector<pair<int, int>> expected_arcs;
+        for (int u = 0; u < n; u++) {
+            for (auto [s, t]: arcs) {
+                if (s != u) { continue; }
+                unless(reach[s][t] && reach[t][s]) {
+                    expected_arcs.emplace_back(S.component_ids[s], S.component_ids[t]);
+                }
+            }
+        }
+
+        assert(C.size() == int(expected_arcs.size()));
+        // 弧 ID 順 (= 追加順) に読み出す.
+        vector<pair<int, int>> actual_arcs;
+        for (int id = 0; id < C.size(); id++) {
+            const auto &arc = C.get_arc(id);
+            // 縮約は DAG であり, 弧は番号の小さい成分から大きい成分へ向かう.
+            assert(arc.source < arc.target);
+            actual_arcs.emplace_back(arc.source, arc.target);
+        }
+        assert(actual_arcs == expected_arcs);
+    }
+
     // is_Strongly_Connected は強連結成分がちょうど 1 個であること.
     bool expected = (n > 0);
     for (int u = 0; u < n; u++) {
@@ -97,6 +125,34 @@ void verify() {
 
         D.add_arc(n - 1, 0);
         assert(is_Strongly_Connected(D));
+    }
+
+    // 重み付きの縮約: 重みが保たれる.
+    {
+        auto D = Digraph<ll>(4);
+        D.add_arc(0, 1, 10);
+        D.add_arc(1, 0, 20);
+        D.add_arc(1, 2, 30);
+        D.add_arc(0, 2, 40);
+        D.add_arc(2, 3, 50);
+        D.add_arc(3, 3, 60);
+
+        auto [S, C] = condensation(D);
+        assert(S.component_count() == 3);
+        assert(S.same(0, 1));
+
+        int a = S.component_ids[0], b = S.component_ids[2], c = S.component_ids[3];
+        assert(C.order() == 3);
+        assert(C.size() == 3);
+
+        // 始点の頂点番号順: 0 -> 2 (重み 40), 1 -> 2 (重み 30), 2 -> 3 (重み 50).
+        vector<tuple<int, int, ll>> expected{{a, b, 40}, {a, b, 30}, {b, c, 50}};
+        vector<tuple<int, int, ll>> actual;
+        for (int id = 0; id < C.size(); id++) {
+            const auto &arc = C.get_arc(id);
+            actual.emplace_back(arc.source, arc.target, arc.weight);
+        }
+        assert(actual == expected);
     }
 
     // ランダム
