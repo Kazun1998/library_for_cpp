@@ -52,6 +52,9 @@ data:
     path: verify/aizu_online_judge/grl/1C.test.cpp
     title: verify/aizu_online_judge/grl/1C.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Strongly_Connected_Components.test.cpp
+    title: verify/original/Strongly_Connected_Components.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
     title: verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
   - icon: ':heavy_check_mark:'
@@ -468,6 +471,7 @@ data:
   - verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
   - verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
   - verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
+  - verify/original/Strongly_Connected_Components.test.cpp
 documentation_of: Graph/Digraph/Digraph.hpp
 layout: document
 title: "\u6709\u5411 Graph"

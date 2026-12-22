@@ -103,6 +103,9 @@ data:
     path: verify/aizu_online_judge/grl/3B.test.cpp
     title: verify/aizu_online_judge/grl/3B.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Strongly_Connected_Components.test.cpp
+    title: verify/original/Strongly_Connected_Components.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
     title: verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
   - icon: ':heavy_check_mark:'
@@ -392,6 +395,7 @@ data:
   - verify/yosupo_library_checker/graph/Enumerate_Triangles.test.cpp
   - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
   - verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
+  - verify/original/Strongly_Connected_Components.test.cpp
 documentation_of: Graph/Common.hpp
 layout: document
 redirect_from:

@@ -901,6 +901,9 @@ data:
     path: verify/original/Segment_Tree.test.cpp
     title: verify/original/Segment_Tree.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Strongly_Connected_Components.test.cpp
+    title: verify/original/Strongly_Connected_Components.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Suffix_Array.test.cpp
     title: verify/original/Suffix_Array.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1691,6 +1694,7 @@ data:
   - verify/original/Binary_Trie.test.cpp
   - verify/original/Interval_Set.test.cpp
   - verify/original/Coloring_Union_Find.test.cpp
+  - verify/original/Strongly_Connected_Components.test.cpp
   - verify/original/Divisors.test.cpp
   - verify/original/Suffix_Array.test.cpp
   - verify/original/Digit.test.cpp
