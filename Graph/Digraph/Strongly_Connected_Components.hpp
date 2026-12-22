@@ -21,8 +21,8 @@ namespace digraph {
         /// @param D 有向グラフ
         /// @note 計算量: O(N + M) 時間 (N: 位数, M: サイズ)
         template<typename W>
-        Strongly_Connected_Components(const Digraph<W> &D) {
-            int n = D.order();
+        explicit Strongly_Connected_Components(const Digraph<W> &D) {
+            const int n = D.order();
 
             // 帰りがけ順を求める
             vector<int> order;
@@ -35,7 +35,7 @@ namespace digraph {
             reverse(all(order));
             component_ids.assign(n, -1);
 
-            for (int v: order) {
+            for (const int v: order) {
                 unless(component_ids[v] == -1) { continue; }
 
                 components.emplace_back(vector<int>());
@@ -53,7 +53,7 @@ namespace digraph {
 
         private:
         template<typename W>
-        void dfs1(const Digraph<W> &D, int start, vector<bool> &used, vector<int> &order) {
+        void dfs1(const Digraph<W> &D, const int start, vector<bool> &used, vector<int> &order) const {
             // (頂点, 次に見る弧の位置)
             vector<pair<int, int>> stack;
 
@@ -70,7 +70,7 @@ namespace digraph {
                     continue;
                 }
 
-                int w = D.get_arc(arcs[index++]).target;
+                const int w = D.get_arc(arcs[index++]).target;
                 if (used[w]) { continue; }
 
                 used[w] = true;
@@ -79,8 +79,8 @@ namespace digraph {
         }
 
         template<typename W>
-        void dfs2(const Digraph<W> &D, int start) {
-            int component_id = int(components.size()) - 1;
+        void dfs2(const Digraph<W> &D, const int start) {
+            const int component_id = int(components.size()) - 1;
 
             vector<pair<int, int>> stack;
 
@@ -96,7 +96,7 @@ namespace digraph {
                     continue;
                 }
 
-                int w = D.get_arc(arcs[index++]).source;
+                const int w = D.get_arc(arcs[index++]).source;
                 unless(component_ids[w] == -1) { continue; }
 
                 components[component_ids[w] = component_id].emplace_back(w);
@@ -116,7 +116,7 @@ namespace digraph {
 
         Digraph<W> C(S.component_count());
         for (int u = 0; u < D.order(); u++) {
-            for (int id: D.successors(u)) {
+            for (const int id: D.successors(u)) {
                 const auto &arc = D.get_arc(id);
                 if (S.same(arc.source, arc.target)) { continue; }
 
