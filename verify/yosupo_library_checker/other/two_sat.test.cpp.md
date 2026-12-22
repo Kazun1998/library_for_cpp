@@ -2,6 +2,15 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
+    path: Graph/Common.hpp
+    title: "\u91CD\u307F\u306A\u3057\u3092\u8868\u3059\u578B"
+  - icon: ':heavy_check_mark:'
+    path: Graph/Digraph/Digraph.hpp
+    title: "\u6709\u5411 Graph"
+  - icon: ':heavy_check_mark:'
+    path: Graph/Digraph/Strongly_Connected_Components.hpp
+    title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3"
+  - icon: ':heavy_check_mark:'
     path: Math/Two_SAT.hpp
     title: 2-SAT
   - icon: ':heavy_check_mark:'
@@ -227,100 +236,276 @@ data:
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
     \    }\n};\n#line 2 \"Math/Two_SAT.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Two_SAT.hpp\n\
-    \n#line 6 \"Math/Two_SAT.hpp\"\n\n/**\n * @brief 2-SAT (2-Satisfiability Problem)\
-    \ \u3092\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3092\u7528\u3044\u3066\u89E3\
-    \u304F\u30AF\u30E9\u30B9.\n */\nclass Two_SAT {\n    int N;\n    int id_number;\n\
-    \    vector<int> id, order;\n    vector<bool> used;\n\n    inline int var_to_index(const\
-    \ int v) const { return max(2 * v, 2 * (-v - 1) + 1); }\n\n    // \u5F27 X[i]\
-    \ => X[j] \u3092\u8FFD\u52A0\u3059\u308B. \u305F\u3060\u3057, X[~i] = not X[i]\
-    \ \u3068\u3059\u308B.\n    void add_clause(int i, int j) {\n        int p = var_to_index(i),\
-    \ q = var_to_index(j);\n        arc[p].emplace_back(q);\n        rev[q].emplace_back(p);\n\
-    \    }\n\n    void dfs1(int v) {\n        used[v] = true;\n        for (int w\
-    \ : arc[v]) {\n            unless(used[w]) { dfs1(w); }\n        }\n        order.emplace_back(v);\n\
-    \    }\n\n    void dfs2(int v) {\n        id[v] = id_number;\n        for (auto\
-    \ w : rev[v]) {\n            if (id[w] == -1) { dfs2(w); }\n        }\n    }\n\
-    \n    public:\n    vector<vector<int>> arc, rev;\n    bool satisfiable;\n    vector<bool>\
-    \ answer;\n\n    Two_SAT(int N): N(N) {\n        arc.resize(2 * N);\n        rev.resize(2\
-    \ * N);\n    }\n\n    int add_variable() {\n        int id = N;\n        arc.emplace_back(vector<int>());\
-    \ arc.emplace_back(vector<int>());\n        rev.emplace_back(vector<int>()); rev.emplace_back(vector<int>());\n\
-    \        N++;\n\n        return id;\n    }\n\n    vector<int> add_variables(int\
-    \ k = 1) {\n        vector<int> I;\n        for (; k > 0; k--) { I.emplace_back(add_variable());\
+    \n#line 2 \"Graph/Digraph/Strongly_Connected_Components.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Digraph/Strongly_Connected_Components.hpp\n\
+    \n#line 2 \"Graph/Digraph/Digraph.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Digraph/Digraph.hpp\n\
+    \n#line 2 \"Graph/Common.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Common.hpp\n\
+    \n#line 6 \"Graph/Common.hpp\"\n\nnamespace graph_common {\n    /// @brief \u91CD\
+    \u307F\u306A\u3057\u3092\u8868\u3059\u578B\n    /// \u8FBA\u30FB\u5F27\u306E\u91CD\
+    \u307F\u306E\u578B W \u306E\u65E2\u5B9A\u5024\u3068\u3057\u3066\u4F7F\u3046\u7A7A\
+    \u306E\u578B.\n    struct Empty {};\n}\n#line 7 \"Graph/Digraph/Digraph.hpp\"\n\
+    \nnamespace digraph {\n    using graph_common::Empty;\n\n    /**\n     * @brief\
+    \ \u5F27\n     * @tparam W \u91CD\u307F\u306E\u578B (\u91CD\u307F\u306A\u3057\u306E\
+    \u5834\u5408\u306F Empty)\n     */\n    template<typename W = Empty>\n    struct\
+    \ Arc {\n        int id, source, target;\n        [[no_unique_address]] W weight;\n\
+    \n        Arc(): id(-1), source(-1), target(-1), weight() {}\n        Arc(int\
+    \ id, int source, int target, W weight): id(id), source(source), target(target),\
+    \ weight(weight) {}\n    };\n\n    /**\n     * @brief \u6709\u5411 Graph\n   \
+    \  * @tparam W \u91CD\u307F\u306E\u578B (\u91CD\u307F\u306A\u3057\u306E\u5834\u5408\
+    \u306F Empty)\n     * @note \u5F27\u306F\u5024\u3067\u4FDD\u6301\u3059\u308B.\
+    \ add_arc \u3092\u547C\u3076\u3068 get_arc \u3067\u5F97\u305F\u53C2\u7167\u306F\
+    \u7121\u52B9\u306B\u306A\u308B\u53EF\u80FD\u6027\u304C\u3042\u308B.\n     */\n\
+    \    template<typename W = Empty>\n    class Digraph {\n        public:\n    \
+    \    using Arc_Type = Arc<W>;\n\n        private:\n        int arc_id_offset;\n\
+    \        vector<vector<int>> adjacent_out, adjacent_in;\n        vector<Arc_Type>\
+    \ arcs;\n\n        public:\n        /**\n         * @brief \u30B3\u30F3\u30B9\u30C8\
+    \u30E9\u30AF\u30BF\n         * @param n \u9802\u70B9\u6570\n         * @param\
+    \ arc_id_offset \u5F27 ID \u306E\u30AA\u30D5\u30BB\u30C3\u30C8\n         */\n\
+    \        Digraph(int n, int arc_id_offset = 0): arc_id_offset(arc_id_offset) {\n\
+    \            adjacent_out.assign(n, {});\n            adjacent_in.assign(n, {});\n\
+    \            arcs.resize(arc_id_offset);\n        }\n\n        /**\n         *\
+    \ @brief \u9802\u70B9\u6570\u3092\u53D6\u5F97\u3059\u308B\n         * @return\
+    \ int \u9802\u70B9\u6570\n         */\n        inline int order() const { return\
+    \ int(adjacent_in.size()); }\n\n        /**\n         * @brief \u5F27\u6570\u3092\
+    \u53D6\u5F97\u3059\u308B\n         * @return int \u5F27\u6570\n         */\n \
+    \       inline int size() const { return int(arcs.size()) - arc_id_offset; }\n\
+    \n        /**\n         * @brief \u9802\u70B9 u \u304B\u3089\u9802\u70B9 v \u3078\
+    \u306E\u5F27\u3092\u8FFD\u52A0\u3059\u308B (\u91CD\u307F\u306A\u3057\u7528)\n\
+    \         * @return int \u8FFD\u52A0\u3055\u308C\u305F\u5F27\u306E ID\n      \
+    \   */\n        int add_arc(int u, int v) requires same_as<W, Empty> { return\
+    \ add_arc(u, v, Empty()); }\n\n        /**\n         * @brief \u9802\u70B9 u \u304B\
+    \u3089\u9802\u70B9 v \u3078\u306E\u91CD\u307F w \u306E\u5F27\u3092\u8FFD\u52A0\
+    \u3059\u308B\n         * @return int \u8FFD\u52A0\u3055\u308C\u305F\u5F27\u306E\
+    \ ID\n         */\n        int add_arc(int u, int v, W w) {\n            int id\
+    \ = int(arcs.size());\n\n            arcs.emplace_back(id, u, v, w);\n       \
+    \     adjacent_out[u].emplace_back(id);\n            adjacent_in[v].emplace_back(id);\n\
+    \n            return id;\n        }\n\n        /**\n         * @brief \u9802\u70B9\
+    \ u \u304B\u3089\u51FA\u308B\u5F27\u306E ID \u306E\u30EA\u30B9\u30C8\u3092\u53D6\
+    \u5F97\u3059\u308B\n         */\n        inline const vector<int>& successors(int\
+    \ u) const { return adjacent_out[u]; }\n\n        /**\n         * @brief \u9802\
+    \u70B9 u \u306B\u5165\u308B\u5F27\u306E ID \u306E\u30EA\u30B9\u30C8\u3092\u53D6\
+    \u5F97\u3059\u308B\n         */\n        inline const vector<int>& predecessors(int\
+    \ u) const { return adjacent_in[u]; }\n\n        /**\n         * @brief \u5F27\
+    \ ID \u304C id \u3067\u3042\u308B\u5F27\u3092\u53D6\u5F97\u3059\u308B\n      \
+    \   */\n        inline const Arc_Type& get_arc(int id) const { return arcs[id];\
+    \ }\n        inline Arc_Type& get_arc(int id) { return arcs[id]; }\n\n       \
+    \ /**\n         * @brief \u9802\u70B9 v \u306E\u51FA\u6B21\u6570\u3092\u53D6\u5F97\
+    \u3059\u308B\n         */\n        inline int out_degree(const int v) const {\
+    \ return adjacent_out[v].size(); }\n\n        /**\n         * @brief \u9802\u70B9\
+    \ v \u306E\u5165\u6B21\u6570\u3092\u53D6\u5F97\u3059\u308B\n         */\n    \
+    \    inline int in_degree(const int v) const { return adjacent_in[v].size(); }\n\
+    \n        /**\n         * @brief \u6307\u5B9A\u3055\u308C\u305F\u9802\u70B9\u96C6\
+    \u5408\u304B\u3089\u5230\u9054\u53EF\u80FD\u306A\u9802\u70B9\u306E\u30EA\u30B9\
+    \u30C8\u3092\u53D6\u5F97\u3059\u308B\n         * @param sources \u59CB\u70B9\u306E\
+    \u96C6\u5408\n         * @return vector<int> \u5230\u9054\u53EF\u80FD\u306A\u9802\
+    \u70B9\u306E\u30EA\u30B9\u30C8\n         */\n        vector<int> forward_reachable(const\
+    \ vector<int> &sources) const {\n            const int n = order();\n        \
+    \    vector<bool> visited(n, false);\n            vector<int> reachable;\n\n \
+    \           for (const int s : sources) {\n                if (s < 0 || s >= n\
+    \ || visited[s]) continue;\n                visited[s] = true;\n             \
+    \   reachable.emplace_back(s);\n            }\n\n            for (int head = 0;\
+    \ head < reachable.size(); ++head) {\n                const int u = reachable[head];\n\
+    \                for (const int id : adjacent_out[u]) {\n                    const\
+    \ int v = arcs[id].target;\n                    if (visited[v]) continue;\n\n\
+    \                    visited[v] = true;\n                    reachable.emplace_back(v);\n\
+    \                }\n            }\n\n            return reachable;\n        }\n\
+    \n        /**\n         * @brief \u6307\u5B9A\u3055\u308C\u305F\u9802\u70B9\u304B\
+    \u3089\u5230\u9054\u53EF\u80FD\u306A\u9802\u70B9\u306E\u30EA\u30B9\u30C8\u3092\
+    \u53D6\u5F97\u3059\u308B\n         */\n        vector<int> forward_reachable(const\
+    \ int source) const { return forward_reachable(vector<int>{source}); }\n\n   \
+    \     /**\n         * @brief \u6307\u5B9A\u3055\u308C\u305F\u9802\u70B9\u96C6\u5408\
+    \u3078\u5230\u9054\u53EF\u80FD\u306A\u9802\u70B9\u306E\u30EA\u30B9\u30C8\u3092\
+    \u53D6\u5F97\u3059\u308B\n         * @param targets \u7D42\u70B9\u306E\u96C6\u5408\
+    \n         * @return vector<int> \u5230\u9054\u53EF\u80FD\u306A\u9802\u70B9\u306E\
+    \u30EA\u30B9\u30C8\n         */\n        vector<int> backward_reachable(const\
+    \ vector<int> &targets) const {\n            const int n = order();\n        \
+    \    vector<bool> visited(n, false);\n            vector<int> reachable;\n\n \
+    \           for (const int t : targets) {\n                if (t < 0 || t >= n\
+    \ || visited[t]) continue;\n                visited[t] = true;\n             \
+    \   reachable.emplace_back(t);\n            }\n\n            for (int head = 0;\
+    \ head < reachable.size(); ++head) {\n                const int u = reachable[head];\n\
+    \                for (const int id : adjacent_in[u]) {\n                    const\
+    \ int v = arcs[id].source;\n                    if (visited[v]) continue;\n\n\
+    \                    visited[v] = true;\n                    reachable.emplace_back(v);\n\
+    \                }\n            }\n\n            return reachable;\n        }\n\
+    \n        /**\n         * @brief \u6307\u5B9A\u3055\u308C\u305F\u9802\u70B9\u3078\
+    \u5230\u9054\u53EF\u80FD\u306A\u9802\u70B9\u306E\u30EA\u30B9\u30C8\u3092\u53D6\
+    \u5F97\u3059\u308B\n         */\n        vector<int> backward_reachable(const\
+    \ int target) const { return backward_reachable(vector<int>{target}); }\n    };\n\
+    }\n#line 6 \"Graph/Digraph/Strongly_Connected_Components.hpp\"\n\nnamespace digraph\
+    \ {\n    /// @brief \u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\n    /// Kosaraju\
+    \ \u6CD5\u306B\u3088\u308B. DFS \u306F\u518D\u5E30\u3092\u7528\u3044\u306A\u3044\
+    \u305F\u3081, \u6DF1\u3044\u30B0\u30E9\u30D5\u3067\u3082\u30B9\u30BF\u30C3\u30AF\
+    \u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3057\u306A\u3044.\n    class Strongly_Connected_Components\
+    \ {\n        public:\n        /// @brief components[i] \u306F\u7B2C i \u5F37\u9023\
+    \u7D50\u6210\u5206\u306B\u5C5E\u3059\u308B\u9802\u70B9\u306E\u30EA\u30B9\u30C8\
+    .\n        /// @note \u5F37\u9023\u7D50\u6210\u5206\u306F\u30C8\u30DD\u30ED\u30B8\
+    \u30AB\u30EB\u9806\u306B\u4E26\u3076. \u3059\u306A\u308F\u3061, \u7B2C i \u6210\
+    \u5206\u304B\u3089\u7B2C j \u6210\u5206\u3078\u306E\u5F27\u304C\u3042\u308C\u3070\
+    \ i <= j \u3067\u3042\u308B.\n        vector<vector<int>> components;\n\n    \
+    \    /// @brief component_ids[v] \u306F\u9802\u70B9 v \u304C\u5C5E\u3059\u308B\
+    \u5F37\u9023\u7D50\u6210\u5206\u306E\u756A\u53F7.\n        vector<int> component_ids;\n\
+    \n        public:\n        /// @brief \u6709\u5411\u30B0\u30E9\u30D5 D \u306E\u5F37\
+    \u9023\u7D50\u6210\u5206\u5206\u89E3\u3092\u6C42\u3081\u308B.\n        /// @param\
+    \ D \u6709\u5411\u30B0\u30E9\u30D5\n        /// @note \u8A08\u7B97\u91CF: O(N\
+    \ + M) \u6642\u9593 (N: \u4F4D\u6570, M: \u30B5\u30A4\u30BA)\n        template<typename\
+    \ W>\n        explicit Strongly_Connected_Components(const Digraph<W> &D) {\n\
+    \            const int n = D.order();\n\n            // \u5E30\u308A\u304C\u3051\
+    \u9806\u3092\u6C42\u3081\u308B\n            vector<int> order;\n            order.reserve(n);\n\
+    \            vector<bool> used(n, false);\n            for (int s = 0; s < n;\
+    \ s++) {\n                unless(used[s]) { dfs1(D, s, used, order); }\n     \
+    \       }\n\n            reverse(all(order));\n            component_ids.assign(n,\
+    \ -1);\n\n            for (const int v: order) {\n                unless(component_ids[v]\
+    \ == -1) { continue; }\n\n                components.emplace_back(vector<int>());\n\
+    \                dfs2(D, v);\n            }\n        }\n\n        /// @brief \u5F37\
+    \u9023\u7D50\u6210\u5206\u306E\u500B\u6570\u3092\u8FD4\u3059.\n        inline\
+    \ int component_count() const { return int(components.size()); }\n\n        ///\
+    \ @brief \u9802\u70B9 u, v \u304C\u540C\u3058\u5F37\u9023\u7D50\u6210\u5206\u306B\
+    \u5C5E\u3059\u308B\u304B\u3069\u3046\u304B\u3092\u5224\u5B9A\u3059\u308B.\n  \
+    \      /// @param u \u9802\u70B9\n        /// @param v \u9802\u70B9\n        inline\
+    \ bool same(const int u, const int v) const { return component_ids[u] == component_ids[v];\
+    \ }\n\n        private:\n        template<typename W>\n        void dfs1(const\
+    \ Digraph<W> &D, const int start, vector<bool> &used, vector<int> &order) const\
+    \ {\n            // (\u9802\u70B9, \u6B21\u306B\u898B\u308B\u5F27\u306E\u4F4D\u7F6E\
+    )\n            vector<pair<int, int>> stack;\n\n            used[start] = true;\n\
+    \            stack.emplace_back(start, 0);\n\n            while (!stack.empty())\
+    \ {\n                auto &[v, index] = stack.back();\n                const auto\
+    \ &arcs = D.successors(v);\n\n                if (index == int(arcs.size())) {\n\
+    \                    order.emplace_back(v);\n                    stack.pop_back();\n\
+    \                    continue;\n                }\n\n                const int\
+    \ w = D.get_arc(arcs[index++]).target;\n                if (used[w]) { continue;\
+    \ }\n\n                used[w] = true;\n                stack.emplace_back(w,\
+    \ 0);\n            }\n        }\n\n        template<typename W>\n        void\
+    \ dfs2(const Digraph<W> &D, const int start) {\n            const int component_id\
+    \ = int(components.size()) - 1;\n\n            vector<pair<int, int>> stack;\n\
+    \n            components[component_ids[start] = component_id].emplace_back(start);\n\
+    \            stack.emplace_back(start, 0);\n\n            while (!stack.empty())\
+    \ {\n                auto &[v, index] = stack.back();\n                const auto\
+    \ &arcs = D.predecessors(v);\n\n                if (index == int(arcs.size()))\
+    \ {\n                    stack.pop_back();\n                    continue;\n  \
+    \              }\n\n                const int w = D.get_arc(arcs[index++]).source;\n\
+    \                unless(component_ids[w] == -1) { continue; }\n\n            \
+    \    components[component_ids[w] = component_id].emplace_back(w);\n          \
+    \      stack.emplace_back(w, 0);\n            }\n        }\n    };\n\n    ///\
+    \ @brief \u6709\u5411\u30B0\u30E9\u30D5 D \u3092\u5F37\u9023\u7D50\u6210\u5206\
+    \u306B\u7E2E\u7D04\u3059\u308B.\n    /// @param D \u6709\u5411\u30B0\u30E9\u30D5\
+    \n    /// @return (D \u306E\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3 S, \u7E2E\
+    \u7D04\u3057\u305F\u6709\u5411\u30B0\u30E9\u30D5 (DAG) C) \u306E\u7D44. C \u306E\
+    \u9802\u70B9 i \u306F S.components[i] \u306B\u5BFE\u5FDC\u3059\u308B.\n    ///\
+    \ \u4E21\u7AEF\u304C\u7570\u306A\u308B\u5F37\u9023\u7D50\u6210\u5206\u306B\u5C5E\
+    \u3059\u308B D \u306E\u5F27\u3092, \u91CD\u307F\u3092\u4FDD\u3063\u305F\u307E\u307E\
+    , \u59CB\u70B9\u306E\u9802\u70B9\u756A\u53F7\u306E\u5C0F\u3055\u3044\u9806 (\u540C\
+    \u3058\u59CB\u70B9\u3067\u306F successors \u306E\u9806) \u306B C \u306B\u8FFD\u52A0\
+    \u3059\u308B (\u591A\u91CD\u5F27\u306F\u6B8B\u3059).\n    /// @note \u8A08\u7B97\
+    \u91CF: O(N + M) \u6642\u9593 (N: \u4F4D\u6570, M: \u30B5\u30A4\u30BA)\n    template<typename\
+    \ W>\n    pair<Strongly_Connected_Components, Digraph<W>> condensation(const Digraph<W>\
+    \ &D) {\n        Strongly_Connected_Components S(D);\n\n        Digraph<W> C(S.component_count());\n\
+    \        for (int u = 0; u < D.order(); u++) {\n            for (const int id:\
+    \ D.successors(u)) {\n                const auto &arc = D.get_arc(id);\n     \
+    \           if (S.same(arc.source, arc.target)) { continue; }\n\n            \
+    \    C.add_arc(S.component_ids[arc.source], S.component_ids[arc.target], arc.weight);\n\
+    \            }\n        }\n\n        return {move(S), move(C)};\n    }\n\n   \
+    \ /// @brief \u6709\u5411\u30B0\u30E9\u30D5 D \u304C\u5F37\u9023\u7D50\u304B\u3069\
+    \u3046\u304B\u3092\u5224\u5B9A\u3059\u308B.\n    /// @param D \u6709\u5411\u30B0\
+    \u30E9\u30D5\n    /// @return \u5F37\u9023\u7D50\u6210\u5206\u304C\u3061\u3087\
+    \u3046\u3069 1 \u500B\u3067\u3042\u308B\u3068\u304D true. \u7279\u306B, \u4F4D\
+    \u6570 0 \u306E\u3068\u304D\u306F false.\n    template<typename W>\n    bool is_Strongly_Connected(const\
+    \ Digraph<W> &D) {\n        return Strongly_Connected_Components(D).component_count()\
+    \ == 1;\n    }\n}\n#line 7 \"Math/Two_SAT.hpp\"\n\n/**\n * @brief 2-SAT (2-Satisfiability\
+    \ Problem) \u3092\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3092\u7528\u3044\u3066\
+    \u89E3\u304F\u30AF\u30E9\u30B9.\n */\nclass Two_SAT {\n    int N;\n\n    // \u542B\
+    \u610F X[i] => X[j] \u3092\u8868\u3059\u5F27 (p, q) \u306E\u30EA\u30B9\u30C8.\
+    \ \u305F\u3060\u3057, p, q \u306F var_to_index \u3067\u5909\u63DB\u3057\u305F\u9802\
+    \u70B9\u756A\u53F7.\n    vector<pair<int, int>> clauses;\n\n    static constexpr\
+    \ int var_to_index(const int v) { return max(2 * v, 2 * (-v - 1) + 1); }\n\n \
+    \   // \u5F27 X[i] => X[j] \u3092\u8FFD\u52A0\u3059\u308B. \u305F\u3060\u3057\
+    , X[~i] = not X[i] \u3068\u3059\u308B.\n    void add_clause(const int i, const\
+    \ int j) { clauses.emplace_back(var_to_index(i), var_to_index(j)); }\n\n    public:\n\
+    \    bool satisfiable;\n    vector<bool> answer;\n\n    explicit Two_SAT(const\
+    \ int N): N(N) {}\n\n    int add_variable() { return N++; }\n\n    vector<int>\
+    \ add_variables(const int k = 1) {\n        vector<int> I;\n        I.reserve(max(k,\
+    \ 0));\n        for (int t = 0; t < k; t++) { I.emplace_back(add_variable());\
     \ }\n        return I;\n    }\n\n    /// @brief \u73FE\u5728\u306E\u5909\u6570\
     \u306E\u6570\u3092\u8FD4\u3059.\n    /// @return \u5909\u6570\u306E\u6570\n  \
-    \  inline int variable_number() { return N; }\n\n    /// @brief \u5236\u7D04 (X_i\
-    \ = f) => (X_j = g) \u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param i \u5909\u6570\
-    \ i\n    /// @param f \u5909\u6570 i \u306E\u771F\u507D\n    /// @param j \u5909\
-    \u6570 j\n    /// @param g \u5909\u6570 j \u306E\u771F\u507D\n    void add_imply(int\
-    \ i, bool f, int j, int g) { add_imply(f ? i : ~i, g ? j : ~j); }\n\n    /// @brief\
-    \ \u30EA\u30C6\u30E9\u30EB i => \u30EA\u30C6\u30E9\u30EB j \u3068\u3044\u3046\u5236\
-    \u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @details ~i \u3068\u3059\u308B\u3053\
-    \u3068\u3067\u30EA\u30C6\u30E9\u30EB\u306E\u5426\u5B9A\u3092\u6307\u5B9A\u3067\
-    \u304D\u308B.\n    /// @param i \u59CB\u70B9\u3068\u306A\u308B\u30EA\u30C6\u30E9\
-    \u30EB\n    /// @param j \u7D42\u70B9\u3068\u306A\u308B\u30EA\u30C6\u30E9\u30EB\
-    \n    void add_imply(int i, int j) {\n        add_clause(i, j);\n        add_clause(~j,\
-    \ ~i);\n    }\n\n    /// @brief (X_i = f) or (X_j = g) \u3068\u3044\u3046\u5236\
-    \u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param i \u5909\u6570 i\n    ///\
-    \ @param f \u5909\u6570 i \u306E\u771F\u507D\n    /// @param j \u5909\u6570 j\n\
-    \    /// @param g \u5909\u6570 j \u306E\u771F\u507D\n    inline void add_or(int\
-    \ i, bool f, int j, bool g) { add_imply(i, !f, j, g); }\n\n    /// @brief \u30EA\
+    \  inline int variable_number() const { return N; }\n\n    /// @brief \u5236\u7D04\
+    \ (X_i = f) => (X_j = g) \u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param i \u5909\
+    \u6570 i\n    /// @param f \u5909\u6570 i \u306E\u771F\u507D\n    /// @param j\
+    \ \u5909\u6570 j\n    /// @param g \u5909\u6570 j \u306E\u771F\u507D\n    void\
+    \ add_imply(const int i, const bool f, const int j, const bool g) { add_imply(f\
+    \ ? i : ~i, g ? j : ~j); }\n\n    /// @brief \u30EA\u30C6\u30E9\u30EB i => \u30EA\
+    \u30C6\u30E9\u30EB j \u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B\
+    .\n    /// @details ~i \u3068\u3059\u308B\u3053\u3068\u3067\u30EA\u30C6\u30E9\u30EB\
+    \u306E\u5426\u5B9A\u3092\u6307\u5B9A\u3067\u304D\u308B.\n    /// @param i \u59CB\
+    \u70B9\u3068\u306A\u308B\u30EA\u30C6\u30E9\u30EB\n    /// @param j \u7D42\u70B9\
+    \u3068\u306A\u308B\u30EA\u30C6\u30E9\u30EB\n    void add_imply(const int i, const\
+    \ int j) {\n        add_clause(i, j);\n        add_clause(~j, ~i);\n    }\n\n\
+    \    /// @brief (X_i = f) or (X_j = g) \u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\
+    \u52A0\u3059\u308B.\n    /// @param i \u5909\u6570 i\n    /// @param f \u5909\u6570\
+    \ i \u306E\u771F\u507D\n    /// @param j \u5909\u6570 j\n    /// @param g \u5909\
+    \u6570 j \u306E\u771F\u507D\n    inline void add_or(const int i, const bool f,\
+    \ const int j, const bool g) { add_imply(i, !f, j, g); }\n\n    /// @brief \u30EA\
     \u30C6\u30E9\u30EB i or \u30EA\u30C6\u30E9\u30EB j \u3068\u3044\u3046\u5236\u7D04\
     \u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param i \u30EA\u30C6\u30E9\u30EB i\n\
-    \    /// @param j \u30EA\u30C6\u30E9\u30EB j\n    inline void add_or(int i, int\
-    \ j) { add_imply(~i, j); }\n\n    /// @brief not ((X_i = f) and (X_j = g)) \u3068\
-    \u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param i \u5909\
-    \u6570 i\n    /// @param f \u5909\u6570 i \u306E\u771F\u507D\n    /// @param j\
-    \ \u5909\u6570 j\n    /// @param g \u5909\u6570 j \u306E\u771F\u507D\n    inline\
-    \ void add_nand(int i, bool f, int j, bool g) { add_imply(i, f, j, !g); }\n\n\
-    \    /// @brief \u30EA\u30C6\u30E9\u30EB i nand \u30EA\u30C6\u30E9\u30EB j \u3068\
-    \u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param i \u30EA\
-    \u30C6\u30E9\u30EB i\n    /// @param j \u30EA\u30C6\u30E9\u30EB j\n    inline\
-    \ void add_nand(int i, int j) { add_imply(i, ~j); }\n\n    /// @brief X_i = X_j\
-    \ \u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param\
-    \ i \u5909\u6570 i\n    /// @param j \u5909\u6570 j\n    inline void add_equal(int\
-    \ i, int j) { add_imply(i, j); add_imply(j, i); }\n\n    /// @brief X_i != X_j\
-    \ \u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param\
-    \ i \u5909\u6570 i\n    /// @param j \u5909\u6570 j\n    inline void add_not_equal(int\
-    \ i, int j) { add_equal(i, ~j); }\n\n    /// @brief X_i = True \u3068\u3044\u3046\
-    \u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param i \u5909\u6570 i\n\
-    \    inline void set_true(int i) { add_clause(~i, i); }\n\n    /// @brief X_i\
-    \ = False \u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    ///\
-    \ @param i \u5909\u6570 i\n    inline void set_false(int i) { add_clause(i, ~i);\
-    \ }\n\n    /// @brief \u30EA\u30C6\u30E9\u30EB\u306E\u96C6\u5408\u306E\u3046\u3061\
-    \u3001\u771F\u306B\u306A\u308B\u3082\u306E\u304C\u9AD8\u3005 1 \u3064\u3067\u3042\
-    \u308B\u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @details\
-    \ \u5909\u6570 k \u500B\u306B\u5BFE\u3057\u3001\u88DC\u52A9\u5909\u6570\u3092\
-    \ k-1 \u500B\u5C0E\u5165\u3059\u308B\u3053\u3068\u3067 O(k) \u306E\u8FBA\u6570\
-    \u3067\u5B9F\u73FE\u3059\u308B.\n    /// @param literals \u30EA\u30C6\u30E9\u30EB\
-    \u306E\u30EA\u30B9\u30C8 (~i \u3067\u5426\u5B9A)\n    void add_at_most_one(const\
-    \ vector<int>& literals) {\n        int n = (int)literals.size();\n        if\
-    \ (n <= 1) return;\n\n        vector<int> s = add_variables(n - 1);\n        for\
-    \ (int i = 0; i < n - 1; i++) {\n            add_imply(literals[i], s[i]);\n \
-    \           add_imply(s[i], ~literals[i + 1]);\n            if (i > 0) {\n   \
-    \             add_imply(s[i - 1], s[i]);\n            }\n        }\n    }\n\n\
-    \    /// @brief \u30EA\u30C6\u30E9\u30EB\u306E\u96C6\u5408\u306E\u3046\u3061\u3001\
-    \u771F\u306B\u306A\u308B\u3082\u306E\u304C\u9AD8\u3005 1 \u3064\u3067\u3042\u308B\
-    \u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param\
-    \ literals \u30EA\u30C6\u30E9\u30EB\u306E\u30EA\u30B9\u30C8 ((i, f) \u306E\u5F62\
-    \u306E\u30DA\u30A2\u306E\u30D9\u30AF\u30C8\u30EB\u3067\u3042\u308A, (i, f) \u306F\
-    \ X_i = f \u3067\u3042\u308B\u3053\u3068\u3092\u610F\u5473\u3059\u308B)\n    void\
-    \ add_at_most_one(const vector<pair<int, bool>> &literals) {\n        int n =\
-    \ (int)literals.size();\n        if (n <= 1) return;\n        vector<int> converted_literals(n);\n\
-    \        for (int i = 0; i < n; ++i) {\n            auto &[v, f] = literals[i];\n\
-    \            converted_literals[i] = f ? v : ~v;\n        }\n\n        add_at_most_one(converted_literals);\n\
-    \    }\n\n    /// @brief 2-SAT \u3092\u89E3\u304D\u3001\u5145\u8DB3\u53EF\u80FD\
+    \    /// @param j \u30EA\u30C6\u30E9\u30EB j\n    inline void add_or(const int\
+    \ i, const int j) { add_imply(~i, j); }\n\n    /// @brief not ((X_i = f) and (X_j\
+    \ = g)) \u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    ///\
+    \ @param i \u5909\u6570 i\n    /// @param f \u5909\u6570 i \u306E\u771F\u507D\n\
+    \    /// @param j \u5909\u6570 j\n    /// @param g \u5909\u6570 j \u306E\u771F\
+    \u507D\n    inline void add_nand(const int i, const bool f, const int j, const\
+    \ bool g) { add_imply(i, f, j, !g); }\n\n    /// @brief \u30EA\u30C6\u30E9\u30EB\
+    \ i nand \u30EA\u30C6\u30E9\u30EB j \u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\
+    \u52A0\u3059\u308B.\n    /// @param i \u30EA\u30C6\u30E9\u30EB i\n    /// @param\
+    \ j \u30EA\u30C6\u30E9\u30EB j\n    inline void add_nand(const int i, const int\
+    \ j) { add_imply(i, ~j); }\n\n    /// @brief X_i = X_j \u3068\u3044\u3046\u5236\
+    \u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param i \u5909\u6570 i\n    ///\
+    \ @param j \u5909\u6570 j\n    inline void add_equal(const int i, const int j)\
+    \ { add_imply(i, j); add_imply(j, i); }\n\n    /// @brief X_i != X_j \u3068\u3044\
+    \u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param i \u5909\u6570\
+    \ i\n    /// @param j \u5909\u6570 j\n    inline void add_not_equal(const int\
+    \ i, const int j) { add_equal(i, ~j); }\n\n    /// @brief X_i = True \u3068\u3044\
+    \u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param i \u5909\u6570\
+    \ i\n    inline void set_true(const int i) { add_clause(~i, i); }\n\n    /// @brief\
+    \ X_i = False \u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n\
+    \    /// @param i \u5909\u6570 i\n    inline void set_false(const int i) { add_clause(i,\
+    \ ~i); }\n\n    /// @brief \u30EA\u30C6\u30E9\u30EB\u306E\u96C6\u5408\u306E\u3046\
+    \u3061\u3001\u771F\u306B\u306A\u308B\u3082\u306E\u304C\u9AD8\u3005 1 \u3064\u3067\
+    \u3042\u308B\u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n  \
+    \  /// @details \u5909\u6570 k \u500B\u306B\u5BFE\u3057\u3001\u88DC\u52A9\u5909\
+    \u6570\u3092 k-1 \u500B\u5C0E\u5165\u3059\u308B\u3053\u3068\u3067 O(k) \u306E\u8FBA\
+    \u6570\u3067\u5B9F\u73FE\u3059\u308B.\n    /// @param literals \u30EA\u30C6\u30E9\
+    \u30EB\u306E\u30EA\u30B9\u30C8 (~i \u3067\u5426\u5B9A)\n    void add_at_most_one(const\
+    \ vector<int>& literals) {\n        const int n = int(literals.size());\n    \
+    \    if (n <= 1) return;\n\n        const vector<int> s = add_variables(n - 1);\n\
+    \        for (int i = 0; i < n - 1; i++) {\n            add_imply(literals[i],\
+    \ s[i]);\n            add_imply(s[i], ~literals[i + 1]);\n            if (i >\
+    \ 0) {\n                add_imply(s[i - 1], s[i]);\n            }\n        }\n\
+    \    }\n\n    /// @brief \u30EA\u30C6\u30E9\u30EB\u306E\u96C6\u5408\u306E\u3046\
+    \u3061\u3001\u771F\u306B\u306A\u308B\u3082\u306E\u304C\u9AD8\u3005 1 \u3064\u3067\
+    \u3042\u308B\u3068\u3044\u3046\u5236\u7D04\u3092\u8FFD\u52A0\u3059\u308B.\n  \
+    \  /// @param literals \u30EA\u30C6\u30E9\u30EB\u306E\u30EA\u30B9\u30C8 ((i, f)\
+    \ \u306E\u5F62\u306E\u30DA\u30A2\u306E\u30D9\u30AF\u30C8\u30EB\u3067\u3042\u308A\
+    , (i, f) \u306F X_i = f \u3067\u3042\u308B\u3053\u3068\u3092\u610F\u5473\u3059\
+    \u308B)\n    void add_at_most_one(const vector<pair<int, bool>> &literals) {\n\
+    \        const int n = int(literals.size());\n        if (n <= 1) return;\n  \
+    \      vector<int> converted_literals(n);\n        for (int i = 0; i < n; ++i)\
+    \ {\n            const auto &[v, f] = literals[i];\n            converted_literals[i]\
+    \ = f ? v : ~v;\n        }\n\n        add_at_most_one(converted_literals);\n \
+    \   }\n\n    /// @brief 2-SAT \u3092\u89E3\u304D\u3001\u5145\u8DB3\u53EF\u80FD\
     \u6027\u3092\u5224\u5B9A\u3059\u308B.\n    /// @details \u5F37\u9023\u7D50\u6210\
     \u5206\u5206\u89E3\u3092\u7528\u3044\u3066 O(N + M) (M \u306F\u5236\u7D04\u6570\
     ) \u3067\u8A08\u7B97\u3059\u308B.\n    /// @return \u5145\u8DB3\u53EF\u80FD\u3067\
     \u3042\u308C\u3070 true, \u4E0D\u53EF\u80FD\u3067\u3042\u308C\u3070 false.\n \
-    \   bool solve() {\n        order.clear();\n        used.assign(2 * N, false);\n\
-    \        for (int i = 0; i < 2 * N; i++) {\n            if (!used[i]) { dfs1(i);\
-    \ }\n        }\n\n        reverse(order.begin(), order.end());\n        id.assign(2\
-    \ * N, -1);\n\n        id_number = 0;\n        for (int v : order) {\n       \
-    \     unless(id[v] == -1) { continue; }\n\n            dfs2(v);\n            id_number++;\n\
-    \        }\n\n        answer.assign(N, false);\n        for (int i = 0; i < N;\
-    \ i++) {\n            if (id[2 * i] == id[2 * i + 1]) {\n                answer.clear();\n\
-    \                return satisfiable = false;\n            }\n\n            answer[i]\
-    \ = (id[2 * i] > id[2 * i + 1]);\n        }\n\n        return satisfiable = true;\n\
+    \   bool solve() {\n        digraph::Digraph D(2 * N);\n        for (const auto\
+    \ &[p, q]: clauses) { D.add_arc(p, q); }\n\n        const digraph::Strongly_Connected_Components\
+    \ S(D);\n\n        // \u5F37\u9023\u7D50\u6210\u5206\u306F\u30C8\u30DD\u30ED\u30B8\
+    \u30AB\u30EB\u9806\u306B\u756A\u53F7\u4ED8\u3051\u3055\u308C\u3066\u3044\u308B\
+    . X_i \u304B\u3089 not X_i \u3078\u5230\u9054\u53EF\u80FD\u306A\u3089\u3070 X_i\
+    \ \u306F\u507D\u3067\u306A\u3051\u308C\u3070\u306A\u3089\u306A\u3044\u306E\u3067\
+    ,\n        // \u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u3067\u5F8C\u306B\u3042\
+    \u308B\u30EA\u30C6\u30E9\u30EB\u3092\u771F\u3068\u3059\u308B.\n        answer.assign(N,\
+    \ false);\n        for (int i = 0; i < N; i++) {\n            if (S.same(2 * i,\
+    \ 2 * i + 1)) {\n                answer.clear();\n                return satisfiable\
+    \ = false;\n            }\n\n            answer[i] = (S.component_ids[2 * i] >\
+    \ S.component_ids[2 * i + 1]);\n        }\n\n        return satisfiable = true;\n\
     \    }\n};\n#line 5 \"verify/yosupo_library_checker/other/two_sat.test.cpp\"\n\
     \nint main(){\n    string p, cnf; cin >> p >> cnf;\n    int N, M; cin >> N >>\
     \ M;\n    Two_SAT T(N + 1);\n\n    for (int j = 1; j <= M; j++){\n        int\
@@ -352,10 +537,13 @@ data:
   - template/bitop.hpp
   - template/exception.hpp
   - Math/Two_SAT.hpp
+  - Graph/Digraph/Strongly_Connected_Components.hpp
+  - Graph/Digraph/Digraph.hpp
+  - Graph/Common.hpp
   isVerificationFile: true
   path: verify/yosupo_library_checker/other/two_sat.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-22 23:28:03+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/other/two_sat.test.cpp

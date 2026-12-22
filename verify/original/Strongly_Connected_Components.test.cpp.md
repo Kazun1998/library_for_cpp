@@ -345,13 +345,13 @@ data:
     \u9023\u7D50\u6210\u5206\u5206\u89E3\u3092\u6C42\u3081\u308B.\n        /// @param\
     \ D \u6709\u5411\u30B0\u30E9\u30D5\n        /// @note \u8A08\u7B97\u91CF: O(N\
     \ + M) \u6642\u9593 (N: \u4F4D\u6570, M: \u30B5\u30A4\u30BA)\n        template<typename\
-    \ W>\n        Strongly_Connected_Components(const Digraph<W> &D) {\n         \
-    \   int n = D.order();\n\n            // \u5E30\u308A\u304C\u3051\u9806\u3092\u6C42\
-    \u3081\u308B\n            vector<int> order;\n            order.reserve(n);\n\
+    \ W>\n        explicit Strongly_Connected_Components(const Digraph<W> &D) {\n\
+    \            const int n = D.order();\n\n            // \u5E30\u308A\u304C\u3051\
+    \u9806\u3092\u6C42\u3081\u308B\n            vector<int> order;\n            order.reserve(n);\n\
     \            vector<bool> used(n, false);\n            for (int s = 0; s < n;\
     \ s++) {\n                unless(used[s]) { dfs1(D, s, used, order); }\n     \
     \       }\n\n            reverse(all(order));\n            component_ids.assign(n,\
-    \ -1);\n\n            for (int v: order) {\n                unless(component_ids[v]\
+    \ -1);\n\n            for (const int v: order) {\n                unless(component_ids[v]\
     \ == -1) { continue; }\n\n                components.emplace_back(vector<int>());\n\
     \                dfs2(D, v);\n            }\n        }\n\n        /// @brief \u5F37\
     \u9023\u7D50\u6210\u5206\u306E\u500B\u6570\u3092\u8FD4\u3059.\n        inline\
@@ -361,24 +361,25 @@ data:
     \      /// @param u \u9802\u70B9\n        /// @param v \u9802\u70B9\n        inline\
     \ bool same(const int u, const int v) const { return component_ids[u] == component_ids[v];\
     \ }\n\n        private:\n        template<typename W>\n        void dfs1(const\
-    \ Digraph<W> &D, int start, vector<bool> &used, vector<int> &order) {\n      \
-    \      // (\u9802\u70B9, \u6B21\u306B\u898B\u308B\u5F27\u306E\u4F4D\u7F6E)\n \
-    \           vector<pair<int, int>> stack;\n\n            used[start] = true;\n\
+    \ Digraph<W> &D, const int start, vector<bool> &used, vector<int> &order) const\
+    \ {\n            // (\u9802\u70B9, \u6B21\u306B\u898B\u308B\u5F27\u306E\u4F4D\u7F6E\
+    )\n            vector<pair<int, int>> stack;\n\n            used[start] = true;\n\
     \            stack.emplace_back(start, 0);\n\n            while (!stack.empty())\
     \ {\n                auto &[v, index] = stack.back();\n                const auto\
     \ &arcs = D.successors(v);\n\n                if (index == int(arcs.size())) {\n\
     \                    order.emplace_back(v);\n                    stack.pop_back();\n\
-    \                    continue;\n                }\n\n                int w = D.get_arc(arcs[index++]).target;\n\
-    \                if (used[w]) { continue; }\n\n                used[w] = true;\n\
-    \                stack.emplace_back(w, 0);\n            }\n        }\n\n     \
-    \   template<typename W>\n        void dfs2(const Digraph<W> &D, int start) {\n\
-    \            int component_id = int(components.size()) - 1;\n\n            vector<pair<int,\
-    \ int>> stack;\n\n            components[component_ids[start] = component_id].emplace_back(start);\n\
+    \                    continue;\n                }\n\n                const int\
+    \ w = D.get_arc(arcs[index++]).target;\n                if (used[w]) { continue;\
+    \ }\n\n                used[w] = true;\n                stack.emplace_back(w,\
+    \ 0);\n            }\n        }\n\n        template<typename W>\n        void\
+    \ dfs2(const Digraph<W> &D, const int start) {\n            const int component_id\
+    \ = int(components.size()) - 1;\n\n            vector<pair<int, int>> stack;\n\
+    \n            components[component_ids[start] = component_id].emplace_back(start);\n\
     \            stack.emplace_back(start, 0);\n\n            while (!stack.empty())\
     \ {\n                auto &[v, index] = stack.back();\n                const auto\
     \ &arcs = D.predecessors(v);\n\n                if (index == int(arcs.size()))\
     \ {\n                    stack.pop_back();\n                    continue;\n  \
-    \              }\n\n                int w = D.get_arc(arcs[index++]).source;\n\
+    \              }\n\n                const int w = D.get_arc(arcs[index++]).source;\n\
     \                unless(component_ids[w] == -1) { continue; }\n\n            \
     \    components[component_ids[w] = component_id].emplace_back(w);\n          \
     \      stack.emplace_back(w, 0);\n            }\n        }\n    };\n\n    ///\
@@ -395,19 +396,19 @@ data:
     \u91CF: O(N + M) \u6642\u9593 (N: \u4F4D\u6570, M: \u30B5\u30A4\u30BA)\n    template<typename\
     \ W>\n    pair<Strongly_Connected_Components, Digraph<W>> condensation(const Digraph<W>\
     \ &D) {\n        Strongly_Connected_Components S(D);\n\n        Digraph<W> C(S.component_count());\n\
-    \        for (int u = 0; u < D.order(); u++) {\n            for (int id: D.successors(u))\
-    \ {\n                const auto &arc = D.get_arc(id);\n                if (S.same(arc.source,\
-    \ arc.target)) { continue; }\n\n                C.add_arc(S.component_ids[arc.source],\
-    \ S.component_ids[arc.target], arc.weight);\n            }\n        }\n\n    \
-    \    return {move(S), move(C)};\n    }\n\n    /// @brief \u6709\u5411\u30B0\u30E9\
-    \u30D5 D \u304C\u5F37\u9023\u7D50\u304B\u3069\u3046\u304B\u3092\u5224\u5B9A\u3059\
-    \u308B.\n    /// @param D \u6709\u5411\u30B0\u30E9\u30D5\n    /// @return \u5F37\
-    \u9023\u7D50\u6210\u5206\u304C\u3061\u3087\u3046\u3069 1 \u500B\u3067\u3042\u308B\
-    \u3068\u304D true. \u7279\u306B, \u4F4D\u6570 0 \u306E\u3068\u304D\u306F false.\n\
-    \    template<typename W>\n    bool is_Strongly_Connected(const Digraph<W> &D)\
-    \ {\n        return Strongly_Connected_Components(D).component_count() == 1;\n\
-    \    }\n}\n#line 5 \"verify/original/Strongly_Connected_Components.test.cpp\"\n\
-    \nusing namespace digraph;\n\n// reach[u][v]: u \u304B\u3089 v \u3078\u5230\u9054\
+    \        for (int u = 0; u < D.order(); u++) {\n            for (const int id:\
+    \ D.successors(u)) {\n                const auto &arc = D.get_arc(id);\n     \
+    \           if (S.same(arc.source, arc.target)) { continue; }\n\n            \
+    \    C.add_arc(S.component_ids[arc.source], S.component_ids[arc.target], arc.weight);\n\
+    \            }\n        }\n\n        return {move(S), move(C)};\n    }\n\n   \
+    \ /// @brief \u6709\u5411\u30B0\u30E9\u30D5 D \u304C\u5F37\u9023\u7D50\u304B\u3069\
+    \u3046\u304B\u3092\u5224\u5B9A\u3059\u308B.\n    /// @param D \u6709\u5411\u30B0\
+    \u30E9\u30D5\n    /// @return \u5F37\u9023\u7D50\u6210\u5206\u304C\u3061\u3087\
+    \u3046\u3069 1 \u500B\u3067\u3042\u308B\u3068\u304D true. \u7279\u306B, \u4F4D\
+    \u6570 0 \u306E\u3068\u304D\u306F false.\n    template<typename W>\n    bool is_Strongly_Connected(const\
+    \ Digraph<W> &D) {\n        return Strongly_Connected_Components(D).component_count()\
+    \ == 1;\n    }\n}\n#line 5 \"verify/original/Strongly_Connected_Components.test.cpp\"\
+    \n\nusing namespace digraph;\n\n// reach[u][v]: u \u304B\u3089 v \u3078\u5230\u9054\
     \u53EF\u80FD\u304B (Warshall\u2013Floyd \u306B\u3088\u308B\u63A8\u79FB\u9589\u5305\
     )\nvector<vector<bool>> naive_reachability(int n, const vector<pair<int, int>>\
     \ &arcs) {\n    vector<vector<bool>> reach(n, vector<bool>(n, false));\n    for\
@@ -581,7 +582,7 @@ data:
   isVerificationFile: true
   path: verify/original/Strongly_Connected_Components.test.cpp
   requiredBy: []
-  timestamp: '2026-12-22 23:14:23+09:00'
+  timestamp: '2026-12-22 23:28:03+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/Strongly_Connected_Components.test.cpp

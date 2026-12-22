@@ -1063,6 +1063,9 @@ data:
       path: verify/original/Trie.test.cpp
       title: verify/original/Trie.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Two_SAT.test.cpp
+      title: verify/original/Two_SAT.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Union_Find.test.cpp
       title: verify/original/Union_Find.test.cpp
     - icon: ':heavy_check_mark:'
