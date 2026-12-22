@@ -213,6 +213,7 @@ $w \rightsquigarrow v$ であることは, $D$ の全ての弧の向きを逆に
 * 前半の DFS は `dfs1` で, 再帰を使わずに (頂点, 次に調べる弧の位置) の組のスタックで実行する. 頂点 $x$ をスタックから取り除く時点が $\mathrm{DFS}(x)$ の完了に対応し, その順に `order` に追加する. よって, `order` を反転したものが $f$ の大きい順である.
 * 後半の探索は `dfs2` で, `predecessors` をたどる (逆向きのグラフをたどることに対応する). 未割り当ての頂点は `component_ids` の値が $-1$ である.
 * 定理 9 の $K_1, K_2, \dots, K_r$ が `components[0]`, `components[1]`, $\dots$, `components[r - 1]` に対応する.
+* `condensation` は, 定義 5 の $\overline{D}$ を, 強連結成分 $K_{i+1}$ を頂点 $i$ として構築する. 定理 9 (2) より, $\overline{D}$ の弧は番号の小さい頂点から大きい頂点へ向かう.
 
 ## Contents
 
@@ -263,6 +264,24 @@ bool same(const int u, const int v) const
 * **計算量**
   * $O(1)$ 時間.
 
+### condensation
+
+```cpp
+template<typename W>
+pair<Strongly_Connected_Components, Digraph<W>> condensation(const Digraph<W> &D)
+```
+
+* 有向グラフ $D$ を強連結成分に縮約する.
+* **返り値**
+  * $D$ の強連結成分分解 `S` と, $D$ を強連結成分に縮約した有向グラフ $\overline{D}$ (定義 5) の組 `(S, C)`. 命題 6 より, $\overline{D}$ は DAG である.
+  * `C` の頂点 $i$ は第 $i$ 強連結成分 (`S.components[i]`) に対応する. よって, `C` の位数は `S.component_count()` に等しい.
+  * $D$ の弧 $\overrightarrow{uv}$ のうち, $u, v$ が異なる強連結成分に属するものについて, 弧 $\overrightarrow{ij}$ (`i = S.component_ids[u]`, `j = S.component_ids[v]`) を重みを保ったまま `C` に追加する.
+    * 多重弧は 1 本にまとめず, そのまま残す.
+    * 弧は, $u$ の小さい順に追加する. $u$ が等しい弧どうしは, $D$ の `successors(u)` の順に追加する.
+    * 弧 $\overrightarrow{ij}$ は $i < j$ を満たす (定理 9 (2)).
+* **計算量**
+  * $O(N + M)$ 時間.
+
 ### is_Strongly_Connected
 
 ```cpp
@@ -281,6 +300,6 @@ bool is_Strongly_Connected(const Digraph<W> &D)
 
 |日付|内容|
 |:---:|:---|
-|2026/12/22|ドキュメントの作成 <br> `group` を `component_ids` に改名 <br> `component_count`, `same`, `is_Strongly_Connected` の実装|
+|2026/12/22|ドキュメントの作成 <br> `group` を `component_ids` に改名 <br> `component_count`, `same`, `condensation`, `is_Strongly_Connected` の実装|
 |2026/10/04|DFS を非再帰に変更|
 |2025/08/17|強連結成分分解の実装|
