@@ -401,24 +401,24 @@ data:
   isVerificationFile: false
   path: Modulo/Modulo.hpp
   requiredBy:
-  - Modulo/Composite.hpp
+  - Modulo/Discrete_Log.hpp
   - Modulo/Garner.hpp
   - Modulo/Solve.hpp
   - Modulo/Tower.hpp
-  - Modulo/Order.hpp
   - Modulo/Sqrt.hpp
-  - Modulo/Discrete_Log.hpp
+  - Modulo/Order.hpp
+  - Modulo/Composite.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
+  - verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
+  - verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
+  - verify/original/Composite.test.cpp
+  - verify/original/Tower.test.cpp
   - verify/yukicoder/187.test.cpp
   - verify/yukicoder/Modulo_Order.test.cpp
   - verify/yukicoder/2558.test.cpp
-  - verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
-  - verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
-  - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
-  - verify/original/Composite.test.cpp
-  - verify/original/Tower.test.cpp
 documentation_of: Modulo/Modulo.hpp
 layout: document
 redirect_from:
