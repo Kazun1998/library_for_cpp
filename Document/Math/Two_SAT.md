@@ -277,4 +277,5 @@ bool solve()
 
 |日付|内容|
 |:---:|:---|
+|2026/12/22| 強連結成分分解を `Strongly_Connected_Components` に置き換え (再帰による DFS を廃止) |
 |2026/07/01| Two_SAT クラスの実装 |
