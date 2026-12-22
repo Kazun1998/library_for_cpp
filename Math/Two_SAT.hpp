@@ -3,58 +3,29 @@
 // Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Two_SAT.hpp
 
 #include"../template/template.hpp"
+#include"../Graph/Digraph/Strongly_Connected_Components.hpp"
 
 /**
  * @brief 2-SAT (2-Satisfiability Problem) を強連結成分分解を用いて解くクラス.
  */
 class Two_SAT {
     int N;
-    int id_number;
-    vector<int> id, order;
-    vector<bool> used;
+
+    // 含意 X[i] => X[j] を表す弧 (p, q) のリスト. ただし, p, q は var_to_index で変換した頂点番号.
+    vector<pair<int, int>> clauses;
 
     inline int var_to_index(const int v) const { return max(2 * v, 2 * (-v - 1) + 1); }
 
     // 弧 X[i] => X[j] を追加する. ただし, X[~i] = not X[i] とする.
-    void add_clause(int i, int j) {
-        int p = var_to_index(i), q = var_to_index(j);
-        arc[p].emplace_back(q);
-        rev[q].emplace_back(p);
-    }
-
-    void dfs1(int v) {
-        used[v] = true;
-        for (int w : arc[v]) {
-            unless(used[w]) { dfs1(w); }
-        }
-        order.emplace_back(v);
-    }
-
-    void dfs2(int v) {
-        id[v] = id_number;
-        for (auto w : rev[v]) {
-            if (id[w] == -1) { dfs2(w); }
-        }
-    }
+    void add_clause(int i, int j) { clauses.emplace_back(var_to_index(i), var_to_index(j)); }
 
     public:
-    vector<vector<int>> arc, rev;
     bool satisfiable;
     vector<bool> answer;
 
-    Two_SAT(int N): N(N) {
-        arc.resize(2 * N);
-        rev.resize(2 * N);
-    }
+    Two_SAT(int N): N(N) {}
 
-    int add_variable() {
-        int id = N;
-        arc.emplace_back(vector<int>()); arc.emplace_back(vector<int>());
-        rev.emplace_back(vector<int>()); rev.emplace_back(vector<int>());
-        N++;
-
-        return id;
-    }
+    int add_variable() { return N++; }
 
     vector<int> add_variables(int k = 1) {
         vector<int> I;
@@ -159,31 +130,21 @@ class Two_SAT {
     /// @details 強連結成分分解を用いて O(N + M) (M は制約数) で計算する.
     /// @return 充足可能であれば true, 不可能であれば false.
     bool solve() {
-        order.clear();
-        used.assign(2 * N, false);
-        for (int i = 0; i < 2 * N; i++) {
-            if (!used[i]) { dfs1(i); }
-        }
+        digraph::Digraph D(2 * N);
+        for (auto [p, q]: clauses) { D.add_arc(p, q); }
 
-        reverse(order.begin(), order.end());
-        id.assign(2 * N, -1);
+        digraph::Strongly_Connected_Components S(D);
 
-        id_number = 0;
-        for (int v : order) {
-            unless(id[v] == -1) { continue; }
-
-            dfs2(v);
-            id_number++;
-        }
-
+        // 強連結成分はトポロジカル順に番号付けされている. X_i から not X_i へ到達可能ならば X_i は偽でなければならないので,
+        // トポロジカル順で後にあるリテラルを真とする.
         answer.assign(N, false);
         for (int i = 0; i < N; i++) {
-            if (id[2 * i] == id[2 * i + 1]) {
+            if (S.same(2 * i, 2 * i + 1)) {
                 answer.clear();
                 return satisfiable = false;
             }
 
-            answer[i] = (id[2 * i] > id[2 * i + 1]);
+            answer[i] = (S.component_ids[2 * i] > S.component_ids[2 * i + 1]);
         }
 
         return satisfiable = true;
