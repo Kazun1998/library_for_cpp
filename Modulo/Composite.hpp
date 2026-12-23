@@ -10,20 +10,20 @@ namespace modulo {
         const char* what() const noexcept override { return "合成が存在しません"; }
     };
 
-    Modulo Composite(Modulo A, Modulo B) {
-        ll a = A.a, n = A.n;
-        ll b = B.a, m = B.n;
+    Modulo Composite(const Modulo &A, const Modulo &B) {
+        const ll a = A.a, b = B.a;
+        ll n = A.n, m = B.n;
         ll d = b - a;
-        ll g = gcd(n, m);
+        const ll g = gcd(n, m);
 
         if (d % g) { throw IncompatibleModuloComposite(); }
 
         n /= g; m /= g; d /= g;
 
-        ll s = Modulo(n, m).inverse().a;
+        const ll s = Modulo(n, m).inverse().a;
 
         // x = a + (n g) t (t = d s mod m) とすると, 0 <= x < n m g なので, 法 n m g での剰余は不要.
-        ll t = safe_mod(static_cast<ll>(static_cast<__int128>(d) * s % m), m);
+        const ll t = safe_mod(static_cast<ll>(static_cast<__int128>(d) * s % m), m);
 
         return Modulo(a + (n * g) * t, n * m * g);
     }
@@ -35,9 +35,9 @@ namespace modulo {
         return Composite(first, Composite(rest...));
     }
 
-    Modulo Composite(vector<Modulo> As) {
+    Modulo Composite(const vector<Modulo> &As) {
         auto res = Modulo(0, 1);
-        for (auto A: As) { res = Composite(res, A); }
+        for (const auto &A: As) { res = Composite(res, A); }
 
         return res;
     }

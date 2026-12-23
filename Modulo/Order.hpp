@@ -8,8 +8,8 @@
 
 namespace modulo {
     // X の位数を求める
-    ll Order(const Modulo &X, ll irreversible = -1) { 
-        ll phi = Euler_Totient(X.n);
+    ll Order(const Modulo &X, const ll irreversible = -1) {
+        const ll phi = Euler_Totient(X.n);
 
         ll a = X.n + 1;
         for (ll k = 1; k * k <= phi; k++) {
