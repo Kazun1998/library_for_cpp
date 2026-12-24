@@ -66,8 +66,6 @@ namespace min_cost_flow {
             Max_Gain_Flow<int, Weight> F(m + n + 2);
             int source = m + n, target = m + n + 1;
 
-            int flow = min(sum(k), sum(l));
-
             for (int a = 0; a < m; ++a) F.add_arc(source, a, k[a], 0);
 
             for (int b = 0; b < n; ++b) F.add_arc(b + m, target, l[b], 0);
