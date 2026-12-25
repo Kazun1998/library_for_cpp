@@ -32,8 +32,10 @@ namespace min_cost_flow {
         }
 
         vector<Weight> matching_vertex_duplicate_each_size(const vector<int> &k, const vector<int> &l) {
-            auto [F, source, target] = prepare_min_cost_flow(k, l);
-            return F.slope(source, target);
+            auto [F, source, target, shift] = prepare_min_cost_flow(k, l);
+            vector<Weight> gains = F.slope(source, target);
+            for (int j = 0; j < int(gains.size()); ++j) { gains[j] += shift * Weight(j); }
+            return gains;
         }
 
         // サイズを問わず, 重みの総和が最大であるものを求める. 複数ある場合は, サイズが最小のものを求める.
@@ -50,7 +52,7 @@ namespace min_cost_flow {
         optional<tuple<Weight, vector<vector<int>>, vector<vector<int>>>> matching_vertex_duplicate(const vector<int> &k, const vector<int> &l, int size) {
             if (size < 0) { return nullopt; }
 
-            auto [F, source, target] = prepare_min_cost_flow(k, l);
+            auto [F, source, target, shift] = prepare_min_cost_flow(k, l);
             optional<Weight> gain = F.flow(source, target, size);
             unless(gain.has_value()) { return nullopt; }
 
@@ -66,7 +68,7 @@ namespace min_cost_flow {
                 Y[b].emplace_back(a);
             }
 
-            return make_tuple(*gain, X, Y);
+            return make_tuple(*gain + shift * Weight(size), X, Y);
         }
 
         private:
@@ -89,9 +91,16 @@ namespace min_cost_flow {
             return { weight, X, Y };
         }
 
-        tuple<Max_Gain_Flow<int, Weight>, int, int> prepare_min_cost_flow(const vector<int> &k, const vector<int> &l) {
+        // 全ての辺の重みから shift を引いて 0 以下にしたフロー場を構築する (最短路計算で負のコストの弧が現れないようにするため).
+        // サイズ j のマッチングの元の重みは, フローの利得に shift * j を足したものである.
+        tuple<Max_Gain_Flow<int, Weight>, int, int, Weight> prepare_min_cost_flow(const vector<int> &k, const vector<int> &l) {
             Max_Gain_Flow<int, Weight> F(m + n + 2);
             int source = m + n, target = m + n + 1;
+
+            Weight shift(0);
+            for (int a = 0; a < m; ++a) {
+                for (const auto &[b, w]: edges[a]) { shift = max(shift, w); }
+            }
 
             for (int a = 0; a < m; ++a) F.add_arc(source, a, k[a], 0);
 
@@ -99,11 +108,11 @@ namespace min_cost_flow {
 
             for (int a = 0; a < m; ++a) {
                 for (auto [b, w]: edges[a]) {
-                    F.add_arc(a, b + m, 1, w);
+                    F.add_arc(a, b + m, 1, w - shift);
                 }
             }
 
-            return { move(F), source, target };
+            return { move(F), source, target, shift };
         }
     };
 }
