@@ -286,8 +286,8 @@ $$ O(F (n + m) \log (n + m)) $$
 
 ```cpp
 template<class Cap, class Cost>
-(1) Min_Cost_Flow<Cap, Cost>(int n)
-(2) Max_Gain_Flow<Cap, Cost>(int n)
+(1) explicit Min_Cost_Flow<Cap, Cost>(const int n)
+(2) explicit Max_Gain_Flow<Cap, Cost>(const int n)
 ```
 
 * 位数 $n$ で, 弧が無いフロー場を生成する. `Cap` は容量の型, `Cost` はコストの型である.
@@ -324,7 +324,7 @@ int size() const
 ### add_arc
 
 ```cpp
-Arc<Cap, Cost>* add_arc(int u, int v, Cap cap, Cost cost)
+const Arc<Cap, Cost>* add_arc(const int u, const int v, const Cap cap, const Cost cost)
 ```
 
 * 頂点 $u$ から頂点 $v$ への, 容量 `cap`, コスト `cost` の弧を追加する. 弧の番号は, 追加した順に $0, 1, 2, \dots$ となる.
@@ -340,7 +340,7 @@ Arc<Cap, Cost>* add_arc(int u, int v, Cap cap, Cost cost)
 ### flow
 
 ```cpp
-optional<Cost> flow(int source, int target, Cap flow_amount)
+optional<Cost> flow(const int source, const int target, const Cap flow_amount)
 ```
 
 * 頂点 `source` から頂点 `target` へ, 流量 `flow_amount` を流すときのコストの最小値を求める.
@@ -360,7 +360,7 @@ optional<Cost> flow(int source, int target, Cap flow_amount)
 ### max_flow
 
 ```cpp
-pair<Cap, Cost> max_flow(int source, int target)
+pair<Cap, Cost> max_flow(const int source, const int target)
 ```
 
 * 頂点 `source` から頂点 `target` へ流せるだけ流すときの, コストの最小値を求める.
@@ -377,7 +377,7 @@ pair<Cap, Cost> max_flow(int source, int target)
 ### best_flow
 
 ```cpp
-pair<Cap, Cost> best_flow(int source, int target)
+pair<Cap, Cost> best_flow(const int source, const int target)
 ```
 
 * 頂点 `source` から頂点 `target` へのフローのうち, **流量を問わず**, コストが最小であるものを求める. 複数ある場合は, 流量が最小のものを求める.
@@ -405,8 +405,8 @@ G.max_flow(0, 1);       // {3, -3} (best_flow の結果に追加で流した分)
 ### slope
 
 ```cpp
-(1) vector<Cost> slope(int source, int target)
-(2) vector<Cost> slope(int source, int target, Cap flow_limit)
+(1) vector<Cost> slope(const int source, const int target)
+(2) vector<Cost> slope(const int source, const int target, const Cap flow_limit)
 ```
 
 * 頂点 `source` から頂点 `target` へ流すときのコストの最小値を, 流量ごとに求める.
@@ -460,10 +460,10 @@ vector<Arc<Cap, Cost>> get_flow() const
 ### get_arc
 
 ```cpp
-Arc<Cap, Cost>* get_arc(int j) const
+const Arc<Cap, Cost>* get_arc(const int j) const
 ```
 
-* 番号 $j$ の弧へのポインタを返す. メンバ変数は `get_flow` と同じである. 内部の弧を直接指しているので, 値を書き換えてはならない.
+* 番号 $j$ の弧へのポインタを返す. メンバ変数は `get_flow` と同じである. 内部の弧を直接指しているので, フローを流すと `flow` の値も変わる.
 * **制約**
   * $0 \leq j < m$
 * **計算量**

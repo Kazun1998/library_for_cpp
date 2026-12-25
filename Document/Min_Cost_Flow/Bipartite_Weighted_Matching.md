@@ -162,7 +162,7 @@ $A$ の頂点数を $m$, $B$ の頂点数を $n$ とし, 頂点は $0$-indexed �
 
 ```cpp
 template<class Weight>
-Bipartite_Weighted_Matching<Weight>(int m, int n)
+Bipartite_Weighted_Matching<Weight>(const int m, const int n)
 ```
 
 * $A$ の頂点数が $m$, $B$ の頂点数が $n$ であり, 辺が無い二部グラフを生成する. `Weight` は重みの型である.
@@ -176,7 +176,7 @@ Bipartite_Weighted_Matching<Weight>(int m, int n)
 ### add_edge
 
 ```cpp
-void add_edge(int a, int b, Weight w)
+void add_edge(const int a, const int b, const Weight w)
 ```
 
 * $a \in A$ と $b \in B$ を結ぶ重み $w$ の辺を追加する. 多重辺や負の重みの辺を追加してもよい.
@@ -188,7 +188,7 @@ void add_edge(int a, int b, Weight w)
 ### matching_each_size
 
 ```cpp
-vector<Weight> matching_each_size()
+vector<Weight> matching_each_size() const
 ```
 
 * マッチングのサイズごとに, 重みの最大値を求める.
@@ -200,8 +200,8 @@ vector<Weight> matching_each_size()
 ### matching
 
 ```cpp
-(1) tuple<Weight, vector<int>, vector<int>> matching()
-(2) optional<tuple<Weight, vector<int>, vector<int>>> matching(int size)
+(1) tuple<Weight, vector<int>, vector<int>> matching() const
+(2) optional<tuple<Weight, vector<int>, vector<int>>> matching(const int size) const
 ```
 
 * 次のマッチングを $1$ つ求める.
@@ -232,7 +232,7 @@ B.matching(3);          // nullopt
 ### matching_vertex_duplicate_each_size
 
 ```cpp
-vector<Weight> matching_vertex_duplicate_each_size(const vector<int> &k, const vector<int> &l)
+vector<Weight> matching_vertex_duplicate_each_size(const vector<int> &k, const vector<int> &l) const
 ```
 
 * $a \in A$ を高々 `k[a]` 回, $b \in B$ を高々 `l[b]` 回使ってよいとする. すなわち, $(k, l)$-マッチングについて, サイズごとに重みの最大値を求める. 各辺は高々 $1$ 回しか使えない.
@@ -246,8 +246,8 @@ vector<Weight> matching_vertex_duplicate_each_size(const vector<int> &k, const v
 ### matching_vertex_duplicate
 
 ```cpp
-(1) tuple<Weight, vector<vector<int>>, vector<vector<int>>> matching_vertex_duplicate(const vector<int> &k, const vector<int> &l)
-(2) optional<tuple<Weight, vector<vector<int>>, vector<vector<int>>>> matching_vertex_duplicate(const vector<int> &k, const vector<int> &l, int size)
+(1) tuple<Weight, vector<vector<int>>, vector<vector<int>>> matching_vertex_duplicate(const vector<int> &k, const vector<int> &l) const
+(2) optional<tuple<Weight, vector<vector<int>>, vector<vector<int>>>> matching_vertex_duplicate(const vector<int> &k, const vector<int> &l, const int size) const
 ```
 
 * 次の $(k, l)$-マッチングを $1$ つ求める.
