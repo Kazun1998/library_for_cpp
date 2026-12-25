@@ -78,8 +78,8 @@ namespace min_cost_flow {
         Arc<Cap, Cost>* add_arc(int u, int v, Cap cap, Cost cost) {
             int m = size();
 
-            Arc<Cap, Cost>* arc = new Arc<Cap, Cost>(m, u, v, cap, Cap(0), objective * cost, true);
-            Arc<Cap, Cost>* rev_arc = new Arc<Cap, Cost>(m, v, u, Cap(0), Cap(0), -objective * cost, false);
+            Arc<Cap, Cost>* arc = new Arc<Cap, Cost>(m, u, v, cap, Cap(0), cost, true);
+            Arc<Cap, Cost>* rev_arc = new Arc<Cap, Cost>(m, v, u, Cap(0), Cap(0), -cost, false);
 
             arc->rev = rev_arc;
             rev_arc->rev = arc;
@@ -91,64 +91,33 @@ namespace min_cost_flow {
             return arc;
         }
 
-        // 流量 f を流したときの最小コストを返す
-        // 流量 f を流せない場合は nullopt
+        // 流量 flow_amount を流したときの最小コスト (Max_Gain_Flow では最大利得) を返す.
+        // 流量 flow_amount を流せない場合は nullopt を返す (このとき, 流せる分は流れたままになる).
         optional<Cost> flow(int source, int target, Cap flow_amount) {
-            vector<Cost> g = slope(source, target, flow_amount);
-            // 実際に流せた流量が要求された流量に満たない場合は不可能
-            if (g.size() - 1 < flow_amount) {
-                return nullopt;
-            }
-            // g[k] は k 単位のフローを流したときの最小コスト
-            return g[flow_amount];
+            if (flow_amount < 0) { return nullopt; }
+
+            Cap total_flow(0);
+            Cost total_cost(0);
+            augment(source, target, flow_amount, [&](Cap amount, Cost unit_cost) {
+                total_flow += amount;
+                total_cost += Cost(amount) * unit_cost;
+            });
+
+            if (total_flow < flow_amount) { return nullopt; }
+            return total_cost;
         }
 
         vector<Cost> slope(int source, int target) {
             return slope(source, target, -1);
         }
 
-        // 流量とコストの関係を表す傾きを計算する (Primal-Dual法)
+        // 第 k 要素が, 流量 k を流したときの最小コスト (Max_Gain_Flow では最大利得) である列を返す.
+        // flow_limit が負の場合は, 流せるだけ流す.
         vector<Cost> slope(int source, int target, Cap flow_limit) {
-            potential.assign(n, Cost(0));
             vector<Cost> g{Cost(0)};
-
-            while (flow_limit != 0) {
-                calculate_potential(source);
-                if (!reachable[target]) {
-                    // これ以上フローを流せる経路がない
-                    break;
-                }
-
-                // ポテンシャルの更新
-                for (int v = 0; v < n; ++v) {
-                    if (reachable[v]) { // 到達可能な頂点のみ更新
-                        potential[v] += dist[v];
-                    }
-                }
-
-                // 今回流す流量を計算
-                Cap push_flow = flow_limit;
-                for (int u = target; u != source; u = pre_v[u]) {
-                    if (flow_limit < 0 && u == target) {
-                        push_flow = pre_a[u]->remain();
-                    } else {
-                        chmin(push_flow, pre_a[u]->remain());
-                    }
-                }
-
-                if (flow_limit >= 0) flow_limit -= push_flow;
-
-                // コスト履歴を更新
-                for (int k = 0; k < push_flow; ++k) {
-                    g.emplace_back(g.back() + objective * potential[target]);
-                }
-
-                // 実際にフローを流す
-                for (int u = target; u != source; u = pre_v[u]) {
-                    pre_a[u]->push(push_flow);
-                }
-            }
-
+            augment(source, target, flow_limit, [&](Cap amount, Cost unit_cost) {
+                for (Cap k = 0; k < amount; ++k) { g.emplace_back(g.back() + unit_cost); }
+            });
             return g;
         }
 
@@ -176,6 +145,79 @@ namespace min_cost_flow {
         vector<bool> reachable;
         int objective;
 
+        // 最小化するコスト (Max_Gain_Flow では利得の符号を反転させたもの)
+        inline Cost objective_cost(const Arc<Cap, Cost>* arc) const { return objective * arc->cost; }
+
+        // 最短路に沿って流すことを, 流量が flow_limit になるか, 流せなくなるまで繰り返す (Primal-Dual 法).
+        // flow_limit が負の場合は, 流せるだけ流す.
+        // 流すたびに, 流した量と 1 単位あたりのコストを引数として on_push を呼ぶ.
+        template<typename F>
+        void augment(int source, int target, Cap flow_limit, F on_push) {
+            if (source == target) { throw invalid_argument("source and target must be different"); }
+
+            initialize_potential(source);
+
+            while (flow_limit != 0) {
+                calculate_potential(source);
+                // これ以上フローを流せる経路がない
+                unless(reachable[target]) { break; }
+
+                for (int v = 0; v < n; ++v) {
+                    if (reachable[v]) { potential[v] += dist[v]; }
+                }
+
+                // 今回流す流量を計算
+                Cap push_flow = pre_a[target]->remain();
+                for (int u = target; u != source; u = pre_v[u]) { chmin(push_flow, pre_a[u]->remain()); }
+                if (flow_limit >= 0) {
+                    chmin(push_flow, flow_limit);
+                    flow_limit -= push_flow;
+                }
+
+                for (int u = target; u != source; u = pre_v[u]) { pre_a[u]->push(push_flow); }
+                on_push(push_flow, objective * potential[target]);
+            }
+        }
+
+        // 残余グラフの弧の縮約コストが 0 以上になるように, ポテンシャルを初期化する.
+        // 負のコストの弧が無い場合は 0 とし, ある場合は Bellman-Ford 法で求める.
+        void initialize_potential(int source) {
+            potential.assign(n, Cost(0));
+
+            bool has_negative = false;
+            for (const auto* arc: arcs) {
+                for (const auto* a: {arc, static_cast<const Arc<Cap, Cost>*>(arc->rev)}) {
+                    if (a->is_flowable() && objective_cost(a) < 0) { has_negative = true; }
+                }
+            }
+            unless(has_negative) { return; }
+
+            reachable.assign(n, false);
+            reachable[source] = true;
+
+            for (int iteration = 0; ; ++iteration) {
+                bool updated = false;
+                for (int v = 0; v < n; ++v) {
+                    unless(reachable[v]) { continue; }
+                    for (const auto* arc: adjacent_out[v]) {
+                        unless(arc->is_flowable()) { continue; }
+
+                        int w = arc->target;
+                        Cost new_cost = potential[v] + objective_cost(arc);
+                        if (reachable[w] && potential[w] <= new_cost) { continue; }
+
+                        potential[w] = new_cost;
+                        reachable[w] = true;
+                        updated = true;
+                    }
+                }
+
+                unless(updated) { return; }
+                // 負閉路が無ければ, 更新が起きるのは高々 n - 1 回目の反復までである.
+                if (iteration >= n - 1) { throw invalid_argument("negative cycle is reachable from source"); }
+            }
+        }
+
         // ポテンシャルを用いたDijkstra法で最短路を計算
         void calculate_potential(int s) {
             pre_v.assign(n, -1);
@@ -197,7 +239,7 @@ namespace min_cost_flow {
                 for (Arc<Cap, Cost>* arc: adjacent_out[v]) {
                     int w = arc->target;
                     // 縮約コスト (reduced cost)
-                    Cost reduced_cost = arc->cost + potential[v] - potential[w];
+                    Cost reduced_cost = objective_cost(arc) + potential[v] - potential[w];
                     Cost new_cost = d + reduced_cost;
                     if (!(arc->remain() > 0 && (!reachable[w] || dist[w] > new_cost))) continue;
 
