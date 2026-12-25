@@ -167,6 +167,15 @@ void verify() {
         assert((B.matching_vertex_duplicate_each_size(large, large) == vector<ll>{0, 4, 7}));
     }
 
+    // 正の重みの辺が昇順に 1 頂点へ集まる場合 (最短路の計算で同じ頂点を何度も調べると, 時間がかかる)
+    {
+        int m = 100000;
+        Matching B(m, 1);
+        for (int a = 0; a < m; a++) { B.add_edge(a, 0, a + 1); }
+        auto [weight, X, Y] = B.matching();
+        assert(weight == m && Y[0] == m - 1 && X[m - 1] == 0);
+    }
+
     mt19937 rng(20261225);
     for (int t = 0; t < 5000; t++) { random_test(rng); }
 }
