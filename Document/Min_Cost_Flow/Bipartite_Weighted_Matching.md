@@ -154,7 +154,7 @@ $$ O(K (m + n + q) \log (m + n + q)) $$
 
 ## Contents
 
-$A$ の頂点数を $m$, $B$ の頂点数を $n$ とし, 頂点は $0$-indexed で表す. 計算量に現れる $q$ (グラフのサイズ), $K$ (マッチングのサイズの最大値) は命題 6 の通りとする.
+$A$ の頂点数を $m$, $B$ の頂点数を $n$ とし, 頂点は $0$-indexed で表す. 計算量に現れる $q$ はグラフのサイズ (辺の本数), $K$ はマッチングのサイズの最大値である. `k`, `l` を引数に取るメソッドでは, $K$ は $(k, l)$-マッチングのサイズの最大値とする.
 
 クラスは名前空間 `min_cost_flow` に属する.
 
@@ -195,7 +195,7 @@ vector<Weight> matching_each_size()
 * **返り値**
   * 長さ $K + 1$ の配列. 第 $j$ 要素は, サイズがちょうど $j$ であるマッチングの重みの最大値である. $K$ はマッチングのサイズの最大値である.
 * **計算量**
-  * 命題 6 の通り.
+  * $O(K (m + n + q) \log (m + n + q))$ 時間.
 
 ### matching
 
@@ -213,7 +213,7 @@ vector<Weight> matching_each_size()
     * `X` : 長さ $m$ の配列. `X[a]` は $a \in A$ とマッチしている $B$ の頂点. 無い場合は `-1`.
     * `Y` : 長さ $n$ の配列. `Y[b]` は $b \in B$ とマッチしている $A$ の頂点. 無い場合は `-1`.
 * **計算量**
-  * 命題 6 の通り.
+  * $O(K (m + n + q) \log (m + n + q))$ 時間.
 
 例えば, 次の二部グラフでは, サイズが最大であるマッチングは $\lbrace (0, 1), (1, 0) \rbrace$ だけで, その重みは $3$ である. 一方, 辺 $(0, 0)$ だけを使うと重みは $10$ なので, `matching()` はこちらを返す.
 
@@ -241,7 +241,7 @@ vector<Weight> matching_vertex_duplicate_each_size(const vector<int> &k, const v
 * **制約**
   * `k` の長さは $m$, `l` の長さは $n$ であり, 各要素は $0$ 以上である.
 * **計算量**
-  * 命題 6 の通り.
+  * $O(K (m + n + q) \log (m + n + q))$ 時間.
 
 ### matching_vertex_duplicate
 
@@ -262,7 +262,7 @@ vector<Weight> matching_vertex_duplicate_each_size(const vector<int> &k, const v
 * **制約**
   * `k` の長さは $m$, `l` の長さは $n$ であり, 各要素は $0$ 以上である.
 * **計算量**
-  * 命題 6 の通り.
+  * $O(K (m + n + q) \log (m + n + q))$ 時間.
 
 ## History
 
