@@ -18,19 +18,17 @@ namespace min_cost_flow {
             return matching_vertex_duplicate_each_size(vector<int>(m, 1), vector<int>(n, 1));
         }
 
+        // サイズを問わず, 重みの総和が最大であるマッチングを求める.
         tuple<Weight, vector<int>, vector<int>> matching() {
-            auto [weight, X_pre, Y_pre] = matching_vertex_duplicate(vector<int>(m, 1), vector<int>(n, 1));
+            return to_single(matching_vertex_duplicate(vector<int>(m, 1), vector<int>(n, 1)));
+        }
 
-            vector<int> X(m, -1), Y(n, -1);
-            for (int a = 0; a < m; ++a) {
-                if (!X_pre[a].empty()) X[a] = X_pre[a][0];
-            }
-
-            for (int b = 0; b < n; ++b) {
-                if (!Y_pre[b].empty()) Y[b] = Y_pre[b][0];
-            }
-
-            return { weight, X, Y };
+        // サイズがちょうど size であるマッチングのうち, 重みの総和が最大であるものを求める.
+        // サイズが size であるマッチングが存在しない場合は nullopt を返す.
+        optional<tuple<Weight, vector<int>, vector<int>>> matching(int size) {
+            auto res = matching_vertex_duplicate(vector<int>(m, 1), vector<int>(n, 1), size);
+            unless(res.has_value()) { return nullopt; }
+            return to_single(*res);
         }
 
         vector<Weight> matching_vertex_duplicate_each_size(const vector<int> &k, const vector<int> &l) {
@@ -38,10 +36,23 @@ namespace min_cost_flow {
             return F.slope(source, target);
         }
 
+        // サイズを問わず, 重みの総和が最大であるものを求める. 複数ある場合は, サイズが最小のものを求める.
         tuple<Weight, vector<vector<int>>, vector<vector<int>>> matching_vertex_duplicate(const vector<int> &k, const vector<int> &l) {
-            auto [F, source, target] = prepare_min_cost_flow(k, l);
+            // 重みの総和が最大になるサイズを求めてから, その流量だけ流し直す.
+            vector<Weight> gains = matching_vertex_duplicate_each_size(k, l);
+            int size = max_element(gains.begin(), gains.end()) - gains.begin();
 
-            Weight gain = F.slope(source, target, -1).back();
+            return *matching_vertex_duplicate(k, l, size);
+        }
+
+        // サイズがちょうど size であるもののうち, 重みの総和が最大であるものを求める.
+        // サイズが size であるものが存在しない場合は nullopt を返す.
+        optional<tuple<Weight, vector<vector<int>>, vector<vector<int>>>> matching_vertex_duplicate(const vector<int> &k, const vector<int> &l, int size) {
+            if (size < 0) { return nullopt; }
+
+            auto [F, source, target] = prepare_min_cost_flow(k, l);
+            optional<Weight> gain = F.flow(source, target, size);
+            unless(gain.has_value()) { return nullopt; }
 
             vector<vector<int>> X(m), Y(n);
 
@@ -55,12 +66,28 @@ namespace min_cost_flow {
                 Y[b].emplace_back(a);
             }
 
-            return { gain, X, Y };
+            return make_tuple(*gain, X, Y);
         }
 
         private:
         int m, n;
         vector<vector<pair<int, Weight>>> edges;
+
+        // 各頂点を高々 1 回使うマッチングについて, 相手のリストを相手の番号 (無い場合は -1) に変換する.
+        tuple<Weight, vector<int>, vector<int>> to_single(const tuple<Weight, vector<vector<int>>, vector<vector<int>>> &matching) const {
+            const auto &[weight, X_pre, Y_pre] = matching;
+
+            vector<int> X(m, -1), Y(n, -1);
+            for (int a = 0; a < m; ++a) {
+                unless(X_pre[a].empty()) { X[a] = X_pre[a][0]; }
+            }
+
+            for (int b = 0; b < n; ++b) {
+                unless(Y_pre[b].empty()) { Y[b] = Y_pre[b][0]; }
+            }
+
+            return { weight, X, Y };
+        }
 
         tuple<Max_Gain_Flow<int, Weight>, int, int> prepare_min_cost_flow(const vector<int> &k, const vector<int> &l) {
             Max_Gain_Flow<int, Weight> F(m + n + 2);
