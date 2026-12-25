@@ -96,15 +96,20 @@ namespace min_cost_flow {
         optional<Cost> flow(int source, int target, Cap flow_amount) {
             if (flow_amount < 0) { return nullopt; }
 
-            Cap total_flow(0);
-            Cost total_cost(0);
-            augment(source, target, flow_amount, [&](Cap amount, Cost unit_cost) {
-                total_flow += amount;
-                total_cost += Cost(amount) * unit_cost;
-            });
-
+            auto [total_flow, total_cost] = augment_total(source, target, flow_amount, false);
             if (total_flow < flow_amount) { return nullopt; }
             return total_cost;
+        }
+
+        // 流せるだけ流したときの (流量, 最小コスト) を返す (Max_Gain_Flow では最大利得).
+        pair<Cap, Cost> max_flow(int source, int target) {
+            return augment_total(source, target, -1, false);
+        }
+
+        // 流量を問わず, コストが最小 (Max_Gain_Flow では利得が最大) であるフローの (流量, コスト) を返す.
+        // 複数ある場合は, 流量が最小のものを求める.
+        pair<Cap, Cost> best_flow(int source, int target) {
+            return augment_total(source, target, -1, true);
         }
 
         vector<Cost> slope(int source, int target) {
@@ -115,7 +120,7 @@ namespace min_cost_flow {
         // flow_limit が負の場合は, 流せるだけ流す.
         vector<Cost> slope(int source, int target, Cap flow_limit) {
             vector<Cost> g{Cost(0)};
-            augment(source, target, flow_limit, [&](Cap amount, Cost unit_cost) {
+            augment(source, target, flow_limit, false, [&](Cap amount, Cost unit_cost) {
                 for (Cap k = 0; k < amount; ++k) { g.emplace_back(g.back() + unit_cost); }
             });
             return g;
@@ -150,9 +155,10 @@ namespace min_cost_flow {
 
         // 最短路に沿って流すことを, 流量が flow_limit になるか, 流せなくなるまで繰り返す (Primal-Dual 法).
         // flow_limit が負の場合は, 流せるだけ流す.
+        // only_improving が true の場合は, 流しても目的関数が改善しなくなった時点で終了する.
         // 流すたびに, 流した量と 1 単位あたりのコストを引数として on_push を呼ぶ.
         template<typename F>
-        void augment(int source, int target, Cap flow_limit, F on_push) {
+        void augment(int source, int target, Cap flow_limit, bool only_improving, F on_push) {
             if (source == target) { throw invalid_argument("source and target must be different"); }
 
             initialize_potential(source);
@@ -166,6 +172,9 @@ namespace min_cost_flow {
                     if (reachable[v]) { potential[v] += dist[v]; }
                 }
 
+                // 1 単位あたりのコストは単調非減少なので, 0 以上になったら, それ以降も改善しない.
+                if (only_improving && potential[target] >= 0) { break; }
+
                 // 今回流す流量を計算
                 Cap push_flow = pre_a[target]->remain();
                 for (int u = target; u != source; u = pre_v[u]) { chmin(push_flow, pre_a[u]->remain()); }
@@ -177,6 +186,17 @@ namespace min_cost_flow {
                 for (int u = target; u != source; u = pre_v[u]) { pre_a[u]->push(push_flow); }
                 on_push(push_flow, objective * potential[target]);
             }
+        }
+
+        // augment を行い, 流した量とコストの合計を返す.
+        pair<Cap, Cost> augment_total(int source, int target, Cap flow_limit, bool only_improving) {
+            Cap total_flow(0);
+            Cost total_cost(0);
+            augment(source, target, flow_limit, only_improving, [&](Cap amount, Cost unit_cost) {
+                total_flow += amount;
+                total_cost += Cost(amount) * unit_cost;
+            });
+            return { total_flow, total_cost };
         }
 
         // 残余グラフの弧の縮約コストが 0 以上になるように, ポテンシャルを初期化する.
