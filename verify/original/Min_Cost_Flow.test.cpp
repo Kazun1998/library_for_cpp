@@ -93,6 +93,24 @@ void random_test(mt19937 &rng, bool maximize) {
         check_flow(F, n, edges, max_flow, expected.back());
     }
 
+    {
+        Flow F = build<Flow>(n, edges);
+        assert(F.max_flow(0, n - 1) == make_pair(max_flow, expected.back()));
+        check_flow(F, n, edges, max_flow, expected.back());
+    }
+
+    {
+        // コストが最良になる流量のうち最小のもの
+        auto it = maximize ? max_element(expected.begin(), expected.end()) : min_element(expected.begin(), expected.end());
+        int amount = it - expected.begin();
+        Flow F = build<Flow>(n, edges);
+        assert(F.best_flow(0, n - 1) == make_pair(amount, *it));
+        check_flow(F, n, edges, amount, *it);
+
+        // 続けて呼んでも, これ以上は改善しない.
+        assert(F.best_flow(0, n - 1) == make_pair(0, 0LL));
+    }
+
     for (int amount = -1; amount <= max_flow + 1; amount++) {
         Flow F = build<Flow>(n, edges);
         auto res = F.flow(0, n - 1, amount);
@@ -133,13 +151,21 @@ void verify() {
         Min_Flow F(2);
         F.add_arc(0, 1, 1, 1);
         assert(throws_invalid_argument([&]() { F.slope(0, 0); }));
+        assert(throws_invalid_argument([&]() { F.max_flow(0, 0); }));
+        assert(throws_invalid_argument([&]() { F.best_flow(0, 0); }));
     }
 
-    // 流量が大きい場合 (flow は流量に比例するメモリや時間を使わない)
+    // 流量が大きい場合 (flow, max_flow, best_flow は流量に比例するメモリや時間を使わない)
     {
         min_cost_flow::Min_Cost_Flow<ll, ll> F(2);
         F.add_arc(0, 1, 1'000'000'000'000, 3);
         assert(F.flow(0, 1, 1'000'000'000'000) == 3'000'000'000'000);
+
+        min_cost_flow::Max_Gain_Flow<ll, ll> G(2);
+        G.add_arc(0, 1, 1'000'000'000'000, 3);
+        G.add_arc(0, 1, 1'000'000'000'000, -1);
+        assert(G.best_flow(0, 1) == make_pair(1'000'000'000'000LL, 3'000'000'000'000LL));
+        assert(G.max_flow(0, 1) == make_pair(1'000'000'000'000LL, -1'000'000'000'000LL));
     }
 
     // 負のコストの弧があり, 単純に Dijkstra 法を使うと同じ頂点を指数回調べる場合
