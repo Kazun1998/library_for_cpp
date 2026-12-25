@@ -560,7 +560,7 @@ data:
         \u30C1\u30F3\u30B0"
     - icon: ':heavy_check_mark:'
       path: Min_Cost_Flow/Min_Cost_Flow.hpp
-      title: Min_Cost_Flow/Min_Cost_Flow.hpp
+      title: "\u6700\u5C0F\u8CBB\u7528\u6D41"
   - name: Modulo
     pages:
     - icon: ':heavy_check_mark:'
@@ -1027,6 +1027,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/original/Max_Flow.test.cpp
       title: verify/original/Max_Flow.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/original/Min_Cost_Flow.test.cpp
+      title: verify/original/Min_Cost_Flow.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/original/Odd_Montgomery_Multiplication.test.cpp
       title: verify/original/Odd_Montgomery_Multiplication.test.cpp
