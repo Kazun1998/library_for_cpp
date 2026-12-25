@@ -475,9 +475,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: Max_Flow/Project_Selection_Problem.hpp
     title: Project Selection Problem
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: Min_Cost_Flow/Bipartite_Weighted_Matching.hpp
-    title: Min_Cost_Flow/Bipartite_Weighted_Matching.hpp
+    title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C3\
+      \u30C1\u30F3\u30B0"
   - icon: ':heavy_check_mark:'
     path: Min_Cost_Flow/Min_Cost_Flow.hpp
     title: Min_Cost_Flow/Min_Cost_Flow.hpp
@@ -831,6 +832,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/original/Binary_Trie.test.cpp
     title: verify/original/Binary_Trie.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Bipartite_Weighted_Matching.test.cpp
+    title: verify/original/Bipartite_Weighted_Matching.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/original/Coloring_Union_Find.test.cpp
     title: verify/original/Coloring_Union_Find.test.cpp
@@ -1730,6 +1734,7 @@ data:
   - verify/yosupo_library_checker/string/Z_Algorithm.test.cpp
   - verify/yosupo_library_checker/subset_power_series/subset_convolution.test.cpp
   - verify/original/Suffix_Array.test.cpp
+  - verify/original/Bipartite_Weighted_Matching.test.cpp
   - verify/original/Treap.test.cpp
   - verify/original/enumerable.test.cpp
   - verify/original/Permutation.test.cpp

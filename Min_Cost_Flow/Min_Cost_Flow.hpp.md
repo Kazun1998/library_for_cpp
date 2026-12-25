@@ -23,13 +23,17 @@ data:
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: Min_Cost_Flow/Bipartite_Weighted_Matching.hpp
-    title: Min_Cost_Flow/Bipartite_Weighted_Matching.hpp
+    title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C3\
+      \u30C1\u30F3\u30B0"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/aizu_online_judge/grl/6B.test.cpp
     title: verify/aizu_online_judge/grl/6B.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Bipartite_Weighted_Matching.test.cpp
+    title: verify/original/Bipartite_Weighted_Matching.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -450,6 +454,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/aizu_online_judge/grl/6B.test.cpp
+  - verify/original/Bipartite_Weighted_Matching.test.cpp
 documentation_of: Min_Cost_Flow/Min_Cost_Flow.hpp
 layout: document
 redirect_from:

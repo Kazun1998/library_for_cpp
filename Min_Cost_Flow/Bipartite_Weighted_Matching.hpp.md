@@ -26,10 +26,13 @@ data:
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Bipartite_Weighted_Matching.test.cpp
+    title: verify/original/Bipartite_Weighted_Matching.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Min_Cost_Flow/Bipartite_Weighted_Matching.hpp
@@ -334,35 +337,79 @@ data:
     \ n(n), edges(m, vector<pair<int, Weight>>{}) {}\n\n        void add_edge(int\
     \ a, int b, Weight w) {\n            edges[a].emplace_back(b, w);\n        }\n\
     \n        vector<Weight> matching_each_size() {\n            return matching_vertex_duplicate_each_size(vector<int>(m,\
-    \ 1), vector<int>(n, 1));\n        }\n\n        tuple<Weight, vector<int>, vector<int>>\
-    \ matching() {\n            auto [weight, X_pre, Y_pre] = matching_vertex_duplicate(vector<int>(m,\
-    \ 1), vector<int>(n, 1));\n\n            vector<int> X(m, -1), Y(n, -1);\n   \
-    \         for (int a = 0; a < m; ++a) {\n                if (!X_pre[a].empty())\
-    \ X[a] = X_pre[a][0];\n            }\n\n            for (int b = 0; b < n; ++b)\
-    \ {\n                if (!Y_pre[b].empty()) Y[b] = Y_pre[b][0];\n            }\n\
-    \n            return { weight, X, Y };\n        }\n\n        vector<Weight> matching_vertex_duplicate_each_size(const\
-    \ vector<int> &k, const vector<int> &l) {\n            auto [F, source, target]\
-    \ = prepare_min_cost_flow(k, l);\n            return F.slope(source, target);\n\
-    \        }\n\n        tuple<Weight, vector<vector<int>>, vector<vector<int>>>\
-    \ matching_vertex_duplicate(const vector<int> &k, const vector<int> &l) {\n  \
-    \          auto [F, source, target] = prepare_min_cost_flow(k, l);\n\n       \
-    \     Weight gain = F.slope(source, target, -1).back();\n\n            vector<vector<int>>\
+    \ 1), vector<int>(n, 1));\n        }\n\n        // \u30B5\u30A4\u30BA\u3092\u554F\
+    \u308F\u305A, \u91CD\u307F\u306E\u7DCF\u548C\u304C\u6700\u5927\u3067\u3042\u308B\
+    \u30DE\u30C3\u30C1\u30F3\u30B0\u3092\u6C42\u3081\u308B.\n        tuple<Weight,\
+    \ vector<int>, vector<int>> matching() {\n            return to_single(matching_vertex_duplicate(vector<int>(m,\
+    \ 1), vector<int>(n, 1)));\n        }\n\n        // \u30B5\u30A4\u30BA\u304C\u3061\
+    \u3087\u3046\u3069 size \u3067\u3042\u308B\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\
+    \u3046\u3061, \u91CD\u307F\u306E\u7DCF\u548C\u304C\u6700\u5927\u3067\u3042\u308B\
+    \u3082\u306E\u3092\u6C42\u3081\u308B.\n        // \u30B5\u30A4\u30BA\u304C size\
+    \ \u3067\u3042\u308B\u30DE\u30C3\u30C1\u30F3\u30B0\u304C\u5B58\u5728\u3057\u306A\
+    \u3044\u5834\u5408\u306F nullopt \u3092\u8FD4\u3059.\n        optional<tuple<Weight,\
+    \ vector<int>, vector<int>>> matching(int size) {\n            auto res = matching_vertex_duplicate(vector<int>(m,\
+    \ 1), vector<int>(n, 1), size);\n            unless(res.has_value()) { return\
+    \ nullopt; }\n            return to_single(*res);\n        }\n\n        vector<Weight>\
+    \ matching_vertex_duplicate_each_size(const vector<int> &k, const vector<int>\
+    \ &l) {\n            auto [F, source, target, shift] = prepare_min_cost_flow(k,\
+    \ l);\n            vector<Weight> gains = F.slope(source, target);\n         \
+    \   for (int j = 0; j < int(gains.size()); ++j) { gains[j] += shift * Weight(j);\
+    \ }\n            return gains;\n        }\n\n        // \u30B5\u30A4\u30BA\u3092\
+    \u554F\u308F\u305A, \u91CD\u307F\u306E\u7DCF\u548C\u304C\u6700\u5927\u3067\u3042\
+    \u308B\u3082\u306E\u3092\u6C42\u3081\u308B. \u8907\u6570\u3042\u308B\u5834\u5408\
+    \u306F, \u30B5\u30A4\u30BA\u304C\u6700\u5C0F\u306E\u3082\u306E\u3092\u6C42\u3081\
+    \u308B.\n        tuple<Weight, vector<vector<int>>, vector<vector<int>>> matching_vertex_duplicate(const\
+    \ vector<int> &k, const vector<int> &l) {\n            // \u91CD\u307F\u306E\u7DCF\
+    \u548C\u304C\u6700\u5927\u306B\u306A\u308B\u30B5\u30A4\u30BA\u3092\u6C42\u3081\
+    \u3066\u304B\u3089, \u305D\u306E\u6D41\u91CF\u3060\u3051\u6D41\u3057\u76F4\u3059\
+    .\n            vector<Weight> gains = matching_vertex_duplicate_each_size(k, l);\n\
+    \            int size = max_element(gains.begin(), gains.end()) - gains.begin();\n\
+    \n            return *matching_vertex_duplicate(k, l, size);\n        }\n\n  \
+    \      // \u30B5\u30A4\u30BA\u304C\u3061\u3087\u3046\u3069 size \u3067\u3042\u308B\
+    \u3082\u306E\u306E\u3046\u3061, \u91CD\u307F\u306E\u7DCF\u548C\u304C\u6700\u5927\
+    \u3067\u3042\u308B\u3082\u306E\u3092\u6C42\u3081\u308B.\n        // \u30B5\u30A4\
+    \u30BA\u304C size \u3067\u3042\u308B\u3082\u306E\u304C\u5B58\u5728\u3057\u306A\
+    \u3044\u5834\u5408\u306F nullopt \u3092\u8FD4\u3059.\n        optional<tuple<Weight,\
+    \ vector<vector<int>>, vector<vector<int>>>> matching_vertex_duplicate(const vector<int>\
+    \ &k, const vector<int> &l, int size) {\n            if (size < 0) { return nullopt;\
+    \ }\n\n            auto [F, source, target, shift] = prepare_min_cost_flow(k,\
+    \ l);\n            optional<Weight> gain = F.flow(source, target, size);\n   \
+    \         unless(gain.has_value()) { return nullopt; }\n\n            vector<vector<int>>\
     \ X(m), Y(n);\n\n            for (int j = 0; j < F.size(); ++j) {\n          \
     \      Arc<int, Weight> *arc = F.get_arc(j);\n                if (arc->source\
     \ == source || arc->target == target) continue;\n                if (arc->is_flowable())\
     \ continue;\n\n                int a = arc->source, b = arc->target - m;\n   \
     \             X[a].emplace_back(b);\n                Y[b].emplace_back(a);\n \
-    \           }\n\n            return { gain, X, Y };\n        }\n\n        private:\n\
-    \        int m, n;\n        vector<vector<pair<int, Weight>>> edges;\n\n     \
-    \   tuple<Max_Gain_Flow<int, Weight>, int, int> prepare_min_cost_flow(const vector<int>\
-    \ &k, const vector<int> &l) {\n            Max_Gain_Flow<int, Weight> F(m + n\
-    \ + 2);\n            int source = m + n, target = m + n + 1;\n\n            int\
-    \ flow = min(sum(k), sum(l));\n\n            for (int a = 0; a < m; ++a) F.add_arc(source,\
-    \ a, k[a], 0);\n\n            for (int b = 0; b < n; ++b) F.add_arc(b + m, target,\
-    \ l[b], 0);\n\n            for (int a = 0; a < m; ++a) {\n                for\
-    \ (auto [b, w]: edges[a]) {\n                    F.add_arc(a, b + m, 1, w);\n\
-    \                }\n            }\n\n            return { move(F), source, target\
-    \ };\n        }\n    };\n}\n"
+    \           }\n\n            return make_tuple(*gain + shift * Weight(size), X,\
+    \ Y);\n        }\n\n        private:\n        int m, n;\n        vector<vector<pair<int,\
+    \ Weight>>> edges;\n\n        // \u5404\u9802\u70B9\u3092\u9AD8\u3005 1 \u56DE\
+    \u4F7F\u3046\u30DE\u30C3\u30C1\u30F3\u30B0\u306B\u3064\u3044\u3066, \u76F8\u624B\
+    \u306E\u30EA\u30B9\u30C8\u3092\u76F8\u624B\u306E\u756A\u53F7 (\u7121\u3044\u5834\
+    \u5408\u306F -1) \u306B\u5909\u63DB\u3059\u308B.\n        tuple<Weight, vector<int>,\
+    \ vector<int>> to_single(const tuple<Weight, vector<vector<int>>, vector<vector<int>>>\
+    \ &matching) const {\n            const auto &[weight, X_pre, Y_pre] = matching;\n\
+    \n            vector<int> X(m, -1), Y(n, -1);\n            for (int a = 0; a <\
+    \ m; ++a) {\n                unless(X_pre[a].empty()) { X[a] = X_pre[a][0]; }\n\
+    \            }\n\n            for (int b = 0; b < n; ++b) {\n                unless(Y_pre[b].empty())\
+    \ { Y[b] = Y_pre[b][0]; }\n            }\n\n            return { weight, X, Y\
+    \ };\n        }\n\n        // \u5168\u3066\u306E\u8FBA\u306E\u91CD\u307F\u304B\
+    \u3089 shift \u3092\u5F15\u3044\u3066 0 \u4EE5\u4E0B\u306B\u3057\u305F\u30D5\u30ED\
+    \u30FC\u5834\u3092\u69CB\u7BC9\u3059\u308B (\u6700\u77ED\u8DEF\u8A08\u7B97\u3067\
+    \u8CA0\u306E\u30B3\u30B9\u30C8\u306E\u5F27\u304C\u73FE\u308C\u306A\u3044\u3088\
+    \u3046\u306B\u3059\u308B\u305F\u3081).\n        // \u30B5\u30A4\u30BA j \u306E\
+    \u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5143\u306E\u91CD\u307F\u306F, \u30D5\u30ED\
+    \u30FC\u306E\u5229\u5F97\u306B shift * j \u3092\u8DB3\u3057\u305F\u3082\u306E\u3067\
+    \u3042\u308B.\n        tuple<Max_Gain_Flow<int, Weight>, int, int, Weight> prepare_min_cost_flow(const\
+    \ vector<int> &k, const vector<int> &l) {\n            Max_Gain_Flow<int, Weight>\
+    \ F(m + n + 2);\n            int source = m + n, target = m + n + 1;\n\n     \
+    \       Weight shift(0);\n            for (int a = 0; a < m; ++a) {\n        \
+    \        for (const auto &[b, w]: edges[a]) { shift = max(shift, w); }\n     \
+    \       }\n\n            for (int a = 0; a < m; ++a) F.add_arc(source, a, k[a],\
+    \ 0);\n\n            for (int b = 0; b < n; ++b) F.add_arc(b + m, target, l[b],\
+    \ 0);\n\n            for (int a = 0; a < m; ++a) {\n                for (auto\
+    \ [b, w]: edges[a]) {\n                    F.add_arc(a, b + m, 1, w - shift);\n\
+    \                }\n            }\n\n            return { move(F), source, target,\
+    \ shift };\n        }\n    };\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Min_Cost_Flow/Bipartite_Weighted_Matching.hpp\n\
     \n#include \"Min_Cost_Flow.hpp\"\n\nnamespace min_cost_flow {\n    template<class\
     \ Weight>\n    class Bipartite_Weighted_Matching {\n        public:\n        Bipartite_Weighted_Matching(int\
@@ -370,35 +417,79 @@ data:
     \ add_edge(int a, int b, Weight w) {\n            edges[a].emplace_back(b, w);\n\
     \        }\n\n        vector<Weight> matching_each_size() {\n            return\
     \ matching_vertex_duplicate_each_size(vector<int>(m, 1), vector<int>(n, 1));\n\
-    \        }\n\n        tuple<Weight, vector<int>, vector<int>> matching() {\n \
-    \           auto [weight, X_pre, Y_pre] = matching_vertex_duplicate(vector<int>(m,\
-    \ 1), vector<int>(n, 1));\n\n            vector<int> X(m, -1), Y(n, -1);\n   \
-    \         for (int a = 0; a < m; ++a) {\n                if (!X_pre[a].empty())\
-    \ X[a] = X_pre[a][0];\n            }\n\n            for (int b = 0; b < n; ++b)\
-    \ {\n                if (!Y_pre[b].empty()) Y[b] = Y_pre[b][0];\n            }\n\
-    \n            return { weight, X, Y };\n        }\n\n        vector<Weight> matching_vertex_duplicate_each_size(const\
-    \ vector<int> &k, const vector<int> &l) {\n            auto [F, source, target]\
-    \ = prepare_min_cost_flow(k, l);\n            return F.slope(source, target);\n\
-    \        }\n\n        tuple<Weight, vector<vector<int>>, vector<vector<int>>>\
-    \ matching_vertex_duplicate(const vector<int> &k, const vector<int> &l) {\n  \
-    \          auto [F, source, target] = prepare_min_cost_flow(k, l);\n\n       \
-    \     Weight gain = F.slope(source, target, -1).back();\n\n            vector<vector<int>>\
+    \        }\n\n        // \u30B5\u30A4\u30BA\u3092\u554F\u308F\u305A, \u91CD\u307F\
+    \u306E\u7DCF\u548C\u304C\u6700\u5927\u3067\u3042\u308B\u30DE\u30C3\u30C1\u30F3\
+    \u30B0\u3092\u6C42\u3081\u308B.\n        tuple<Weight, vector<int>, vector<int>>\
+    \ matching() {\n            return to_single(matching_vertex_duplicate(vector<int>(m,\
+    \ 1), vector<int>(n, 1)));\n        }\n\n        // \u30B5\u30A4\u30BA\u304C\u3061\
+    \u3087\u3046\u3069 size \u3067\u3042\u308B\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\
+    \u3046\u3061, \u91CD\u307F\u306E\u7DCF\u548C\u304C\u6700\u5927\u3067\u3042\u308B\
+    \u3082\u306E\u3092\u6C42\u3081\u308B.\n        // \u30B5\u30A4\u30BA\u304C size\
+    \ \u3067\u3042\u308B\u30DE\u30C3\u30C1\u30F3\u30B0\u304C\u5B58\u5728\u3057\u306A\
+    \u3044\u5834\u5408\u306F nullopt \u3092\u8FD4\u3059.\n        optional<tuple<Weight,\
+    \ vector<int>, vector<int>>> matching(int size) {\n            auto res = matching_vertex_duplicate(vector<int>(m,\
+    \ 1), vector<int>(n, 1), size);\n            unless(res.has_value()) { return\
+    \ nullopt; }\n            return to_single(*res);\n        }\n\n        vector<Weight>\
+    \ matching_vertex_duplicate_each_size(const vector<int> &k, const vector<int>\
+    \ &l) {\n            auto [F, source, target, shift] = prepare_min_cost_flow(k,\
+    \ l);\n            vector<Weight> gains = F.slope(source, target);\n         \
+    \   for (int j = 0; j < int(gains.size()); ++j) { gains[j] += shift * Weight(j);\
+    \ }\n            return gains;\n        }\n\n        // \u30B5\u30A4\u30BA\u3092\
+    \u554F\u308F\u305A, \u91CD\u307F\u306E\u7DCF\u548C\u304C\u6700\u5927\u3067\u3042\
+    \u308B\u3082\u306E\u3092\u6C42\u3081\u308B. \u8907\u6570\u3042\u308B\u5834\u5408\
+    \u306F, \u30B5\u30A4\u30BA\u304C\u6700\u5C0F\u306E\u3082\u306E\u3092\u6C42\u3081\
+    \u308B.\n        tuple<Weight, vector<vector<int>>, vector<vector<int>>> matching_vertex_duplicate(const\
+    \ vector<int> &k, const vector<int> &l) {\n            // \u91CD\u307F\u306E\u7DCF\
+    \u548C\u304C\u6700\u5927\u306B\u306A\u308B\u30B5\u30A4\u30BA\u3092\u6C42\u3081\
+    \u3066\u304B\u3089, \u305D\u306E\u6D41\u91CF\u3060\u3051\u6D41\u3057\u76F4\u3059\
+    .\n            vector<Weight> gains = matching_vertex_duplicate_each_size(k, l);\n\
+    \            int size = max_element(gains.begin(), gains.end()) - gains.begin();\n\
+    \n            return *matching_vertex_duplicate(k, l, size);\n        }\n\n  \
+    \      // \u30B5\u30A4\u30BA\u304C\u3061\u3087\u3046\u3069 size \u3067\u3042\u308B\
+    \u3082\u306E\u306E\u3046\u3061, \u91CD\u307F\u306E\u7DCF\u548C\u304C\u6700\u5927\
+    \u3067\u3042\u308B\u3082\u306E\u3092\u6C42\u3081\u308B.\n        // \u30B5\u30A4\
+    \u30BA\u304C size \u3067\u3042\u308B\u3082\u306E\u304C\u5B58\u5728\u3057\u306A\
+    \u3044\u5834\u5408\u306F nullopt \u3092\u8FD4\u3059.\n        optional<tuple<Weight,\
+    \ vector<vector<int>>, vector<vector<int>>>> matching_vertex_duplicate(const vector<int>\
+    \ &k, const vector<int> &l, int size) {\n            if (size < 0) { return nullopt;\
+    \ }\n\n            auto [F, source, target, shift] = prepare_min_cost_flow(k,\
+    \ l);\n            optional<Weight> gain = F.flow(source, target, size);\n   \
+    \         unless(gain.has_value()) { return nullopt; }\n\n            vector<vector<int>>\
     \ X(m), Y(n);\n\n            for (int j = 0; j < F.size(); ++j) {\n          \
     \      Arc<int, Weight> *arc = F.get_arc(j);\n                if (arc->source\
     \ == source || arc->target == target) continue;\n                if (arc->is_flowable())\
     \ continue;\n\n                int a = arc->source, b = arc->target - m;\n   \
     \             X[a].emplace_back(b);\n                Y[b].emplace_back(a);\n \
-    \           }\n\n            return { gain, X, Y };\n        }\n\n        private:\n\
-    \        int m, n;\n        vector<vector<pair<int, Weight>>> edges;\n\n     \
-    \   tuple<Max_Gain_Flow<int, Weight>, int, int> prepare_min_cost_flow(const vector<int>\
-    \ &k, const vector<int> &l) {\n            Max_Gain_Flow<int, Weight> F(m + n\
-    \ + 2);\n            int source = m + n, target = m + n + 1;\n\n            int\
-    \ flow = min(sum(k), sum(l));\n\n            for (int a = 0; a < m; ++a) F.add_arc(source,\
-    \ a, k[a], 0);\n\n            for (int b = 0; b < n; ++b) F.add_arc(b + m, target,\
-    \ l[b], 0);\n\n            for (int a = 0; a < m; ++a) {\n                for\
-    \ (auto [b, w]: edges[a]) {\n                    F.add_arc(a, b + m, 1, w);\n\
-    \                }\n            }\n\n            return { move(F), source, target\
-    \ };\n        }\n    };\n}"
+    \           }\n\n            return make_tuple(*gain + shift * Weight(size), X,\
+    \ Y);\n        }\n\n        private:\n        int m, n;\n        vector<vector<pair<int,\
+    \ Weight>>> edges;\n\n        // \u5404\u9802\u70B9\u3092\u9AD8\u3005 1 \u56DE\
+    \u4F7F\u3046\u30DE\u30C3\u30C1\u30F3\u30B0\u306B\u3064\u3044\u3066, \u76F8\u624B\
+    \u306E\u30EA\u30B9\u30C8\u3092\u76F8\u624B\u306E\u756A\u53F7 (\u7121\u3044\u5834\
+    \u5408\u306F -1) \u306B\u5909\u63DB\u3059\u308B.\n        tuple<Weight, vector<int>,\
+    \ vector<int>> to_single(const tuple<Weight, vector<vector<int>>, vector<vector<int>>>\
+    \ &matching) const {\n            const auto &[weight, X_pre, Y_pre] = matching;\n\
+    \n            vector<int> X(m, -1), Y(n, -1);\n            for (int a = 0; a <\
+    \ m; ++a) {\n                unless(X_pre[a].empty()) { X[a] = X_pre[a][0]; }\n\
+    \            }\n\n            for (int b = 0; b < n; ++b) {\n                unless(Y_pre[b].empty())\
+    \ { Y[b] = Y_pre[b][0]; }\n            }\n\n            return { weight, X, Y\
+    \ };\n        }\n\n        // \u5168\u3066\u306E\u8FBA\u306E\u91CD\u307F\u304B\
+    \u3089 shift \u3092\u5F15\u3044\u3066 0 \u4EE5\u4E0B\u306B\u3057\u305F\u30D5\u30ED\
+    \u30FC\u5834\u3092\u69CB\u7BC9\u3059\u308B (\u6700\u77ED\u8DEF\u8A08\u7B97\u3067\
+    \u8CA0\u306E\u30B3\u30B9\u30C8\u306E\u5F27\u304C\u73FE\u308C\u306A\u3044\u3088\
+    \u3046\u306B\u3059\u308B\u305F\u3081).\n        // \u30B5\u30A4\u30BA j \u306E\
+    \u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5143\u306E\u91CD\u307F\u306F, \u30D5\u30ED\
+    \u30FC\u306E\u5229\u5F97\u306B shift * j \u3092\u8DB3\u3057\u305F\u3082\u306E\u3067\
+    \u3042\u308B.\n        tuple<Max_Gain_Flow<int, Weight>, int, int, Weight> prepare_min_cost_flow(const\
+    \ vector<int> &k, const vector<int> &l) {\n            Max_Gain_Flow<int, Weight>\
+    \ F(m + n + 2);\n            int source = m + n, target = m + n + 1;\n\n     \
+    \       Weight shift(0);\n            for (int a = 0; a < m; ++a) {\n        \
+    \        for (const auto &[b, w]: edges[a]) { shift = max(shift, w); }\n     \
+    \       }\n\n            for (int a = 0; a < m; ++a) F.add_arc(source, a, k[a],\
+    \ 0);\n\n            for (int b = 0; b < n; ++b) F.add_arc(b + m, target, l[b],\
+    \ 0);\n\n            for (int a = 0; a < m; ++a) {\n                for (auto\
+    \ [b, w]: edges[a]) {\n                    F.add_arc(a, b + m, 1, w - shift);\n\
+    \                }\n            }\n\n            return { move(F), source, target,\
+    \ shift };\n        }\n    };\n}"
   dependsOn:
   - Min_Cost_Flow/Min_Cost_Flow.hpp
   - template/template.hpp
@@ -411,13 +502,280 @@ data:
   isVerificationFile: false
   path: Min_Cost_Flow/Bipartite_Weighted_Matching.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  timestamp: '2026-12-25 22:28:02+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/original/Bipartite_Weighted_Matching.test.cpp
 documentation_of: Min_Cost_Flow/Bipartite_Weighted_Matching.hpp
 layout: document
-redirect_from:
-- /library/Min_Cost_Flow/Bipartite_Weighted_Matching.hpp
-- /library/Min_Cost_Flow/Bipartite_Weighted_Matching.hpp.html
-title: Min_Cost_Flow/Bipartite_Weighted_Matching.hpp
+title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C3\u30C1\
+  \u30F3\u30B0"
 ---
+
+## Outline
+
+マッチングに含まれる辺の本数を, そのマッチングのサイズという. 辺に重みが付いた二部グラフについて, マッチングのサイズを固定したときの重みの総和の最大値を, 全てのサイズに対して求める. また, マッチングのサイズを問わず, 重みの総和が最大であるマッチングや, 指定したサイズのマッチングのうち重みの総和が最大であるものを $1$ つ求める. 各頂点を複数回使ってよい場合も扱える.
+
+最大費用流に帰着させて解く. 計算量は, マッチングのサイズの最大値を $K$ として, 最短路問題を $K + 1$ 回解く程度である (詳しくは命題 6).
+
+引数の無い `matching` が求めるマッチングは, **サイズが最大であるとは限らない**. サイズを指定する場合は, `matching(size)` を用いる.
+
+## Theory
+
+グラフの用語は [グラフ](/Graph.html) のページに従う.
+
+### 理論付け
+
+<div class="definition" markdown="1">
+
+定義 1
+---
+
+$A, B$ を $A \cap B = \emptyset$ を満たす集合とし, $G = (A \cup B, E)$ を, 全ての辺が $A$ の頂点と $B$ の頂点を結ぶ無向グラフとする (多重辺を許す). このような $G$ を **二部グラフ** という. 各辺 $e \in E$ には重み $w(e)$ が与えられているとする. また, 各 $a \in A$ に非負整数 $k_a$ が, 各 $b \in B$ に非負整数 $l_b$ が与えられているとする.
+
+$M \subset E$ が以下を満たすとき, $M$ を **$(k, l)$-マッチング** という.
+
+* 任意の $a \in A$ に対して, $a$ に接続する $M$ の辺は高々 $k_a$ 本である.
+* 任意の $b \in B$ に対して, $b$ に接続する $M$ の辺は高々 $l_b$ 本である.
+
+$M$ の元の個数を $M$ の **サイズ** (マッチングのサイズ) といい, $w(M) := \displaystyle \sum_{e \in M} w(e)$ を $M$ の **重み** という.
+
+</div>
+
+$k_a, l_b$ が全て $1$ である場合が, 通常のマッチングである. また, $M$ のサイズは, グラフ $(A \cup B, M)$ のサイズに等しい. $G$ のサイズ ($E$ の元の個数) とは異なることに注意すること.
+
+<div class="definition" markdown="1">
+
+定義 2
+---
+
+定義 1 の状況で, $A, B$ のどちらにも属さない異なる $2$ 頂点 $s, t$ を取る. 頂点集合を $A \cup B \cup \lbrace s, t \rbrace$ とし, 以下の弧からなるフロー場を $\mathcal{N}$ とする.
+
+* 各 $a \in A$ に対して, $s$ から $a$ への容量 $k_a$, 利得 $0$ の弧.
+* 各 $b \in B$ に対して, $b$ から $t$ への容量 $l_b$, 利得 $0$ の弧.
+* $a \in A$ と $b \in B$ を結ぶ各辺 $e \in E$ に対して, $a$ から $b$ への容量 $1$, 利得 $w(e)$ の弧.
+
+$\mathcal{N}$ の $s$-$t$ フロー $f$ に対して, 各弧の流量と利得の積の総和を $f$ の **利得** という.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 3
+---
+
+全ての弧の流量が整数である $\mathcal{N}$ の $s$-$t$ フロー $f$ に対して, $M_f := \lbrace e \in E \mid f(e) = 1 \rbrace$ とする. このとき, $f \mapsto M_f$ は, 全ての弧の流量が整数である $s$-$t$ フローから $(k, l)$-マッチングへの全単射である. さらに, $f$ の流量は $M_f$ のサイズに等しく, $f$ の利得は $M_f$ の重みに等しい.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$e \in E$ に対応する弧の容量は $1$ なので, $f(e) \in \lbrace 0, 1 \rbrace$ である.
+
+各 $a \in A$ に入る弧は $s$ からの弧だけなので, 流量保存則より, $s$ から $a$ への弧の流量は, $a$ に接続する $M_f$ の辺の本数に等しい. 同様に, 各 $b \in B$ から $t$ への弧の流量は, $b$ に接続する $M_f$ の辺の本数に等しい. よって, 容量制約より $M_f$ は $(k, l)$-マッチングである. また, $f$ は $M_f$ だけから定まるので, $f \mapsto M_f$ は単射である.
+
+逆に, $(k, l)$-マッチング $M$ に対して, $M$ の辺に対応する弧に $1$, $M$ に属さない辺に対応する弧に $0$ を流し, $s$ から $a$ への弧と $b$ から $t$ への弧に, それぞれ $a, b$ に接続する $M$ の辺の本数だけ流す. これは容量制約と流量保存則を満たすフローであり, $M$ に写る. よって全射である.
+
+$f$ の流量は, $s$ を始点とする弧の流量の総和なので, $M_f$ のサイズに等しい. $s$ を始点とする弧と $t$ を終点とする弧の利得は $0$ なので, $f$ の利得は $\displaystyle \sum_{e \in E} f(e) w(e) = w(M_f)$ である.
+
+</div>
+
+<div class="corollary" markdown="1">
+
+系 4
+---
+
+$(k, l)$-マッチングのサイズの最大値を $K$ とする. $0 \leq j \leq K$ なる整数 $j$ に対して, サイズ $j$ の $(k, l)$-マッチングが存在し, その重みの最大値は, 全ての弧の流量が整数である流量 $j$ の $\mathcal{N}$ の $s$-$t$ フローの利得の最大値に等しい.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+サイズ $K$ の $(k, l)$-マッチングから $K - j$ 本の辺を取り除いたものは, サイズ $j$ の $(k, l)$-マッチングである. 残りは命題 3 から従う.
+
+</div>
+
+よって, 流量 $j = 0, 1, \dots, K$ のそれぞれに対する利得の最大値を, 最大費用流のアルゴリズム (最短路反復法) で求めればよい. サイズを問わない場合の重みの最大値は, これらの最大値である.
+
+最短路の計算に Dijkstra 法を用いるには, 弧のコスト (利得の符号を反転させたもの) が $0$ 以上でなければならない. 次の命題により, 重みを一斉にずらして, 重みが全て $0$ 以下である場合に帰着できる.
+
+<div class="proposition" markdown="1">
+
+命題 5
+---
+
+$C$ を定数とし, 各 $e \in E$ に対して $w'(e) := w(e) - C$ とする. $0 \leq j \leq K$ なる整数 $j$ に対して, サイズ $j$ の $(k, l)$-マッチング $M$ が重み $w$ に関して最大であることと, 重み $w'$ に関して最大であることは同値である. また, $w(M) = w'(M) + jC$ である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+サイズ $j$ の $(k, l)$-マッチング $M$ に対して,
+
+$$ w'(M) = \sum_{e \in M} (w(e) - C) = w(M) - jC $$
+
+である. $jC$ は $M$ の選び方によらないので, $w(M)$ が最大であることと $w'(M)$ が最大であることは同値である.
+
+</div>
+
+$C$ として, 重みの最大値と $0$ のうち大きい方を取れば, 全ての $e \in E$ に対して $w'(e) \leq 0$ である.
+
+<div class="proposition" markdown="1">
+
+命題 6
+---
+
+$m, n$ をそれぞれ $A, B$ の元の個数, $q$ を $G$ のサイズとする. また, $K$ を系 4 の通りとし, $K \geq 1$ とする. このとき, このライブラリの各マッチングを求めるメソッドの計算量は
+
+$$ O(K (m + n + q) \log (m + n + q)) $$
+
+時間である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+利得の符号を反転させたものを弧のコストとし, 残余グラフ上の $s$ から $t$ への最短路に沿って流すことを繰り返す. $1$ 本の路は容量 $1$ の弧を通るので, $1$ 回に流れる量は $1$ である. よって, 流せるだけ流すとき, 最短路は $K + 1$ 回計算する (最後の $1$ 回は, これ以上流せないことの確認である). 流量を制限しても, 最短路を計算する回数は高々 $K + 1$ 回である. また, サイズを問わず重みが最大のマッチングを求めるときは, 流量を制限してもう $1$ 度流し直すが, 計算量は高々 $2$ 倍である.
+
+重みは命題 5 によって $0$ 以下にずらしてあるので, $1$ 回目の最短路の計算では弧のコストは $0$ 以上である. $2$ 回目以降も, ポテンシャルによって残余グラフの弧のコストは $0$ 以上になる. よって, Dijkstra 法により, 最短路の計算は $1$ 回あたり $O((m + n + q) \log (m + n + q))$ 時間である.
+
+</div>
+
+### 実装
+
+* $A = \lbrace 0, 1, \dots, m - 1 \rbrace$, $B = \lbrace 0, 1, \dots, n - 1 \rbrace$ とする. フロー場では, $a \in A$ を頂点 `a`, $b \in B$ を頂点 `b + m`, $s$ を頂点 `m + n`, $t$ を頂点 `m + n + 1` とする.
+* `prepare_min_cost_flow(k, l)` は, 命題 5 の $C$ (重みの最大値と $0$ のうち大きい方) を `shift` として, 重みを $w'$ に置き換えた定義 2 のフロー場 $\mathcal{N}$ を `Max_Gain_Flow` として構築する. メソッドを呼ぶたびに構築し直すので, 同じインスタンスに対して何度でも呼べる.
+* `Max_Gain_Flow` の `slope` は, 流量 $0, 1, \dots, K$ に対する利得の最大値の列を返す. 系 4 と命題 5 より, 第 $j$ 要素に `shift * j` を足したものが, サイズ $j$ における重みの最大値である.
+* サイズを指定した `matching_vertex_duplicate` は, 流量 `size` の利得が最大であるフローを `flow` で求め, $E$ の辺に対応する弧のうち `is_flowable()` が `false` であるもの (容量 $1$ を使い切っているもの) を集めることで, 命題 3 の $M_f$ を復元する.
+* サイズを指定しない `matching_vertex_duplicate` は, サイズごとの重みの最大値を求め, それが最大になるサイズ (複数ある場合は最小のもの) を指定して, 上の処理を行う.
+
+## Contents
+
+$A$ の頂点数を $m$, $B$ の頂点数を $n$ とし, 頂点は $0$-indexed で表す. 計算量に現れる $q$ はグラフのサイズ (辺の本数), $K$ はマッチングのサイズの最大値である. `k`, `l` を引数に取るメソッドでは, $K$ は $(k, l)$-マッチングのサイズの最大値とする.
+
+クラスは名前空間 `min_cost_flow` に属する.
+
+### Constructor
+
+```cpp
+template<class Weight>
+Bipartite_Weighted_Matching<Weight>(int m, int n)
+```
+
+* $A$ の頂点数が $m$, $B$ の頂点数が $n$ であり, 辺が無い二部グラフを生成する. `Weight` は重みの型である.
+* **制約**
+  * $m \geq 0, n \geq 0$
+  * `Weight` は負の値を扱える型である (内部で重みの符号を反転させる).
+  * 重みの絶対値の最大値を $W$ として, $2KW$ 程度の値を `Weight` で扱える (内部で重みをずらすため, 途中の値の絶対値は答えより大きくなることがある).
+* **計算量**
+  * $O(m)$ 時間.
+
+### add_edge
+
+```cpp
+void add_edge(int a, int b, Weight w)
+```
+
+* $a \in A$ と $b \in B$ を結ぶ重み $w$ の辺を追加する. 多重辺や負の重みの辺を追加してもよい.
+* **制約**
+  * $0 \leq a < m, 0 \leq b < n$
+* **計算量**
+  * 償却 $O(1)$ 時間.
+
+### matching_each_size
+
+```cpp
+vector<Weight> matching_each_size()
+```
+
+* マッチングのサイズごとに, 重みの最大値を求める.
+* **返り値**
+  * 長さ $K + 1$ の配列. 第 $j$ 要素は, サイズがちょうど $j$ であるマッチングの重みの最大値である. $K$ はマッチングのサイズの最大値である.
+* **計算量**
+  * $O(K (m + n + q) \log (m + n + q))$ 時間.
+
+### matching
+
+```cpp
+(1) tuple<Weight, vector<int>, vector<int>> matching()
+(2) optional<tuple<Weight, vector<int>, vector<int>>> matching(int size)
+```
+
+* 次のマッチングを $1$ つ求める.
+  * (1) **サイズを問わず**, 重みが最大であるマッチング. 重みが最大であるものが複数ある場合は, その中でサイズが最小であるものを求める. 重みが正の辺が無い場合は, 空のマッチング (重み $0$) になる.
+  * (2) **サイズがちょうど `size`** であるマッチングのうち, 重みが最大であるもの. 重みが負の辺が使われることもある.
+* **返り値**
+  * (2) で, サイズが `size` であるマッチングが存在しない場合 (`size` が負の場合や $K$ より大きい場合) は `nullopt`. それ以外の場合は, 次の $3$ つの組 `(weight, X, Y)`.
+    * `weight` : マッチングの重み.
+    * `X` : 長さ $m$ の配列. `X[a]` は $a \in A$ とマッチしている $B$ の頂点. 無い場合は `-1`.
+    * `Y` : 長さ $n$ の配列. `Y[b]` は $b \in B$ とマッチしている $A$ の頂点. 無い場合は `-1`.
+* **計算量**
+  * $O(K (m + n + q) \log (m + n + q))$ 時間.
+
+例えば, 次の二部グラフでは, サイズが最大であるマッチングは $\lbrace (0, 1), (1, 0) \rbrace$ だけで, その重みは $3$ である. 一方, 辺 $(0, 0)$ だけを使うと重みは $10$ なので, `matching()` はこちらを返す.
+
+```cpp
+min_cost_flow::Bipartite_Weighted_Matching<ll> B(2, 2);
+B.add_edge(0, 0, 10);
+B.add_edge(0, 1, 1);
+B.add_edge(1, 0, 2);
+
+B.matching_each_size(); // {0, 10, 3}
+B.matching();           // {10, {0, -1}, {0, -1}}
+B.matching(2);          // {3, {1, 0}, {1, 0}}
+B.matching(3);          // nullopt
+```
+
+### matching_vertex_duplicate_each_size
+
+```cpp
+vector<Weight> matching_vertex_duplicate_each_size(const vector<int> &k, const vector<int> &l)
+```
+
+* $a \in A$ を高々 `k[a]` 回, $b \in B$ を高々 `l[b]` 回使ってよいとする. すなわち, $(k, l)$-マッチングについて, サイズごとに重みの最大値を求める. 各辺は高々 $1$ 回しか使えない.
+* **返り値**
+  * 長さ $K + 1$ の配列. 第 $j$ 要素は, サイズがちょうど $j$ である $(k, l)$-マッチングの重みの最大値である.
+* **制約**
+  * `k` の長さは $m$, `l` の長さは $n$ であり, 各要素は $0$ 以上である.
+* **計算量**
+  * $O(K (m + n + q) \log (m + n + q))$ 時間.
+
+### matching_vertex_duplicate
+
+```cpp
+(1) tuple<Weight, vector<vector<int>>, vector<vector<int>>> matching_vertex_duplicate(const vector<int> &k, const vector<int> &l)
+(2) optional<tuple<Weight, vector<vector<int>>, vector<vector<int>>>> matching_vertex_duplicate(const vector<int> &k, const vector<int> &l, int size)
+```
+
+* 次の $(k, l)$-マッチングを $1$ つ求める.
+  * (1) **サイズを問わず**, 重みが最大である $(k, l)$-マッチング. 重みが最大であるものが複数ある場合は, その中でサイズが最小であるものを求める.
+  * (2) **サイズがちょうど `size`** である $(k, l)$-マッチングのうち, 重みが最大であるもの. 重みが負の辺が使われることもある.
+* **返り値**
+  * (2) で, サイズが `size` である $(k, l)$-マッチングが存在しない場合 (`size` が負の場合や $K$ より大きい場合) は `nullopt`. それ以外の場合は, 次の $3$ つの組 `(weight, X, Y)`.
+    * `weight` : $(k, l)$-マッチングの重み.
+    * `X` : 長さ $m$ の配列. `X[a]` は $a \in A$ とマッチしている $B$ の頂点のリスト.
+    * `Y` : 長さ $n$ の配列. `Y[b]` は $b \in B$ とマッチしている $A$ の頂点のリスト.
+  * 多重辺を複数本使う場合, リストには同じ頂点が使った本数だけ現れる.
+* **制約**
+  * `k` の長さは $m$, `l` の長さは $n$ であり, 各要素は $0$ 以上である.
+* **計算量**
+  * $O(K (m + n + q) \log (m + n + q))$ 時間.
+
+## History
+
+|日付|内容|
+|:---:|:---|
+|2026/12/25| 重みをずらすことで, 正の重みがある場合の最短路の計算を高速化 <br> `matching`, `matching_vertex_duplicate` が, サイズを問わず重みが最大であるものを求めるように修正 (修正前はサイズが最大であるものに限っていた) <br> サイズを指定する `matching`, `matching_vertex_duplicate` の実装 <br> ドキュメントの作成 |
+|2026/02/23| 二部グラフの重み付きマッチングの実装 |
