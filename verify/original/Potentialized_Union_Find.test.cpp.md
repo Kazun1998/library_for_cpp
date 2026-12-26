@@ -281,7 +281,7 @@ data:
     \n        if (x == y) {\n            valid[x] = valid[x] && (a == unit);\n   \
     \         return valid[x];\n        }\n\n        if (rank[x] > rank[y]) {\n  \
     \          swap(x, y);\n            a = neg(a);\n        }\n\n        if (rank[x]\
-    \ == rank[y]) { rank[x]++; }\n\n        valid[y] = valid[x] && valid[y];\n\n \
+    \ == rank[y]) { rank[y]++; }\n\n        valid[y] = valid[x] && valid[y];\n\n \
     \       par[y] += par[x];\n\n        par[x] = y;\n        pot[x] = a;\n      \
     \  swap(link[x], link[y]);\n\n        _group_number--;\n\n        return valid[y];\n\
     \    }\n\n    /// @brief x \u306B\u5BFE\u3059\u308B\u4EE3\u8868\u5143\u306E\u30DD\
@@ -421,9 +421,18 @@ data:
     \ == members[i]);\n                    if (consistent[label[x]]) { assert(gp[i].second\
     \ == perm_mul(truth[members[i]], perm_inverse(truth[x]))); }\n               \
     \ }\n                sort(members.begin(), members.end());\n                assert(members\
-    \ == expected_groups[id[label[x]]]);\n            }\n        }\n    }\n}\n\nint\
-    \ main() {\n    verify_int();\n    verify_random();\n    cout << \"Hello World\"\
-    \ << endl;\n}\n"
+    \ == expected_groups[id[label[x]]]);\n            }\n        }\n    }\n}\n\n//\
+    \ \u9802\u70B9\u3092\u9806\u306B\u7D50\u5408\u3057\u3066\u3082\u6728\u304C\u9396\
+    \u306B\u306A\u3089\u305A, find \u306E\u518D\u5E30\u3067\u30B9\u30BF\u30C3\u30AF\
+    \u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3057\u306A\u3044\u3053\u3068\u3092\
+    \u78BA\u8A8D\u3059\u308B.\nvoid verify_path() {\n    const int n = 1000000;\n\
+    \    Potentialized_Union_Find<int> U(n, [](const int &a, const int &b) { return\
+    \ a + b; }, 0, [](const int &a) { return -a; });\n    for (int i = 0; i + 1 <\
+    \ n; i++) { assert(U.unite(i, i + 1, 1)); }\n\n    // P(i) = 1 + P(i + 1) \u306A\
+    \u306E\u3067, P(0) - P(n - 1) = n - 1 \u3067\u3042\u308B.\n    assert(U.potential(0,\
+    \ n - 1) == n - 1);\n    assert(U.size(0) == n && U.group_count() == 1);\n}\n\n\
+    int main() {\n    verify_int();\n    verify_random();\n    verify_path();\n  \
+    \  cout << \"Hello World\" << endl;\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n#include \"../../template/template.hpp\"\n#include \"../../Union_Find/Potentialized_Union_Find.hpp\"\
     \n\n// 3 \u6B21\u5BFE\u79F0\u7FA4 (\u975E\u53EF\u63DB\u7FA4). (a * b)[i] = a[b[i]].\n\
@@ -501,9 +510,18 @@ data:
     \ == members[i]);\n                    if (consistent[label[x]]) { assert(gp[i].second\
     \ == perm_mul(truth[members[i]], perm_inverse(truth[x]))); }\n               \
     \ }\n                sort(members.begin(), members.end());\n                assert(members\
-    \ == expected_groups[id[label[x]]]);\n            }\n        }\n    }\n}\n\nint\
-    \ main() {\n    verify_int();\n    verify_random();\n    cout << \"Hello World\"\
-    \ << endl;\n}\n"
+    \ == expected_groups[id[label[x]]]);\n            }\n        }\n    }\n}\n\n//\
+    \ \u9802\u70B9\u3092\u9806\u306B\u7D50\u5408\u3057\u3066\u3082\u6728\u304C\u9396\
+    \u306B\u306A\u3089\u305A, find \u306E\u518D\u5E30\u3067\u30B9\u30BF\u30C3\u30AF\
+    \u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3057\u306A\u3044\u3053\u3068\u3092\
+    \u78BA\u8A8D\u3059\u308B.\nvoid verify_path() {\n    const int n = 1000000;\n\
+    \    Potentialized_Union_Find<int> U(n, [](const int &a, const int &b) { return\
+    \ a + b; }, 0, [](const int &a) { return -a; });\n    for (int i = 0; i + 1 <\
+    \ n; i++) { assert(U.unite(i, i + 1, 1)); }\n\n    // P(i) = 1 + P(i + 1) \u306A\
+    \u306E\u3067, P(0) - P(n - 1) = n - 1 \u3067\u3042\u308B.\n    assert(U.potential(0,\
+    \ n - 1) == n - 1);\n    assert(U.size(0) == n && U.group_count() == 1);\n}\n\n\
+    int main() {\n    verify_int();\n    verify_random();\n    verify_path();\n  \
+    \  cout << \"Hello World\" << endl;\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -516,7 +534,7 @@ data:
   isVerificationFile: true
   path: verify/original/Potentialized_Union_Find.test.cpp
   requiredBy: []
-  timestamp: '2026-12-18 23:48:35+09:00'
+  timestamp: '2026-12-24 00:26:05+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/Potentialized_Union_Find.test.cpp

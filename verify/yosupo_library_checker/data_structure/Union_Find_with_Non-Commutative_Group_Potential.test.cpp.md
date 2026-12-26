@@ -322,7 +322,7 @@ data:
     \n        if (x == y) {\n            valid[x] = valid[x] && (a == unit);\n   \
     \         return valid[x];\n        }\n\n        if (rank[x] > rank[y]) {\n  \
     \          swap(x, y);\n            a = neg(a);\n        }\n\n        if (rank[x]\
-    \ == rank[y]) { rank[x]++; }\n\n        valid[y] = valid[x] && valid[y];\n\n \
+    \ == rank[y]) { rank[y]++; }\n\n        valid[y] = valid[x] && valid[y];\n\n \
     \       par[y] += par[x];\n\n        par[x] = y;\n        pot[x] = a;\n      \
     \  swap(link[x], link[y]);\n\n        _group_number--;\n\n        return valid[y];\n\
     \    }\n\n    /// @brief x \u306B\u5BFE\u3059\u308B\u4EE3\u8868\u5143\u306E\u30DD\
@@ -450,7 +450,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/data_structure/Union_Find_with_Non-Commutative_Group_Potential.test.cpp
   requiredBy: []
-  timestamp: '2026-12-18 23:37:01+09:00'
+  timestamp: '2026-12-24 00:26:05+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Union_Find_with_Non-Commutative_Group_Potential.test.cpp

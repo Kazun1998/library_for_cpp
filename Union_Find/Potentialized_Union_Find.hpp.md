@@ -286,7 +286,7 @@ data:
     \n        if (x == y) {\n            valid[x] = valid[x] && (a == unit);\n   \
     \         return valid[x];\n        }\n\n        if (rank[x] > rank[y]) {\n  \
     \          swap(x, y);\n            a = neg(a);\n        }\n\n        if (rank[x]\
-    \ == rank[y]) { rank[x]++; }\n\n        valid[y] = valid[x] && valid[y];\n\n \
+    \ == rank[y]) { rank[y]++; }\n\n        valid[y] = valid[x] && valid[y];\n\n \
     \       par[y] += par[x];\n\n        par[x] = y;\n        pot[x] = a;\n      \
     \  swap(link[x], link[y]);\n\n        _group_number--;\n\n        return valid[y];\n\
     \    }\n\n    /// @brief x \u306B\u5BFE\u3059\u308B\u4EE3\u8868\u5143\u306E\u30DD\
@@ -405,7 +405,7 @@ data:
     \n        if (x == y) {\n            valid[x] = valid[x] && (a == unit);\n   \
     \         return valid[x];\n        }\n\n        if (rank[x] > rank[y]) {\n  \
     \          swap(x, y);\n            a = neg(a);\n        }\n\n        if (rank[x]\
-    \ == rank[y]) { rank[x]++; }\n\n        valid[y] = valid[x] && valid[y];\n\n \
+    \ == rank[y]) { rank[y]++; }\n\n        valid[y] = valid[x] && valid[y];\n\n \
     \       par[y] += par[x];\n\n        par[x] = y;\n        pot[x] = a;\n      \
     \  swap(link[x], link[y]);\n\n        _group_number--;\n\n        return valid[y];\n\
     \    }\n\n    /// @brief x \u306B\u5BFE\u3059\u308B\u4EE3\u8868\u5143\u306E\u30DD\
@@ -481,7 +481,7 @@ data:
   isVerificationFile: false
   path: Union_Find/Potentialized_Union_Find.hpp
   requiredBy: []
-  timestamp: '2026-12-18 23:37:01+09:00'
+  timestamp: '2026-12-24 00:26:05+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Union_Find_with_Non-Commutative_Group_Potential.test.cpp
@@ -924,6 +924,7 @@ int U.group_count() const
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/24|結合時に根のランクが増えず, 木が鎖になり得る不具合を修正|
 |2026/12/18|クラス名とファイル名の綴りを `Potentilized` から `Potentialized` に修正 <br> `add_vertex`, `add_vertices`, `members`, `group_potentials`, `representatives`, `groups` を追加 <br> 結合後に矛盾がある場合, `unite` が `false` を返すように修正|
 |2026/12/13|`is_valid` が代表元の状態を参照しない不具合を修正|
 |2025/11/24|ポテンシャルの群が非可換群である場合にも対応|
