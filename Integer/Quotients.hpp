@@ -4,7 +4,7 @@
 
 #include"../template/template.hpp"
 
-/// @brief floor(N / x) = q を満たす x の範囲が l <= x <= r であることを表す.
+/// @brief 商が q となる x の範囲が l <= x <= r であることを表す.
 struct Quotient_Range {
     ll q, l, r;
 };
@@ -26,6 +26,20 @@ vector<Quotient_Range> Quotients(ll N) {
         quotients.push_back({q, l, r});
         l = r + 1;
     }
+
+    return quotients;
+}
+
+/// @brief ceil(N / x) (1 <= x <= N) として現れる商と, その商を与える x の範囲 (1 <= x <= N に限る) を商の降順に列挙する.
+/// @param N
+/// @return 商と範囲の列 (N <= 0 のときは空列)
+vector<Quotient_Range> Ceil_Quotients(ll N) {
+    if (N <= 0) { return {}; }
+
+    // 1 <= x < N では ceil(N / x) = floor((N - 1) / x) + 1 であり, x = N では商は 1 である.
+    vector<Quotient_Range> quotients = Quotients(N - 1);
+    for (auto &range: quotients) { range.q++; }
+    quotients.push_back({1, N, N});
 
     return quotients;
 }
