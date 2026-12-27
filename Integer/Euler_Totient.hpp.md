@@ -306,10 +306,10 @@ data:
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yukicoder/Modulo_Order.test.cpp
   - verify/aizu_online_judge/ntl/1D.test.cpp
   - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
   - verify/original/Tower.test.cpp
+  - verify/yukicoder/Modulo_Order.test.cpp
 documentation_of: Integer/Euler_Totient.hpp
 layout: document
 title: "Euler's Totient \u95A2\u6570"

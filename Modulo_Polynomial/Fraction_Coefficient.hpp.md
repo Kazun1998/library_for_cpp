@@ -584,8 +584,8 @@ data:
   isVerificationFile: false
   path: Modulo_Polynomial/Fraction_Coefficient.hpp
   requiredBy:
-  - Modulo_Polynomial/Nth_Term_of_Linearly_Recurrent_Sequence.hpp
   - Linear_Algebra/Predict_Nth_Term.hpp
+  - Modulo_Polynomial/Nth_Term_of_Linearly_Recurrent_Sequence.hpp
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

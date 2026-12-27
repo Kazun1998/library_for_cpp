@@ -232,20 +232,21 @@ data:
     \ vector<pair<Direction, ll>>;\n\n    /// @brief SB \u6728\u306B\u304A\u3051\u308B\
     \ 1/1 \u304B\u3089 a/b \u3078\u306E\u30D1\u30B9\u3092\u6C42\u3081\u308B.\n   \
     \ /// @tparam Direction \u5411\u304D\u3092\u8868\u3059\u5024\u3092\u683C\u7D0D\
-    \u3059\u308B\u30AF\u30E9\u30B9\n    /// @param a \u5206\u5B50\n    /// @param\
-    \ b \u5206\u6BCD\n    /// @param left \u5DE6 (0/1 \u3078\u306E\u5411\u304D) \u3092\
-    \u8868\u3059\u5024\n    /// @param right \u53F3 (1/0 \u3078\u306E\u5411\u304D\
-    ) \u3092\u8868\u3059\u5024\n    /// @return pair<Direction, ll> \u578B\u306E (d,\
-    \ k) \u304B\u3089\u306A\u308B\u30EA\u30B9\u30C8. (d, k) \u306F d \u306E\u5411\u304D\
-    \u3078 k \u56DE\u9023\u7D9A\u3067\u9032\u3080\u3053\u3068\u3092\u8868\u3059.\n\
-    \    template<typename Direction>\n    static Path<Direction> encode(ll a, ll\
-    \ b, Direction left, Direction right) {\n        Path<Direction> path;\n     \
-    \   ll q, r;\n        tie (q, r) = divmod(a, b);\n        if (q > 0) { path.emplace_back(right,\
-    \ q); }\n\n        a = b;\n        b = r;\n        bool parity = true;\n     \
-    \   while (b > 0) {\n            tie (q, r) = divmod(a, b);\n            Direction\
-    \ direction = parity ? left : right;\n            path.emplace_back(direction,\
-    \ q);\n\n            tie (a, b) = make_tuple(b, r);\n            parity = !parity;\n\
-    \        }\n\n        if (path.back().second > 1) {\n            path.back().second--;\n\
+    \u3059\u308B\u30AF\u30E9\u30B9\n    /// @param a \u5206\u5B50 (a > 0)\n    ///\
+    \ @param b \u5206\u6BCD (b > 0)\n    /// @param left \u5DE6 (0/1 \u3078\u306E\u5411\
+    \u304D) \u3092\u8868\u3059\u5024\n    /// @param right \u53F3 (1/0 \u3078\u306E\
+    \u5411\u304D) \u3092\u8868\u3059\u5024\n    /// @return pair<Direction, ll> \u578B\
+    \u306E (d, k) \u304B\u3089\u306A\u308B\u30EA\u30B9\u30C8. (d, k) \u306F d \u306E\
+    \u5411\u304D\u3078 k \u56DE\u9023\u7D9A\u3067\u9032\u3080\u3053\u3068\u3092\u8868\
+    \u3059.\n    template<typename Direction>\n    static Path<Direction> encode(ll\
+    \ a, ll b, const Direction left, const Direction right) {\n        assert(a >\
+    \ 0 && b > 0);\n\n        Path<Direction> path;\n        ll q, r;\n        tie\
+    \ (q, r) = divmod(a, b);\n        if (q > 0) { path.emplace_back(right, q); }\n\
+    \n        a = b;\n        b = r;\n        bool parity = true;\n        until (b\
+    \ == 0) {\n            tie (q, r) = divmod(a, b);\n            Direction direction\
+    \ = parity ? left : right;\n            path.emplace_back(direction, q);\n\n \
+    \           tie (a, b) = make_tuple(b, r);\n            parity = !parity;\n  \
+    \      }\n\n        if (path.back().second > 1) {\n            path.back().second--;\n\
     \        } else {\n            path.pop_back();\n        }\n\n        return path;\n\
     \    }\n\n    /// @brief SB \u6728\u306B\u304A\u3051\u308B 1/1 \u304B\u3089 code\
     \ \u306B\u6CBF\u3063\u3066, \u5230\u9054\u306E\u53EF\u80FD\u6027\u304C\u3042\u308B\
@@ -258,53 +259,55 @@ data:
     ) \u3092\u8868\u3059\u5024\n    /// @param right \u53F3 (1/0 \u3078\u306E\u5411\
     \u304D) \u3092\u8868\u3059\u5024\n    /// @return `pair<Fraction, Fraction>` {{\u4E0B\
     \u9650\u5206\u5B50, \u4E0B\u9650\u5206\u6BCD}, {\u4E0A\u9650\u5206\u5B50, \u4E0A\
-    \u9650\u5206\u6BCD}}\n    template<typename Direction>\n    static pair<Fraction,\
-    \ Fraction> decode_interval(Path<Direction> &code, Direction left, Direction right)\
-    \ {\n        ll p = 0, q = 1, r = 1, s = 0;\n        for (auto &&[direction, k]:\
-    \ code) {\n            if (direction == left) {\n                r += k * p;\n\
-    \                s += k * q;\n            } else {\n                p += k * r;\n\
-    \                q += k * s;\n            }\n        }\n\n        return {{p,\
-    \ q}, {r, s}}; \n    }\n\n    /// @brief SB \u6728\u306B\u304A\u3051\u308B 1/1\
-    \ \u304B\u3089\u79FB\u52D5\u3057\u305F\u969B\u306E\u6709\u7406\u6570\u3092\u6C42\
-    \u3081\u308B.\n    /// @tparam Direction code \u306B\u304A\u3051\u308B\u5411\u304D\
-    \u3092\u683C\u7D0D\u3059\u308B\u30AF\u30E9\u30B9\n    /// @param code pair<Direction,\
-    \ ll> \u578B\u306E (d, k) \u304B\u3089\u306A\u308B\u30EA\u30B9\u30C8. (d, k) \u306F\
-    \ d \u306E\u5411\u304D\u3078 k \u56DE\u9023\u7D9A\u3067\u9032\u3080\u3053\u3068\
-    \u3092\u8868\u3059.\n    /// @param left \u5DE6 (0/1 \u3078\u306E\u5411\u304D\
-    ) \u3092\u8868\u3059\u5024\n    /// @param right \u53F3 (1/0 \u3078\u306E\u5411\
-    \u304D) \u3092\u8868\u3059\u5024\n    template<typename Direction>\n    static\
-    \ Fraction decode(Path<Direction> &code, Direction left, Direction right) {\n\
-    \        auto &&[x, y] = decode_interval(code, left, right);\n        auto &&[p,\
-    \ q] = x;\n        auto &&[r, s] = y;\n        return { p + r, q + s };\n    }\n\
-    \n    /// @brief SB \u6728\u306B\u304A\u3051\u308B a/b \u3068 c/d \u306E\u6700\
-    \u5C0F\u5171\u901A\u7956\u5148\u3092\u6C42\u3081\u308B\n    /// @param a \u6709\
-    \u7406\u6570 1 \u306E\u5206\u5B50\n    /// @param b \u6709\u7406\u6570 1 \u306E\
-    \u5206\u6BCD\n    /// @param c \u6709\u7406\u6570 2 \u306E\u5206\u5B50\n    ///\
-    \ @param d \u6709\u7406\u6570 2 \u306E\u5206\u6BCD\n    /// @return {\u5206\u5B50\
-    , \u5206\u6BCD} \u306E\u5F62\u306E pair<ll, ll>\n    static Fraction lowest_common_ancestor(ll\
-    \ a, ll b, ll c, ll d) {\n        if ((a == 1 && b == 1) || (c == 1 && d == 1))\
-    \ {\n            return {1, 1};\n        }\n\n        Path<bool> code_1 = encode(a,\
-    \ b, true, false);\n        Path<bool> code_2 = encode(c, d, true, false);\n\n\
-    \        if (code_1.front().first != code_2.front().first) { return {1, 1}; }\n\
-    \n        Path<bool> lca_code;\n        for (int i = 0; i < min(code_1.size(),\
-    \ code_2.size()); i++) {\n            bool t; ll k, l;\n            tie (t, k)\
-    \ = code_1[i];\n            tie (ignore, l) = code_2[i];\n\n            lca_code.emplace_back(t,\
-    \ min(k, l));\n            if (k != l) { break; }\n        }\n\n        return\
-    \ decode(lca_code, true, false);\n    }\n\n    /// @brief SB \u6728\u306B\u304A\
-    \u3051\u308B\u6709\u7406\u6570 a/b \u306E\u6DF1\u3055\n    /// @param a \u5206\
-    \u5B50\n    /// @param b \u5206\u6BCD\n    static ll depth(ll a, ll b) {\n   \
-    \     ll res = 0;\n        for (auto &&[ignore, k]: encode(a, b, true, false))\
-    \ { res += k; }\n\n        return res;\n    }\n\n    /// @brief SB \u6728\u306B\
-    \u304A\u3051\u308B\u6709\u7406\u6570 a/b \u306E\u7956\u5148\u3067\u6DF1\u3055\u304C\
-    \ k \u3067\u3042\u308B\u6709\u7406\u6570\u3092\u6C42\u3081\u308B.\n    /// @param\
-    \ a \u57FA\u6E96\u3068\u306A\u308B\u6709\u7406\u6570\u306E\u5206\u5B50\n    ///\
-    \ @param b \u57FA\u6E96\u3068\u306A\u308B\u6709\u7406\u6570\u306E\u5206\u6BCD\n\
-    \    /// @param k \u6C42\u3081\u308B\u6709\u7406\u6570\u306E\u6DF1\u3055\n   \
-    \ /// @param default_value \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306E\u8FD4\
-    \u308A\u5024\n    /// @return {\u5206\u5B50, \u5206\u6BCD} \u306E\u5F62\u306E\
-    \ pair<ll, ll>\n    static Fraction ancestor(ll a, ll b, ll k, Fraction default_value\
-    \ = {-1, -1}) {\n        Path<bool> code;\n        for (auto &&[direction, l]:\
-    \ encode(a, b, true, false)) {\n            l = min(k, l);\n            code.emplace_back(direction,\
+    \u9650\u5206\u6BCD}}\n    template<typename Direction>\n    static constexpr pair<Fraction,\
+    \ Fraction> decode_interval(const Path<Direction> &code, const Direction left,\
+    \ const Direction right) {\n        ll p = 0, q = 1, r = 1, s = 0;\n        for\
+    \ (auto &&[direction, k]: code) {\n            if (direction == left) {\n    \
+    \            r += k * p;\n                s += k * q;\n            } else {\n\
+    \                p += k * r;\n                q += k * s;\n            }\n   \
+    \     }\n\n        return {{p, q}, {r, s}};\n    }\n\n    /// @brief SB \u6728\
+    \u306B\u304A\u3051\u308B 1/1 \u304B\u3089\u79FB\u52D5\u3057\u305F\u969B\u306E\u6709\
+    \u7406\u6570\u3092\u6C42\u3081\u308B.\n    /// @tparam Direction code \u306B\u304A\
+    \u3051\u308B\u5411\u304D\u3092\u683C\u7D0D\u3059\u308B\u30AF\u30E9\u30B9\n   \
+    \ /// @param code pair<Direction, ll> \u578B\u306E (d, k) \u304B\u3089\u306A\u308B\
+    \u30EA\u30B9\u30C8. (d, k) \u306F d \u306E\u5411\u304D\u3078 k \u56DE\u9023\u7D9A\
+    \u3067\u9032\u3080\u3053\u3068\u3092\u8868\u3059.\n    /// @param left \u5DE6\
+    \ (0/1 \u3078\u306E\u5411\u304D) \u3092\u8868\u3059\u5024\n    /// @param right\
+    \ \u53F3 (1/0 \u3078\u306E\u5411\u304D) \u3092\u8868\u3059\u5024\n    template<typename\
+    \ Direction>\n    static constexpr Fraction decode(const Path<Direction> &code,\
+    \ const Direction left, const Direction right) {\n        auto &&[x, y] = decode_interval(code,\
+    \ left, right);\n        auto &&[p, q] = x;\n        auto &&[r, s] = y;\n    \
+    \    return { p + r, q + s };\n    }\n\n    /// @brief SB \u6728\u306B\u304A\u3051\
+    \u308B a/b \u3068 c/d \u306E\u6700\u5C0F\u5171\u901A\u7956\u5148\u3092\u6C42\u3081\
+    \u308B\n    /// @param a \u6709\u7406\u6570 1 \u306E\u5206\u5B50\n    /// @param\
+    \ b \u6709\u7406\u6570 1 \u306E\u5206\u6BCD\n    /// @param c \u6709\u7406\u6570\
+    \ 2 \u306E\u5206\u5B50\n    /// @param d \u6709\u7406\u6570 2 \u306E\u5206\u6BCD\
+    \n    /// @return {\u5206\u5B50, \u5206\u6BCD} \u306E\u5F62\u306E pair<ll, ll>\n\
+    \    static Fraction lowest_common_ancestor(const ll a, const ll b, const ll c,\
+    \ const ll d) {\n        if (a == b || c == d) {\n            return {1, 1};\n\
+    \        }\n\n        Path<bool> code_1 = encode(a, b, true, false);\n       \
+    \ Path<bool> code_2 = encode(c, d, true, false);\n\n        unless (code_1.front().first\
+    \ == code_2.front().first) { return {1, 1}; }\n\n        Path<bool> lca_code;\n\
+    \        for (size_t i = 0; i < min(code_1.size(), code_2.size()); i++) {\n  \
+    \          bool t; ll k, l;\n            tie (t, k) = code_1[i];\n           \
+    \ tie (ignore, l) = code_2[i];\n\n            lca_code.emplace_back(t, min(k,\
+    \ l));\n            unless (k == l) { break; }\n        }\n\n        return decode(lca_code,\
+    \ true, false);\n    }\n\n    /// @brief SB \u6728\u306B\u304A\u3051\u308B\u6709\
+    \u7406\u6570 a/b \u306E\u6DF1\u3055\n    /// @param a \u5206\u5B50\n    /// @param\
+    \ b \u5206\u6BCD\n    static ll depth(const ll a, const ll b) {\n        ll res\
+    \ = 0;\n        for (auto &&[ignore, k]: encode(a, b, true, false)) { res += k;\
+    \ }\n\n        return res;\n    }\n\n    /// @brief SB \u6728\u306B\u304A\u3051\
+    \u308B\u6709\u7406\u6570 a/b \u306E\u7956\u5148\u3067\u6DF1\u3055\u304C k \u3067\
+    \u3042\u308B\u6709\u7406\u6570\u3092\u6C42\u3081\u308B.\n    /// @param a \u57FA\
+    \u6E96\u3068\u306A\u308B\u6709\u7406\u6570\u306E\u5206\u5B50\n    /// @param b\
+    \ \u57FA\u6E96\u3068\u306A\u308B\u6709\u7406\u6570\u306E\u5206\u6BCD\n    ///\
+    \ @param k \u6C42\u3081\u308B\u6709\u7406\u6570\u306E\u6DF1\u3055\n    /// @param\
+    \ default_value \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306E\u8FD4\u308A\u5024\
+    \n    /// @return {\u5206\u5B50, \u5206\u6BCD} \u306E\u5F62\u306E pair<ll, ll>\n\
+    \    static Fraction ancestor(const ll a, const ll b, ll k, const Fraction default_value\
+    \ = {-1, -1}) {\n        if (k < 0) { return default_value; }\n        if (k ==\
+    \ 0) { return {1, 1}; }\n\n        Path<bool> code;\n        for (auto &&[direction,\
+    \ l]: encode(a, b, true, false)) {\n            l = min(k, l);\n            code.emplace_back(direction,\
     \ l);\n            k -= l;\n            if (k == 0) { return decode(code, true,\
     \ false); }\n        }\n\n        return default_value;\n    }\n\n    /// @brief\
     \ SB \u6728\u306B\u304A\u3051\u308B\u6709\u7406\u6570 a/b \u306E\u5B50\u5B6B\u306E\
@@ -314,36 +317,42 @@ data:
     \ @param b \u5206\u6BCD\n    /// @return pair<pair<ll, ll>, pair<ll, ll>> \u306E\
     \u5F62\u306E\u30DA\u30A2. \u305D\u308C\u305E\u308C {{\u4E0B\u9650\u5206\u5B50\
     , \u4E0B\u9650\u5206\u6BCD}, {\u4E0A\u9650\u5206\u5B50, \u4E0A\u9650\u5206\u6BCD\
-    }}\n    static pair<Fraction, Fraction> range(ll a, ll b) {\n        auto code\
-    \ = encode(a, b, true, false);\n        return decode_interval(code, true, false);\n\
-    \    }\n\n    /// @brief \u5358\u8ABF\u5897\u52A0\u306A check \u306B\u304A\u3044\
-    \u3066, cond(x) = T \u3068\u306A\u308B\u6700\u5C0F\u306E x \u3092\u631F\u3080\u5206\
-    \u5B50\u3068\u5206\u6BCD\u304C N \u4EE5\u4E0B\u306E\u6709\u7406\u6570\u3092\u6C42\
-    \u3081\u308B.\n    /// @param N \u5206\u5B50\u3068\u5206\u6BCD\u306E\u4E0A\u9650\
-    \n    /// @param cond 2 \u5909\u6570\u95A2\u6570\u3067, cond(a, b) \u306F cond(a\
-    \ / b) \u3092\u610F\u5473\u3059\u308B.\n    /// @return \n    static pair<Fraction,\
-    \ Fraction> binary_search_range_increase(ll N, function<bool(ll, ll)> cond) {\n\
-    \        // x + d * y <= N ?\n        auto is_valid = [&N](const ll x, const ll\
-    \ y, const ll d) -> bool {\n            if (y == 0) { return x <= N; }\n\n   \
-    \         return d <= (N - x) / y;\n        };\n\n        auto right_search =\
-    \ [&N, &cond, &is_valid](const ll p, const ll q, const ll r, const ll s) -> ll\
-    \ {\n            ll lower = 0, upper = (N - p) / r + 1;\n            while (upper\
-    \ - lower > 1) {\n                ll d = (lower + upper) / 2;\n              \
-    \  if (is_valid(p, r, d) && is_valid(q, s, d) && !cond(p + d * r, q + d * s))\
-    \ {\n                    lower = d;\n                } else {\n              \
-    \      upper = d;\n                }\n            }\n\n            return lower;\n\
-    \        };\n\n        auto left_search = [&N, &cond, &is_valid](const ll p, const\
-    \ ll q, const ll r, const ll s) -> ll {\n            ll lower = 0, upper = (N\
-    \ - p) / r + 1;\n            while (upper - lower > 1) {\n                ll d\
-    \ = (lower + upper) / 2;\n                if (is_valid(r, p, d) && is_valid(s,\
-    \ q, d) && cond(r + d * p, s + d * q)) {\n                    lower = d;\n   \
-    \             } else {\n                    upper = d;\n                }\n  \
-    \          }\n\n            return lower;\n        };\n\n        ll p = 0, q =\
-    \ 1, r = 1, s = 0;\n        while (p + r <= N && q + s <= N) {\n            ll\
-    \ d;\n            d = right_search(p, q, r, s);\n            p += d * r; q +=\
-    \ d * s;\n\n            d = left_search(p, q, r, s);\n            r += d * p;\
-    \ s += d * q;\n        }\n\n        return {{p, q}, {r, s}};\n    }\n};\n#line\
-    \ 5 \"verify/yosupo_library_checker/number_theory/Rational_Approximation.test.cpp\"\
+    }}\n    static pair<Fraction, Fraction> range(const ll a, const ll b) {\n    \
+    \    auto code = encode(a, b, true, false);\n        return decode_interval(code,\
+    \ true, false);\n    }\n\n    /// @brief \u5358\u8ABF\u5897\u52A0\u306A cond \u306B\
+    \u304A\u3044\u3066, cond(x) = T \u3068\u306A\u308B\u6700\u5C0F\u306E x \u3092\u631F\
+    \u3080\u5206\u5B50\u3068\u5206\u6BCD\u304C N \u4EE5\u4E0B\u306E\u6709\u7406\u6570\
+    \u3092\u6C42\u3081\u308B.\n    /// @param N \u5206\u5B50\u3068\u5206\u6BCD\u306E\
+    \u4E0A\u9650\n    /// @param cond 2 \u5909\u6570\u95A2\u6570\u3067, cond(a, b)\
+    \ \u306F cond(a / b) \u3092\u610F\u5473\u3059\u308B. x \u306E\u5897\u52A0\u306B\
+    \u4F34\u3063\u3066 F \u304B\u3089 T \u3078\u9AD8\u3005 1 \u56DE\u3060\u3051\u5909\
+    \u5316\u3059\u308B\u3053\u3068.\n    /// @return {{\u4E0B\u9650\u5206\u5B50, \u4E0B\
+    \u9650\u5206\u6BCD}, {\u4E0A\u9650\u5206\u5B50, \u4E0A\u9650\u5206\u6BCD}}. \u4E0B\
+    \u9650\u306F cond(x) = F \u3068\u306A\u308B\u6700\u5927\u306E x (\u5B58\u5728\u3057\
+    \u306A\u3044\u5834\u5408\u306F 0/1), \u4E0A\u9650\u306F cond(x) = T \u3068\u306A\
+    \u308B\u6700\u5C0F\u306E x (\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F 1/0).\n\
+    \    static pair<Fraction, Fraction> binary_search_range_increase(const ll N,\
+    \ const function<bool(ll, ll)> &cond) {\n        // x + d * y <= N ?\n       \
+    \ auto is_valid = [&N](const ll x, const ll y, const ll d) -> bool {\n       \
+    \     if (y == 0) { return x <= N; }\n\n            return d <= div_floor(N -\
+    \ x, y);\n        };\n\n        auto right_search = [&N, &cond, &is_valid](const\
+    \ ll p, const ll q, const ll r, const ll s) -> ll {\n            ll lower = 0,\
+    \ upper = div_ceil(N + 1 - p, r);\n            while (upper - lower > 1) {\n \
+    \               ll d = midpoint(lower, upper);\n                if (is_valid(p,\
+    \ r, d) && is_valid(q, s, d) && !cond(p + d * r, q + d * s)) {\n             \
+    \       lower = d;\n                } else {\n                    upper = d;\n\
+    \                }\n            }\n\n            return lower;\n        };\n\n\
+    \        auto left_search = [&N, &cond, &is_valid](const ll p, const ll q, const\
+    \ ll r, const ll s) -> ll {\n            ll lower = 0, upper = div_ceil(N + 1\
+    \ - s, q);\n            while (upper - lower > 1) {\n                ll d = midpoint(lower,\
+    \ upper);\n                if (is_valid(r, p, d) && is_valid(s, q, d) && cond(r\
+    \ + d * p, s + d * q)) {\n                    lower = d;\n                } else\
+    \ {\n                    upper = d;\n                }\n            }\n\n    \
+    \        return lower;\n        };\n\n        ll p = 0, q = 1, r = 1, s = 0;\n\
+    \        while (p + r <= N && q + s <= N) {\n            ll d;\n            d\
+    \ = right_search(p, q, r, s);\n            p += d * r; q += d * s;\n\n       \
+    \     d = left_search(p, q, r, s);\n            r += d * p; s += d * q;\n    \
+    \    }\n\n        return {{p, q}, {r, s}};\n    }\n};\n#line 5 \"verify/yosupo_library_checker/number_theory/Rational_Approximation.test.cpp\"\
     \n\nint main() {\n    int T; cin >> T;\n    for (int t = 0; t < T; t++){\n   \
     \     int N, x, y; scanf(\"%d%d%d\", &N, &x, &y);\n        Stern_Brocot_Tree::Fraction\
     \ f, g;\n        tie (ignore, g) = Stern_Brocot_Tree::binary_search_range_increase(N,\
@@ -372,7 +381,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/number_theory/Rational_Approximation.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-27 20:04:55+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/number_theory/Rational_Approximation.test.cpp
