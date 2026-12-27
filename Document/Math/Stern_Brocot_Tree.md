@@ -53,6 +53,7 @@ Path<Direction> encode(ll a, ll b, Direction left, Direction right)
 ```
 
 * $T$ における頂点 $\frac{a}{b}$ への行き方を求める.
+* **制約** : $a > 0, b > 0$. 満たさない場合は `assert` に失敗する.
 * **返り値** : 以下の要件を満たす各要素が `pair<Direction, ll>` であるリスト.
   * リストの中の要素 $(d, k)$ について, $d = $`left` ならば, $k$ 回連続で左の子に進むことを, $d=$`right` ならば, $k$ 回連続で右の子に進むことを表す.
 * **計算量** : $O(\log(a + b))$ 時間.
@@ -61,7 +62,7 @@ Path<Direction> encode(ll a, ll b, Direction left, Direction right)
 
 ```cpp
 template<typename Direction>
-pair<Fraction, Fraction> decode_interval(Path<Direction> &code, Direction left, Direction right)
+pair<Fraction, Fraction> decode_interval(const Path<Direction> &code, Direction left, Direction right)
 ```
 
 * $T$ において, `code` の順番で辿った時に到達する $\widehat{\mathbb{Q}_{+0}}$ 上の開区間の端点を求める.
@@ -72,11 +73,11 @@ pair<Fraction, Fraction> decode_interval(Path<Direction> &code, Direction left, 
   * 第 $1$ 要素が開区間の下限, 第 $2$ 要素が開区間の上限になる.
 * **計算量** : `code` の長さを $m$ として, $O(m)$ 時間.
 
-### decode_interval
+### decode
 
 ```cpp
 template<typename Direction>
-Fraction decode(Path<Direction> &code, Direction left, Direction right)
+Fraction decode(const Path<Direction> &code, Direction left, Direction right)
 ```
 
 * $T$ において, `code` の順番で辿った時に到達する正の有理数を求める.
@@ -100,7 +101,7 @@ Fraction lowest_common_ancestor(ll a, ll b, ll c, ll d)
 Fraction ancestor(ll a, ll b, ll k, Fraction default_value = {-1, -1})
 ```
 
-* $T$ における $\frac{a}{b}$ の祖先のうち, 深さがちょうど $k$ であるものを求める. ただし, 存在しない時の返り値は $-1/-1$ とする.
+* $T$ における $\frac{a}{b}$ の祖先のうち, 深さがちょうど $k$ であるものを求める. ただし, 存在しない時の返り値は `default_value` とする.
 * **計算量** : $O(\log(a+b))$ 時間.
 
 ### range
