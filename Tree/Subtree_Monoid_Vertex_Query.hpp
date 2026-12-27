@@ -10,20 +10,28 @@
 template<typename M>
 class Subtree_Monoid_Vertex_Query {
     private:
-    Tree T;
-    Euler_Tour ET;
+    // 頂点 v の行きがけ順での番号を left[v] とすると, v を根とする部分木は閉区間 [left[v], right[v]] に対応する.
+    vector<int> left, right;
     unique_ptr<Segment_Tree<M, function<M(M, M)>>> S;
 
     public:
-    Subtree_Monoid_Vertex_Query(Tree &tree, const vector<M> &data, const function<M(M, M)> op, const M unit): T(tree), ET(T) {
+    Subtree_Monoid_Vertex_Query(Tree &tree, const vector<M> &data, const function<M(M, M)> op, const M unit): left(tree.vector_size(), -1), right(tree.vector_size(), -1) {
+        // NEXT: 遅延セグメント木に対応
+
+        Euler_Tour ET(tree);
         ET.calculate_euler_tour_vertex();
 
-        // NEXT: 遅延セグメント木に対応 + Segment Tree のベクトルのサイズを下げる.
+        // オイラーツアーの列 (長さ 2N - 1) から各頂点が最初に現れる位置だけを取り出し, 長さ N の列にする.
+        vector<M> first;
+        first.reserve(tree.order());
+        for (int t = 0; t < (int)ET.euler_tour_vertex.size(); t++) {
+            int v = ET.euler_tour_vertex[t];
+            if (ET.in_time[v] == t) {
+                left[v] = (int)first.size();
+                first.emplace_back(data[v]);
+            }
 
-        int n = T.order();
-        vector<M> first(2 * n);
-        for (int v = T.offset(); v < T.vector_size(); v++) {
-            first[ET.in_time[v]] = data[v];
+            if (ET.out_time[v] == t) { right[v] = (int)first.size() - 1; }
         }
 
         S = make_unique<Segment_Tree<M, function<M(M, M)>>>(first, op, unit);
@@ -35,7 +43,7 @@ class Subtree_Monoid_Vertex_Query {
     @param x 変更後の `M` の頂点 `v` における値
     */
     void update(const int &v, const M &x) {
-        S->update(ET.in_time[v], x);
+        S->update(left[v], x);
     }
 
     /*
@@ -44,6 +52,6 @@ class Subtree_Monoid_Vertex_Query {
     @returns 頂点 `v` を根とする部分木に関する総積
     */
     M query(const int &v) {
-        return S->product(ET.in_time[v], ET.out_time[v]);
+        return S->product(left[v], right[v]);
     }
 };
