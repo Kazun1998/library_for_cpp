@@ -34,13 +34,19 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Subtree_Monoid_Vertex_Query.test.cpp
+    title: verify/original/Subtree_Monoid_Vertex_Query.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
     title: verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    document_title: "\u9802\u70B9 `v` \u3092 `x` \u306B\u5909\u66F4\u3059\u308B."
+    document_title: "\u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF. \u9802\u70B9\u96C6\
+      \u5408\u306B\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9 `M` \u306E\u5024\u3092\u5272\
+      \u308A\u5F53\u3066, \u90E8\u5206\u6728\u30AF\u30A8\u30EA\u306E\u6E96\u5099\u3092\
+      \u884C\u3046."
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Tree/Subtree_Monoid_Vertex_Query.hpp
   bundledCode: "#line 2 \"Tree/Subtree_Monoid_Vertex_Query.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Tree/Subtree_Monoid_Vertex_Query.hpp\n\
@@ -388,47 +394,80 @@ data:
     \ Op>;\n\ntemplate<typename M, typename Op>\nSegment_Tree(const vector<M> &, Op,\
     \ M) -> Segment_Tree<M, Op>;\n#line 9 \"Tree/Subtree_Monoid_Vertex_Query.hpp\"\
     \n\ntemplate<typename M>\nclass Subtree_Monoid_Vertex_Query {\n    private:\n\
-    \    Tree T;\n    Euler_Tour ET;\n    unique_ptr<Segment_Tree<M, function<M(M,\
-    \ M)>>> S;\n\n    public:\n    Subtree_Monoid_Vertex_Query(Tree &tree, const vector<M>\
-    \ &data, const function<M(M, M)> op, const M unit): T(tree), ET(T) {\n       \
-    \ ET.calculate_euler_tour_vertex();\n\n        // NEXT: \u9045\u5EF6\u30BB\u30B0\
-    \u30E1\u30F3\u30C8\u6728\u306B\u5BFE\u5FDC + Segment Tree \u306E\u30D9\u30AF\u30C8\
-    \u30EB\u306E\u30B5\u30A4\u30BA\u3092\u4E0B\u3052\u308B.\n\n        int n = T.order();\n\
-    \        vector<M> first(2 * n);\n        for (int v = T.offset(); v < T.vector_size();\
-    \ v++) {\n            first[ET.in_time[v]] = data[v];\n        }\n\n        S\
-    \ = make_unique<Segment_Tree<M, function<M(M, M)>>>(first, op, unit);\n    }\n\
-    \n    /*\n    @brief \u9802\u70B9 `v` \u3092 `x` \u306B\u5909\u66F4\u3059\u308B\
-    .\n    @param v \u9802\u70B9\n    @param x \u5909\u66F4\u5F8C\u306E `M` \u306E\
-    \u9802\u70B9 `v` \u306B\u304A\u3051\u308B\u5024\n    */\n    void update(const\
-    \ int &v, const M &x) {\n        S->update(ET.in_time[v], x);\n    }\n\n    /*\n\
-    \    @brief \u9802\u70B9 `v` \u3092\u6839\u3068\u3059\u308B\u90E8\u5206\u6728\u306B\
-    \u95A2\u3059\u308B\u7DCF\u7A4D\u3092\u6C42\u3081\u308B.\n    @param v \u90E8\u5206\
-    \u6728\u306E\u9802\u70B9\n    @returns \u9802\u70B9 `v` \u3092\u6839\u3068\u3059\
-    \u308B\u90E8\u5206\u6728\u306B\u95A2\u3059\u308B\u7DCF\u7A4D\n    */\n    M query(const\
-    \ int &v) {\n        return S->product(ET.in_time[v], ET.out_time[v]);\n    }\n\
-    };\n"
+    \    // \u9802\u70B9 v \u306E\u884C\u304D\u304C\u3051\u9806\u3067\u306E\u756A\u53F7\
+    \u3092 left[v] \u3068\u3059\u308B\u3068, v \u3092\u6839\u3068\u3059\u308B\u90E8\
+    \u5206\u6728\u306F\u9589\u533A\u9593 [left[v], right[v]] \u306B\u5BFE\u5FDC\u3059\
+    \u308B.\n    vector<int> left, right;\n    unique_ptr<Segment_Tree<M, function<M(M,\
+    \ M)>>> S;\n\n    public:\n    /// @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\
+    \u30BF. \u9802\u70B9\u96C6\u5408\u306B\u53EF\u63DB\u30E2\u30CE\u30A4\u30C9 `M`\
+    \ \u306E\u5024\u3092\u5272\u308A\u5F53\u3066, \u90E8\u5206\u6728\u30AF\u30A8\u30EA\
+    \u306E\u6E96\u5099\u3092\u884C\u3046.\n    /// @param tree \u5BFE\u8C61\u3068\u306A\
+    \u308B Tree \u30AA\u30D6\u30B8\u30A7\u30AF\u30C8. \u4E8B\u524D\u306B seal() (is_locked()\
+    \ == true) \u3055\u308C\u3066\u3044\u308B\u5FC5\u8981\u304C\u3042\u308B.\n   \
+    \ /// @param data \u5404\u9802\u70B9 `v` \u306B\u304A\u3051\u308B\u521D\u671F\u5024\
+    \ `data[v]`.\n    /// @param op `M` \u4E0A\u306E\u6F14\u7B97.\n    /// @param\
+    \ unit `M` \u306E\u5358\u4F4D\u5143.\n    Subtree_Monoid_Vertex_Query(Tree &tree,\
+    \ const vector<M> &data, const function<M(M, M)> op, const M unit): left(tree.vector_size(),\
+    \ -1), right(tree.vector_size(), -1) {\n        // NEXT: \u9045\u5EF6\u30BB\u30B0\
+    \u30E1\u30F3\u30C8\u6728\u306B\u5BFE\u5FDC\n\n        Euler_Tour ET(tree);\n \
+    \       ET.calculate_euler_tour_vertex();\n\n        // \u30AA\u30A4\u30E9\u30FC\
+    \u30C4\u30A2\u30FC\u306E\u5217 (\u9577\u3055 2N - 1) \u304B\u3089\u5404\u9802\u70B9\
+    \u304C\u6700\u521D\u306B\u73FE\u308C\u308B\u4F4D\u7F6E\u3060\u3051\u3092\u53D6\
+    \u308A\u51FA\u3057, \u9577\u3055 N \u306E\u5217\u306B\u3059\u308B.\n        vector<M>\
+    \ first;\n        first.reserve(tree.order());\n        for (int t = 0; t < (int)ET.euler_tour_vertex.size();\
+    \ t++) {\n            int v = ET.euler_tour_vertex[t];\n            if (ET.in_time[v]\
+    \ == t) {\n                left[v] = (int)first.size();\n                first.emplace_back(data[v]);\n\
+    \            }\n\n            if (ET.out_time[v] == t) { right[v] = (int)first.size()\
+    \ - 1; }\n        }\n\n        S = make_unique<Segment_Tree<M, function<M(M, M)>>>(first,\
+    \ op, unit);\n    }\n\n    /// @brief \u9802\u70B9 `v` \u306B\u304A\u3051\u308B\
+    \u5024\u3092 `x` \u306B\u5909\u66F4\u3059\u308B.\n    /// @param v \u9802\u70B9\
+    \n    /// @param x \u5909\u66F4\u5F8C\u306E `M` \u306E\u9802\u70B9 `v` \u306B\u304A\
+    \u3051\u308B\u5024\n    void update(const int &v, const M &x) {\n        S->update(left[v],\
+    \ x);\n    }\n\n    /// @brief \u9802\u70B9 `v` \u3092\u6839\u3068\u3059\u308B\
+    \u90E8\u5206\u6728\u306B\u95A2\u3059\u308B\u7DCF\u7A4D\u3092\u6C42\u3081\u308B\
+    .\n    /// @param v \u90E8\u5206\u6728\u306E\u6839\n    /// @return \u9802\u70B9\
+    \ `v` \u3092\u6839\u3068\u3059\u308B\u90E8\u5206\u6728\u306B\u95A2\u3059\u308B\
+    \u7DCF\u7A4D\n    M query(const int &v) {\n        return S->product(left[v],\
+    \ right[v]);\n    }\n};\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Tree/Subtree_Monoid_Vertex_Query.hpp\n\
     \n#include \"../template/template.hpp\"\n#include \"Tree.hpp\"\n#include \"Euler_Tour.hpp\"\
     \n#include \"../Segment_Tree/Segment_Tree.hpp\"\n\ntemplate<typename M>\nclass\
-    \ Subtree_Monoid_Vertex_Query {\n    private:\n    Tree T;\n    Euler_Tour ET;\n\
-    \    unique_ptr<Segment_Tree<M, function<M(M, M)>>> S;\n\n    public:\n    Subtree_Monoid_Vertex_Query(Tree\
-    \ &tree, const vector<M> &data, const function<M(M, M)> op, const M unit): T(tree),\
-    \ ET(T) {\n        ET.calculate_euler_tour_vertex();\n\n        // NEXT: \u9045\
-    \u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306B\u5BFE\u5FDC + Segment Tree \u306E\
-    \u30D9\u30AF\u30C8\u30EB\u306E\u30B5\u30A4\u30BA\u3092\u4E0B\u3052\u308B.\n\n\
-    \        int n = T.order();\n        vector<M> first(2 * n);\n        for (int\
-    \ v = T.offset(); v < T.vector_size(); v++) {\n            first[ET.in_time[v]]\
-    \ = data[v];\n        }\n\n        S = make_unique<Segment_Tree<M, function<M(M,\
-    \ M)>>>(first, op, unit);\n    }\n\n    /*\n    @brief \u9802\u70B9 `v` \u3092\
-    \ `x` \u306B\u5909\u66F4\u3059\u308B.\n    @param v \u9802\u70B9\n    @param x\
-    \ \u5909\u66F4\u5F8C\u306E `M` \u306E\u9802\u70B9 `v` \u306B\u304A\u3051\u308B\
-    \u5024\n    */\n    void update(const int &v, const M &x) {\n        S->update(ET.in_time[v],\
-    \ x);\n    }\n\n    /*\n    @brief \u9802\u70B9 `v` \u3092\u6839\u3068\u3059\u308B\
+    \ Subtree_Monoid_Vertex_Query {\n    private:\n    // \u9802\u70B9 v \u306E\u884C\
+    \u304D\u304C\u3051\u9806\u3067\u306E\u756A\u53F7\u3092 left[v] \u3068\u3059\u308B\
+    \u3068, v \u3092\u6839\u3068\u3059\u308B\u90E8\u5206\u6728\u306F\u9589\u533A\u9593\
+    \ [left[v], right[v]] \u306B\u5BFE\u5FDC\u3059\u308B.\n    vector<int> left, right;\n\
+    \    unique_ptr<Segment_Tree<M, function<M(M, M)>>> S;\n\n    public:\n    ///\
+    \ @brief \u30B3\u30F3\u30B9\u30C8\u30E9\u30AF\u30BF. \u9802\u70B9\u96C6\u5408\u306B\
+    \u53EF\u63DB\u30E2\u30CE\u30A4\u30C9 `M` \u306E\u5024\u3092\u5272\u308A\u5F53\u3066\
+    , \u90E8\u5206\u6728\u30AF\u30A8\u30EA\u306E\u6E96\u5099\u3092\u884C\u3046.\n\
+    \    /// @param tree \u5BFE\u8C61\u3068\u306A\u308B Tree \u30AA\u30D6\u30B8\u30A7\
+    \u30AF\u30C8. \u4E8B\u524D\u306B seal() (is_locked() == true) \u3055\u308C\u3066\
+    \u3044\u308B\u5FC5\u8981\u304C\u3042\u308B.\n    /// @param data \u5404\u9802\u70B9\
+    \ `v` \u306B\u304A\u3051\u308B\u521D\u671F\u5024 `data[v]`.\n    /// @param op\
+    \ `M` \u4E0A\u306E\u6F14\u7B97.\n    /// @param unit `M` \u306E\u5358\u4F4D\u5143\
+    .\n    Subtree_Monoid_Vertex_Query(Tree &tree, const vector<M> &data, const function<M(M,\
+    \ M)> op, const M unit): left(tree.vector_size(), -1), right(tree.vector_size(),\
+    \ -1) {\n        // NEXT: \u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306B\
+    \u5BFE\u5FDC\n\n        Euler_Tour ET(tree);\n        ET.calculate_euler_tour_vertex();\n\
+    \n        // \u30AA\u30A4\u30E9\u30FC\u30C4\u30A2\u30FC\u306E\u5217 (\u9577\u3055\
+    \ 2N - 1) \u304B\u3089\u5404\u9802\u70B9\u304C\u6700\u521D\u306B\u73FE\u308C\u308B\
+    \u4F4D\u7F6E\u3060\u3051\u3092\u53D6\u308A\u51FA\u3057, \u9577\u3055 N \u306E\u5217\
+    \u306B\u3059\u308B.\n        vector<M> first;\n        first.reserve(tree.order());\n\
+    \        for (int t = 0; t < (int)ET.euler_tour_vertex.size(); t++) {\n      \
+    \      int v = ET.euler_tour_vertex[t];\n            if (ET.in_time[v] == t) {\n\
+    \                left[v] = (int)first.size();\n                first.emplace_back(data[v]);\n\
+    \            }\n\n            if (ET.out_time[v] == t) { right[v] = (int)first.size()\
+    \ - 1; }\n        }\n\n        S = make_unique<Segment_Tree<M, function<M(M, M)>>>(first,\
+    \ op, unit);\n    }\n\n    /// @brief \u9802\u70B9 `v` \u306B\u304A\u3051\u308B\
+    \u5024\u3092 `x` \u306B\u5909\u66F4\u3059\u308B.\n    /// @param v \u9802\u70B9\
+    \n    /// @param x \u5909\u66F4\u5F8C\u306E `M` \u306E\u9802\u70B9 `v` \u306B\u304A\
+    \u3051\u308B\u5024\n    void update(const int &v, const M &x) {\n        S->update(left[v],\
+    \ x);\n    }\n\n    /// @brief \u9802\u70B9 `v` \u3092\u6839\u3068\u3059\u308B\
     \u90E8\u5206\u6728\u306B\u95A2\u3059\u308B\u7DCF\u7A4D\u3092\u6C42\u3081\u308B\
-    .\n    @param v \u90E8\u5206\u6728\u306E\u9802\u70B9\n    @returns \u9802\u70B9\
+    .\n    /// @param v \u90E8\u5206\u6728\u306E\u6839\n    /// @return \u9802\u70B9\
     \ `v` \u3092\u6839\u3068\u3059\u308B\u90E8\u5206\u6728\u306B\u95A2\u3059\u308B\
-    \u7DCF\u7A4D\n    */\n    M query(const int &v) {\n        return S->product(ET.in_time[v],\
-    \ ET.out_time[v]);\n    }\n};"
+    \u7DCF\u7A4D\n    M query(const int &v) {\n        return S->product(left[v],\
+    \ right[v]);\n    }\n};"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -443,10 +482,11 @@ data:
   isVerificationFile: false
   path: Tree/Subtree_Monoid_Vertex_Query.hpp
   requiredBy: []
-  timestamp: '2026-12-13 20:34:50+09:00'
+  timestamp: '2026-12-27 19:27:13+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
+  - verify/original/Subtree_Monoid_Vertex_Query.test.cpp
 documentation_of: Tree/Subtree_Monoid_Vertex_Query.hpp
 layout: document
 title: "\u90E8\u5206\u6728\u306B\u95A2\u3059\u308B\u30AF\u30A8\u30EA"
@@ -470,8 +510,9 @@ Subtree_Monoid_Vertex_Query(Tree &tree, const vector<M> &data, const function<M(
 
 * 根付き木 $T$ と可換モノイド $M$ からなる部分木計算クエリの準備を行う.
 * **引数**
-  * $T$: 根付き木.
-  * `merge`: $M$ 上の演算 $\odot$.
+  * `tree`: 根付き木 $T$. 事前に `seal()` 済みである必要がある.
+  * `data`: 各頂点 $v$ における初期値 `data[v]`.
+  * `op`: $M$ 上の演算 $\odot$.
   * `unit`: $M$ の単位元.
 * **計算量**: $T$ の位数を $N$ として, $O(N \log N)$ 時間.
 
@@ -487,10 +528,10 @@ void update(const int &v, const M &x)
   * $x \in M$.
 * **計算量**: $O(\log N)$ 時間.
 
-### update
+### query
 
 ```cpp
-void query(const int &v, const M &x)
+M query(const int &v)
 ```
 
 * 頂点 $v$ を根とする部分木に関する総積を求める.

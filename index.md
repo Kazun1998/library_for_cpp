@@ -1058,6 +1058,9 @@ data:
       path: verify/original/Strongly_Connected_Components.test.cpp
       title: verify/original/Strongly_Connected_Components.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Subtree_Monoid_Vertex_Query.test.cpp
+      title: verify/original/Subtree_Monoid_Vertex_Query.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Suffix_Array.test.cpp
       title: verify/original/Suffix_Array.test.cpp
     - icon: ':heavy_check_mark:'

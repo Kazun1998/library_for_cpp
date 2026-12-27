@@ -342,8 +342,8 @@ data:
   timestamp: '2026-12-17 00:39:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/aizu_online_judge/cgl/4A.test.cpp
   - verify/aizu_online_judge/cgl/3A.test.cpp
+  - verify/aizu_online_judge/cgl/4A.test.cpp
   - verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
   - verify/original/Polygon.test.cpp
 documentation_of: Geometry/object/Polygon.hpp

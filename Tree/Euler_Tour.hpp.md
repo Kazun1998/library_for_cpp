@@ -34,6 +34,9 @@ data:
     title: "\u90E8\u5206\u6728\u306B\u95A2\u3059\u308B\u30AF\u30A8\u30EA"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Subtree_Monoid_Vertex_Query.test.cpp
+    title: verify/original/Subtree_Monoid_Vertex_Query.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
     title: verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
   - icon: ':heavy_check_mark:'
@@ -400,6 +403,7 @@ data:
   verifiedWith:
   - verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
   - verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
+  - verify/original/Subtree_Monoid_Vertex_Query.test.cpp
 documentation_of: Tree/Euler_Tour.hpp
 layout: document
 title: "\u30AA\u30A4\u30E9\u30FC\u30C4\u30A2\u30FC (Euler Tour)"
