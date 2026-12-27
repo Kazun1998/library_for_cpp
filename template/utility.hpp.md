@@ -911,6 +911,9 @@ data:
     path: verify/original/Segment_Tree.test.cpp
     title: verify/original/Segment_Tree.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Stern_Brocot_Tree.test.cpp
+    title: verify/original/Stern_Brocot_Tree.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Strongly_Connected_Components.test.cpp
     title: verify/original/Strongly_Connected_Components.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1754,6 +1757,7 @@ data:
   - verify/original/Strongly_Connected_Components.test.cpp
   - verify/original/Todd_Coxeter.test.cpp
   - verify/original/Union_Find.test.cpp
+  - verify/original/Stern_Brocot_Tree.test.cpp
   - verify/original/Two_SAT.test.cpp
   - verify/original/Lazy_Segment_Tree_Binary_Search.test.cpp
   - verify/original/Binary_Trie.test.cpp

@@ -1055,6 +1055,9 @@ data:
       path: verify/original/Segment_Tree.test.cpp
       title: verify/original/Segment_Tree.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Stern_Brocot_Tree.test.cpp
+      title: verify/original/Stern_Brocot_Tree.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Strongly_Connected_Components.test.cpp
       title: verify/original/Strongly_Connected_Components.test.cpp
     - icon: ':heavy_check_mark:'

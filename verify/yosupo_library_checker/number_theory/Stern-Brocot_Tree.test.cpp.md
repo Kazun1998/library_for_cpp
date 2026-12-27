@@ -297,62 +297,116 @@ data:
     \ b \u5206\u6BCD\n    static ll depth(const ll a, const ll b) {\n        ll res\
     \ = 0;\n        for (auto &&[ignore, k]: encode(a, b, true, false)) { res += k;\
     \ }\n\n        return res;\n    }\n\n    /// @brief SB \u6728\u306B\u304A\u3051\
-    \u308B\u6709\u7406\u6570 a/b \u306E\u7956\u5148\u3067\u6DF1\u3055\u304C k \u3067\
-    \u3042\u308B\u6709\u7406\u6570\u3092\u6C42\u3081\u308B.\n    /// @param a \u57FA\
-    \u6E96\u3068\u306A\u308B\u6709\u7406\u6570\u306E\u5206\u5B50\n    /// @param b\
-    \ \u57FA\u6E96\u3068\u306A\u308B\u6709\u7406\u6570\u306E\u5206\u6BCD\n    ///\
-    \ @param k \u6C42\u3081\u308B\u6709\u7406\u6570\u306E\u6DF1\u3055\n    /// @param\
-    \ default_value \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306E\u8FD4\u308A\u5024\
-    \n    /// @return {\u5206\u5B50, \u5206\u6BCD} \u306E\u5F62\u306E pair<ll, ll>\n\
-    \    static Fraction ancestor(const ll a, const ll b, ll k, const Fraction default_value\
-    \ = {-1, -1}) {\n        if (k < 0) { return default_value; }\n        if (k ==\
-    \ 0) { return {1, 1}; }\n\n        Path<bool> code;\n        for (auto &&[direction,\
-    \ l]: encode(a, b, true, false)) {\n            l = min(k, l);\n            code.emplace_back(direction,\
-    \ l);\n            k -= l;\n            if (k == 0) { return decode(code, true,\
-    \ false); }\n        }\n\n        return default_value;\n    }\n\n    /// @brief\
-    \ SB \u6728\u306B\u304A\u3051\u308B\u6709\u7406\u6570 a/b \u306E\u5B50\u5B6B\u306E\
-    \u96C6\u5408\u306F\u3042\u308B\u6709\u7406\u6570\u958B\u533A\u9593\u306B\u306A\
-    \u308B. \u3053\u306E\u6709\u7406\u6570\u958B\u533A\u9593\u306E\u4E0B\u9650\u3068\
-    \u4E0A\u9650\u3092\u6C42\u3081\u308B.\n    /// @param a \u5206\u5B50\n    ///\
-    \ @param b \u5206\u6BCD\n    /// @return pair<pair<ll, ll>, pair<ll, ll>> \u306E\
-    \u5F62\u306E\u30DA\u30A2. \u305D\u308C\u305E\u308C {{\u4E0B\u9650\u5206\u5B50\
-    , \u4E0B\u9650\u5206\u6BCD}, {\u4E0A\u9650\u5206\u5B50, \u4E0A\u9650\u5206\u6BCD\
-    }}\n    static pair<Fraction, Fraction> range(const ll a, const ll b) {\n    \
-    \    auto code = encode(a, b, true, false);\n        return decode_interval(code,\
-    \ true, false);\n    }\n\n    /// @brief \u5358\u8ABF\u5897\u52A0\u306A cond \u306B\
-    \u304A\u3044\u3066, cond(x) = T \u3068\u306A\u308B\u6700\u5C0F\u306E x \u3092\u631F\
-    \u3080\u5206\u5B50\u3068\u5206\u6BCD\u304C N \u4EE5\u4E0B\u306E\u6709\u7406\u6570\
-    \u3092\u6C42\u3081\u308B.\n    /// @param N \u5206\u5B50\u3068\u5206\u6BCD\u306E\
-    \u4E0A\u9650\n    /// @param cond 2 \u5909\u6570\u95A2\u6570\u3067, cond(a, b)\
-    \ \u306F cond(a / b) \u3092\u610F\u5473\u3059\u308B. x \u306E\u5897\u52A0\u306B\
-    \u4F34\u3063\u3066 F \u304B\u3089 T \u3078\u9AD8\u3005 1 \u56DE\u3060\u3051\u5909\
-    \u5316\u3059\u308B\u3053\u3068.\n    /// @return {{\u4E0B\u9650\u5206\u5B50, \u4E0B\
-    \u9650\u5206\u6BCD}, {\u4E0A\u9650\u5206\u5B50, \u4E0A\u9650\u5206\u6BCD}}. \u4E0B\
-    \u9650\u306F cond(x) = F \u3068\u306A\u308B\u6700\u5927\u306E x (\u5B58\u5728\u3057\
-    \u306A\u3044\u5834\u5408\u306F 0/1), \u4E0A\u9650\u306F cond(x) = T \u3068\u306A\
-    \u308B\u6700\u5C0F\u306E x (\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F 1/0).\n\
-    \    static pair<Fraction, Fraction> binary_search_range_increase(const ll N,\
-    \ const function<bool(ll, ll)> &cond) {\n        // x + d * y <= N ?\n       \
-    \ auto is_valid = [&N](const ll x, const ll y, const ll d) -> bool {\n       \
-    \     if (y == 0) { return x <= N; }\n\n            return d <= div_floor(N -\
-    \ x, y);\n        };\n\n        auto right_search = [&N, &cond, &is_valid](const\
-    \ ll p, const ll q, const ll r, const ll s) -> ll {\n            ll lower = 0,\
-    \ upper = div_ceil(N + 1 - p, r);\n            while (upper - lower > 1) {\n \
-    \               ll d = midpoint(lower, upper);\n                if (is_valid(p,\
-    \ r, d) && is_valid(q, s, d) && !cond(p + d * r, q + d * s)) {\n             \
-    \       lower = d;\n                } else {\n                    upper = d;\n\
-    \                }\n            }\n\n            return lower;\n        };\n\n\
-    \        auto left_search = [&N, &cond, &is_valid](const ll p, const ll q, const\
-    \ ll r, const ll s) -> ll {\n            ll lower = 0, upper = div_ceil(N + 1\
-    \ - s, q);\n            while (upper - lower > 1) {\n                ll d = midpoint(lower,\
-    \ upper);\n                if (is_valid(r, p, d) && is_valid(s, q, d) && cond(r\
-    \ + d * p, s + d * q)) {\n                    lower = d;\n                } else\
+    \u308B\u6709\u7406\u6570 a/b \u3068 c/d \u306E\u8DDD\u96E2 (2 \u9802\u70B9\u3092\
+    \u7D50\u3076\u30D1\u30B9\u306E\u8FBA\u306E\u6570) \u3092\u6C42\u3081\u308B.\n\
+    \    /// @param a \u6709\u7406\u6570 1 \u306E\u5206\u5B50 (a > 0)\n    /// @param\
+    \ b \u6709\u7406\u6570 1 \u306E\u5206\u6BCD (b > 0)\n    /// @param c \u6709\u7406\
+    \u6570 2 \u306E\u5206\u5B50 (c > 0)\n    /// @param d \u6709\u7406\u6570 2 \u306E\
+    \u5206\u6BCD (d > 0)\n    static ll distance(const ll a, const ll b, const ll\
+    \ c, const ll d) {\n        auto [p, q] = lowest_common_ancestor(a, b, c, d);\n\
+    \        return depth(a, b) + depth(c, d) - 2 * depth(p, q);\n    }\n\n    ///\
+    \ @brief SB \u6728\u306B\u304A\u3051\u308B\u6709\u7406\u6570 a/b \u306E\u7956\u5148\
+    \u3067\u6DF1\u3055\u304C k \u3067\u3042\u308B\u6709\u7406\u6570\u3092\u6C42\u3081\
+    \u308B.\n    /// @param a \u57FA\u6E96\u3068\u306A\u308B\u6709\u7406\u6570\u306E\
+    \u5206\u5B50\n    /// @param b \u57FA\u6E96\u3068\u306A\u308B\u6709\u7406\u6570\
+    \u306E\u5206\u6BCD\n    /// @param k \u6C42\u3081\u308B\u6709\u7406\u6570\u306E\
+    \u6DF1\u3055\n    /// @param default_value \u5B58\u5728\u3057\u306A\u3044\u5834\
+    \u5408\u306E\u8FD4\u308A\u5024\n    /// @return {\u5206\u5B50, \u5206\u6BCD} \u306E\
+    \u5F62\u306E pair<ll, ll>\n    static Fraction ancestor(const ll a, const ll b,\
+    \ ll k, const Fraction default_value = {-1, -1}) {\n        if (k < 0) { return\
+    \ default_value; }\n        if (k == 0) { return {1, 1}; }\n\n        Path<bool>\
+    \ code;\n        for (auto &&[direction, l]: encode(a, b, true, false)) {\n  \
+    \          l = min(k, l);\n            code.emplace_back(direction, l);\n    \
+    \        k -= l;\n            if (k == 0) { return decode(code, true, false);\
+    \ }\n        }\n\n        return default_value;\n    }\n\n    /// @brief SB \u6728\
+    \u306B\u304A\u3051\u308B\u6709\u7406\u6570 a/b \u306E\u89AA\u3092\u6C42\u3081\u308B\
+    .\n    /// @param a \u5206\u5B50 (a > 0)\n    /// @param b \u5206\u6BCD (b > 0)\n\
+    \    /// @param default_value \u5B58\u5728\u3057\u306A\u3044\u5834\u5408 (a/b\
+    \ \u304C\u6839 1/1 \u306E\u5834\u5408) \u306E\u8FD4\u308A\u5024\n    /// @return\
+    \ {\u5206\u5B50, \u5206\u6BCD} \u306E\u5F62\u306E pair<ll, ll>\n    static Fraction\
+    \ parent(const ll a, const ll b, const Fraction default_value = {-1, -1}) {\n\
+    \        return ancestor(a, b, depth(a, b) - 1, default_value);\n    }\n\n   \
+    \ /// @brief SB \u6728\u306B\u304A\u3051\u308B\u6709\u7406\u6570 a/b \u306E\u5DE6\
+    \u53F3\u306E\u5B50\u3092\u6C42\u3081\u308B.\n    /// @param a \u5206\u5B50 (a\
+    \ > 0)\n    /// @param b \u5206\u6BCD (b > 0)\n    /// @return {{\u5DE6\u306E\u5B50\
+    \u306E\u5206\u5B50, \u5DE6\u306E\u5B50\u306E\u5206\u6BCD}, {\u53F3\u306E\u5B50\
+    \u306E\u5206\u5B50, \u53F3\u306E\u5B50\u306E\u5206\u6BCD}}\n    static pair<Fraction,\
+    \ Fraction> children(const ll a, const ll b) {\n        auto [lower, upper] =\
+    \ range(a, b);\n        auto [p, q] = lower;\n        auto [r, s] = upper;\n\n\
+    \        // a/b \u306E\u65E2\u7D04\u5206\u6570\u306B\u3088\u308B\u8868\u793A\u306F\
+    \ (p + r) / (q + s) \u3067\u3042\u308B.\n        return {{2 * p + r, 2 * q + s},\
+    \ {p + 2 * r, q + 2 * s}};\n    }\n\n    /// @brief SB \u6728\u306B\u304A\u3051\
+    \u308B\u6709\u7406\u6570 a/b \u306E\u5B50\u5B6B\u306E\u96C6\u5408\u306F\u3042\u308B\
+    \u6709\u7406\u6570\u958B\u533A\u9593\u306B\u306A\u308B. \u3053\u306E\u6709\u7406\
+    \u6570\u958B\u533A\u9593\u306E\u4E0B\u9650\u3068\u4E0A\u9650\u3092\u6C42\u3081\
+    \u308B.\n    /// @param a \u5206\u5B50\n    /// @param b \u5206\u6BCD\n    ///\
+    \ @return pair<pair<ll, ll>, pair<ll, ll>> \u306E\u5F62\u306E\u30DA\u30A2. \u305D\
+    \u308C\u305E\u308C {{\u4E0B\u9650\u5206\u5B50, \u4E0B\u9650\u5206\u6BCD}, {\u4E0A\
+    \u9650\u5206\u5B50, \u4E0A\u9650\u5206\u6BCD}}\n    static pair<Fraction, Fraction>\
+    \ range(const ll a, const ll b) {\n        auto code = encode(a, b, true, false);\n\
+    \        return decode_interval(code, true, false);\n    }\n\n    /// @brief SB\
+    \ \u6728\u306B\u304A\u3044\u3066, \u6709\u7406\u6570 a/b \u304C\u6709\u7406\u6570\
+    \ c/d \u306E\u7956\u5148 (\u81EA\u8EAB\u3092\u542B\u3080) \u304B\u3069\u3046\u304B\
+    \u3092\u5224\u5B9A\u3059\u308B.\n    /// @param a \u7956\u5148\u5074\u306E\u6709\
+    \u7406\u6570\u306E\u5206\u5B50 (a > 0)\n    /// @param b \u7956\u5148\u5074\u306E\
+    \u6709\u7406\u6570\u306E\u5206\u6BCD (b > 0)\n    /// @param c \u5B50\u5B6B\u5074\
+    \u306E\u6709\u7406\u6570\u306E\u5206\u5B50 (c > 0)\n    /// @param d \u5B50\u5B6B\
+    \u5074\u306E\u6709\u7406\u6570\u306E\u5206\u6BCD (d > 0)\n    static bool is_ancestor(const\
+    \ ll a, const ll b, const ll c, const ll d) {\n        assert(c > 0 && d > 0);\n\
+    \n        auto [lower, upper] = range(a, b);\n        return is_less(lower, {c,\
+    \ d}) && is_less({c, d}, upper);\n    }\n\n    /// @brief a/b < x < c/d \u3092\
+    \u6E80\u305F\u3059\u6709\u7406\u6570 x \u306E\u3046\u3061, \u5206\u5B50\u3068\u5206\
+    \u6BCD\u304C\u3068\u3082\u306B\u6700\u5C0F\u3067\u3042\u308B\u3082\u306E\u3092\
+    \u6C42\u3081\u308B.\n    /// @param a \u4E0B\u9650\u306E\u5206\u5B50 (a >= 0)\n\
+    \    /// @param b \u4E0B\u9650\u306E\u5206\u6BCD (b > 0)\n    /// @param c \u4E0A\
+    \u9650\u306E\u5206\u5B50 (c > 0)\n    /// @param d \u4E0A\u9650\u306E\u5206\u6BCD\
+    \ (d >= 0, d = 0 \u306E\u3068\u304D\u306F\u4E0A\u9650\u306A\u3057\u3092\u610F\u5473\
+    \u3059\u308B)\n    /// @return {\u5206\u5B50, \u5206\u6BCD} \u306E\u5F62\u306E\
+    \ pair<ll, ll>\n    static Fraction simplest_between(const ll a, const ll b, const\
+    \ ll c, const ll d) {\n        assert(a >= 0 && b > 0 && c > 0 && d >= 0);\n \
+    \       assert(is_less({a, b}, {c, d}));\n\n        const ll n = div_floor(a,\
+    \ b);\n\n        // n + 1 < c / d ?\n        if (d == 0 || n + 1 < div_ceil(c,\
+    \ d)) { return {n + 1, 1}; }\n\n        // x = n + 1 / y \u3068\u3059\u308B\u3068\
+    , d / (c - n d) < y < b / (a - n b) \u3067\u3042\u308B.\n        auto [r, s] =\
+    \ simplest_between(d, c - n * d, b, a - n * b);\n        return {s + n * r, r};\n\
+    \    }\n\n    /// @brief \u5358\u8ABF\u5897\u52A0\u306A cond \u306B\u304A\u3044\
+    \u3066, cond(x) = T \u3068\u306A\u308B\u6700\u5C0F\u306E x \u3092\u631F\u3080\u5206\
+    \u5B50\u3068\u5206\u6BCD\u304C N \u4EE5\u4E0B\u306E\u6709\u7406\u6570\u3092\u6C42\
+    \u3081\u308B.\n    /// @param N \u5206\u5B50\u3068\u5206\u6BCD\u306E\u4E0A\u9650\
+    \n    /// @param cond 2 \u5909\u6570\u95A2\u6570\u3067, cond(a, b) \u306F cond(a\
+    \ / b) \u3092\u610F\u5473\u3059\u308B. x \u306E\u5897\u52A0\u306B\u4F34\u3063\u3066\
+    \ F \u304B\u3089 T \u3078\u9AD8\u3005 1 \u56DE\u3060\u3051\u5909\u5316\u3059\u308B\
+    \u3053\u3068.\n    /// @return {{\u4E0B\u9650\u5206\u5B50, \u4E0B\u9650\u5206\u6BCD\
+    }, {\u4E0A\u9650\u5206\u5B50, \u4E0A\u9650\u5206\u6BCD}}. \u4E0B\u9650\u306F cond(x)\
+    \ = F \u3068\u306A\u308B\u6700\u5927\u306E x (\u5B58\u5728\u3057\u306A\u3044\u5834\
+    \u5408\u306F 0/1), \u4E0A\u9650\u306F cond(x) = T \u3068\u306A\u308B\u6700\u5C0F\
+    \u306E x (\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F 1/0).\n    static pair<Fraction,\
+    \ Fraction> binary_search_range_increase(const ll N, const function<bool(ll, ll)>\
+    \ &cond) {\n        // x + d * y <= N ?\n        auto is_valid = [&N](const ll\
+    \ x, const ll y, const ll d) -> bool {\n            if (y == 0) { return x <=\
+    \ N; }\n\n            return d <= div_floor(N - x, y);\n        };\n\n       \
+    \ auto right_search = [&N, &cond, &is_valid](const ll p, const ll q, const ll\
+    \ r, const ll s) -> ll {\n            ll lower = 0, upper = div_ceil(N + 1 - p,\
+    \ r);\n            while (upper - lower > 1) {\n                ll d = midpoint(lower,\
+    \ upper);\n                if (is_valid(p, r, d) && is_valid(q, s, d) && !cond(p\
+    \ + d * r, q + d * s)) {\n                    lower = d;\n                } else\
     \ {\n                    upper = d;\n                }\n            }\n\n    \
-    \        return lower;\n        };\n\n        ll p = 0, q = 1, r = 1, s = 0;\n\
-    \        while (p + r <= N && q + s <= N) {\n            ll d;\n            d\
-    \ = right_search(p, q, r, s);\n            p += d * r; q += d * s;\n\n       \
-    \     d = left_search(p, q, r, s);\n            r += d * p; s += d * q;\n    \
-    \    }\n\n        return {{p, q}, {r, s}};\n    }\n};\n#line 5 \"verify/yosupo_library_checker/number_theory/Stern-Brocot_Tree.test.cpp\"\
+    \        return lower;\n        };\n\n        auto left_search = [&N, &cond, &is_valid](const\
+    \ ll p, const ll q, const ll r, const ll s) -> ll {\n            ll lower = 0,\
+    \ upper = div_ceil(N + 1 - s, q);\n            while (upper - lower > 1) {\n \
+    \               ll d = midpoint(lower, upper);\n                if (is_valid(r,\
+    \ p, d) && is_valid(s, q, d) && cond(r + d * p, s + d * q)) {\n              \
+    \      lower = d;\n                } else {\n                    upper = d;\n\
+    \                }\n            }\n\n            return lower;\n        };\n\n\
+    \        ll p = 0, q = 1, r = 1, s = 0;\n        while (p + r <= N && q + s <=\
+    \ N) {\n            ll d;\n            d = right_search(p, q, r, s);\n       \
+    \     p += d * r; q += d * s;\n\n            d = left_search(p, q, r, s);\n  \
+    \          r += d * p; s += d * q;\n        }\n\n        return {{p, q}, {r, s}};\n\
+    \    }\n\n    private:\n    // x < y \u304B\u3069\u3046\u304B\u3092\u5224\u5B9A\
+    \u3059\u308B (1/0 \u306F\u7121\u9650\u5927\u3068\u307F\u306A\u3059).\n    static\
+    \ bool is_less(const Fraction &x, const Fraction &y) {\n        return static_cast<__int128_t>(x.first)\
+    \ * y.second < static_cast<__int128_t>(y.first) * x.second;\n    }\n};\n#line\
+    \ 5 \"verify/yosupo_library_checker/number_theory/Stern-Brocot_Tree.test.cpp\"\
     \n\nStern_Brocot_Tree::Path<char> encode_path() {\n    int a, b; scanf(\"%d%d\"\
     , &a, &b);\n    return Stern_Brocot_Tree::encode(a, b, 'L', 'R');\n}\n\nStern_Brocot_Tree::Fraction\
     \ decode_path() {\n    int k; cin >> k;\n    Stern_Brocot_Tree::Path<char> path(k);\n\
@@ -413,7 +467,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/number_theory/Stern-Brocot_Tree.test.cpp
   requiredBy: []
-  timestamp: '2026-12-27 20:04:55+09:00'
+  timestamp: '2026-12-27 20:20:29+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/number_theory/Stern-Brocot_Tree.test.cpp
