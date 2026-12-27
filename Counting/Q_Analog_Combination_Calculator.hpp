@@ -6,43 +6,41 @@
 #include"../template/template.hpp"
 
 template<typename mint>
-class Q_Analog_Calculator {
+class Q_Analog_Combination_Calculator {
     private:
     Combination_Calculator<mint> calc;
 
     mint q;
-    int order;
+    int period;             // [d]_q = 0 となる最小の正の整数 d (未発見, または存在しないときは -1)
     vector<mint> _power;    // q^k
     vector<mint> _bracket;  // q-数 [n]_q
     vector<mint> _fact;     // q-階乗 [n]_q !
     vector<mint> _fact_inv; // q-階乗の逆数 ([n]_q !)^(-1)
 
+    // m 番目まで参照できるように表を伸ばす. ただし, 周期 d が見つかった場合は 0, 1, ..., d - 1 番目までとする.
     void resize(const int m) {
-        if (order != -1) { return; }
+        if (period != -1) { return; }
 
         int current_size = _fact.size();
         if (m < current_size) { return; }
 
-        int next_size = min(max(2 * current_size, m), mint::mod());
+        ll target_size = max<ll>(2 * ll(current_size), ll(m) + 1);
 
-        _power.resize(next_size);
-        for (int k = current_size; k < next_size; k++) {
-            _power[k] = q * _power[k - 1];
+        for (ll k = current_size; k < target_size; k++) {
+            mint bracket = _bracket.back() + _power.back();
 
-            if(_power[k] == 1) {
-                order = k;
-                next_size = k;
-                _power.resize(k);
+            if (bracket.is_zero()) {
+                period = k;
                 break;
             }
+
+            _power.emplace_back(q * _power.back());
+            _bracket.emplace_back(bracket);
+            _fact.emplace_back(bracket * _fact.back());
         }
 
-        _bracket.resize(next_size);
-        _fact.resize(next_size);
-        for (int k = current_size; k < next_size; k++) {
-            _bracket[k] = _bracket[k - 1] + _power[k - 1];
-            _fact[k] = _bracket[k] * _fact[k - 1];
-        }
+        int next_size = _fact.size();
+        if (next_size == current_size) { return; }
 
         _fact_inv.resize(next_size);
         _fact_inv.back() = _fact.back().inverse();
@@ -51,94 +49,113 @@ class Q_Analog_Calculator {
         }
     }
 
-    mint query(const int n, const int r) const {
-        return _fact[n] * _fact_inv[r] * _fact_inv[n - r];
+    // n を周期 d で割った商と余りを求める (周期が n 以下に存在しないときは (0, n)). 余りは必ず表の範囲に収まる.
+    pair<int, int> decompose(const int n) {
+        resize(n);
+        if (period == -1) { return {0, n}; }
+        return {n / period, n % period};
+    }
+
+    // 通常の二項係数 nCr を Lucas の定理で求める (n が法以上でもよい).
+    mint ordinary_nCr(int n, int r) {
+        mint res = 1;
+        while (r > 0) {
+            res *= calc.nCr(n % mint::mod(), r % mint::mod());
+            n /= mint::mod();
+            r /= mint::mod();
+        }
+
+        return res;
     }
 
     public:
-    /// @brief 
-    /// @param  
-    /// @return 
-    Q_Analog_Calculator(const mint q, const int n): q(q), order(-1), calc() {
+    /// @brief q を固定した計算機を作成し, n 番目までの表を前計算する.
+    /// @param q パラメータ
+    /// @param n 前計算の上限 (表は必要に応じて伸びる)
+    Q_Analog_Combination_Calculator(const mint q, const int n): calc(), q(q), period(-1) {
         _power.emplace_back(1);
-        _bracket.emplace_back(0); 
+        _bracket.emplace_back(0);
         _fact.emplace_back(1);
         _fact_inv.emplace_back(1);
 
         resize(n);
     }
 
-    Q_Analog_Calculator(const mint q): Q_Analog_Calculator(q, 0) {}
+    Q_Analog_Combination_Calculator(const mint q): Q_Analog_Combination_Calculator(q, 0) {}
 
     /// @brief q^k を求める.
     mint q_power(const int k) {
-        resize(k);
-        return _power[k];
+        return _power[decompose(k).second];
     }
 
     /// @brief [n]_q = 1 + q + ... + q^(n-1) を求める.
     mint q_bracket(const int n) {
-        resize(n);
-        return _bracket[n];
+        return _bracket[decompose(n).second];
     }
 
     /// @brief [n]_q ! = [1]_q * [2]_q * ... * [n]_q を求める.
     mint q_fact(const int n) {
-        resize(n);
-        return _fact[n];
+        auto [quotient, remainder] = decompose(n);
+        return quotient == 0 ? _fact[remainder] : mint(0);
     }
 
-    /// @brief ([n]_q !)^(-1) を求める.
+    /// @brief ([n]_q !)^(-1) を求める ([n]_q ! != 0 でなければならない).
     mint q_fact_inv(const int n) {
-        resize(n);
-        return _fact_inv[n];
+        auto [quotient, remainder] = decompose(n);
+        assert(quotient == 0);
+        return _fact_inv[remainder];
     }
 
-    /// @brief ([n]_q)^(-1) を求める.
+    /// @brief ([n]_q)^(-1) を求める (n <= 0 のときは 0). n >= 1 のときは [n]_q != 0 でなければならない.
     mint q_inv(const int n) {
-        resize(n);
-        return _fact_inv[n] * _fact[n];
+        if (n <= 0) { return 0; }
+
+        int remainder = decompose(n).second;
+        assert(remainder != 0);
+        return _fact_inv[remainder] * _fact[remainder - 1];
     }
 
-    /// @brief q-組み合わせ nCk を計算する
+    /// @brief q-二項係数 nCr を計算する.
     mint q_nCr(const int n, const int r) {
-        if (!(0 <= r && r <= n)) { return 0; }
-        resize(n);
+        unless (0 <= r && r <= n) { return 0; }
 
-        if (order == -1) { return query(n, r); }
-        if (n < order && r < order) { return query(n, r); }
+        // q-Lucas の定理
+        auto [n_quotient, n_remainder] = decompose(n);
+        auto [r_quotient, r_remainder] = decompose(r);
+        if (n_remainder < r_remainder) { return 0; }
 
-        return calc.nCr(n / order, r / order) * q_nCr(n % order, r % order);
+        mint res = _fact[n_remainder] * _fact_inv[r_remainder] * _fact_inv[n_remainder - r_remainder];
+        return n_quotient == 0 ? res : res * ordinary_nCr(n_quotient, r_quotient);
     }
 
-    /// @brief q-順列 nPk を計算する
+    /// @brief q-順列 nPr = [n]_q * [n-1]_q * ... * [n-r+1]_q を計算する.
     mint q_nPr(const int n, const int r) {
-        if (!(0 <= r && r <= n)) { return 0; }
-        resize(n);
-        return _fact[n] * _fact_inv[n - r];
+        unless (0 <= r && r <= n) { return 0; }
+
+        // 商が異なるときは, 積に現れる n-r+1, ..., n の中に周期の倍数がある.
+        auto [n_quotient, n_remainder] = decompose(n);
+        auto [m_quotient, m_remainder] = decompose(n - r);
+        if (n_quotient != m_quotient) { return 0; }
+
+        return _fact[n_remainder] * _fact_inv[m_remainder];
     }
 
-    /// @brief q-重複組合せ nHk を計算する
+    /// @brief q-重複組合せ nHr を計算する.
     mint q_nHr(const int n, const int r) {
         if (n == 0 && r == 0) { return 1; }
 
         return q_nCr(n + r - 1, r);
     }
 
-
-    /// @brief q-多項係数 (k_sum)! / (k1! * k2! * ...) を計算する
+    /// @brief q-多項係数 [k_sum]_q ! / ([k1]_q ! * [k2]_q ! * ...) を計算する.
     mint q_multinomial_coefficient(const vector<int> &ks) {
         int k_sum = 0;
-        mint lower = 1;
+        mint res = 1;
         for (int k: ks) {
             k_sum += k;
-            lower *= _fact_inv[k];
+            res *= q_nCr(k_sum, k);
         }
 
-        resize(k_sum);
-
-        mint upper = _fact[k_sum];
-
-        return upper * lower;
+        return res;
     }
 };
