@@ -28,6 +28,9 @@ data:
     title: "\u7D20\u6570\u306E\u500B\u6570\u8A08\u4E0A $\\pi(x)$"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Ceil_Quotients.test.cpp
+    title: verify/original/Ceil_Quotients.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp
     title: verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp
   - icon: ':heavy_check_mark:'
@@ -37,6 +40,8 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
+    document_title: "\u5546\u304C q \u3068\u306A\u308B x \u306E\u7BC4\u56F2\u304C\
+      \ l <= x <= r \u3067\u3042\u308B\u3053\u3068\u3092\u8868\u3059."
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Quotients.hpp
   bundledCode: "#line 2 \"Integer/Quotients.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Quotients.hpp\n\
@@ -229,15 +234,53 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 6 \"Integer/Quotients.hpp\"\n\nvector<tuple<ll, ll, ll>> Quotients(ll\
-    \ N) {\n    auto quotients = vector<tuple<ll, ll, ll>>();\n\n    ll l = 1;\n \
-    \   while (l <= N) {\n        ll q = N / l;\n        ll r = N / q;\n        quotients.emplace_back(q,\
-    \ l, r);\n        l = r + 1;\n    }\n\n    return quotients;\n}\n"
+    \    }\n};\n#line 6 \"Integer/Quotients.hpp\"\n\n/// @brief \u5546\u304C q \u3068\
+    \u306A\u308B x \u306E\u7BC4\u56F2\u304C l <= x <= r \u3067\u3042\u308B\u3053\u3068\
+    \u3092\u8868\u3059.\nstruct Quotient_Range {\n    ll q, l, r;\n};\n\n/// @brief\
+    \ floor(N / x) (1 <= x <= N) \u3068\u3057\u3066\u73FE\u308C\u308B\u5546\u3068\
+    , \u305D\u306E\u5546\u3092\u4E0E\u3048\u308B x \u306E\u7BC4\u56F2\u3092\u5546\u306E\
+    \u964D\u9806\u306B\u5217\u6319\u3059\u308B.\n/// @param N\n/// @return \u5546\u3068\
+    \u7BC4\u56F2\u306E\u5217 (N <= 0 \u306E\u3068\u304D\u306F\u7A7A\u5217)\nvector<Quotient_Range>\
+    \ Quotients(ll N) {\n    vector<Quotient_Range> quotients;\n    if (N <= 0) {\
+    \ return quotients; }\n\n    // \u5546\u306E\u7A2E\u985E\u6570\u306F 2 sqrt(N)\
+    \ \u4EE5\u4E0B\u3067\u3042\u308A, \u6574\u6570\u306A\u306E\u3067 2 isqrt(N) +\
+    \ 1 \u4EE5\u4E0B\u3067\u3042\u308B.\n    quotients.reserve(2 * isqrt(N) + 1);\n\
+    \n    ll l = 1;\n    while (l <= N) {\n        ll q = N / l;\n        ll r = N\
+    \ / q;\n        quotients.push_back({q, l, r});\n        l = r + 1;\n    }\n\n\
+    \    return quotients;\n}\n\n/// @brief ceil(N / x) (1 <= x <= N) \u3068\u3057\
+    \u3066\u73FE\u308C\u308B\u5546\u3068, \u305D\u306E\u5546\u3092\u4E0E\u3048\u308B\
+    \ x \u306E\u7BC4\u56F2 (1 <= x <= N \u306B\u9650\u308B) \u3092\u5546\u306E\u964D\
+    \u9806\u306B\u5217\u6319\u3059\u308B.\n/// @param N\n/// @return \u5546\u3068\u7BC4\
+    \u56F2\u306E\u5217 (N <= 0 \u306E\u3068\u304D\u306F\u7A7A\u5217)\nvector<Quotient_Range>\
+    \ Ceil_Quotients(ll N) {\n    if (N <= 0) { return {}; }\n\n    // 1 <= x < N\
+    \ \u3067\u306F ceil(N / x) = floor((N - 1) / x) + 1 \u3067\u3042\u308A, x = N\
+    \ \u3067\u306F\u5546\u306F 1 \u3067\u3042\u308B.\n    vector<Quotient_Range> quotients\
+    \ = Quotients(N - 1);\n    for (auto &range: quotients) { range.q++; }\n    quotients.push_back({1,\
+    \ N, N});\n\n    return quotients;\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Quotients.hpp\n\
-    \n#include\"../template/template.hpp\"\n\nvector<tuple<ll, ll, ll>> Quotients(ll\
-    \ N) {\n    auto quotients = vector<tuple<ll, ll, ll>>();\n\n    ll l = 1;\n \
-    \   while (l <= N) {\n        ll q = N / l;\n        ll r = N / q;\n        quotients.emplace_back(q,\
-    \ l, r);\n        l = r + 1;\n    }\n\n    return quotients;\n}\n"
+    \n#include\"../template/template.hpp\"\n\n/// @brief \u5546\u304C q \u3068\u306A\
+    \u308B x \u306E\u7BC4\u56F2\u304C l <= x <= r \u3067\u3042\u308B\u3053\u3068\u3092\
+    \u8868\u3059.\nstruct Quotient_Range {\n    ll q, l, r;\n};\n\n/// @brief floor(N\
+    \ / x) (1 <= x <= N) \u3068\u3057\u3066\u73FE\u308C\u308B\u5546\u3068, \u305D\u306E\
+    \u5546\u3092\u4E0E\u3048\u308B x \u306E\u7BC4\u56F2\u3092\u5546\u306E\u964D\u9806\
+    \u306B\u5217\u6319\u3059\u308B.\n/// @param N\n/// @return \u5546\u3068\u7BC4\u56F2\
+    \u306E\u5217 (N <= 0 \u306E\u3068\u304D\u306F\u7A7A\u5217)\nvector<Quotient_Range>\
+    \ Quotients(ll N) {\n    vector<Quotient_Range> quotients;\n    if (N <= 0) {\
+    \ return quotients; }\n\n    // \u5546\u306E\u7A2E\u985E\u6570\u306F 2 sqrt(N)\
+    \ \u4EE5\u4E0B\u3067\u3042\u308A, \u6574\u6570\u306A\u306E\u3067 2 isqrt(N) +\
+    \ 1 \u4EE5\u4E0B\u3067\u3042\u308B.\n    quotients.reserve(2 * isqrt(N) + 1);\n\
+    \n    ll l = 1;\n    while (l <= N) {\n        ll q = N / l;\n        ll r = N\
+    \ / q;\n        quotients.push_back({q, l, r});\n        l = r + 1;\n    }\n\n\
+    \    return quotients;\n}\n\n/// @brief ceil(N / x) (1 <= x <= N) \u3068\u3057\
+    \u3066\u73FE\u308C\u308B\u5546\u3068, \u305D\u306E\u5546\u3092\u4E0E\u3048\u308B\
+    \ x \u306E\u7BC4\u56F2 (1 <= x <= N \u306B\u9650\u308B) \u3092\u5546\u306E\u964D\
+    \u9806\u306B\u5217\u6319\u3059\u308B.\n/// @param N\n/// @return \u5546\u3068\u7BC4\
+    \u56F2\u306E\u5217 (N <= 0 \u306E\u3068\u304D\u306F\u7A7A\u5217)\nvector<Quotient_Range>\
+    \ Ceil_Quotients(ll N) {\n    if (N <= 0) { return {}; }\n\n    // 1 <= x < N\
+    \ \u3067\u306F ceil(N / x) = floor((N - 1) / x) + 1 \u3067\u3042\u308A, x = N\
+    \ \u3067\u306F\u5546\u306F 1 \u3067\u3042\u308B.\n    vector<Quotient_Range> quotients\
+    \ = Quotients(N - 1);\n    for (auto &range: quotients) { range.q++; }\n    quotients.push_back({1,\
+    \ N, N});\n\n    return quotients;\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -250,11 +293,12 @@ data:
   path: Integer/Quotients.hpp
   requiredBy:
   - Integer/Prime_Pi.hpp
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-27 11:38:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp
   - verify/yosupo_library_checker/number_theory/Enumerate_Quotients.test.cpp
+  - verify/original/Ceil_Quotients.test.cpp
 documentation_of: Integer/Quotients.hpp
 layout: document
 title: "\u5546\u306E\u5217\u6319 (Quotients)"
@@ -271,6 +315,8 @@ title: "\u5546\u306E\u5217\u6319 (Quotients)"
   $$ E_N := \left\{ f(x) ~\middle|~ 1 \leq x \leq N \right\}$$
 
 と, 各 $y \in E_N$ に対して, $f(x) = y$ を満たす $x$ の範囲を合計で $O(\sqrt{N})$ 時間で求める.
+
+また, 切り上げた商 $\left \lceil \dfrac{N}{x} \right \rceil$ についても, 同様の列挙を $O(\sqrt{N})$ 時間で行う.
 
 ## Theory
 
@@ -325,15 +371,65 @@ $f$ は広義単調減少であるため, 以下のアルゴリズムによっ�
     * $x \in \mathbb{N}$ に対して, $f(x) = q \iff l \leq x \leq f(q)$ である. そのため, $f(x) = q$ となる範囲は $l \leq x \leq f(q)$ となる.
     * $l \gets f(q) + 1$ とする.
 
+### 切り上げの場合
+
+切り上げた商の列挙は, 次の命題によって切り捨ての場合に帰着できる.
+
+<div class="proposition" markdown="1">
+
+命題 2
+---
+
+正の整数 $N, x$ に対して,
+
+  $$ \left \lceil \dfrac{N}{x} \right \rceil = \left \lfloor \dfrac{N - 1}{x} \right \rfloor + 1 $$
+
+が成り立つ.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$N - 1$ を $x$ で割った商を $q$, 余りを $r$ とすると, $N = qx + (r + 1)$ であり, $1 \leq r + 1 \leq x$ である. よって,
+
+  $$ q < \dfrac{N}{x} \leq q + 1 $$
+
+であるので, $\left \lceil \dfrac{N}{x} \right \rceil = q + 1$ となる.
+
+</div>
+
+$1 \leq x \leq N - 1$ の範囲では, $N - 1$ に対する切り捨ての商の列挙の結果について, 商に $1$ を加えればよい. $x = N$ のときの商は $1$ である. 一方, $1 \leq x \leq N - 1$ のときの商は $2$ 以上であるため, 商が $1$ となる範囲は $x = N$ のみである.
+
 ## Contents
 
+### Quotients
+
 ```cpp
-vector<tuple<ll, ll, ll>> Quotients(ll N)
+struct Quotient_Range {
+    ll q, l, r;
+};
+
+vector<Quotient_Range> Quotients(ll N)
 ```
 
-* $E_N$ の要素 $q$ と $f(x) = q$ を満たす $q$ の範囲を $q$ の降順に出力する.
+* $E_N$ の要素 $q$ と $f(x) = q$ を満たす $x$ の範囲を $q$ の降順に出力する.
 * **返り値**
-  * $(q, l, r)$ の形. 各要素 (`tuple<ll, ll, ll>`) は以下を意味する.
+  * 各要素 (`Quotient_Range`) のメンバ `q`, `l`, `r` は以下を意味する.
     * $q \in E_N$ である.
     * $f(x) = q$ である範囲が $l \leq x \leq r$ となることを意味する.
+* **計算量** : $O(\sqrt{N})$ 時間
+
+### Ceil_Quotients
+
+```cpp
+vector<Quotient_Range> Ceil_Quotients(ll N)
+```
+
+* $1 \leq x \leq N$ における $\left \lceil \dfrac{N}{x} \right \rceil$ の値 $q$ と, その値を与える $x$ の範囲を $q$ の降順に出力する.
+* **返り値**
+  * 各要素 (`Quotient_Range`) のメンバ `q`, `l`, `r` は, $1 \leq x \leq N$ のうち $\left \lceil \dfrac{N}{x} \right \rceil = q$ である範囲が $l \leq x \leq r$ となることを意味する.
+  * $x > N$ でも商は $1$ であるが, 範囲には含めない. そのため, 最後の要素は常に $(q, l, r) = (1, N, N)$ である.
 * **計算量** : $O(\sqrt{N})$ 時間

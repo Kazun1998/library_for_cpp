@@ -270,21 +270,40 @@ data:
     \ k = 0; k < m; k++) {\n      if (prime_flag[k]) { primes.emplace_back(2 * k +\
     \ 1); }\n    }\n\n    return primes;\n  }\n}\n#line 2 \"Integer/Quotients.hpp\"\
     \n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Quotients.hpp\n\
-    \n#line 6 \"Integer/Quotients.hpp\"\n\nvector<tuple<ll, ll, ll>> Quotients(ll\
-    \ N) {\n    auto quotients = vector<tuple<ll, ll, ll>>();\n\n    ll l = 1;\n \
-    \   while (l <= N) {\n        ll q = N / l;\n        ll r = N / q;\n        quotients.emplace_back(q,\
-    \ l, r);\n        l = r + 1;\n    }\n\n    return quotients;\n}\n#line 8 \"Integer/Prime_Pi.hpp\"\
-    \n\nnamespace prime {\n    /// @brief `N` \u4EE5\u4E0B\u306E\u7D20\u6570\u306E\
-    \u6570\u3092\u6C42\u3081\u308B.\n    /// @param N \n    /// @return `N` \u4EE5\
-    \u4E0B\u306E\u7D20\u6570\u306E\u6570\n    ll Prime_Pi(const ll N) {\n        if\
-    \ (N <= 0) { return 0; }\n\n        vector<ll> quotients;\n        for (auto &[q,\
-    \ l, r]: Quotients(N)) {\n            quotients.emplace_back(q);\n        }\n\n\
-    \        unordered_map<ll, ll> S;\n        for (ll q: quotients) { S[q] = q -\
-    \ 1; }\n\n        ll N_sqrt = isqrt(N);\n        for (ll x = 2; x <= N_sqrt; x++)\
-    \ {\n            if (S[x] <= S[x - 1]) { continue; }\n\n            for (ll n:\
-    \ quotients) {\n                if (n < x * x) { break; }\n\n                S[n]\
-    \ -= S[n / x] - S[x - 1];\n            }\n        }\n\n        return S[N];\n\
-    \    }\n};\n"
+    \n#line 6 \"Integer/Quotients.hpp\"\n\n/// @brief \u5546\u304C q \u3068\u306A\u308B\
+    \ x \u306E\u7BC4\u56F2\u304C l <= x <= r \u3067\u3042\u308B\u3053\u3068\u3092\u8868\
+    \u3059.\nstruct Quotient_Range {\n    ll q, l, r;\n};\n\n/// @brief floor(N /\
+    \ x) (1 <= x <= N) \u3068\u3057\u3066\u73FE\u308C\u308B\u5546\u3068, \u305D\u306E\
+    \u5546\u3092\u4E0E\u3048\u308B x \u306E\u7BC4\u56F2\u3092\u5546\u306E\u964D\u9806\
+    \u306B\u5217\u6319\u3059\u308B.\n/// @param N\n/// @return \u5546\u3068\u7BC4\u56F2\
+    \u306E\u5217 (N <= 0 \u306E\u3068\u304D\u306F\u7A7A\u5217)\nvector<Quotient_Range>\
+    \ Quotients(ll N) {\n    vector<Quotient_Range> quotients;\n    if (N <= 0) {\
+    \ return quotients; }\n\n    // \u5546\u306E\u7A2E\u985E\u6570\u306F 2 sqrt(N)\
+    \ \u4EE5\u4E0B\u3067\u3042\u308A, \u6574\u6570\u306A\u306E\u3067 2 isqrt(N) +\
+    \ 1 \u4EE5\u4E0B\u3067\u3042\u308B.\n    quotients.reserve(2 * isqrt(N) + 1);\n\
+    \n    ll l = 1;\n    while (l <= N) {\n        ll q = N / l;\n        ll r = N\
+    \ / q;\n        quotients.push_back({q, l, r});\n        l = r + 1;\n    }\n\n\
+    \    return quotients;\n}\n\n/// @brief ceil(N / x) (1 <= x <= N) \u3068\u3057\
+    \u3066\u73FE\u308C\u308B\u5546\u3068, \u305D\u306E\u5546\u3092\u4E0E\u3048\u308B\
+    \ x \u306E\u7BC4\u56F2 (1 <= x <= N \u306B\u9650\u308B) \u3092\u5546\u306E\u964D\
+    \u9806\u306B\u5217\u6319\u3059\u308B.\n/// @param N\n/// @return \u5546\u3068\u7BC4\
+    \u56F2\u306E\u5217 (N <= 0 \u306E\u3068\u304D\u306F\u7A7A\u5217)\nvector<Quotient_Range>\
+    \ Ceil_Quotients(ll N) {\n    if (N <= 0) { return {}; }\n\n    // 1 <= x < N\
+    \ \u3067\u306F ceil(N / x) = floor((N - 1) / x) + 1 \u3067\u3042\u308A, x = N\
+    \ \u3067\u306F\u5546\u306F 1 \u3067\u3042\u308B.\n    vector<Quotient_Range> quotients\
+    \ = Quotients(N - 1);\n    for (auto &range: quotients) { range.q++; }\n    quotients.push_back({1,\
+    \ N, N});\n\n    return quotients;\n}\n#line 8 \"Integer/Prime_Pi.hpp\"\n\nnamespace\
+    \ prime {\n    /// @brief `N` \u4EE5\u4E0B\u306E\u7D20\u6570\u306E\u6570\u3092\
+    \u6C42\u3081\u308B.\n    /// @param N \n    /// @return `N` \u4EE5\u4E0B\u306E\
+    \u7D20\u6570\u306E\u6570\n    ll Prime_Pi(const ll N) {\n        if (N <= 0) {\
+    \ return 0; }\n\n        vector<ll> quotients;\n        for (auto &[q, l, r]:\
+    \ Quotients(N)) {\n            quotients.emplace_back(q);\n        }\n\n     \
+    \   unordered_map<ll, ll> S;\n        for (ll q: quotients) { S[q] = q - 1; }\n\
+    \n        ll N_sqrt = isqrt(N);\n        for (ll x = 2; x <= N_sqrt; x++) {\n\
+    \            if (S[x] <= S[x - 1]) { continue; }\n\n            for (ll n: quotients)\
+    \ {\n                if (n < x * x) { break; }\n\n                S[n] -= S[n\
+    \ / x] - S[x - 1];\n            }\n        }\n\n        return S[N];\n    }\n\
+    };\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Prime_Pi.hpp\n\
     \n#include\"../template/template.hpp\"\n#include\"Prime.hpp\"\n#include\"Quotients.hpp\"\
     \n\nnamespace prime {\n    /// @brief `N` \u4EE5\u4E0B\u306E\u7D20\u6570\u306E\
@@ -311,7 +330,7 @@ data:
   isVerificationFile: false
   path: Integer/Prime_Pi.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-27 11:38:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp

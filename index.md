@@ -980,6 +980,9 @@ data:
       path: verify/original/Bipartite_Weighted_Matching.test.cpp
       title: verify/original/Bipartite_Weighted_Matching.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Ceil_Quotients.test.cpp
+      title: verify/original/Ceil_Quotients.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Coloring_Union_Find.test.cpp
       title: verify/original/Coloring_Union_Find.test.cpp
     - icon: ':heavy_check_mark:'
