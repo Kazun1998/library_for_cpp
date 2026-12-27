@@ -71,12 +71,16 @@ $f$ は広義単調減少であるため, 以下のアルゴリズムによっ�
 ## Contents
 
 ```cpp
-vector<tuple<ll, ll, ll>> Quotients(ll N)
+struct Quotient_Range {
+    ll q, l, r;
+};
+
+vector<Quotient_Range> Quotients(ll N)
 ```
 
-* $E_N$ の要素 $q$ と $f(x) = q$ を満たす $q$ の範囲を $q$ の降順に出力する.
+* $E_N$ の要素 $q$ と $f(x) = q$ を満たす $x$ の範囲を $q$ の降順に出力する.
 * **返り値**
-  * $(q, l, r)$ の形. 各要素 (`tuple<ll, ll, ll>`) は以下を意味する.
+  * 各要素 (`Quotient_Range`) のメンバ `q`, `l`, `r` は以下を意味する.
     * $q \in E_N$ である.
     * $f(x) = q$ である範囲が $l \leq x \leq r$ となることを意味する.
 * **計算量** : $O(\sqrt{N})$ 時間
