@@ -119,6 +119,16 @@ struct Stern_Brocot_Tree {
         return res;
     }
 
+    /// @brief SB 木における有理数 a/b と c/d の距離 (2 頂点を結ぶパスの辺の数) を求める.
+    /// @param a 有理数 1 の分子 (a > 0)
+    /// @param b 有理数 1 の分母 (b > 0)
+    /// @param c 有理数 2 の分子 (c > 0)
+    /// @param d 有理数 2 の分母 (d > 0)
+    static ll distance(const ll a, const ll b, const ll c, const ll d) {
+        auto [p, q] = lowest_common_ancestor(a, b, c, d);
+        return depth(a, b) + depth(c, d) - 2 * depth(p, q);
+    }
+
     /// @brief SB 木における有理数 a/b の祖先で深さが k である有理数を求める.
     /// @param a 基準となる有理数の分子
     /// @param b 基準となる有理数の分母
@@ -140,6 +150,28 @@ struct Stern_Brocot_Tree {
         return default_value;
     }
 
+    /// @brief SB 木における有理数 a/b の親を求める.
+    /// @param a 分子 (a > 0)
+    /// @param b 分母 (b > 0)
+    /// @param default_value 存在しない場合 (a/b が根 1/1 の場合) の返り値
+    /// @return {分子, 分母} の形の pair<ll, ll>
+    static Fraction parent(const ll a, const ll b, const Fraction default_value = {-1, -1}) {
+        return ancestor(a, b, depth(a, b) - 1, default_value);
+    }
+
+    /// @brief SB 木における有理数 a/b の左右の子を求める.
+    /// @param a 分子 (a > 0)
+    /// @param b 分母 (b > 0)
+    /// @return {{左の子の分子, 左の子の分母}, {右の子の分子, 右の子の分母}}
+    static pair<Fraction, Fraction> children(const ll a, const ll b) {
+        auto [lower, upper] = range(a, b);
+        auto [p, q] = lower;
+        auto [r, s] = upper;
+
+        // a/b の既約分数による表示は (p + r) / (q + s) である.
+        return {{2 * p + r, 2 * q + s}, {p + 2 * r, q + 2 * s}};
+    }
+
     /// @brief SB 木における有理数 a/b の子孫の集合はある有理数開区間になる. この有理数開区間の下限と上限を求める.
     /// @param a 分子
     /// @param b 分母
@@ -147,6 +179,38 @@ struct Stern_Brocot_Tree {
     static pair<Fraction, Fraction> range(const ll a, const ll b) {
         auto code = encode(a, b, true, false);
         return decode_interval(code, true, false);
+    }
+
+    /// @brief SB 木において, 有理数 a/b が有理数 c/d の祖先 (自身を含む) かどうかを判定する.
+    /// @param a 祖先側の有理数の分子 (a > 0)
+    /// @param b 祖先側の有理数の分母 (b > 0)
+    /// @param c 子孫側の有理数の分子 (c > 0)
+    /// @param d 子孫側の有理数の分母 (d > 0)
+    static bool is_ancestor(const ll a, const ll b, const ll c, const ll d) {
+        assert(c > 0 && d > 0);
+
+        auto [lower, upper] = range(a, b);
+        return is_less(lower, {c, d}) && is_less({c, d}, upper);
+    }
+
+    /// @brief a/b < x < c/d を満たす有理数 x のうち, 分子と分母がともに最小であるものを求める.
+    /// @param a 下限の分子 (a >= 0)
+    /// @param b 下限の分母 (b > 0)
+    /// @param c 上限の分子 (c > 0)
+    /// @param d 上限の分母 (d >= 0, d = 0 のときは上限なしを意味する)
+    /// @return {分子, 分母} の形の pair<ll, ll>
+    static Fraction simplest_between(const ll a, const ll b, const ll c, const ll d) {
+        assert(a >= 0 && b > 0 && c > 0 && d >= 0);
+        assert(is_less({a, b}, {c, d}));
+
+        const ll n = div_floor(a, b);
+
+        // n + 1 < c / d ?
+        if (d == 0 || n + 1 < div_ceil(c, d)) { return {n + 1, 1}; }
+
+        // x = n + 1 / y とすると, d / (c - n d) < y < b / (a - n b) である.
+        auto [r, s] = simplest_between(d, c - n * d, b, a - n * b);
+        return {s + n * r, r};
     }
 
     /// @brief 単調増加な cond において, cond(x) = T となる最小の x を挟む分子と分母が N 以下の有理数を求める.
@@ -200,5 +264,11 @@ struct Stern_Brocot_Tree {
         }
 
         return {{p, q}, {r, s}};
+    }
+
+    private:
+    // x < y かどうかを判定する (1/0 は無限大とみなす).
+    static bool is_less(const Fraction &x, const Fraction &y) {
+        return static_cast<__int128_t>(x.first) * y.second < static_cast<__int128_t>(y.first) * x.second;
     }
 };
