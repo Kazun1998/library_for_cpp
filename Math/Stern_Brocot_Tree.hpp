@@ -17,7 +17,7 @@ struct Stern_Brocot_Tree {
     /// @param right 右 (1/0 への向き) を表す値
     /// @return pair<Direction, ll> 型の (d, k) からなるリスト. (d, k) は d の向きへ k 回連続で進むことを表す.
     template<typename Direction>
-    static Path<Direction> encode(ll a, ll b, Direction left, Direction right) {
+    static Path<Direction> encode(ll a, ll b, const Direction left, const Direction right) {
         assert(a > 0 && b > 0);
 
         Path<Direction> path;
@@ -52,7 +52,7 @@ struct Stern_Brocot_Tree {
     /// @param right 右 (1/0 への向き) を表す値
     /// @return `pair<Fraction, Fraction>` {{下限分子, 下限分母}, {上限分子, 上限分母}}
     template<typename Direction>
-    static pair<Fraction, Fraction> decode_interval(const Path<Direction> &code, Direction left, Direction right) {
+    static constexpr pair<Fraction, Fraction> decode_interval(const Path<Direction> &code, const Direction left, const Direction right) {
         ll p = 0, q = 1, r = 1, s = 0;
         for (auto &&[direction, k]: code) {
             if (direction == left) {
@@ -73,7 +73,7 @@ struct Stern_Brocot_Tree {
     /// @param left 左 (0/1 への向き) を表す値
     /// @param right 右 (1/0 への向き) を表す値
     template<typename Direction>
-    static Fraction decode(const Path<Direction> &code, Direction left, Direction right) {
+    static constexpr Fraction decode(const Path<Direction> &code, const Direction left, const Direction right) {
         auto &&[x, y] = decode_interval(code, left, right);
         auto &&[p, q] = x;
         auto &&[r, s] = y;
@@ -86,7 +86,7 @@ struct Stern_Brocot_Tree {
     /// @param c 有理数 2 の分子
     /// @param d 有理数 2 の分母
     /// @return {分子, 分母} の形の pair<ll, ll>
-    static Fraction lowest_common_ancestor(ll a, ll b, ll c, ll d) {
+    static Fraction lowest_common_ancestor(const ll a, const ll b, const ll c, const ll d) {
         if (a == b || c == d) {
             return {1, 1};
         }
@@ -112,7 +112,7 @@ struct Stern_Brocot_Tree {
     /// @brief SB 木における有理数 a/b の深さ
     /// @param a 分子
     /// @param b 分母
-    static ll depth(ll a, ll b) {
+    static ll depth(const ll a, const ll b) {
         ll res = 0;
         for (auto &&[ignore, k]: encode(a, b, true, false)) { res += k; }
 
@@ -125,7 +125,7 @@ struct Stern_Brocot_Tree {
     /// @param k 求める有理数の深さ
     /// @param default_value 存在しない場合の返り値
     /// @return {分子, 分母} の形の pair<ll, ll>
-    static Fraction ancestor(ll a, ll b, ll k, Fraction default_value = {-1, -1}) {
+    static Fraction ancestor(const ll a, const ll b, ll k, const Fraction default_value = {-1, -1}) {
         if (k < 0) { return default_value; }
         if (k == 0) { return {1, 1}; }
 
@@ -144,7 +144,7 @@ struct Stern_Brocot_Tree {
     /// @param a 分子
     /// @param b 分母
     /// @return pair<pair<ll, ll>, pair<ll, ll>> の形のペア. それぞれ {{下限分子, 下限分母}, {上限分子, 上限分母}}
-    static pair<Fraction, Fraction> range(ll a, ll b) {
+    static pair<Fraction, Fraction> range(const ll a, const ll b) {
         auto code = encode(a, b, true, false);
         return decode_interval(code, true, false);
     }
@@ -153,7 +153,7 @@ struct Stern_Brocot_Tree {
     /// @param N 分子と分母の上限
     /// @param cond 2 変数関数で, cond(a, b) は cond(a / b) を意味する. x の増加に伴って F から T へ高々 1 回だけ変化すること.
     /// @return {{下限分子, 下限分母}, {上限分子, 上限分母}}. 下限は cond(x) = F となる最大の x (存在しない場合は 0/1), 上限は cond(x) = T となる最小の x (存在しない場合は 1/0).
-    static pair<Fraction, Fraction> binary_search_range_increase(ll N, function<bool(ll, ll)> cond) {
+    static pair<Fraction, Fraction> binary_search_range_increase(const ll N, const function<bool(ll, ll)> &cond) {
         // x + d * y <= N ?
         auto is_valid = [&N](const ll x, const ll y, const ll d) -> bool {
             if (y == 0) { return x <= N; }
