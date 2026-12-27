@@ -28,6 +28,9 @@ data:
     title: "\u90E8\u5206\u6728\u30CF\u30C3\u30B7\u30E5"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Q_Analog_Combination_Calculator.test.cpp
+    title: verify/original/Q_Analog_Combination_Calculator.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/enumerate_combinatorics/Binomial_Coefficient_Prime_Mod.test.cpp
     title: verify/yosupo_library_checker/enumerate_combinatorics/Binomial_Coefficient_Prime_Mod.test.cpp
   - icon: ':heavy_check_mark:'
@@ -339,6 +342,7 @@ data:
   - verify/yosupo_library_checker/enumerate_combinatorics/Binomial_Coefficient_Prime_Mod.test.cpp
   - verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
   - verify/yosupo_library_checker/enumerate_combinatorics/Montmort_Number.test.cpp
+  - verify/original/Q_Analog_Combination_Calculator.test.cpp
 documentation_of: Algebra/dynamic_modint.hpp
 layout: document
 redirect_from:

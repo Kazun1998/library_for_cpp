@@ -10,8 +10,8 @@ data:
       \u7684\u306A\u8A08\u7B97"
   - icon: ':heavy_check_mark:'
     path: Counting/Q_Analog_Combination_Calculator.hpp
-    title: "$q$ -\u6570\u306B\u3088\u308B\u7D44\u307F\u5408\u308F\u305B\u8AD6\u306B\
-      \u95A2\u3059\u308B\u57FA\u672C\u7684\u306A\u8A08\u7B97"
+    title: "$q$ -\u985E\u4F3C\u306B\u3088\u308B\u7D44\u307F\u5408\u308F\u305B\u8AD6\
+      \u306B\u95A2\u3059\u308B\u57FA\u672C\u7684\u306A\u8A08\u7B97"
   - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
@@ -321,58 +321,115 @@ data:
     \      return res;\n    }\n\n    mint catalan(const int n) {\n        if (n <\
     \ 0) { return 0; }\n        resize(2 * n);\n        return _fact[2 * n] * _fact_inv[n\
     \ + 1] * _fact_inv[n];\n    }\n};\n#line 7 \"Counting/Q_Analog_Combination_Calculator.hpp\"\
-    \n\ntemplate<typename mint>\nclass Q_Analog_Calculator {\n    private:\n    Combination_Calculator<mint>\
-    \ calc;\n\n    mint q;\n    int order;\n    vector<mint> _power;    // q^k\n \
-    \   vector<mint> _bracket;  // q-\u6570 [n]_q\n    vector<mint> _fact;     //\
-    \ q-\u968E\u4E57 [n]_q !\n    vector<mint> _fact_inv; // q-\u968E\u4E57\u306E\u9006\
-    \u6570 ([n]_q !)^(-1)\n\n    void resize(const int m) {\n        if (order !=\
-    \ -1) { return; }\n\n        int current_size = _fact.size();\n        if (m <\
-    \ current_size) { return; }\n\n        int next_size = min(max(2 * current_size,\
-    \ m), mint::mod());\n\n        _power.resize(next_size);\n        for (int k =\
-    \ current_size; k < next_size; k++) {\n            _power[k] = q * _power[k -\
-    \ 1];\n\n            if(_power[k] == 1) {\n                order = k;\n      \
-    \          next_size = k;\n                _power.resize(k);\n               \
-    \ break;\n            }\n        }\n\n        _bracket.resize(next_size);\n  \
-    \      _fact.resize(next_size);\n        for (int k = current_size; k < next_size;\
-    \ k++) {\n            _bracket[k] = _bracket[k - 1] + _power[k - 1];\n       \
-    \     _fact[k] = _bracket[k] * _fact[k - 1];\n        }\n\n        _fact_inv.resize(next_size);\n\
+    \n\ntemplate<typename mint>\nclass Q_Analog_Combination_Calculator {\n    private:\n\
+    \    Combination_Calculator<mint> calc;\n\n    mint q;\n    int period;      \
+    \       // [d]_q = 0 \u3068\u306A\u308B\u6700\u5C0F\u306E\u6B63\u306E\u6574\u6570\
+    \ d (\u672A\u767A\u898B, \u307E\u305F\u306F\u5B58\u5728\u3057\u306A\u3044\u3068\
+    \u304D\u306F -1)\n    vector<mint> _power;    // q^k\n    vector<mint> _bracket;\
+    \  // q-\u6570 [n]_q\n    vector<mint> _fact;     // q-\u968E\u4E57 [n]_q !\n\
+    \    vector<mint> _fact_inv; // q-\u968E\u4E57\u306E\u9006\u6570 ([n]_q !)^(-1)\n\
+    \n    // m \u756A\u76EE\u307E\u3067\u53C2\u7167\u3067\u304D\u308B\u3088\u3046\u306B\
+    \u8868\u3092\u4F38\u3070\u3059. \u305F\u3060\u3057, \u5468\u671F d \u304C\u898B\
+    \u3064\u304B\u3063\u305F\u5834\u5408\u306F 0, 1, ..., d - 1 \u756A\u76EE\u307E\
+    \u3067\u3068\u3059\u308B.\n    void resize(const int m) {\n        if (period\
+    \ != -1) { return; }\n\n        int current_size = _fact.size();\n        if (m\
+    \ < current_size) { return; }\n\n        ll target_size = max<ll>(2 * ll(current_size),\
+    \ ll(m) + 1);\n\n        for (ll k = current_size; k < target_size; k++) {\n \
+    \           mint bracket = _bracket.back() + _power.back();\n\n            if\
+    \ (bracket.is_zero()) {\n                period = k;\n                break;\n\
+    \            }\n\n            _power.emplace_back(q * _power.back());\n      \
+    \      _bracket.emplace_back(bracket);\n            _fact.emplace_back(bracket\
+    \ * _fact.back());\n        }\n\n        int next_size = _fact.size();\n     \
+    \   if (next_size == current_size) { return; }\n\n        _fact_inv.resize(next_size);\n\
     \        _fact_inv.back() = _fact.back().inverse();\n        for (int k = next_size\
     \ - 2; k >= current_size; --k) {\n            _fact_inv[k] = _bracket[k + 1] *\
-    \ _fact_inv[k + 1];\n        }\n    }\n\n    mint query(const int n, const int\
-    \ r) const {\n        return _fact[n] * _fact_inv[r] * _fact_inv[n - r];\n   \
-    \ }\n\n    public:\n    /// @brief \n    /// @param  \n    /// @return \n    Q_Analog_Calculator(const\
-    \ mint q, const int n): q(q), order(-1), calc() {\n        _power.emplace_back(1);\n\
-    \        _bracket.emplace_back(0); \n        _fact.emplace_back(1);\n        _fact_inv.emplace_back(1);\n\
-    \n        resize(n);\n    }\n\n    Q_Analog_Calculator(const mint q): Q_Analog_Calculator(q,\
-    \ 0) {}\n\n    /// @brief q^k \u3092\u6C42\u3081\u308B.\n    mint q_power(const\
-    \ int k) {\n        resize(k);\n        return _power[k];\n    }\n\n    /// @brief\
-    \ [n]_q = 1 + q + ... + q^(n-1) \u3092\u6C42\u3081\u308B.\n    mint q_bracket(const\
-    \ int n) {\n        resize(n);\n        return _bracket[n];\n    }\n\n    ///\
-    \ @brief [n]_q ! = [1]_q * [2]_q * ... * [n]_q \u3092\u6C42\u3081\u308B.\n   \
-    \ mint q_fact(const int n) {\n        resize(n);\n        return _fact[n];\n \
-    \   }\n\n    /// @brief ([n]_q !)^(-1) \u3092\u6C42\u3081\u308B.\n    mint q_fact_inv(const\
-    \ int n) {\n        resize(n);\n        return _fact_inv[n];\n    }\n\n    ///\
-    \ @brief ([n]_q)^(-1) \u3092\u6C42\u3081\u308B.\n    mint q_inv(const int n) {\n\
-    \        resize(n);\n        return _fact_inv[n] * _fact[n];\n    }\n\n    ///\
-    \ @brief q-\u7D44\u307F\u5408\u308F\u305B nCk \u3092\u8A08\u7B97\u3059\u308B\n\
-    \    mint q_nCr(const int n, const int r) {\n        if (!(0 <= r && r <= n))\
-    \ { return 0; }\n        resize(n);\n\n        if (order == -1) { return query(n,\
-    \ r); }\n        if (n < order && r < order) { return query(n, r); }\n\n     \
-    \   return calc.nCr(n / order, r / order) * q_nCr(n % order, r % order);\n   \
-    \ }\n\n    /// @brief q-\u9806\u5217 nPk \u3092\u8A08\u7B97\u3059\u308B\n    mint\
-    \ q_nPr(const int n, const int r) {\n        if (!(0 <= r && r <= n)) { return\
-    \ 0; }\n        resize(n);\n        return _fact[n] * _fact_inv[n - r];\n    }\n\
-    \n    /// @brief q-\u91CD\u8907\u7D44\u5408\u305B nHk \u3092\u8A08\u7B97\u3059\
-    \u308B\n    mint q_nHr(const int n, const int r) {\n        if (n == 0 && r ==\
-    \ 0) { return 1; }\n\n        return q_nCr(n + r - 1, r);\n    }\n\n\n    ///\
-    \ @brief q-\u591A\u9805\u4FC2\u6570 (k_sum)! / (k1! * k2! * ...) \u3092\u8A08\u7B97\
-    \u3059\u308B\n    mint q_multinomial_coefficient(const vector<int> &ks) {\n  \
-    \      int k_sum = 0;\n        mint lower = 1;\n        for (int k: ks) {\n  \
-    \          k_sum += k;\n            lower *= _fact_inv[k];\n        }\n\n    \
-    \    resize(k_sum);\n\n        mint upper = _fact[k_sum];\n\n        return upper\
-    \ * lower;\n    }\n};\n#line 6 \"verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp\"\
+    \ _fact_inv[k + 1];\n        }\n    }\n\n    // n \u3092\u5468\u671F d \u3067\u5272\
+    \u3063\u305F\u5546\u3068\u4F59\u308A\u3092\u6C42\u3081\u308B (\u5468\u671F\u304C\
+    \ n \u4EE5\u4E0B\u306B\u5B58\u5728\u3057\u306A\u3044\u3068\u304D\u306F (0, n)).\
+    \ \u4F59\u308A\u306F\u5FC5\u305A\u8868\u306E\u7BC4\u56F2\u306B\u53CE\u307E\u308B\
+    .\n    pair<int, int> decompose(const int n) {\n        resize(n);\n        if\
+    \ (period == -1) { return {0, n}; }\n        return {n / period, n % period};\n\
+    \    }\n\n    // \u901A\u5E38\u306E\u4E8C\u9805\u4FC2\u6570 nCr \u3092 Lucas \u306E\
+    \u5B9A\u7406\u3067\u6C42\u3081\u308B (n \u304C\u6CD5\u4EE5\u4E0A\u3067\u3082\u3088\
+    \u3044).\n    mint ordinary_nCr(int n, int r) {\n        mint res = 1;\n     \
+    \   while (r > 0) {\n            res *= calc.nCr(n % mint::mod(), r % mint::mod());\n\
+    \            n /= mint::mod();\n            r /= mint::mod();\n        }\n\n \
+    \       return res;\n    }\n\n    public:\n    /// @brief q \u3092\u56FA\u5B9A\
+    \u3057\u305F\u8A08\u7B97\u6A5F\u3092\u4F5C\u6210\u3057, n \u756A\u76EE\u307E\u3067\
+    \u306E\u8868\u3092\u524D\u8A08\u7B97\u3059\u308B.\n    /// @param q \u30D1\u30E9\
+    \u30E1\u30FC\u30BF\n    /// @param n \u524D\u8A08\u7B97\u306E\u4E0A\u9650 (\u8868\
+    \u306F\u5FC5\u8981\u306B\u5FDC\u3058\u3066\u4F38\u3073\u308B)\n    Q_Analog_Combination_Calculator(const\
+    \ mint q, const int n): calc(), q(q), period(-1) {\n        _power.emplace_back(1);\n\
+    \        _bracket.emplace_back(0);\n        _fact.emplace_back(1);\n        _fact_inv.emplace_back(1);\n\
+    \n        resize(n);\n    }\n\n    Q_Analog_Combination_Calculator(const mint\
+    \ q): Q_Analog_Combination_Calculator(q, 0) {}\n\n    /// @brief q^k \u3092\u6C42\
+    \u3081\u308B.\n    mint q_power(const int k) {\n        return _power[decompose(k).second];\n\
+    \    }\n\n    /// @brief [n]_q = 1 + q + ... + q^(n-1) \u3092\u6C42\u3081\u308B\
+    .\n    mint q_bracket(const int n) {\n        return _bracket[decompose(n).second];\n\
+    \    }\n\n    /// @brief [n]_q ! = [1]_q * [2]_q * ... * [n]_q \u3092\u6C42\u3081\
+    \u308B.\n    mint q_fact(const int n) {\n        auto [quotient, remainder] =\
+    \ decompose(n);\n        return quotient == 0 ? _fact[remainder] : mint(0);\n\
+    \    }\n\n    /// @brief ([n]_q !)^(-1) \u3092\u6C42\u3081\u308B ([n]_q ! != 0\
+    \ \u3067\u306A\u3051\u308C\u3070\u306A\u3089\u306A\u3044).\n    mint q_fact_inv(const\
+    \ int n) {\n        auto [quotient, remainder] = decompose(n);\n        assert(quotient\
+    \ == 0);\n        return _fact_inv[remainder];\n    }\n\n    /// @brief ([n]_q)^(-1)\
+    \ \u3092\u6C42\u3081\u308B (n <= 0 \u306E\u3068\u304D\u306F 0). n >= 1 \u306E\u3068\
+    \u304D\u306F [n]_q != 0 \u3067\u306A\u3051\u308C\u3070\u306A\u3089\u306A\u3044\
+    .\n    mint q_inv(const int n) {\n        if (n <= 0) { return 0; }\n\n      \
+    \  int remainder = decompose(n).second;\n        assert(remainder != 0);\n   \
+    \     return _fact_inv[remainder] * _fact[remainder - 1];\n    }\n\n    /// @brief\
+    \ q-\u4E8C\u9805\u4FC2\u6570 nCr \u3092\u8A08\u7B97\u3059\u308B.\n    mint q_nCr(const\
+    \ int n, const int r) {\n        unless (0 <= r && r <= n) { return 0; }\n\n \
+    \       // q-Lucas \u306E\u5B9A\u7406\n        auto [n_quotient, n_remainder]\
+    \ = decompose(n);\n        auto [r_quotient, r_remainder] = decompose(r);\n  \
+    \      if (n_remainder < r_remainder) { return 0; }\n\n        mint res = _fact[n_remainder]\
+    \ * _fact_inv[r_remainder] * _fact_inv[n_remainder - r_remainder];\n        return\
+    \ n_quotient == 0 ? res : res * ordinary_nCr(n_quotient, r_quotient);\n    }\n\
+    \n    /// @brief q-\u9806\u5217 nPr = [n]_q * [n-1]_q * ... * [n-r+1]_q \u3092\
+    \u8A08\u7B97\u3059\u308B.\n    mint q_nPr(const int n, const int r) {\n      \
+    \  unless (0 <= r && r <= n) { return 0; }\n\n        // \u5546\u304C\u7570\u306A\
+    \u308B\u3068\u304D\u306F, \u7A4D\u306B\u73FE\u308C\u308B n-r+1, ..., n \u306E\u4E2D\
+    \u306B\u5468\u671F\u306E\u500D\u6570\u304C\u3042\u308B.\n        auto [n_quotient,\
+    \ n_remainder] = decompose(n);\n        auto [m_quotient, m_remainder] = decompose(n\
+    \ - r);\n        if (n_quotient != m_quotient) { return 0; }\n\n        return\
+    \ _fact[n_remainder] * _fact_inv[m_remainder];\n    }\n\n    /// @brief q-\u91CD\
+    \u8907\u7D44\u5408\u305B nHr \u3092\u8A08\u7B97\u3059\u308B.\n    mint q_nHr(const\
+    \ int n, const int r) {\n        if (n == 0 && r == 0) { return 1; }\n\n     \
+    \   return q_nCr(n + r - 1, r);\n    }\n\n    /// @brief q-\u591A\u9805\u4FC2\u6570\
+    \ [k_sum]_q ! / ([k1]_q ! * [k2]_q ! * ...) \u3092\u8A08\u7B97\u3059\u308B.\n\
+    \    mint q_multinomial_coefficient(const vector<int> &ks) {\n        int k_sum\
+    \ = 0;\n        mint res = 1;\n        for (int k: ks) {\n            k_sum +=\
+    \ k;\n            res *= q_nCr(k_sum, k);\n        }\n\n        return res;\n\
+    \    }\n\n    /// @brief q-Catalan \u6570 [2n]_q ! / ([n+1]_q ! * [n]_q !) \u3092\
+    \u8A08\u7B97\u3059\u308B.\n    mint q_catalan(const int n) {\n        if (n <\
+    \ 0) { return 0; }\n\n        // [n+1]_q = 0 \u306E\u5834\u5408\u306B\u3082\u5BFE\
+    \u5FDC\u3059\u308B\u305F\u3081, \u9664\u7B97\u3092\u7528\u3044\u306A\u3044\u5F0F\
+    \u3067\u6C42\u3081\u308B.\n        return q_nCr(2 * n, n) - q * q_nCr(2 * n, n\
+    \ + 1);\n    }\n\n    // \u4EE5\u4E0B\u306F, q \u3092\u7D20\u6570\u51AA\u3068\u3057\
+    \u3066, \u4F4D\u6570 q \u306E\u6709\u9650\u4F53 F_q \u4E0A\u306E\u30D9\u30AF\u30C8\
+    \u30EB\u7A7A\u9593\u306B\u95A2\u3059\u308B\u6570\u3048\u4E0A\u3052\u3067\u3042\
+    \u308B.\n\n    /// @brief F_q \u4E0A\u306E n \u6B21\u5143\u30D9\u30AF\u30C8\u30EB\
+    \u7A7A\u9593\u306B\u304A\u3051\u308B, \u7DDA\u5F62\u72EC\u7ACB\u306A\u30D9\u30AF\
+    \u30C8\u30EB\u306E\u7D44 (v_1, ..., v_r) \u306E\u6570\u3092\u6C42\u3081\u308B\
+    \ (\u9806\u5E8F\u3092\u533A\u5225\u3059\u308B).\n    mint linearly_independent_count(const\
+    \ int n, const int r) {\n        unless (0 <= r && r <= n) { return 0; }\n\n \
+    \       // (q^n - 1) (q^n - q) ... (q^n - q^(r-1)) = q^(r(r-1)/2) (q-1)^r [n]_q\
+    \ [n-1]_q ... [n-r+1]_q\n        return binary_power(q, ll(r) * (r - 1) / 2, mint(1))\
+    \ * binary_power(q - mint(1), r, mint(1)) * q_nPr(n, r);\n    }\n\n    /// @brief\
+    \ F_q \u4E0A\u306E n \u6B21\u5143\u30D9\u30AF\u30C8\u30EB\u7A7A\u9593\u306E r\
+    \ \u6B21\u5143\u90E8\u5206\u7A7A\u9593\u306E\u6570\u3092\u6C42\u3081\u308B.\n\
+    \    mint subspace_count(const int n, const int r) {\n        return q_nCr(n,\
+    \ r);\n    }\n\n    /// @brief F_q \u4E0A\u306E n \u6B21\u5143\u30D9\u30AF\u30C8\
+    \u30EB\u7A7A\u9593\u306E\u90E8\u5206\u7A7A\u9593\u306E\u7DCF\u6570\u3092\u6C42\
+    \u3081\u308B.\n    mint subspace_count(const int n) {\n        mint res = 0;\n\
+    \        for (int r = 0; r <= n; r++) { res += subspace_count(n, r); }\n\n   \
+    \     return res;\n    }\n\n    /// @brief F_q \u4E0A\u306E m x n \u884C\u5217\
+    \u306E\u3046\u3061, \u968E\u6570\u304C r \u3067\u3042\u308B\u3082\u306E\u306E\u6570\
+    \u3092\u6C42\u3081\u308B.\n    mint rank_count(const int m, const int n, const\
+    \ int r) {\n        return subspace_count(m, r) * linearly_independent_count(n,\
+    \ r);\n    }\n};\n#line 6 \"verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp\"\
     \n\nusing mint = dynamic_modint<0>;\n\nint main() {\n    int T, m; cin >> T >>\
-    \ m;\n    mint::set_mod(m);\n    mint q; cin >> q;\n\n    Q_Analog_Calculator<mint>\
+    \ m;\n    mint::set_mod(m);\n    mint q; cin >> q;\n\n    Q_Analog_Combination_Calculator<mint>\
     \ calc(q, min(m, 10000000));\n\n    for (int t = 0; t < T; t++) {\n        int\
     \ n, k; scanf(\"%d%d\", &n, &k);\n        cout << calc.q_nCr(n, k) << \"\\n\"\
     ;\n    }\n}\n"
@@ -380,9 +437,9 @@ data:
     \n\n#include\"../../../template/template.hpp\"\n#include\"../../../Algebra/dynamic_modint.hpp\"\
     \n#include\"../../../Counting/Q_Analog_Combination_Calculator.hpp\"\n\nusing mint\
     \ = dynamic_modint<0>;\n\nint main() {\n    int T, m; cin >> T >> m;\n    mint::set_mod(m);\n\
-    \    mint q; cin >> q;\n\n    Q_Analog_Calculator<mint> calc(q, min(m, 10000000));\n\
-    \n    for (int t = 0; t < T; t++) {\n        int n, k; scanf(\"%d%d\", &n, &k);\n\
-    \        cout << calc.q_nCr(n, k) << \"\\n\";\n    }\n}\n"
+    \    mint q; cin >> q;\n\n    Q_Analog_Combination_Calculator<mint> calc(q, min(m,\
+    \ 10000000));\n\n    for (int t = 0; t < T; t++) {\n        int n, k; scanf(\"\
+    %d%d\", &n, &k);\n        cout << calc.q_nCr(n, k) << \"\\n\";\n    }\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -397,7 +454,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
   requiredBy: []
-  timestamp: '2026-12-14 00:39:37+09:00'
+  timestamp: '2026-12-27 22:50:10+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp

@@ -90,6 +90,9 @@ data:
     path: verify/original/Partition_Q.test.cpp
     title: verify/original/Partition_Q.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Q_Analog_Combination_Calculator.test.cpp
+    title: verify/original/Q_Analog_Combination_Calculator.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/convolution/Bitwise_And_Convolution.test.cpp
     title: verify/yosupo_library_checker/convolution/Bitwise_And_Convolution.test.cpp
   - icon: ':heavy_check_mark:'
@@ -569,6 +572,7 @@ data:
   - verify/yosupo_library_checker/convolution/Gcd_Convolution.test.cpp
   - verify/yosupo_library_checker/convolution/Lcm_Convolution.test.cpp
   - verify/yosupo_library_checker/subset_power_series/subset_convolution.test.cpp
+  - verify/original/Q_Analog_Combination_Calculator.test.cpp
   - verify/original/Partition_Q.test.cpp
   - verify/yukicoder/1358.test.cpp
 documentation_of: Algebra/modint.hpp

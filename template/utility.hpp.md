@@ -105,8 +105,8 @@ data:
       \u7684\u306A\u8A08\u7B97"
   - icon: ':heavy_check_mark:'
     path: Counting/Q_Analog_Combination_Calculator.hpp
-    title: "$q$ -\u6570\u306B\u3088\u308B\u7D44\u307F\u5408\u308F\u305B\u8AD6\u306B\
-      \u95A2\u3059\u308B\u57FA\u672C\u7684\u306A\u8A08\u7B97"
+    title: "$q$ -\u985E\u4F3C\u306B\u3088\u308B\u7D44\u307F\u5408\u308F\u305B\u8AD6\
+      \u306B\u95A2\u3059\u308B\u57FA\u672C\u7684\u306A\u8A08\u7B97"
   - icon: ':heavy_check_mark:'
     path: Data_Structure/AVL_Tree.hpp
     title: "Adelson-Velskii-Landis \u6728"
@@ -907,6 +907,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/original/Potentialized_Union_Find.test.cpp
     title: verify/original/Potentialized_Union_Find.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Q_Analog_Combination_Calculator.test.cpp
+    title: verify/original/Q_Analog_Combination_Calculator.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/original/Segment_Tree.test.cpp
     title: verify/original/Segment_Tree.test.cpp
@@ -1734,6 +1737,7 @@ data:
   - verify/original/Pollard_Rho.test.cpp
   - verify/original/Composite.test.cpp
   - verify/original/Integer_Equation.test.cpp
+  - verify/original/Q_Analog_Combination_Calculator.test.cpp
   - verify/original/Potentialized_Union_Find.test.cpp
   - verify/original/Polygon.test.cpp
   - verify/original/Odd_Montgomery_Multiplication.test.cpp
