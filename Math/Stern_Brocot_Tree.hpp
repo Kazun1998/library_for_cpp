@@ -28,7 +28,7 @@ struct Stern_Brocot_Tree {
         a = b;
         b = r;
         bool parity = true;
-        while (b > 0) {
+        until (b == 0) {
             tie (q, r) = divmod(a, b);
             Direction direction = parity ? left : right;
             path.emplace_back(direction, q);
@@ -94,7 +94,7 @@ struct Stern_Brocot_Tree {
         Path<bool> code_1 = encode(a, b, true, false);
         Path<bool> code_2 = encode(c, d, true, false);
 
-        if (code_1.front().first != code_2.front().first) { return {1, 1}; }
+        unless (code_1.front().first == code_2.front().first) { return {1, 1}; }
 
         Path<bool> lca_code;
         for (size_t i = 0; i < min(code_1.size(), code_2.size()); i++) {
@@ -103,7 +103,7 @@ struct Stern_Brocot_Tree {
             tie (ignore, l) = code_2[i];
 
             lca_code.emplace_back(t, min(k, l));
-            if (k != l) { break; }
+            unless (k == l) { break; }
         }
 
         return decode(lca_code, true, false);
@@ -158,13 +158,13 @@ struct Stern_Brocot_Tree {
         auto is_valid = [&N](const ll x, const ll y, const ll d) -> bool {
             if (y == 0) { return x <= N; }
 
-            return d <= (N - x) / y;
+            return d <= div_floor(N - x, y);
         };
 
         auto right_search = [&N, &cond, &is_valid](const ll p, const ll q, const ll r, const ll s) -> ll {
-            ll lower = 0, upper = (N - p) / r + 1;
+            ll lower = 0, upper = div_ceil(N + 1 - p, r);
             while (upper - lower > 1) {
-                ll d = (lower + upper) / 2;
+                ll d = midpoint(lower, upper);
                 if (is_valid(p, r, d) && is_valid(q, s, d) && !cond(p + d * r, q + d * s)) {
                     lower = d;
                 } else {
@@ -176,9 +176,9 @@ struct Stern_Brocot_Tree {
         };
 
         auto left_search = [&N, &cond, &is_valid](const ll p, const ll q, const ll r, const ll s) -> ll {
-            ll lower = 0, upper = (N - s) / q + 1;
+            ll lower = 0, upper = div_ceil(N + 1 - s, q);
             while (upper - lower > 1) {
-                ll d = (lower + upper) / 2;
+                ll d = midpoint(lower, upper);
                 if (is_valid(r, p, d) && is_valid(s, q, d) && cond(r + d * p, s + d * q)) {
                     lower = d;
                 } else {
