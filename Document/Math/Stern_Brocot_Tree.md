@@ -147,6 +147,37 @@ $$ p+q = (a+b)s+(c+d)t \geq a+b+c+d $$
 
 </div>
 
+次の命題によって, 開区間に含まれる最も単純な有理数を再帰的に求めることができる.
+
+<div class="proposition" markdown="1">
+
+命題 6
+---
+
+$\alpha < \beta$ を満たす $\alpha, \beta \in \widehat{\mathbb{Q}_{+0}}$ に対して, ある有理数 $x_0 \in (\alpha, \beta)$ がただ一つ存在して, 既約分数で $x_0 = \frac{p_0}{q_0}$ と表すと, 任意の有理数 $\frac{p}{q} \in (\alpha, \beta)$ ($p, q$ は正の整数) に対して $p \geq p_0$ かつ $q \geq q_0$ となる.
+
+さらに, $n := \lfloor \alpha \rfloor$ とすると, 以下が成り立つ.
+
+* (1) $n+1 < \beta$ のとき, $x_0 = n+1$ である.
+* (2) $n+1 \geq \beta$ のとき, 開区間 $\left(\frac{1}{\beta-n}, \frac{1}{\alpha-n} \right)$ に対する $x_0$ を $y_0$ とすると, $x_0 = n + \frac{1}{y_0}$ である. ただし, $\alpha = n$ のときは $\frac{1}{\alpha-n} = \infty$ とする.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+条件を満たす $x_0$ が $2$ つあれば, 互いに分子, 分母が他方以下になるので, 両者は一致する. よって, 一意性が成り立つ. 以下では, 存在と (1), (2) を示す.
+
+$n+1 < \beta$ のとき, $\alpha < n+1$ より $n+1 \in (\alpha, \beta)$ である. 任意の有理数 $\frac{p}{q} \in (\alpha, \beta)$ に対して, $\frac{p}{q} > \alpha \geq n$ より $p > nq \geq n$ なので, $p \geq n+1$ かつ $q \geq 1$ である. よって, $x_0 = \frac{n+1}{1}$ は条件を満たす.
+
+$n+1 \geq \beta$ のとき, $x \in (\alpha, \beta)$ は $0 < x-n < 1$ を満たすので, $y := \frac{1}{x-n}$ とすると, $x \in (\alpha, \beta)$ と $y \in \left(\frac{1}{\beta-n}, \frac{1}{\alpha-n} \right)$ は同値である. この $y$ の開区間に対する $y_0$ が存在するとし, 既約分数で $y_0 = \frac{r_0}{s_0}$ と表す. $x = \frac{p}{q} \in (\alpha, \beta)$ に対応する $y$ は $\frac{q}{p-nq}$ なので, $q \geq r_0$ かつ $p-nq \geq s_0$ である. よって, $p \geq s_0+nq \geq s_0+nr_0$ である. 一方, $n + \frac{1}{y_0} = \frac{s_0+nr_0}{r_0} \in (\alpha, \beta)$ であり, $r_0, s_0$ は互いに素なので, これは既約分数である. 従って, $x_0 = n + \frac{1}{y_0}$ は条件を満たす.
+
+最後に, (2) による開区間の置き換えが有限回で終わることを示す. $\alpha = \frac{a}{b}, \beta = \frac{c}{d}$ とすると, 置き換えた後の開区間は $\left(\frac{d}{c-nd}, \frac{b}{a-nb} \right)$ である. 端点の分子と分母の総和は $n(b+d)$ だけ減る. また, $0 < \beta-n \leq 1$ より, 置き換えた後の下限は $1$ 以上なので, $2$ 回目以降の置き換えでは $n \geq 1$ である. $b \geq 1$ なので, 総和は $2$ 回目以降の置き換えのたびに $1$ 以上減る. 総和は非負なので, 置き換えは有限回で終わる.
+
+</div>
+
 ## Contents
 
 以降の説明では, $T = (V, E)$ を Stern Brocot 木とする. 命題 5 より, $v \in V$ と $\varphi(v) \in \mathbb{Q}_{+}$ が一対一に対応するため, これを同一視することがある.
@@ -225,6 +256,17 @@ ll depth(const ll a, const ll b)
   * $a > 0, b > 0$
 * **計算量** : $O(\log(a+b))$ 時間.
 
+### distance
+
+```cpp
+ll distance(const ll a, const ll b, const ll c, const ll d)
+```
+
+* $T$ における $\frac{a}{b}$ と $\frac{c}{d}$ の距離 ($2$ 頂点を結ぶパスの辺の数) を求める.
+* **制約**
+  * $a > 0, b > 0, c > 0, d > 0$
+* **計算量** : $O(\log(a+b+c+d))$ 時間.
+
 ### ancestor
 
 ```cpp
@@ -234,6 +276,30 @@ Fraction ancestor(const ll a, const ll b, ll k, const Fraction default_value = {
 * $T$ における $\frac{a}{b}$ の祖先のうち, 深さがちょうど $k$ であるものを求める. ただし, 存在しない時の返り値は `default_value` とする.
 * **制約**
   * $a > 0, b > 0$
+* **計算量** : $O(\log(a+b))$ 時間.
+
+### parent
+
+```cpp
+Fraction parent(const ll a, const ll b, const Fraction default_value = {-1, -1})
+```
+
+* $T$ における $\frac{a}{b}$ の親を求める. ただし, $\frac{a}{b}$ が根 $\frac{1}{1}$ であるときの返り値は `default_value` とする.
+* **制約**
+  * $a > 0, b > 0$
+* **計算量** : $O(\log(a+b))$ 時間.
+
+### children
+
+```cpp
+pair<Fraction, Fraction> children(const ll a, const ll b)
+```
+
+* $T$ における $\frac{a}{b}$ の左右の子を求める.
+* **制約**
+  * $a > 0, b > 0$
+* **返り値**
+  * 第 $1$ 要素が左の子, 第 $2$ 要素が右の子になる.
 * **計算量** : $O(\log(a+b))$ 時間.
 
 ### range
@@ -248,6 +314,30 @@ pair<Fraction, Fraction> range(const ll a, const ll b)
 * **返り値**
   * 第 $1$ 要素が開区間の下限, 第 $2$ 要素が開区間の上限になる.
 * **計算量** : $O(\log(a+b))$ 時間.
+
+### is_ancestor
+
+```cpp
+bool is_ancestor(const ll a, const ll b, const ll c, const ll d)
+```
+
+* $T$ において, $\frac{a}{b}$ が $\frac{c}{d}$ の祖先であるかどうかを判定する. ただし, 自分自身も祖先とみなす.
+* **制約**
+  * $a > 0, b > 0, c > 0, d > 0$
+* **計算量** : $O(\log(a+b))$ 時間.
+
+### simplest_between
+
+```cpp
+Fraction simplest_between(const ll a, const ll b, const ll c, const ll d)
+```
+
+* $\frac{a}{b} < x < \frac{c}{d}$ を満たす有理数 $x$ のうち, 分子と分母がともに最小であるもの (命題 6 の $x_0$) を求める.
+* $d = 0$ のときは, 上限がないことを意味する.
+* **制約** (満たさないときは `assert` に失敗する)
+  * $a \geq 0, b > 0, c > 0, d \geq 0$
+  * $\frac{a}{b} < \frac{c}{d}$
+* **計算量** : $O(\log(a+b+c+d))$ 時間.
 
 ### binary_search_range_increase
 
