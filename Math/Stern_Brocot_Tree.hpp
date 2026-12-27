@@ -11,13 +11,15 @@ struct Stern_Brocot_Tree {
 
     /// @brief SB 木における 1/1 から a/b へのパスを求める.
     /// @tparam Direction 向きを表す値を格納するクラス
-    /// @param a 分子
-    /// @param b 分母
+    /// @param a 分子 (a > 0)
+    /// @param b 分母 (b > 0)
     /// @param left 左 (0/1 への向き) を表す値
     /// @param right 右 (1/0 への向き) を表す値
     /// @return pair<Direction, ll> 型の (d, k) からなるリスト. (d, k) は d の向きへ k 回連続で進むことを表す.
     template<typename Direction>
     static Path<Direction> encode(ll a, ll b, Direction left, Direction right) {
+        assert(a > 0 && b > 0);
+
         Path<Direction> path;
         ll q, r;
         tie (q, r) = divmod(a, b);
@@ -50,7 +52,7 @@ struct Stern_Brocot_Tree {
     /// @param right 右 (1/0 への向き) を表す値
     /// @return `pair<Fraction, Fraction>` {{下限分子, 下限分母}, {上限分子, 上限分母}}
     template<typename Direction>
-    static pair<Fraction, Fraction> decode_interval(Path<Direction> &code, Direction left, Direction right) {
+    static pair<Fraction, Fraction> decode_interval(const Path<Direction> &code, Direction left, Direction right) {
         ll p = 0, q = 1, r = 1, s = 0;
         for (auto &&[direction, k]: code) {
             if (direction == left) {
@@ -62,7 +64,7 @@ struct Stern_Brocot_Tree {
             }
         }
 
-        return {{p, q}, {r, s}}; 
+        return {{p, q}, {r, s}};
     }
 
     /// @brief SB 木における 1/1 から移動した際の有理数を求める.
@@ -71,7 +73,7 @@ struct Stern_Brocot_Tree {
     /// @param left 左 (0/1 への向き) を表す値
     /// @param right 右 (1/0 への向き) を表す値
     template<typename Direction>
-    static Fraction decode(Path<Direction> &code, Direction left, Direction right) {
+    static Fraction decode(const Path<Direction> &code, Direction left, Direction right) {
         auto &&[x, y] = decode_interval(code, left, right);
         auto &&[p, q] = x;
         auto &&[r, s] = y;
@@ -85,7 +87,7 @@ struct Stern_Brocot_Tree {
     /// @param d 有理数 2 の分母
     /// @return {分子, 分母} の形の pair<ll, ll>
     static Fraction lowest_common_ancestor(ll a, ll b, ll c, ll d) {
-        if ((a == 1 && b == 1) || (c == 1 && d == 1)) {
+        if (a == b || c == d) {
             return {1, 1};
         }
 
@@ -95,7 +97,7 @@ struct Stern_Brocot_Tree {
         if (code_1.front().first != code_2.front().first) { return {1, 1}; }
 
         Path<bool> lca_code;
-        for (int i = 0; i < min(code_1.size(), code_2.size()); i++) {
+        for (size_t i = 0; i < min(code_1.size(), code_2.size()); i++) {
             bool t; ll k, l;
             tie (t, k) = code_1[i];
             tie (ignore, l) = code_2[i];
@@ -124,6 +126,9 @@ struct Stern_Brocot_Tree {
     /// @param default_value 存在しない場合の返り値
     /// @return {分子, 分母} の形の pair<ll, ll>
     static Fraction ancestor(ll a, ll b, ll k, Fraction default_value = {-1, -1}) {
+        if (k < 0) { return default_value; }
+        if (k == 0) { return {1, 1}; }
+
         Path<bool> code;
         for (auto &&[direction, l]: encode(a, b, true, false)) {
             l = min(k, l);
@@ -144,10 +149,10 @@ struct Stern_Brocot_Tree {
         return decode_interval(code, true, false);
     }
 
-    /// @brief 単調増加な check において, cond(x) = T となる最小の x を挟む分子と分母が N 以下の有理数を求める.
+    /// @brief 単調増加な cond において, cond(x) = T となる最小の x を挟む分子と分母が N 以下の有理数を求める.
     /// @param N 分子と分母の上限
-    /// @param cond 2 変数関数で, cond(a, b) は cond(a / b) を意味する.
-    /// @return 
+    /// @param cond 2 変数関数で, cond(a, b) は cond(a / b) を意味する. x の増加に伴って F から T へ高々 1 回だけ変化すること.
+    /// @return {{下限分子, 下限分母}, {上限分子, 上限分母}}. 下限は cond(x) = F となる最大の x (存在しない場合は 0/1), 上限は cond(x) = T となる最小の x (存在しない場合は 1/0).
     static pair<Fraction, Fraction> binary_search_range_increase(ll N, function<bool(ll, ll)> cond) {
         // x + d * y <= N ?
         auto is_valid = [&N](const ll x, const ll y, const ll d) -> bool {
@@ -171,7 +176,7 @@ struct Stern_Brocot_Tree {
         };
 
         auto left_search = [&N, &cond, &is_valid](const ll p, const ll q, const ll r, const ll s) -> ll {
-            ll lower = 0, upper = (N - p) / r + 1;
+            ll lower = 0, upper = (N - s) / q + 1;
             while (upper - lower > 1) {
                 ll d = (lower + upper) / 2;
                 if (is_valid(r, p, d) && is_valid(s, q, d) && cond(r + d * p, s + d * q)) {
