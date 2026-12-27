@@ -49,7 +49,7 @@ using Path = vector<pair<Direction, ll>>;
 
 ```cpp
 template<typename Direction>
-Path<Direction> encode(ll a, ll b, Direction left, Direction right)
+Path<Direction> encode(ll a, ll b, const Direction left, const Direction right)
 ```
 
 * $T$ における頂点 $\frac{a}{b}$ への行き方を求める.
@@ -62,7 +62,7 @@ Path<Direction> encode(ll a, ll b, Direction left, Direction right)
 
 ```cpp
 template<typename Direction>
-pair<Fraction, Fraction> decode_interval(const Path<Direction> &code, Direction left, Direction right)
+pair<Fraction, Fraction> decode_interval(const Path<Direction> &code, const Direction left, const Direction right)
 ```
 
 * $T$ において, `code` の順番で辿った時に到達する $\widehat{\mathbb{Q}_{+0}}$ 上の開区間の端点を求める.
@@ -77,7 +77,7 @@ pair<Fraction, Fraction> decode_interval(const Path<Direction> &code, Direction 
 
 ```cpp
 template<typename Direction>
-Fraction decode(const Path<Direction> &code, Direction left, Direction right)
+Fraction decode(const Path<Direction> &code, const Direction left, const Direction right)
 ```
 
 * $T$ において, `code` の順番で辿った時に到達する正の有理数を求める.
@@ -89,7 +89,7 @@ Fraction decode(const Path<Direction> &code, Direction left, Direction right)
 ### lowest_common_ancestor
 
 ```cpp
-Fraction lowest_common_ancestor(ll a, ll b, ll c, ll d)
+Fraction lowest_common_ancestor(const ll a, const ll b, const ll c, const ll d)
 ```
 
 * $T$ における $\frac{a}{b}$ と $\frac{c}{d}$ の最小共通祖先を求める.
@@ -98,7 +98,7 @@ Fraction lowest_common_ancestor(ll a, ll b, ll c, ll d)
 ### ancestor
 
 ```cpp
-Fraction ancestor(ll a, ll b, ll k, Fraction default_value = {-1, -1})
+Fraction ancestor(const ll a, const ll b, ll k, const Fraction default_value = {-1, -1})
 ```
 
 * $T$ における $\frac{a}{b}$ の祖先のうち, 深さがちょうど $k$ であるものを求める. ただし, 存在しない時の返り値は `default_value` とする.
@@ -107,7 +107,7 @@ Fraction ancestor(ll a, ll b, ll k, Fraction default_value = {-1, -1})
 ### range
 
 ```cpp
-pair<Fraction, Fraction> range(ll a, ll b)
+pair<Fraction, Fraction> range(const ll a, const ll b)
 ```
 
 * $\varphi(v) = a/b$ となる $v \in V$ の下限と上限を求める.
@@ -118,7 +118,7 @@ pair<Fraction, Fraction> range(ll a, ll b)
 ### binary_search_range_increase
 
 ```cpp
-pair<Fraction, Fraction> binary_search_range_increase(ll N, function<bool(ll, ll)> cond)
+pair<Fraction, Fraction> binary_search_range_increase(const ll N, const function<bool(ll, ll)> &cond)
 ```
 
 * 単調増加な条件 $\textrm{cond}$ において, $\textrm{cond}(x) = \mathbb{T}$ となる最小の $x$ を挟む分子と分母が $N$ 以下の有理数を求める.
