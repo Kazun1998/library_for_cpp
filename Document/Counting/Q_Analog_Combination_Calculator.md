@@ -5,7 +5,9 @@ documentation_of: //Counting/Q_Analog_Combination_Calculator.hpp
 
 ## Outline
 
-素数 $p$ と $q \in \mathbb{F}_p$ を固定して, $q$ -数, $q$ -階乗, $q$ -二項係数, $q$ -順列, $q$ -重複組合せ, $q$ -多項係数を $\mathbb{F}_p$ において計算する.
+素数 $p$ と $q \in \mathbb{F}_p$ を固定して, $q$ -数, $q$ -階乗, $q$ -二項係数, $q$ -順列, $q$ -重複組合せ, $q$ -多項係数, $q$ -Catalan 数を $\mathbb{F}_p$ において計算する.
+
+また, $q$ が素数冪のとき, 位数 $q$ の有限体上のベクトル空間について, 線形独立なベクトルの組, 部分空間, 階数を指定した行列の数を $p$ で割った余りを計算する.
 
 $q$ -階乗とその逆元の表を必要に応じて伸ばしながら保持する. $q$ -階乗が $0$ になる範囲では, $q$ -Lucas の定理を用いる.
 
@@ -128,14 +130,12 @@ $s_i - k_i = s_{i-1}$ (ただし, $s_0 := 0$) なので, 右辺の分子と分�
 
 </div>
 
-よって, これらの $q$ に $\mathbb{F}_p$ の元を代入できる. 以下, $q \in \mathbb{F}_p$ とし, $q$ -二項係数, $q$ -多項係数は多項式に代入した値とする.
-
 <div class="proposition" markdown="1">
 
 命題 7
 ---
 
-$q$ -二項定理: $\mathbb{F}_p$ 係数の多項式として, 以下が成り立つ.
+$q$ -二項定理: $X$ を不定元とする. このとき, 以下が成り立つ.
 
 $$ \prod_{i=0}^{n-1} (1 + q^i X) = \sum_{r=0}^{n} q^{r(r-1)/2} \dbinom{n}{r} _q X^r. $$
 
@@ -156,11 +156,138 @@ $$ q^{r(r-1)/2} q^r \dbinom{n-1}{r} _q + q^{(r-1)(r-2)/2} q^{r-1} \dbinom{n-1}{r
 
 </div>
 
-### アルゴリズム
-
 <div class="definition" markdown="1">
 
 定義 8
+---
+
+$\displaystyle C_n(q) := \dfrac{1}{[n+1] _q} \dbinom{2n}{n} _q = \dfrac{[2n] _q!}{[n+1] _q! [n] _q!}$ を **$q$ -Catalan 数**という.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 9
+---
+
+$q$ -Catalan 数 $C_n(q)$ は, Catalan 数 $C_n$ の $q$ -類似である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$C_n = \dfrac{(2n)!}{(n+1)! n!}$ なので, 系 4 と同様に, 命題 3 と極限の四則演算より従う.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 10
+---
+
+以下が成り立つ.
+
+$$ C_n(q) = \dbinom{2n}{n} _q - q \dbinom{2n}{n+1} _q. $$
+
+特に, $q$ -Catalan 数は $q$ の整数係数多項式である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$q$ -二項係数の定義より, $\dbinom{2n}{n+1} _q = \dfrac{[n] _q}{[n+1] _q} \dbinom{2n}{n} _q$ である ($n = 0$ のときは両辺とも $0$ である). また, $[n+1] _q = 1 + q [n] _q$ である. よって,
+
+$$ \begin{align*} \dbinom{2n}{n} _q - q \dbinom{2n}{n+1} _q &= \dfrac{[n+1] _q - q [n] _q}{[n+1] _q} \dbinom{2n}{n} _q \\ &= \dfrac{1}{[n+1] _q} \dbinom{2n}{n} _q \\ &= C_n(q) \end{align*} $$
+
+である. 後半は命題 5 より従う.
+
+</div>
+
+$q$ -類似は, 有限体上のベクトル空間に関する数え上げに現れる. 以下の命題 11, 12, 13 では, $q$ を素数冪とし, 位数 $q$ の有限体を $\mathbb{F} _q$ と書く.
+
+<div class="proposition" markdown="1">
+
+命題 11
+---
+
+$0 \leq r \leq n$ とし, $V$ を $\mathbb{F} _q$ 上の $n$ 次元ベクトル空間とする. $V$ の線形独立なベクトルの組 $(v_1, v_2, \dots, v_r)$ の数は, 以下で与えられる.
+
+$$ \prod_{i=0}^{r-1} (q^n - q^i) = q^{r(r-1)/2} (q-1)^r \prod_{i=0}^{r-1} [n-i] _q. $$
+
+特に, $\mathbb{F} _q$ 上の $n$ 次正則行列の数は, $q^{n(n-1)/2} (q-1)^n [n] _q!$ である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$v_1, \dots, v_i$ が線形独立であるとき, $v_1, \dots, v_i, v_{i+1}$ が線形独立であることと, $v_{i+1}$ が $v_1, \dots, v_i$ の張る $i$ 次元部分空間に属さないことは同値である. よって, $v_{i+1}$ の選び方は $q^n - q^i$ 通りである. 等式は, $q^n - q^i = q^i (q^{n-i} - 1) = q^i (q-1) [n-i] _q$ より従う.
+
+$n$ 次正方行列が正則であることと, $n$ 本の行ベクトルが線形独立であることは同値なので, 後半は $r = n$ の場合である.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 12
+---
+
+$0 \leq r \leq n$ とする. $\mathbb{F} _q$ 上の $n$ 次元ベクトル空間 $V$ の $r$ 次元部分空間の数は, $\dbinom{n}{r} _q$ である. 特に, $V$ の部分空間の総数は, $\displaystyle \sum _{r=0}^{n} \dbinom{n}{r} _q$ である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$V$ の線形独立な $r$ 個のベクトルの組は, それらが張る $r$ 次元部分空間 $W$ を決めてから, $W$ の順序付きの基底を選ぶことで, 一意に得られる. $W$ の順序付きの基底の数は $W$ によらないので, 命題 11 より, 求める数は
+
+$$ \dfrac{q^{r(r-1)/2} (q-1)^r \prod_{i=0}^{r-1} [n-i] _q}{q^{r(r-1)/2} (q-1)^r [r] _q!} = \dfrac{[n] _q!}{[r] _q! [n-r] _q!} = \dbinom{n}{r} _q $$
+
+である.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 13
+---
+
+$0 \leq r \leq \min(m, n)$ とする. $\mathbb{F} _q$ 上の $m \times n$ 行列のうち, 階数が $r$ であるものの数は, 以下で与えられる.
+
+$$ \dbinom{m}{r} _q \prod_{i=0}^{r-1} (q^n - q^i). $$
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$m \times n$ 行列を線形写像 $\mathbb{F} _q^n \to \mathbb{F} _q^m$ とみなす. 階数が $r$ であることは, 像が $r$ 次元であることと同値である. 像となる $r$ 次元部分空間 $W \subset \mathbb{F} _q^m$ の選び方は, 命題 12 より $\dbinom{m}{r} _q$ 通りである.
+
+$W$ の基底を固定すると, 像が $W$ である線形写像は, 階数が $r$ の $r \times n$ 行列と $1$ 対 $1$ に対応する. これは, $r$ 本の行ベクトルが $\mathbb{F} _q^n$ において線形独立である行列なので, その数は命題 11 で与えられる.
+
+</div>
+
+### アルゴリズム
+
+$q$ -二項係数, $q$ -多項係数, $q$ -Catalan 数, および命題 11, 12, 13 の個数は, いずれも $q$ の整数係数多項式である. よって, $q$ に $\mathbb{F}_p$ の元を代入できる. 以下, $q \in \mathbb{F}_p$ とし, これらは多項式に代入した値とする.
+
+特に, 素数冪 $q$ に対する命題 11, 12, 13 の個数を $p$ で割った余りは, $q$ を $p$ で割った余りを代入することで求まる. $p$ は $\mathbb{F} _q$ の標数と異なっていてもよいし, 等しくてもよい.
+
+<div class="definition" markdown="1">
+
+定義 14
 ---
 
 $q \in \mathbb{F}_p$ とする. $\mathbb{F}_p$ において $[d] _q = 0$ となる正の整数 $d$ が存在するとき, その最小値を $q$ の**周期**という.
@@ -169,7 +296,7 @@ $q \in \mathbb{F}_p$ とする. $\mathbb{F}_p$ において $[d] _q = 0$ とな�
 
 <div class="proposition" markdown="1">
 
-命題 9
+命題 15
 ---
 
 $q \in \mathbb{F}_p$ の周期について, 以下が成り立つ.
@@ -195,7 +322,7 @@ $q \in \mathbb{F}_p$ の周期について, 以下が成り立つ.
 
 <div class="proposition" markdown="1">
 
-命題 10
+命題 16
 ---
 
 $q \in \mathbb{F}_p$ の周期 $d$ が存在するとする. $n$ を $d$ で割った余りを $b$ とすると, 以下が成り立つ.
@@ -221,7 +348,7 @@ $q \in \mathbb{F}_p$ の周期 $d$ が存在するとする. $n$ を $d$ で割�
 
 <div class="theorem" markdown="1">
 
-定理 11
+定理 17
 ---
 
 $q$ -Lucas の定理: $q \in \mathbb{F}_p$ の周期 $d$ が存在するとする. $n = ad + b, r = sd + t ~ (0 \leq b \lt d, 0 \leq t \lt d)$ とすると, $\mathbb{F}_p$ において以下が成り立つ.
@@ -237,7 +364,7 @@ $$ \dbinom{n}{r} _q = \dbinom{a}{s} \dbinom{b}{t} _q. $$
 証明
 ---
 
-$0 \lt r \lt d$ のとき, $[r] _q! [d-r] _q! \dbinom{d}{r} _q = [d] _q! = 0$ と命題 10 (3) より, $\dbinom{d}{r} _q = 0$ である. よって, $c := q^{d(d-1)/2}$ とすると, 命題 7 より,
+$0 \lt r \lt d$ のとき, $[r] _q! [d-r] _q! \dbinom{d}{r} _q = [d] _q! = 0$ と命題 16 (3) より, $\dbinom{d}{r} _q = 0$ である. よって, $c := q^{d(d-1)/2}$ とすると, 命題 7 より,
 
 $$ \prod_{i=0}^{d-1} (1 + q^i X) = 1 + c X^d $$
 
@@ -257,13 +384,13 @@ $$ \dfrac{r(r-1)}{2} = s \cdot \dfrac{d(d-1)}{2} + \dfrac{t(t-1)}{2} + d \left( 
 
 </div>
 
-$\dbinom{b}{t} _q$ は, $b \lt d$ なので表から求まる. $\dbinom{a}{s}$ は, 定理 11 で $q = 1$ とした場合 (通常の Lucas の定理) を繰り返し用いて, $p$ 未満の二項係数の積に分解する.
+$\dbinom{b}{t} _q$ は, $b \lt d$ なので表から求まる. $\dbinom{a}{s}$ は, 定理 17 で $q = 1$ とした場合 (通常の Lucas の定理) を繰り返し用いて, $p$ 未満の二項係数の積に分解する.
 
-$q$ -多項係数は, 命題 6 により $q$ -二項係数の積として求める.
+$q$ -順列の数は, 次の命題で求める.
 
 <div class="proposition" markdown="1">
 
-命題 12
+命題 18
 ---
 
 $0 \leq r \leq n$ とし, $q \in \mathbb{F}_p$ の周期 $d$ が存在するとする. $n, n-r$ を $d$ で割った商をそれぞれ $a, a'$, 余りをそれぞれ $b, b'$ とすると, 以下が成り立つ.
@@ -277,9 +404,15 @@ $$ \prod_{i=0}^{r-1} [n-i] _q = \begin{cases} [b] _q! ([b'] _q!)^{-1} & (a = a')
 証明
 ---
 
-$a \neq a'$ のとき, $n-r+1, \dots, n$ の中に $d$ の倍数があるので, 命題 10 (2) より, 積は $0$ である. $a = a'$ のとき, 命題 10 (2) より, 積は $[b'+1] _q [b'+2] _q \dots [b] _q$ に等しい.
+$a \neq a'$ のとき, $n-r+1, \dots, n$ の中に $d$ の倍数があるので, 命題 16 (2) より, 積は $0$ である. $a = a'$ のとき, 命題 16 (2) より, 積は $[b'+1] _q [b'+2] _q \dots [b] _q$ に等しい.
 
 </div>
+
+$q$ -多項係数は, 命題 6 により $q$ -二項係数の積として求める.
+
+$q$ -Catalan 数は, 命題 10 により求める. 定義の式と異なり除算を含まないので, $\mathbb{F}_p$ において $[n+1] _q = 0$ となる場合にも用いることができる.
+
+ベクトル空間に関する個数は, 命題 11, 12, 13 の式により, $q$ -二項係数, $q$ -順列の数, $q$ と $q-1$ の冪から求める.
 
 #### 計算量
 
@@ -287,7 +420,7 @@ $a \neq a'$ のとき, $n-r+1, \dots, n$ の中に $d$ の倍数があるので,
 
 <div class="proposition" markdown="1">
 
-命題 13
+命題 19
 ---
 
 法 $p$ の下での逆元計算は $O(\log p)$ 時間であるとする. 最終的な表の長さを $N$ とすると, 表の計算にかかる時間の合計は $O(N + \log N \log p)$ 時間である.
@@ -437,9 +570,62 @@ mint q_multinomial_coefficient(const vector<int> &ks)
 * **計算量**
   * `q_nCr` の $m$ 回分.
 
+### q_catalan
+
+```cpp
+mint q_catalan(const int n)
+```
+
+* $q$ -Catalan 数 $C_n(q)$ を計算する. $n \lt 0$ のときは $0$ を返す.
+* **制約**
+  * $2n$ は `int` に収まる.
+* **計算量**
+  * `q_nCr` の $2$ 回分.
+
+### linearly_independent_count
+
+```cpp
+mint linearly_independent_count(const int n, const int r)
+```
+
+* 位数 $q$ の有限体上の $n$ 次元ベクトル空間における, 線形独立なベクトルの組 $(v_1, \dots, v_r)$ の数を計算する. 順序を区別する. $0 \leq r \leq n$ でないときは $0$ を返す.
+* $r = n$ とすると, $n$ 次正則行列の数になる.
+* **制約**
+  * $q$ は素数冪である. コンストラクタには, $q$ を $p$ で割った余りを与えればよい.
+* **計算量**
+  * ならし $O(1 + \log r)$ 時間.
+
+### subspace_count
+
+```cpp
+(1) mint subspace_count(const int n, const int r)
+(2) mint subspace_count(const int n)
+```
+
+* (1) 位数 $q$ の有限体上の $n$ 次元ベクトル空間の $r$ 次元部分空間の数を計算する. $0 \leq r \leq n$ でないときは $0$ を返す.
+* (2) 位数 $q$ の有限体上の $n$ 次元ベクトル空間の部分空間の総数を計算する. $n \lt 0$ のときは $0$ を返す.
+* **制約**
+  * `linearly_independent_count` と同じ.
+* **計算量**
+  * (1) `q_nCr` と同じ.
+  * (2) `q_nCr` の $n+1$ 回分.
+
+### rank_count
+
+```cpp
+mint rank_count(const int m, const int n, const int r)
+```
+
+* 位数 $q$ の有限体上の $m \times n$ 行列のうち, 階数が $r$ であるものの数を計算する. $0 \leq r \leq \min(m, n)$ でないときは $0$ を返す.
+* **制約**
+  * `linearly_independent_count` と同じ.
+* **計算量**
+  * `q_nCr` と `linearly_independent_count` の $1$ 回分ずつ.
+
 ## History
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/27|`q_catalan`, `linearly_independent_count`, `subspace_count`, `rank_count` を追加|
 |2026/12/27|クラス名を `Q_Analog_Combination_Calculator` に変更, 配列外参照と `q_inv` の誤りを修正, 周期以上の引数に対応|
 |2025/12/04|`Q_Analog_Calculator` の実装|
