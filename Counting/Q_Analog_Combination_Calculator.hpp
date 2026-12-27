@@ -158,4 +158,40 @@ class Q_Analog_Combination_Calculator {
 
         return res;
     }
+
+    /// @brief q-Catalan 数 [2n]_q ! / ([n+1]_q ! * [n]_q !) を計算する.
+    mint q_catalan(const int n) {
+        if (n < 0) { return 0; }
+
+        // [n+1]_q = 0 の場合にも対応するため, 除算を用いない式で求める.
+        return q_nCr(2 * n, n) - q * q_nCr(2 * n, n + 1);
+    }
+
+    // 以下は, q を素数冪として, 位数 q の有限体 F_q 上のベクトル空間に関する数え上げである.
+
+    /// @brief F_q 上の n 次元ベクトル空間における, 線形独立なベクトルの組 (v_1, ..., v_r) の数を求める (順序を区別する).
+    mint linearly_independent_count(const int n, const int r) {
+        unless (0 <= r && r <= n) { return 0; }
+
+        // (q^n - 1) (q^n - q) ... (q^n - q^(r-1)) = q^(r(r-1)/2) (q-1)^r [n]_q [n-1]_q ... [n-r+1]_q
+        return binary_power(q, ll(r) * (r - 1) / 2, mint(1)) * binary_power(q - mint(1), r, mint(1)) * q_nPr(n, r);
+    }
+
+    /// @brief F_q 上の n 次元ベクトル空間の r 次元部分空間の数を求める.
+    mint subspace_count(const int n, const int r) {
+        return q_nCr(n, r);
+    }
+
+    /// @brief F_q 上の n 次元ベクトル空間の部分空間の総数を求める.
+    mint subspace_count(const int n) {
+        mint res = 0;
+        for (int r = 0; r <= n; r++) { res += subspace_count(n, r); }
+
+        return res;
+    }
+
+    /// @brief F_q 上の m x n 行列のうち, 階数が r であるものの数を求める.
+    mint rank_count(const int m, const int n, const int r) {
+        return subspace_count(m, r) * linearly_independent_count(n, r);
+    }
 };
