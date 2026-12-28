@@ -25,6 +25,9 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Ordered_Multiset.test.cpp
+    title: verify/original/Ordered_Multiset.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/2654.test.cpp
     title: verify/yukicoder/2654.test.cpp
   _isVerificationFailed: false
@@ -319,10 +322,14 @@ data:
     \ equal `true` \u306B\u3059\u308B\u3068, \u300C\u672A\u6E80\u300D\u304C\u300C\u4EE5\
     \u4E0B\u300D\u306B\u306A\u308B.\n    /// @return x \u4EE5\u4E0B\u306E\u6700\u5927\
     \u306E\u5024\n    std::optional<T> previous(const T& x, bool equal = false) const\
-    \ {\n        return safe_kth(count_less(x, equal) - 1);\n    }\n\n    // \u305D\
-    \u306E\u4ED6\n\n    /// @return \u7A7A\u96C6\u5408?\n    bool empty() const {\
-    \ return t.empty(); }\n\n    /// @brief \u521D\u671F\u5316\n    void clear() {\
-    \ t.clear(); id = 0; }\n};\n"
+    \ {\n        // safe_kth \u306F\u8CA0\u306E\u756A\u53F7\u3092\u672B\u5C3E\u304B\
+    \u3089\u306E\u4F4D\u7F6E\u3068\u307F\u306A\u3059\u306E\u3067, \u8A72\u5F53\u3059\
+    \u308B\u5143\u304C\u306A\u3044\u5834\u5408\u3092\u5148\u306B\u9664\u304F.\n  \
+    \      int rank = count_less(x, equal) - 1;\n        if (rank < 0) return std::nullopt;\n\
+    \        return safe_kth(rank);\n    }\n\n    // \u305D\u306E\u4ED6\n\n    ///\
+    \ @return \u7A7A\u96C6\u5408?\n    bool empty() const { return t.empty(); }\n\n\
+    \    /// @brief \u521D\u671F\u5316\n    void clear() { t.clear(); id = 0; }\n\
+    };\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Data_Structure/Ordered_Multiset.hpp\n\
     \n#include \"../template/template.hpp\"\n#include <ext/pb_ds/assoc_container.hpp>\n\
     #include <ext/pb_ds/tree_policy.hpp>\n\nusing namespace __gnu_pbds;\n\ntemplate<class\
@@ -419,10 +426,14 @@ data:
     \ equal `true` \u306B\u3059\u308B\u3068, \u300C\u672A\u6E80\u300D\u304C\u300C\u4EE5\
     \u4E0B\u300D\u306B\u306A\u308B.\n    /// @return x \u4EE5\u4E0B\u306E\u6700\u5927\
     \u306E\u5024\n    std::optional<T> previous(const T& x, bool equal = false) const\
-    \ {\n        return safe_kth(count_less(x, equal) - 1);\n    }\n\n    // \u305D\
-    \u306E\u4ED6\n\n    /// @return \u7A7A\u96C6\u5408?\n    bool empty() const {\
-    \ return t.empty(); }\n\n    /// @brief \u521D\u671F\u5316\n    void clear() {\
-    \ t.clear(); id = 0; }\n};\n"
+    \ {\n        // safe_kth \u306F\u8CA0\u306E\u756A\u53F7\u3092\u672B\u5C3E\u304B\
+    \u3089\u306E\u4F4D\u7F6E\u3068\u307F\u306A\u3059\u306E\u3067, \u8A72\u5F53\u3059\
+    \u308B\u5143\u304C\u306A\u3044\u5834\u5408\u3092\u5148\u306B\u9664\u304F.\n  \
+    \      int rank = count_less(x, equal) - 1;\n        if (rank < 0) return std::nullopt;\n\
+    \        return safe_kth(rank);\n    }\n\n    // \u305D\u306E\u4ED6\n\n    ///\
+    \ @return \u7A7A\u96C6\u5408?\n    bool empty() const { return t.empty(); }\n\n\
+    \    /// @brief \u521D\u671F\u5316\n    void clear() { t.clear(); id = 0; }\n\
+    };\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -434,9 +445,10 @@ data:
   isVerificationFile: false
   path: Data_Structure/Ordered_Multiset.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-29 00:00:40+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/original/Ordered_Multiset.test.cpp
   - verify/yukicoder/2654.test.cpp
 documentation_of: Data_Structure/Ordered_Multiset.hpp
 layout: document

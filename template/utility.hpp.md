@@ -893,6 +893,9 @@ data:
     path: verify/original/Odd_Montgomery_Multiplication.test.cpp
     title: verify/original/Odd_Montgomery_Multiplication.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Ordered_Multiset.test.cpp
+    title: verify/original/Ordered_Multiset.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Partition_Q.test.cpp
     title: verify/original/Partition_Q.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1751,6 +1754,7 @@ data:
   - verify/original/Disjoint_Sparse_Table.test.cpp
   - verify/original/Trie.test.cpp
   - verify/original/Subtree_Monoid_Vertex_Query.test.cpp
+  - verify/original/Ordered_Multiset.test.cpp
   - verify/original/Group_Action_Union_Find.test.cpp
   - verify/original/Max_Flow.test.cpp
   - verify/original/Digit.test.cpp
