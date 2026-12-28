@@ -3,6 +3,10 @@
 #include "../../template/template.hpp"
 #include "../../Data_Structure/Treap.hpp"
 
+// ノードを二重に解放しないように, コピーは禁止されている.
+static_assert(!is_copy_constructible_v<Treap<int>>);
+static_assert(!is_copy_assignable_v<Treap<int>>);
+
 void verify() {
     Treap<double> T;
     T.insert(1.0); T.insert(1.5); T.insert(2.0);
