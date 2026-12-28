@@ -28,6 +28,9 @@ data:
     title: Slope Trick
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Additive_Treap.test.cpp
+    title: verify/original/Additive_Treap.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/2654.test.cpp
     title: verify/yukicoder/2654.test.cpp
   _isVerificationFailed: false
@@ -269,38 +272,42 @@ data:
     \ {\n        for (auto it = first; it != last; ++it) insert(*it);\n    }\n\n \
     \   template<class Container>\n    Additive_Treap(const Container& container)\
     \ : Additive_Treap() {\n        for (const auto& x : container) insert(x);\n \
-    \   }\n\n    ~Additive_Treap() { clear(root); }\n\n    size_t size() const { return\
-    \ get_size(root); }\n\n    bool empty() const { return size() == 0; }\n\n    static\
-    \ Node* merge(Node* first, Node* second) {\n        if (!first || !second) return\
-    \ first ? first : second;\n\n        if (first->priority > second->priority) {\n\
-    \            first->right = merge(first->right, second);\n            return update(first);\n\
-    \        } else {\n            second->left = merge(first, second->left);\n  \
-    \          return update(second);\n        }\n    }\n\n    static void split(Node*\
-    \ tree, T key, Node*& less, Node*& more) {\n        if (!tree) { less = more =\
-    \ nullptr; return; }\n\n        if (tree->key < key) {\n            split(tree->right,\
-    \ key, tree->right, more);\n            less = update(tree);\n        } else {\n\
-    \            split(tree->left, key, less, tree->left);\n            more = update(tree);\n\
-    \        }\n    }\n\n    bool insert(const T key) {\n        Node *less, *more;\n\
-    \        split(root, key, less, more);\n        root = merge(merge(less, new Node(key,\
-    \ mt())), more);\n        return true;\n    }\n\n    /// @brief key \u3092 1 \u3064\
-    \u524A\u9664\u3059\u308B.\n    bool erase(const T key) {\n        bool deleted\
-    \ = false;\n        root = erase_one(root, key, deleted);\n        return deleted;\n\
-    \    }\n\n    /// @brief key \u3092\u3059\u3079\u3066\u524A\u9664\u3059\u308B\
-    .\n    int discard(const T key) {\n        Node *less, *mid_more, *mid, *more;\n\
-    \        split(root, key, less, mid_more);\n        split_upper(mid_more, key,\
-    \ mid, more);\n        int res = get_size(mid);\n        clear(mid);\n       \
-    \ root = merge(less, more);\n        return res;\n    }\n\n    /// @brief Treap\
-    \ \u3092\u7A7A\u306B\u3059\u308B.\n    void clear() { clear(root); root = nullptr;\
-    \ }\n\n    /// @brief \u30AD\u30FC\u304C\u542B\u307E\u308C\u3066\u3044\u308B\u304B\
-    \u5224\u5B9A\u3059\u308B.\n    bool contains(const T key) const {\n        Node*\
-    \ cur = root;\n        while (cur) {\n            if (cur->key == key) return\
-    \ true;\n            cur = (key < cur->key) ? cur->left : cur->right;\n      \
-    \  }\n        return false;\n    }\n\n    /// @brief x \u672A\u6E80 (\u307E\u305F\
-    \u306F\u4EE5\u4E0B) \u306E\u8981\u7D20\u306E\u500B\u6570\u3068\u7DCF\u548C\u3092\
-    \u6C42\u3081\u308B.\n    pair<int, T> query(const T x, bool equal = false) const\
-    \ {\n        Node* cur = root;\n        int count = 0;\n        T sum = T(0);\n\
-    \        while (cur) {\n            bool condition = equal ? (cur->key <= x) :\
-    \ (cur->key < x);\n            if (condition) {\n                count += get_size(cur->left)\
+    \   }\n\n    ~Additive_Treap() { clear(root); }\n\n    // \u30CE\u30FC\u30C9\u3092\
+    \u751F\u30DD\u30A4\u30F3\u30BF\u3067\u6240\u6709\u3059\u308B\u306E\u3067, \u30B3\
+    \u30D4\u30FC\u306F\u7981\u6B62\u3059\u308B.\n    Additive_Treap(const Additive_Treap&)\
+    \ = delete;\n    Additive_Treap& operator=(const Additive_Treap&) = delete;\n\n\
+    \    size_t size() const { return get_size(root); }\n\n    bool empty() const\
+    \ { return size() == 0; }\n\n    static Node* merge(Node* first, Node* second)\
+    \ {\n        if (!first || !second) return first ? first : second;\n\n       \
+    \ if (first->priority > second->priority) {\n            first->right = merge(first->right,\
+    \ second);\n            return update(first);\n        } else {\n            second->left\
+    \ = merge(first, second->left);\n            return update(second);\n        }\n\
+    \    }\n\n    static void split(Node* tree, T key, Node*& less, Node*& more) {\n\
+    \        if (!tree) { less = more = nullptr; return; }\n\n        if (tree->key\
+    \ < key) {\n            split(tree->right, key, tree->right, more);\n        \
+    \    less = update(tree);\n        } else {\n            split(tree->left, key,\
+    \ less, tree->left);\n            more = update(tree);\n        }\n    }\n\n \
+    \   bool insert(const T key) {\n        Node *less, *more;\n        split(root,\
+    \ key, less, more);\n        root = merge(merge(less, new Node(key, mt())), more);\n\
+    \        return true;\n    }\n\n    /// @brief key \u3092 1 \u3064\u524A\u9664\
+    \u3059\u308B.\n    bool erase(const T key) {\n        bool deleted = false;\n\
+    \        root = erase_one(root, key, deleted);\n        return deleted;\n    }\n\
+    \n    /// @brief key \u3092\u3059\u3079\u3066\u524A\u9664\u3059\u308B.\n    int\
+    \ discard(const T key) {\n        Node *less, *mid_more, *mid, *more;\n      \
+    \  split(root, key, less, mid_more);\n        split_upper(mid_more, key, mid,\
+    \ more);\n        int res = get_size(mid);\n        clear(mid);\n        root\
+    \ = merge(less, more);\n        return res;\n    }\n\n    /// @brief Treap \u3092\
+    \u7A7A\u306B\u3059\u308B.\n    void clear() { clear(root); root = nullptr; }\n\
+    \n    /// @brief \u30AD\u30FC\u304C\u542B\u307E\u308C\u3066\u3044\u308B\u304B\u5224\
+    \u5B9A\u3059\u308B.\n    bool contains(const T key) const {\n        Node* cur\
+    \ = root;\n        while (cur) {\n            if (cur->key == key) return true;\n\
+    \            cur = (key < cur->key) ? cur->left : cur->right;\n        }\n   \
+    \     return false;\n    }\n\n    /// @brief x \u672A\u6E80 (\u307E\u305F\u306F\
+    \u4EE5\u4E0B) \u306E\u8981\u7D20\u306E\u500B\u6570\u3068\u7DCF\u548C\u3092\u6C42\
+    \u3081\u308B.\n    pair<int, T> query(const T x, bool equal = false) const {\n\
+    \        Node* cur = root;\n        int count = 0;\n        T sum = T(0);\n  \
+    \      while (cur) {\n            bool condition = equal ? (cur->key <= x) : (cur->key\
+    \ < x);\n            if (condition) {\n                count += get_size(cur->left)\
     \ + 1;\n                sum += get_weight(cur->left) + cur->key;\n           \
     \     cur = cur->right;\n            } else {\n                cur = cur->left;\n\
     \            }\n        }\n        return {count, sum};\n    }\n\n    /// @brief\
@@ -432,39 +439,42 @@ data:
     \ last) : Additive_Treap() {\n        for (auto it = first; it != last; ++it)\
     \ insert(*it);\n    }\n\n    template<class Container>\n    Additive_Treap(const\
     \ Container& container) : Additive_Treap() {\n        for (const auto& x : container)\
-    \ insert(x);\n    }\n\n    ~Additive_Treap() { clear(root); }\n\n    size_t size()\
-    \ const { return get_size(root); }\n\n    bool empty() const { return size() ==\
-    \ 0; }\n\n    static Node* merge(Node* first, Node* second) {\n        if (!first\
-    \ || !second) return first ? first : second;\n\n        if (first->priority >\
-    \ second->priority) {\n            first->right = merge(first->right, second);\n\
-    \            return update(first);\n        } else {\n            second->left\
-    \ = merge(first, second->left);\n            return update(second);\n        }\n\
-    \    }\n\n    static void split(Node* tree, T key, Node*& less, Node*& more) {\n\
-    \        if (!tree) { less = more = nullptr; return; }\n\n        if (tree->key\
-    \ < key) {\n            split(tree->right, key, tree->right, more);\n        \
-    \    less = update(tree);\n        } else {\n            split(tree->left, key,\
-    \ less, tree->left);\n            more = update(tree);\n        }\n    }\n\n \
-    \   bool insert(const T key) {\n        Node *less, *more;\n        split(root,\
-    \ key, less, more);\n        root = merge(merge(less, new Node(key, mt())), more);\n\
-    \        return true;\n    }\n\n    /// @brief key \u3092 1 \u3064\u524A\u9664\
-    \u3059\u308B.\n    bool erase(const T key) {\n        bool deleted = false;\n\
-    \        root = erase_one(root, key, deleted);\n        return deleted;\n    }\n\
-    \n    /// @brief key \u3092\u3059\u3079\u3066\u524A\u9664\u3059\u308B.\n    int\
-    \ discard(const T key) {\n        Node *less, *mid_more, *mid, *more;\n      \
-    \  split(root, key, less, mid_more);\n        split_upper(mid_more, key, mid,\
-    \ more);\n        int res = get_size(mid);\n        clear(mid);\n        root\
-    \ = merge(less, more);\n        return res;\n    }\n\n    /// @brief Treap \u3092\
-    \u7A7A\u306B\u3059\u308B.\n    void clear() { clear(root); root = nullptr; }\n\
-    \n    /// @brief \u30AD\u30FC\u304C\u542B\u307E\u308C\u3066\u3044\u308B\u304B\u5224\
-    \u5B9A\u3059\u308B.\n    bool contains(const T key) const {\n        Node* cur\
-    \ = root;\n        while (cur) {\n            if (cur->key == key) return true;\n\
-    \            cur = (key < cur->key) ? cur->left : cur->right;\n        }\n   \
-    \     return false;\n    }\n\n    /// @brief x \u672A\u6E80 (\u307E\u305F\u306F\
-    \u4EE5\u4E0B) \u306E\u8981\u7D20\u306E\u500B\u6570\u3068\u7DCF\u548C\u3092\u6C42\
-    \u3081\u308B.\n    pair<int, T> query(const T x, bool equal = false) const {\n\
-    \        Node* cur = root;\n        int count = 0;\n        T sum = T(0);\n  \
-    \      while (cur) {\n            bool condition = equal ? (cur->key <= x) : (cur->key\
-    \ < x);\n            if (condition) {\n                count += get_size(cur->left)\
+    \ insert(x);\n    }\n\n    ~Additive_Treap() { clear(root); }\n\n    // \u30CE\
+    \u30FC\u30C9\u3092\u751F\u30DD\u30A4\u30F3\u30BF\u3067\u6240\u6709\u3059\u308B\
+    \u306E\u3067, \u30B3\u30D4\u30FC\u306F\u7981\u6B62\u3059\u308B.\n    Additive_Treap(const\
+    \ Additive_Treap&) = delete;\n    Additive_Treap& operator=(const Additive_Treap&)\
+    \ = delete;\n\n    size_t size() const { return get_size(root); }\n\n    bool\
+    \ empty() const { return size() == 0; }\n\n    static Node* merge(Node* first,\
+    \ Node* second) {\n        if (!first || !second) return first ? first : second;\n\
+    \n        if (first->priority > second->priority) {\n            first->right\
+    \ = merge(first->right, second);\n            return update(first);\n        }\
+    \ else {\n            second->left = merge(first, second->left);\n           \
+    \ return update(second);\n        }\n    }\n\n    static void split(Node* tree,\
+    \ T key, Node*& less, Node*& more) {\n        if (!tree) { less = more = nullptr;\
+    \ return; }\n\n        if (tree->key < key) {\n            split(tree->right,\
+    \ key, tree->right, more);\n            less = update(tree);\n        } else {\n\
+    \            split(tree->left, key, less, tree->left);\n            more = update(tree);\n\
+    \        }\n    }\n\n    bool insert(const T key) {\n        Node *less, *more;\n\
+    \        split(root, key, less, more);\n        root = merge(merge(less, new Node(key,\
+    \ mt())), more);\n        return true;\n    }\n\n    /// @brief key \u3092 1 \u3064\
+    \u524A\u9664\u3059\u308B.\n    bool erase(const T key) {\n        bool deleted\
+    \ = false;\n        root = erase_one(root, key, deleted);\n        return deleted;\n\
+    \    }\n\n    /// @brief key \u3092\u3059\u3079\u3066\u524A\u9664\u3059\u308B\
+    .\n    int discard(const T key) {\n        Node *less, *mid_more, *mid, *more;\n\
+    \        split(root, key, less, mid_more);\n        split_upper(mid_more, key,\
+    \ mid, more);\n        int res = get_size(mid);\n        clear(mid);\n       \
+    \ root = merge(less, more);\n        return res;\n    }\n\n    /// @brief Treap\
+    \ \u3092\u7A7A\u306B\u3059\u308B.\n    void clear() { clear(root); root = nullptr;\
+    \ }\n\n    /// @brief \u30AD\u30FC\u304C\u542B\u307E\u308C\u3066\u3044\u308B\u304B\
+    \u5224\u5B9A\u3059\u308B.\n    bool contains(const T key) const {\n        Node*\
+    \ cur = root;\n        while (cur) {\n            if (cur->key == key) return\
+    \ true;\n            cur = (key < cur->key) ? cur->left : cur->right;\n      \
+    \  }\n        return false;\n    }\n\n    /// @brief x \u672A\u6E80 (\u307E\u305F\
+    \u306F\u4EE5\u4E0B) \u306E\u8981\u7D20\u306E\u500B\u6570\u3068\u7DCF\u548C\u3092\
+    \u6C42\u3081\u308B.\n    pair<int, T> query(const T x, bool equal = false) const\
+    \ {\n        Node* cur = root;\n        int count = 0;\n        T sum = T(0);\n\
+    \        while (cur) {\n            bool condition = equal ? (cur->key <= x) :\
+    \ (cur->key < x);\n            if (condition) {\n                count += get_size(cur->left)\
     \ + 1;\n                sum += get_weight(cur->left) + cur->key;\n           \
     \     cur = cur->right;\n            } else {\n                cur = cur->left;\n\
     \            }\n        }\n        return {count, sum};\n    }\n\n    /// @brief\
@@ -566,10 +576,11 @@ data:
   path: Data_Structure/Additive_Treap.hpp
   requiredBy:
   - Calculate/Slope_Trick.hpp
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-29 00:22:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yukicoder/2654.test.cpp
+  - verify/original/Additive_Treap.test.cpp
 documentation_of: Data_Structure/Additive_Treap.hpp
 layout: document
 redirect_from:

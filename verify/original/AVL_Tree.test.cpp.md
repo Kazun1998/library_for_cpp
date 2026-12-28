@@ -310,7 +310,11 @@ data:
     \ 1 + left_size + less_count_inner(node->right, key, equal);\n        } else {\n\
     \            return less_count_inner(node->left, key, equal);\n        }\n   \
     \ }\n\n    Node *root;\n\n    public:\n    Adelson_Velsky_and_Landis_Tree(): root(nullptr)\
-    \ {}\n    ~Adelson_Velsky_and_Landis_Tree() { clear(root); }\n\n    /// @brief\
+    \ {}\n    ~Adelson_Velsky_and_Landis_Tree() { clear(root); }\n\n    // \u30CE\u30FC\
+    \u30C9\u3092\u751F\u30DD\u30A4\u30F3\u30BF\u3067\u6240\u6709\u3059\u308B\u306E\
+    \u3067, \u30B3\u30D4\u30FC\u306F\u7981\u6B62\u3059\u308B.\n    Adelson_Velsky_and_Landis_Tree(const\
+    \ Adelson_Velsky_and_Landis_Tree&) = delete;\n    Adelson_Velsky_and_Landis_Tree&\
+    \ operator=(const Adelson_Velsky_and_Landis_Tree&) = delete;\n\n    /// @brief\
     \ AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B\u30AD\u30FC\u306E\
     \u6570\u3092\u6C42\u3081\u308B.\n    inline int size() const { return Node::size_of(root);\
     \ }\n\n    /// @brief AVL \u6728\u306B `key` \u306B\u5BFE\u5FDC\u3059\u308B\u30CE\
@@ -394,14 +398,17 @@ data:
     `key` \u4EE5\u4E0A\u300D\u306B\u306A\u308B.\n    inline int more_count(const K\
     \ &key, bool equal = false) const {\n        return size() - less_count(key, !equal);\n\
     \    }\n};\n#line 5 \"verify/original/AVL_Tree.test.cpp\"\n\nusing Tree = Adelson_Velsky_and_Landis_Tree<int,\
-    \ int>;\n\n// T \u306E\u5185\u5BB9\u304C M \u3068\u4E00\u81F4\u3059\u308B\u3053\
-    \u3068\u3092, const \u7248\u3068\u975E const \u7248\u306E find \u3067\u78BA\u304B\
-    \u3081\u308B.\nvoid check(Tree &T, const map<int, int> &M) {\n    const Tree &C\
-    \ = T;\n    assert(T.size() == int(M.size()));\n\n    for (int x = -1; x <= 20;\
-    \ x++) {\n        auto it = M.find(x);\n        int *p = T.find(x);\n        const\
-    \ int *q = C.find(x);\n        assert(p == q);\n        assert((p != nullptr)\
-    \ == (it != M.end()));\n        if (p != nullptr) { assert(*p == it->second);\
-    \ }\n    }\n\n    int k = 0;\n    for (auto [key, value]: M) { assert(C.kth_key(k++)\
+    \ int>;\n\n// \u30CE\u30FC\u30C9\u3092\u4E8C\u91CD\u306B\u89E3\u653E\u3057\u306A\
+    \u3044\u3088\u3046\u306B, \u30B3\u30D4\u30FC\u306F\u7981\u6B62\u3055\u308C\u3066\
+    \u3044\u308B.\nstatic_assert(!is_copy_constructible_v<Tree>);\nstatic_assert(!is_copy_assignable_v<Tree>);\n\
+    \n// T \u306E\u5185\u5BB9\u304C M \u3068\u4E00\u81F4\u3059\u308B\u3053\u3068\u3092\
+    , const \u7248\u3068\u975E const \u7248\u306E find \u3067\u78BA\u304B\u3081\u308B\
+    .\nvoid check(Tree &T, const map<int, int> &M) {\n    const Tree &C = T;\n   \
+    \ assert(T.size() == int(M.size()));\n\n    for (int x = -1; x <= 20; x++) {\n\
+    \        auto it = M.find(x);\n        int *p = T.find(x);\n        const int\
+    \ *q = C.find(x);\n        assert(p == q);\n        assert((p != nullptr) == (it\
+    \ != M.end()));\n        if (p != nullptr) { assert(*p == it->second); }\n   \
+    \ }\n\n    int k = 0;\n    for (auto [key, value]: M) { assert(C.kth_key(k++)\
     \ == key); }\n}\n\nvoid verify() {\n    // operator[] \u306F\u65E2\u5B58\u306E\
     \u30AD\u30FC\u306E\u5024\u3092\u4E0A\u66F8\u304D\u3057\u306A\u3044.\n    {\n \
     \       Tree T;\n        T[1] += 1;\n        T[1] += 1;\n        assert(T[1] ==\
@@ -433,26 +440,29 @@ data:
     \ {\n    verify();\n    cout << \"Hello World\" << endl;\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n#include \"../../template/template.hpp\"\n#include \"../../Data_Structure/AVL_Tree.hpp\"\
-    \n\nusing Tree = Adelson_Velsky_and_Landis_Tree<int, int>;\n\n// T \u306E\u5185\
-    \u5BB9\u304C M \u3068\u4E00\u81F4\u3059\u308B\u3053\u3068\u3092, const \u7248\u3068\
-    \u975E const \u7248\u306E find \u3067\u78BA\u304B\u3081\u308B.\nvoid check(Tree\
-    \ &T, const map<int, int> &M) {\n    const Tree &C = T;\n    assert(T.size() ==\
-    \ int(M.size()));\n\n    for (int x = -1; x <= 20; x++) {\n        auto it = M.find(x);\n\
-    \        int *p = T.find(x);\n        const int *q = C.find(x);\n        assert(p\
-    \ == q);\n        assert((p != nullptr) == (it != M.end()));\n        if (p !=\
-    \ nullptr) { assert(*p == it->second); }\n    }\n\n    int k = 0;\n    for (auto\
-    \ [key, value]: M) { assert(C.kth_key(k++) == key); }\n}\n\nvoid verify() {\n\
-    \    // operator[] \u306F\u65E2\u5B58\u306E\u30AD\u30FC\u306E\u5024\u3092\u4E0A\
-    \u66F8\u304D\u3057\u306A\u3044.\n    {\n        Tree T;\n        T[1] += 1;\n\
-    \        T[1] += 1;\n        assert(T[1] == 2);\n        assert(T.size() == 1);\n\
-    \n        // \u5B58\u5728\u3057\u306A\u3044\u30AD\u30FC\u306F V() \u3067\u8FFD\
-    \u52A0\u3055\u308C\u308B.\n        assert(T[5] == 0);\n        assert(T.size()\
-    \ == 2);\n\n        T.insert(3, 10);\n        assert(T[3] == 10);\n        T[3]\
-    \ = 20;\n        assert(*T.find(3) == 20);\n    }\n\n    // find \u306F\u30AD\u30FC\
-    \u3092\u8FFD\u52A0\u305B\u305A, \u8FD4\u308A\u5024\u306E\u30DD\u30A4\u30F3\u30BF\
-    \u304B\u3089\u5024\u3092\u5909\u66F4\u3067\u304D\u308B.\n    {\n        Tree T;\n\
-    \        assert(T.find(1) == nullptr);\n        assert(T.size() == 0);\n\n   \
-    \     T.insert(1, 10);\n        *T.find(1) = 30;\n        assert(T[1] == 30);\n\
+    \n\nusing Tree = Adelson_Velsky_and_Landis_Tree<int, int>;\n\n// \u30CE\u30FC\u30C9\
+    \u3092\u4E8C\u91CD\u306B\u89E3\u653E\u3057\u306A\u3044\u3088\u3046\u306B, \u30B3\
+    \u30D4\u30FC\u306F\u7981\u6B62\u3055\u308C\u3066\u3044\u308B.\nstatic_assert(!is_copy_constructible_v<Tree>);\n\
+    static_assert(!is_copy_assignable_v<Tree>);\n\n// T \u306E\u5185\u5BB9\u304C M\
+    \ \u3068\u4E00\u81F4\u3059\u308B\u3053\u3068\u3092, const \u7248\u3068\u975E const\
+    \ \u7248\u306E find \u3067\u78BA\u304B\u3081\u308B.\nvoid check(Tree &T, const\
+    \ map<int, int> &M) {\n    const Tree &C = T;\n    assert(T.size() == int(M.size()));\n\
+    \n    for (int x = -1; x <= 20; x++) {\n        auto it = M.find(x);\n       \
+    \ int *p = T.find(x);\n        const int *q = C.find(x);\n        assert(p ==\
+    \ q);\n        assert((p != nullptr) == (it != M.end()));\n        if (p != nullptr)\
+    \ { assert(*p == it->second); }\n    }\n\n    int k = 0;\n    for (auto [key,\
+    \ value]: M) { assert(C.kth_key(k++) == key); }\n}\n\nvoid verify() {\n    //\
+    \ operator[] \u306F\u65E2\u5B58\u306E\u30AD\u30FC\u306E\u5024\u3092\u4E0A\u66F8\
+    \u304D\u3057\u306A\u3044.\n    {\n        Tree T;\n        T[1] += 1;\n      \
+    \  T[1] += 1;\n        assert(T[1] == 2);\n        assert(T.size() == 1);\n\n\
+    \        // \u5B58\u5728\u3057\u306A\u3044\u30AD\u30FC\u306F V() \u3067\u8FFD\u52A0\
+    \u3055\u308C\u308B.\n        assert(T[5] == 0);\n        assert(T.size() == 2);\n\
+    \n        T.insert(3, 10);\n        assert(T[3] == 10);\n        T[3] = 20;\n\
+    \        assert(*T.find(3) == 20);\n    }\n\n    // find \u306F\u30AD\u30FC\u3092\
+    \u8FFD\u52A0\u305B\u305A, \u8FD4\u308A\u5024\u306E\u30DD\u30A4\u30F3\u30BF\u304B\
+    \u3089\u5024\u3092\u5909\u66F4\u3067\u304D\u308B.\n    {\n        Tree T;\n  \
+    \      assert(T.find(1) == nullptr);\n        assert(T.size() == 0);\n\n     \
+    \   T.insert(1, 10);\n        *T.find(1) = 30;\n        assert(T[1] == 30);\n\
     \    }\n\n    // int \u4EE5\u5916\u306E\u578B\n    {\n        Adelson_Velsky_and_Landis_Tree<string,\
     \ vector<int>> T;\n        T[\"a\"].emplace_back(1);\n        T[\"b\"].emplace_back(2);\n\
     \        T[\"a\"].emplace_back(3);\n        assert((T[\"a\"] == vector<int>{1,\
@@ -483,7 +493,7 @@ data:
   isVerificationFile: true
   path: verify/original/AVL_Tree.test.cpp
   requiredBy: []
-  timestamp: '2026-12-29 00:12:17+09:00'
+  timestamp: '2026-12-29 00:22:44+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/AVL_Tree.test.cpp

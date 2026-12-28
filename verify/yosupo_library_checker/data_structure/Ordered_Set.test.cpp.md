@@ -310,7 +310,11 @@ data:
     \ 1 + left_size + less_count_inner(node->right, key, equal);\n        } else {\n\
     \            return less_count_inner(node->left, key, equal);\n        }\n   \
     \ }\n\n    Node *root;\n\n    public:\n    Adelson_Velsky_and_Landis_Tree(): root(nullptr)\
-    \ {}\n    ~Adelson_Velsky_and_Landis_Tree() { clear(root); }\n\n    /// @brief\
+    \ {}\n    ~Adelson_Velsky_and_Landis_Tree() { clear(root); }\n\n    // \u30CE\u30FC\
+    \u30C9\u3092\u751F\u30DD\u30A4\u30F3\u30BF\u3067\u6240\u6709\u3059\u308B\u306E\
+    \u3067, \u30B3\u30D4\u30FC\u306F\u7981\u6B62\u3059\u308B.\n    Adelson_Velsky_and_Landis_Tree(const\
+    \ Adelson_Velsky_and_Landis_Tree&) = delete;\n    Adelson_Velsky_and_Landis_Tree&\
+    \ operator=(const Adelson_Velsky_and_Landis_Tree&) = delete;\n\n    /// @brief\
     \ AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B\u30AD\u30FC\u306E\
     \u6570\u3092\u6C42\u3081\u308B.\n    inline int size() const { return Node::size_of(root);\
     \ }\n\n    /// @brief AVL \u6728\u306B `key` \u306B\u5BFE\u5FDC\u3059\u308B\u30CE\
@@ -430,7 +434,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/data_structure/Ordered_Set.test.cpp
   requiredBy: []
-  timestamp: '2026-12-29 00:12:17+09:00'
+  timestamp: '2026-12-29 00:22:44+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Ordered_Set.test.cpp

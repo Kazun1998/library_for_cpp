@@ -252,8 +252,11 @@ data:
     \ : Treap() {\n        for (auto it = first; it != last; ++it) insert(*it);\n\
     \    }\n\n    template<class Container>\n    Treap(const Container& container)\
     \ : Treap() {\n        for (const auto& x : container) insert(x);\n    }\n\n \
-    \   ~Treap() { clear(root); }\n\n    size_t size() const { return get_size(root);\
-    \ }\n\n    bool empty() const { return size() == 0; }\n\n    static Node* merge(Node*\
+    \   ~Treap() { clear(root); }\n\n    // \u30CE\u30FC\u30C9\u3092\u751F\u30DD\u30A4\
+    \u30F3\u30BF\u3067\u6240\u6709\u3059\u308B\u306E\u3067, \u30B3\u30D4\u30FC\u306F\
+    \u7981\u6B62\u3059\u308B.\n    Treap(const Treap&) = delete;\n    Treap& operator=(const\
+    \ Treap&) = delete;\n\n    size_t size() const { return get_size(root); }\n\n\
+    \    bool empty() const { return size() == 0; }\n\n    static Node* merge(Node*\
     \ first, Node* second) {\n        if (!first || !second) return first ? first\
     \ : second;\n\n        if (first->priority > second->priority) {\n           \
     \ first->right = merge(first->right, second);\n            return update(first);\n\
@@ -319,14 +322,20 @@ data:
     \ }\n\n    T pop_min() {\n        T res = min();\n        erase(res);\n      \
     \  return res;\n    }\n\n    T pop_max() {\n        T res = max();\n        erase(res);\n\
     \        return res;\n    }\n};\n#line 5 \"verify/original/Treap.test.cpp\"\n\n\
-    void verify() {\n    Treap<double> T;\n    T.insert(1.0); T.insert(1.5); T.insert(2.0);\n\
+    // \u30CE\u30FC\u30C9\u3092\u4E8C\u91CD\u306B\u89E3\u653E\u3057\u306A\u3044\u3088\
+    \u3046\u306B, \u30B3\u30D4\u30FC\u306F\u7981\u6B62\u3055\u308C\u3066\u3044\u308B\
+    .\nstatic_assert(!is_copy_constructible_v<Treap<int>>);\nstatic_assert(!is_copy_assignable_v<Treap<int>>);\n\
+    \nvoid verify() {\n    Treap<double> T;\n    T.insert(1.0); T.insert(1.5); T.insert(2.0);\n\
     \n    assert(T.erase(1.0));\n    assert(T.size() == 2 && T.contains(1.5) && T.contains(2.0));\n\
     \n    Treap<string> U;\n    U.insert(\"a\"); U.insert(\"b\");\n    assert(U.erase(\"\
     a\"));\n    assert(U.size() == 1 && U.contains(\"b\"));\n}\n\nint main() {\n \
     \   verify();\n    cout << \"Hello World\" << endl;\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n#include \"../../template/template.hpp\"\n#include \"../../Data_Structure/Treap.hpp\"\
-    \n\nvoid verify() {\n    Treap<double> T;\n    T.insert(1.0); T.insert(1.5); T.insert(2.0);\n\
+    \n\n// \u30CE\u30FC\u30C9\u3092\u4E8C\u91CD\u306B\u89E3\u653E\u3057\u306A\u3044\
+    \u3088\u3046\u306B, \u30B3\u30D4\u30FC\u306F\u7981\u6B62\u3055\u308C\u3066\u3044\
+    \u308B.\nstatic_assert(!is_copy_constructible_v<Treap<int>>);\nstatic_assert(!is_copy_assignable_v<Treap<int>>);\n\
+    \nvoid verify() {\n    Treap<double> T;\n    T.insert(1.0); T.insert(1.5); T.insert(2.0);\n\
     \n    assert(T.erase(1.0));\n    assert(T.size() == 2 && T.contains(1.5) && T.contains(2.0));\n\
     \n    Treap<string> U;\n    U.insert(\"a\"); U.insert(\"b\");\n    assert(U.erase(\"\
     a\"));\n    assert(U.size() == 1 && U.contains(\"b\"));\n}\n\nint main() {\n \
@@ -343,7 +352,7 @@ data:
   isVerificationFile: true
   path: verify/original/Treap.test.cpp
   requiredBy: []
-  timestamp: '2026-12-13 20:34:59+09:00'
+  timestamp: '2026-12-29 00:22:44+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/Treap.test.cpp

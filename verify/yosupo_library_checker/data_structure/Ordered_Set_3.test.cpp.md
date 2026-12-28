@@ -253,8 +253,11 @@ data:
     \ : Treap() {\n        for (auto it = first; it != last; ++it) insert(*it);\n\
     \    }\n\n    template<class Container>\n    Treap(const Container& container)\
     \ : Treap() {\n        for (const auto& x : container) insert(x);\n    }\n\n \
-    \   ~Treap() { clear(root); }\n\n    size_t size() const { return get_size(root);\
-    \ }\n\n    bool empty() const { return size() == 0; }\n\n    static Node* merge(Node*\
+    \   ~Treap() { clear(root); }\n\n    // \u30CE\u30FC\u30C9\u3092\u751F\u30DD\u30A4\
+    \u30F3\u30BF\u3067\u6240\u6709\u3059\u308B\u306E\u3067, \u30B3\u30D4\u30FC\u306F\
+    \u7981\u6B62\u3059\u308B.\n    Treap(const Treap&) = delete;\n    Treap& operator=(const\
+    \ Treap&) = delete;\n\n    size_t size() const { return get_size(root); }\n\n\
+    \    bool empty() const { return size() == 0; }\n\n    static Node* merge(Node*\
     \ first, Node* second) {\n        if (!first || !second) return first ? first\
     \ : second;\n\n        if (first->priority > second->priority) {\n           \
     \ first->right = merge(first->right, second);\n            return update(first);\n\
@@ -354,7 +357,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/data_structure/Ordered_Set_3.test.cpp
   requiredBy: []
-  timestamp: '2026-12-13 20:34:57+09:00'
+  timestamp: '2026-12-29 00:22:44+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Ordered_Set_3.test.cpp

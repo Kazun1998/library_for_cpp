@@ -974,6 +974,9 @@ data:
       path: verify/original/AVL_Tree.test.cpp
       title: verify/original/AVL_Tree.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Additive_Treap.test.cpp
+      title: verify/original/Additive_Treap.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Best_Sum.test.cpp
       title: verify/original/Best_Sum.test.cpp
     - icon: ':heavy_check_mark:'
