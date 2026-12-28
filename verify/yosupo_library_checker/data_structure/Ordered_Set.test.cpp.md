@@ -246,45 +246,42 @@ data:
     \       Node *x = this;\n            Node *y = x->left;\n            Node *z =\
     \ y->right;\n\n            y->right = x;\n            x->left = z;\n\n       \
     \     x->set_height();\n            y->set_height();\n\n            x->set_size();\n\
-    \            y->set_size();\n\n            return y;\n        }\n\n        static\
-    \ const Node* find_dig(const Node* node, const K &key) {\n            if (node\
-    \ == nullptr) { return nullptr; }\n\n            if (key == node->key) { return\
-    \ node; }\n\n            return key < node->key ? find_dig(node->left, key) :\
-    \ find_dig(node->right, key);\n        }\n    };\n\n    private:\n    Node* insert_inner(Node\
-    \ *node, const K &key, const V &value) {\n        if (node == nullptr) { return\
-    \ new Node(key, value); }\n\n        if (key == node->key) {\n            node->value\
-    \ = value;\n            return node;\n        }\n\n        if (key < node->key)\
-    \ {\n            node->left = insert_inner(node->left, key, value);\n        }\
-    \ else {\n            node->right = insert_inner(node->right, key, value);\n \
-    \       }\n\n        node->set_height();\n        node->set_size();\n\n      \
-    \  int bias = node->get_bias();\n\n        // Case I: Left Left\n        if (bias\
-    \ > 1 && key < node->left->key) {\n            return node->right_rotation();\n\
-    \        }\n\n        // Case II: Right Right\n        if (bias < -1 && key >\
-    \ node->right->key) {\n            return node->left_rotation();\n        }\n\n\
-    \        // Case III: Left Right\n        if (bias > 1 && key > node->left->key)\
-    \ {\n            node->left = node->left->left_rotation();\n            return\
-    \ node->right_rotation();\n        }\n\n        // Case IV: Right Left\n     \
-    \   if (bias < -1 && key < node->right->key) {\n            node->right = node->right->right_rotation();\n\
-    \            return node->left_rotation();\n        }\n\n        return node;\n\
-    \    }\n\n    Node* delete_inner(Node *node, const K &key) {\n        if (node\
-    \ == nullptr) { return node; }\n        else if (key < node->key) {\n        \
-    \    node->left = delete_inner(node->left, key);\n        } else if (key > node->key)\
-    \ {\n            node->right = delete_inner(node->right, key);\n        } else\
-    \ {\n            if (node->left == nullptr) {\n                Node *tmp = node->right;\n\
-    \                delete node;\n                return tmp;\n            } else\
-    \ if (node->right == nullptr) {\n                Node *tmp = node->left;\n   \
-    \             delete node;\n                return tmp;\n            }\n\n   \
-    \         Node *tmp = node->right;\n            while (tmp->left != nullptr) {\n\
-    \                tmp = tmp->left;\n            }\n\n            node->key = tmp->key;\n\
-    \            node->value = tmp->value;\n            node->right = delete_inner(node->right,\
-    \ tmp->key);\n        }\n\n        if (node == nullptr) { return node; }\n\n \
-    \       node->set_height();\n        node->set_size();\n\n        int bias = node->get_bias();\n\
-    \n        // Case I: Left Left\n        if (bias > 1 && node->left->get_bias()\
-    \ >= 0) {\n            return node->right_rotation();\n        }\n\n        //\
-    \ Case II: Right Right\n        if (bias < -1 && node->right->get_bias() <= 0)\
-    \ {\n            return node->left_rotation();\n        }\n\n        // Case III:\
-    \ Left Right\n        if (bias > 1 && node->left->get_bias() < 0) {\n        \
-    \    node->left = node->left->left_rotation();\n            return node->right_rotation();\n\
+    \            y->set_size();\n\n            return y;\n        }\n    };\n\n  \
+    \  private:\n    Node* insert_inner(Node *node, const K &key, const V &value)\
+    \ {\n        if (node == nullptr) { return new Node(key, value); }\n\n       \
+    \ if (key == node->key) {\n            node->value = value;\n            return\
+    \ node;\n        }\n\n        if (key < node->key) {\n            node->left =\
+    \ insert_inner(node->left, key, value);\n        } else {\n            node->right\
+    \ = insert_inner(node->right, key, value);\n        }\n\n        node->set_height();\n\
+    \        node->set_size();\n\n        int bias = node->get_bias();\n\n       \
+    \ // Case I: Left Left\n        if (bias > 1 && key < node->left->key) {\n   \
+    \         return node->right_rotation();\n        }\n\n        // Case II: Right\
+    \ Right\n        if (bias < -1 && key > node->right->key) {\n            return\
+    \ node->left_rotation();\n        }\n\n        // Case III: Left Right\n     \
+    \   if (bias > 1 && key > node->left->key) {\n            node->left = node->left->left_rotation();\n\
+    \            return node->right_rotation();\n        }\n\n        // Case IV:\
+    \ Right Left\n        if (bias < -1 && key < node->right->key) {\n           \
+    \ node->right = node->right->right_rotation();\n            return node->left_rotation();\n\
+    \        }\n\n        return node;\n    }\n\n    Node* delete_inner(Node *node,\
+    \ const K &key) {\n        if (node == nullptr) { return node; }\n        else\
+    \ if (key < node->key) {\n            node->left = delete_inner(node->left, key);\n\
+    \        } else if (key > node->key) {\n            node->right = delete_inner(node->right,\
+    \ key);\n        } else {\n            if (node->left == nullptr) {\n        \
+    \        Node *tmp = node->right;\n                delete node;\n            \
+    \    return tmp;\n            } else if (node->right == nullptr) {\n         \
+    \       Node *tmp = node->left;\n                delete node;\n              \
+    \  return tmp;\n            }\n\n            Node *tmp = node->right;\n      \
+    \      while (tmp->left != nullptr) {\n                tmp = tmp->left;\n    \
+    \        }\n\n            node->key = tmp->key;\n            node->value = tmp->value;\n\
+    \            node->right = delete_inner(node->right, tmp->key);\n        }\n\n\
+    \        if (node == nullptr) { return node; }\n\n        node->set_height();\n\
+    \        node->set_size();\n\n        int bias = node->get_bias();\n\n       \
+    \ // Case I: Left Left\n        if (bias > 1 && node->left->get_bias() >= 0) {\n\
+    \            return node->right_rotation();\n        }\n\n        // Case II:\
+    \ Right Right\n        if (bias < -1 && node->right->get_bias() <= 0) {\n    \
+    \        return node->left_rotation();\n        }\n\n        // Case III: Left\
+    \ Right\n        if (bias > 1 && node->left->get_bias() < 0) {\n            node->left\
+    \ = node->left->left_rotation();\n            return node->right_rotation();\n\
     \        }\n\n        // Case IV: Right Left\n        if (bias < -1 && node->right->get_bias()\
     \ > 0) {\n            node->right = node->right->right_rotation();\n         \
     \   return node->left_rotation();\n        }\n\n        return node;\n    }\n\n\
@@ -300,42 +297,42 @@ data:
     \ : (key > node->key);\n\n            if (condition) {\n                predecessor\
     \ = node;\n                node = node->right;\n            } else {\n       \
     \         node = node->left;\n            }\n        }\n        return predecessor;\n\
-    \    }\n\n    inline const Node* find_inner(const K &key) {\n        return Node::find_dig(root,\
-    \ key);\n    }\n\n    const Node* find_inner(const K &key) const {\n        const\
-    \ Node *node = root;\n\n        while (node != nullptr) {\n            if (key\
-    \ == node->key) { return node; }\n            node = (key < node->key) ? node->left\
-    \ : node->right;\n        }\n\n        return nullptr;\n    }\n\n    void clear(Node*\
-    \ node) {\n        if (node == nullptr) return;\n        clear(node->left);\n\
-    \        clear(node->right);\n        delete node;\n    }\n\n    int less_count_inner(Node\
-    \ *node, const K &key, bool equal) const {\n        if (node == nullptr) { return\
-    \ 0; }\n\n        bool condition = equal ? (node->key <= key) : (node->key < key);\n\
-    \n        if (condition) {\n            int left_size = Node::size_of(node->left);\n\
-    \            return 1 + left_size + less_count_inner(node->right, key, equal);\n\
-    \        } else {\n            return less_count_inner(node->left, key, equal);\n\
-    \        }\n    }\n\n    Node *root;\n\n    public:\n    Adelson_Velsky_and_Landis_Tree():\
-    \ root(nullptr) {}\n    ~Adelson_Velsky_and_Landis_Tree() { clear(root); }\n\n\
-    \    /// @brief AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B\u30AD\
-    \u30FC\u306E\u6570\u3092\u6C42\u3081\u308B.\n    inline int size() const { return\
-    \ Node::size_of(root); }\n\n    /// @brief AVL \u6728\u306B `key` \u306B\u5BFE\
-    \u5FDC\u3059\u308B\u30CE\u30FC\u30C9\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param\
-    \ key \u30AD\u30FC\n    inline void insert(const K &key) { insert(key, V()); }\n\
-    \n    /// @brief AVL \u6728\u306B `key`, `value` \u306B\u5BFE\u5FDC\u3059\u308B\
-    \u30CE\u30FC\u30C9\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param key \u30AD\u30FC\
-    \n    /// @param value \u30D0\u30EA\u30E5\u30FC\n    inline void insert(const\
-    \ K &key, const V &value) {\n        root = insert_inner(root, key, value);\n\
-    \    }\n\n    inline void discard(const K &key) { root = delete_inner(root, key);\
-    \ }\n\n    /// @brief AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B\
-    \ `key` \u3088\u308A\u5927\u304D\u3044\u30AD\u30FC\u306E\u3046\u3061\u306E\u6700\
-    \u5C0F\u306E\u30AD\u30FC\u3092\u6C42\u3081\u308B.\n    /// @param key \u95BE\u5024\
-    \n    /// @param equal `true` \u306B\u3059\u308B\u3068, \u300C`key` \u3088\u308A\
-    \u5927\u304D\u3044\u300D\u304C\u300C`key` \u4EE5\u4E0A\u300D\u306B\u306A\u308B\
-    .\n    K next(const K &key, bool equal = true) const {\n        const Node *successor\
-    \ = next_inner(key, equal);\n\n        if (successor == nullptr) { throw std::out_of_range(\"\
-    Successor key not found (out of range).\"); }\n\n        return successor->key;\n\
-    \    }\n\n    /// @brief AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B\
-    \ `key` \u3088\u308A\u5927\u304D\u3044\u30AD\u30FC\u306E\u3046\u3061\u306E\u6700\
-    \u5C0F\u306E\u30AD\u30FC\u3092\u6C42\u3081\u308B.\n    /// @param key \u95BE\u5024\
-    \n    /// @param default_value `key` \u3088\u308A\u5927\u304D\u3044\u30AD\u30FC\
+    \    }\n\n    inline Node* find_inner(const K &key) {\n        return const_cast<Node*>(as_const(*this).find_inner(key));\n\
+    \    }\n\n    const Node* find_inner(const K &key) const {\n        const Node\
+    \ *node = root;\n\n        while (node != nullptr) {\n            if (key == node->key)\
+    \ { return node; }\n            node = (key < node->key) ? node->left : node->right;\n\
+    \        }\n\n        return nullptr;\n    }\n\n    void clear(Node* node) {\n\
+    \        if (node == nullptr) return;\n        clear(node->left);\n        clear(node->right);\n\
+    \        delete node;\n    }\n\n    int less_count_inner(Node *node, const K &key,\
+    \ bool equal) const {\n        if (node == nullptr) { return 0; }\n\n        bool\
+    \ condition = equal ? (node->key <= key) : (node->key < key);\n\n        if (condition)\
+    \ {\n            int left_size = Node::size_of(node->left);\n            return\
+    \ 1 + left_size + less_count_inner(node->right, key, equal);\n        } else {\n\
+    \            return less_count_inner(node->left, key, equal);\n        }\n   \
+    \ }\n\n    Node *root;\n\n    public:\n    Adelson_Velsky_and_Landis_Tree(): root(nullptr)\
+    \ {}\n    ~Adelson_Velsky_and_Landis_Tree() { clear(root); }\n\n    /// @brief\
+    \ AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B\u30AD\u30FC\u306E\
+    \u6570\u3092\u6C42\u3081\u308B.\n    inline int size() const { return Node::size_of(root);\
+    \ }\n\n    /// @brief AVL \u6728\u306B `key` \u306B\u5BFE\u5FDC\u3059\u308B\u30CE\
+    \u30FC\u30C9\u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param key \u30AD\u30FC\n\
+    \    inline void insert(const K &key) { insert(key, V()); }\n\n    /// @brief\
+    \ AVL \u6728\u306B `key`, `value` \u306B\u5BFE\u5FDC\u3059\u308B\u30CE\u30FC\u30C9\
+    \u3092\u8FFD\u52A0\u3059\u308B.\n    /// @param key \u30AD\u30FC\n    /// @param\
+    \ value \u30D0\u30EA\u30E5\u30FC\n    inline void insert(const K &key, const V\
+    \ &value) {\n        root = insert_inner(root, key, value);\n    }\n\n    inline\
+    \ void discard(const K &key) { root = delete_inner(root, key); }\n\n    /// @brief\
+    \ AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B `key` \u3088\u308A\
+    \u5927\u304D\u3044\u30AD\u30FC\u306E\u3046\u3061\u306E\u6700\u5C0F\u306E\u30AD\
+    \u30FC\u3092\u6C42\u3081\u308B.\n    /// @param key \u95BE\u5024\n    /// @param\
+    \ equal `true` \u306B\u3059\u308B\u3068, \u300C`key` \u3088\u308A\u5927\u304D\u3044\
+    \u300D\u304C\u300C`key` \u4EE5\u4E0A\u300D\u306B\u306A\u308B.\n    K next(const\
+    \ K &key, bool equal = true) const {\n        const Node *successor = next_inner(key,\
+    \ equal);\n\n        if (successor == nullptr) { throw std::out_of_range(\"Successor\
+    \ key not found (out of range).\"); }\n\n        return successor->key;\n    }\n\
+    \n    /// @brief AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B `key`\
+    \ \u3088\u308A\u5927\u304D\u3044\u30AD\u30FC\u306E\u3046\u3061\u306E\u6700\u5C0F\
+    \u306E\u30AD\u30FC\u3092\u6C42\u3081\u308B.\n    /// @param key \u95BE\u5024\n\
+    \    /// @param default_value `key` \u3088\u308A\u5927\u304D\u3044\u30AD\u30FC\
     \u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306E\u8FD4\u308A\u5024\n   \
     \ /// @param equal `true` \u306B\u3059\u308B\u3068, \u300C`key` \u3088\u308A\u5927\
     \u304D\u3044\u300D\u304C\u300C`key` \u4EE5\u4E0A\u300D\u306B\u306A\u308B.\n  \
@@ -359,38 +356,44 @@ data:
     \u308B.\n    K previous(const K &key, const K &default_value, bool equal = true)\
     \ const {\n        const Node *predecessor = previous_inner(key, equal);\n\n \
     \       return (predecessor != nullptr) ? predecessor->key : default_value;\n\
-    \    }\n\n    V& operator[](const K &key) {\n        insert(key);\n        return\
-    \ find_inner(key)->value;\n    }\n\n    /// @brief AVL \u6728\u306B\u304A\u3051\
+    \    }\n\n    /// @brief AVL \u6728\u306B\u304A\u3051\u308B `key` \u306B\u5BFE\
+    \u5FDC\u3059\u308B\u30D0\u30EA\u30E5\u30FC\u3078\u306E\u53C2\u7167\u3092\u6C42\
+    \u3081\u308B. `key` \u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F, \u30D0\
+    \u30EA\u30E5\u30FC\u3092 `V()` \u3068\u3057\u3066\u8FFD\u52A0\u3059\u308B.\n \
+    \   /// @param key \u691C\u7D22\u30AD\u30FC\n    V& operator[](const K &key) {\n\
+    \        Node *node = find_inner(key);\n        if (node == nullptr) {\n     \
+    \       insert(key);\n            node = find_inner(key);\n        }\n\n     \
+    \   return node->value;\n    }\n\n    /// @brief AVL \u6728\u306B\u304A\u3051\u308B\
+    \ `key` \u306B\u5BFE\u5FDC\u3059\u30D0\u30EA\u30E5\u30FC\u3092\u6C42\u3081\u308B\
+    .\n    /// @param key \u691C\u7D22\u30AD\u30FC\n    inline V* find(const K &key)\
+    \ {\n        Node *node = find_inner(key);\n        return (node == nullptr) ?\
+    \ nullptr : &(node->value);\n    }\n\n    /// @brief AVL \u6728\u306B\u304A\u3051\
     \u308B `key` \u306B\u5BFE\u5FDC\u3059\u30D0\u30EA\u30E5\u30FC\u3092\u6C42\u3081\
-    \u308B.\n    /// @param key \u691C\u7D22\u30AD\u30FC\n    inline V* find(const\
-    \ K &key) {\n        Node *node = find_inner(key);\n        return (node == nullptr)\
-    \ ? nullptr : &(node->value);\n    }\n\n    \n    /// @brief AVL \u6728\u306B\u304A\
-    \u3051\u308B `key` \u306B\u5BFE\u5FDC\u3059\u30D0\u30EA\u30E5\u30FC\u3092\u6C42\
-    \u3081\u308B.\n    /// @param key \u691C\u7D22\u30AD\u30FC\n    inline const V*\
-    \ find(const K &key) const {\n        const Node *node = find_inner(key);\n  \
-    \      return (node == nullptr) ? nullptr : &(node->value);\n    }\n\n    ///\
-    \ @brief AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B\u6607\u9806\
-    \ `k` (0-indexed) \u756A\u76EE\u306E\u30AD\u30FC\u3092\u6C42\u3081\u308B.\n  \
-    \  /// @param k \u756A\u53F7 (`k` < 0 \u306B\u3059\u308B\u3068, \u964D\u9806 |`k`|\
-    \ (1-indexed) \u756A\u76EE\u306B\u306A\u308B).\n    const K& kth_key(int k) const\
-    \ {\n        if (k < 0) { k += size(); }\n\n        if(!(0 <= k && k < size()))\
-    \ { throw std::out_of_range(\"Index k is out of bounds.\"); }\n\n        const\
-    \ Node *node = root;\n        while (true) {\n            int t = Node::size_of(node->left);\n\
-    \n            if (k == t) { return node->key; }\n            else if (k < t) {\
-    \ node = node->left; }\n            else {\n                k -= t + 1;\n    \
-    \            node = node->right;\n            }\n        }\n    }\n\n    /// @brief\
-    \ AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B `key` \u672A\u6E80\
-    \u306E\u30CE\u30FC\u30C9\u306E\u6570\u3092\u6C42\u3081\u308B.\n    /// @param\
-    \ key \u95BE\u5024\n    /// @param equal `true` \u306B\u3059\u308B\u3068, \u300C\
-    `key` \u672A\u6E80\u300D\u304C\u300C`key` \u4EE5\u4E0B\u300D\u306B\u306A\u308B\
-    .\n    int less_count(const K &key, bool equal = false) const {\n        return\
-    \ less_count_inner(root, key, equal);\n    }\n\n    /// @brief AVL \u6728\u306B\
-    \u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B `key` \u3088\u308A\u5927\u304D\u3044\
-    \u30CE\u30FC\u30C9\u306E\u6570\u3092\u6C42\u3081\u308B.\n    /// @param key \u95BE\
-    \u5024\n    /// @param equal `true` \u306B\u3059\u308B\u3068, \u300C`key` \u3088\
-    \u308A\u5927\u304D\u3044\u300D\u304C\u300C`key` \u4EE5\u4E0A\u300D\u306B\u306A\
-    \u308B.\n    inline int more_count(const K &key, bool equal = false) const {\n\
-    \        return size() - less_count(key, !equal);\n    }\n};\n#line 5 \"verify/yosupo_library_checker/data_structure/Ordered_Set.test.cpp\"\
+    \u308B.\n    /// @param key \u691C\u7D22\u30AD\u30FC\n    inline const V* find(const\
+    \ K &key) const {\n        const Node *node = find_inner(key);\n        return\
+    \ (node == nullptr) ? nullptr : &(node->value);\n    }\n\n    /// @brief AVL \u6728\
+    \u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B\u6607\u9806 `k` (0-indexed) \u756A\
+    \u76EE\u306E\u30AD\u30FC\u3092\u6C42\u3081\u308B.\n    /// @param k \u756A\u53F7\
+    \ (`k` < 0 \u306B\u3059\u308B\u3068, \u964D\u9806 |`k`| (1-indexed) \u756A\u76EE\
+    \u306B\u306A\u308B).\n    const K& kth_key(int k) const {\n        if (k < 0)\
+    \ { k += size(); }\n\n        if(!(0 <= k && k < size())) { throw std::out_of_range(\"\
+    Index k is out of bounds.\"); }\n\n        const Node *node = root;\n        while\
+    \ (true) {\n            int t = Node::size_of(node->left);\n\n            if (k\
+    \ == t) { return node->key; }\n            else if (k < t) { node = node->left;\
+    \ }\n            else {\n                k -= t + 1;\n                node = node->right;\n\
+    \            }\n        }\n    }\n\n    /// @brief AVL \u6728\u306B\u4FDD\u5B58\
+    \u3055\u308C\u3066\u3044\u308B `key` \u672A\u6E80\u306E\u30CE\u30FC\u30C9\u306E\
+    \u6570\u3092\u6C42\u3081\u308B.\n    /// @param key \u95BE\u5024\n    /// @param\
+    \ equal `true` \u306B\u3059\u308B\u3068, \u300C`key` \u672A\u6E80\u300D\u304C\u300C\
+    `key` \u4EE5\u4E0B\u300D\u306B\u306A\u308B.\n    int less_count(const K &key,\
+    \ bool equal = false) const {\n        return less_count_inner(root, key, equal);\n\
+    \    }\n\n    /// @brief AVL \u6728\u306B\u4FDD\u5B58\u3055\u308C\u3066\u3044\u308B\
+    \ `key` \u3088\u308A\u5927\u304D\u3044\u30CE\u30FC\u30C9\u306E\u6570\u3092\u6C42\
+    \u3081\u308B.\n    /// @param key \u95BE\u5024\n    /// @param equal `true` \u306B\
+    \u3059\u308B\u3068, \u300C`key` \u3088\u308A\u5927\u304D\u3044\u300D\u304C\u300C\
+    `key` \u4EE5\u4E0A\u300D\u306B\u306A\u308B.\n    inline int more_count(const K\
+    \ &key, bool equal = false) const {\n        return size() - less_count(key, !equal);\n\
+    \    }\n};\n#line 5 \"verify/yosupo_library_checker/data_structure/Ordered_Set.test.cpp\"\
     \n\nint main() {\n    int N, Q; cin >> N >> Q;\n    Adelson_Velsky_and_Landis_Tree<int,\
     \ int> S;\n\n    for (int i = 0; i < N; i++) {\n        int a; cin >> a;\n   \
     \     S.insert(a);\n    }\n\n    for (int q = 0; q < Q; q++) {\n        int t,\
@@ -427,7 +430,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/data_structure/Ordered_Set.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-29 00:12:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/data_structure/Ordered_Set.test.cpp

@@ -827,6 +827,9 @@ data:
     path: verify/aizu_online_judge/ntl/1E.test.cpp
     title: verify/aizu_online_judge/ntl/1E.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/AVL_Tree.test.cpp
+    title: verify/original/AVL_Tree.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Best_Sum.test.cpp
     title: verify/original/Best_Sum.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1891,6 +1894,7 @@ data:
   - verify/original/Union_Find.test.cpp
   - verify/original/Stern_Brocot_Tree.test.cpp
   - verify/original/Two_SAT.test.cpp
+  - verify/original/AVL_Tree.test.cpp
   - verify/original/Lazy_Segment_Tree_Binary_Search.test.cpp
   - verify/original/Binary_Trie.test.cpp
   - verify/original/Coloring_Union_Find.test.cpp
