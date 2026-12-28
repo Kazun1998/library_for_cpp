@@ -5,6 +5,10 @@
 
 using Tree = Adelson_Velsky_and_Landis_Tree<int, int>;
 
+// ノードを二重に解放しないように, コピーは禁止されている.
+static_assert(!is_copy_constructible_v<Tree>);
+static_assert(!is_copy_assignable_v<Tree>);
+
 // T の内容が M と一致することを, const 版と非 const 版の find で確かめる.
 void check(Tree &T, const map<int, int> &M) {
     const Tree &C = T;
