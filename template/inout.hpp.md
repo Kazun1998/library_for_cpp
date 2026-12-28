@@ -857,6 +857,9 @@ data:
     path: verify/original/Double_Add_Convolution.test.cpp
     title: verify/original/Double_Add_Convolution.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Dual_Heap.test.cpp
+    title: verify/original/Dual_Heap.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Fraction.test.cpp
     title: verify/original/Fraction.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1766,6 +1769,7 @@ data:
   - verify/original/Odd_Montgomery_Multiplication.test.cpp
   - verify/original/Best_Sum.test.cpp
   - verify/original/Functional_Graph.test.cpp
+  - verify/original/Dual_Heap.test.cpp
   - verify/original/Imos_1.test.cpp
   - verify/original/Fraction.test.cpp
   - verify/original/Segment_Tree.test.cpp

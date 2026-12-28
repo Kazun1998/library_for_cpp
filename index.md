@@ -1001,6 +1001,9 @@ data:
       path: verify/original/Double_Add_Convolution.test.cpp
       title: verify/original/Double_Add_Convolution.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Dual_Heap.test.cpp
+      title: verify/original/Dual_Heap.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Fraction.test.cpp
       title: verify/original/Fraction.test.cpp
     - icon: ':heavy_check_mark:'

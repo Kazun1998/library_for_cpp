@@ -25,6 +25,9 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Dual_Heap.test.cpp
+    title: verify/original/Dual_Heap.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Double-Ended_Priority_Queue.test.cpp
     title: verify/yosupo_library_checker/data_structure/Double-Ended_Priority_Queue.test.cpp
   _isVerificationFailed: false
@@ -230,9 +233,9 @@ data:
     \ std::vector<O> &data) : _size(data.size()) {\n        for (const O &a: data)\
     \ { count_map[a]++; }\n\n        for (auto const& [a, ignore]: count_map) {\n\
     \            small.emplace(a);\n            large.emplace(a);\n        }\n   \
-    \ }\n\n    Dual_Heap(): Dual_Heap({}) {};\n\n    void push(const O &x) {\n   \
-    \     _size++;\n\n        auto [it, inserted] = count_map.try_emplace(x, 1);\n\
-    \n        if (inserted) {\n            small.emplace(x);\n            large.emplace(x);\n\
+    \ }\n\n    Dual_Heap(): Dual_Heap(vector<O>{}) {}\n\n    void push(const O &x)\
+    \ {\n        _size++;\n\n        auto [it, inserted] = count_map.try_emplace(x,\
+    \ 1);\n\n        if (inserted) {\n            small.emplace(x);\n            large.emplace(x);\n\
     \        } else {\n            it->second++;\n        }\n    }\n\n    bool discard(const\
     \ O &x) {\n        if(!contains(x)) { return false; }\n\n        count_map[x]--;\n\
     \        _size--;\n\n        if(count_map[x] == 0) { count_map.erase(x); }\n\n\
@@ -259,9 +262,9 @@ data:
     \ std::vector<O> &data) : _size(data.size()) {\n        for (const O &a: data)\
     \ { count_map[a]++; }\n\n        for (auto const& [a, ignore]: count_map) {\n\
     \            small.emplace(a);\n            large.emplace(a);\n        }\n   \
-    \ }\n\n    Dual_Heap(): Dual_Heap({}) {};\n\n    void push(const O &x) {\n   \
-    \     _size++;\n\n        auto [it, inserted] = count_map.try_emplace(x, 1);\n\
-    \n        if (inserted) {\n            small.emplace(x);\n            large.emplace(x);\n\
+    \ }\n\n    Dual_Heap(): Dual_Heap(vector<O>{}) {}\n\n    void push(const O &x)\
+    \ {\n        _size++;\n\n        auto [it, inserted] = count_map.try_emplace(x,\
+    \ 1);\n\n        if (inserted) {\n            small.emplace(x);\n            large.emplace(x);\n\
     \        } else {\n            it->second++;\n        }\n    }\n\n    bool discard(const\
     \ O &x) {\n        if(!contains(x)) { return false; }\n\n        count_map[x]--;\n\
     \        _size--;\n\n        if(count_map[x] == 0) { count_map.erase(x); }\n\n\
@@ -291,10 +294,11 @@ data:
   isVerificationFile: false
   path: Data_Structure/Dual_Heap.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-29 00:05:24+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Double-Ended_Priority_Queue.test.cpp
+  - verify/original/Dual_Heap.test.cpp
 documentation_of: Data_Structure/Dual_Heap.hpp
 layout: document
 title: Dual Heap
