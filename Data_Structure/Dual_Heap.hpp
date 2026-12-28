@@ -22,7 +22,7 @@ class Dual_Heap {
         }
     }
 
-    Dual_Heap(): Dual_Heap({}) {};
+    Dual_Heap(): Dual_Heap(vector<O>{}) {}
 
     void push(const O &x) {
         _size++;
