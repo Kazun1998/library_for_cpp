@@ -60,14 +60,6 @@ class Adelson_Velsky_and_Landis_Tree {
 
             return y;
         }
-
-        static const Node* find_dig(const Node* node, const K &key) {
-            if (node == nullptr) { return nullptr; }
-
-            if (key == node->key) { return node; }
-
-            return key < node->key ? find_dig(node->left, key) : find_dig(node->right, key);
-        }
     };
 
     private:
@@ -209,8 +201,8 @@ class Adelson_Velsky_and_Landis_Tree {
         return predecessor;
     }
 
-    inline const Node* find_inner(const K &key) {
-        return Node::find_dig(root, key);
+    inline Node* find_inner(const K &key) {
+        return const_cast<Node*>(as_const(*this).find_inner(key));
     }
 
     const Node* find_inner(const K &key) const {
@@ -308,9 +300,16 @@ class Adelson_Velsky_and_Landis_Tree {
         return (predecessor != nullptr) ? predecessor->key : default_value;
     }
 
+    /// @brief AVL 木における `key` に対応するバリューへの参照を求める. `key` が存在しない場合は, バリューを `V()` として追加する.
+    /// @param key 検索キー
     V& operator[](const K &key) {
-        insert(key);
-        return find_inner(key)->value;
+        Node *node = find_inner(key);
+        if (node == nullptr) {
+            insert(key);
+            node = find_inner(key);
+        }
+
+        return node->value;
     }
 
     /// @brief AVL 木における `key` に対応すバリューを求める.
@@ -320,7 +319,6 @@ class Adelson_Velsky_and_Landis_Tree {
         return (node == nullptr) ? nullptr : &(node->value);
     }
 
-    
     /// @brief AVL 木における `key` に対応すバリューを求める.
     /// @param key 検索キー
     inline const V* find(const K &key) const {
