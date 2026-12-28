@@ -110,6 +110,10 @@ class Additive_Treap {
 
     ~Additive_Treap() { clear(root); }
 
+    // ノードを生ポインタで所有するので, コピーは禁止する.
+    Additive_Treap(const Additive_Treap&) = delete;
+    Additive_Treap& operator=(const Additive_Treap&) = delete;
+
     size_t size() const { return get_size(root); }
 
     bool empty() const { return size() == 0; }

@@ -242,6 +242,10 @@ class Adelson_Velsky_and_Landis_Tree {
     Adelson_Velsky_and_Landis_Tree(): root(nullptr) {}
     ~Adelson_Velsky_and_Landis_Tree() { clear(root); }
 
+    // ノードを生ポインタで所有するので, コピーは禁止する.
+    Adelson_Velsky_and_Landis_Tree(const Adelson_Velsky_and_Landis_Tree&) = delete;
+    Adelson_Velsky_and_Landis_Tree& operator=(const Adelson_Velsky_and_Landis_Tree&) = delete;
+
     /// @brief AVL 木に保存されているキーの数を求める.
     inline int size() const { return Node::size_of(root); }
 
