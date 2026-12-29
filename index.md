@@ -715,8 +715,7 @@ data:
     pages:
     - icon: ':heavy_check_mark:'
       path: Sequence/Cartesian_Tree.hpp
-      title: "i \u306E\u5DE6\u306E\u5B50\u3068\u3057\u3066 j \u3092\u8A2D\u5B9A\u3059\
-        \u308B"
+      title: Cartesian Tree
     - icon: ':warning:'
       path: Sequence/Hamming_Distance.hpp
       title: "Hamming \u8DDD\u96E2"
@@ -985,6 +984,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/original/Bipartite_Weighted_Matching.test.cpp
       title: verify/original/Bipartite_Weighted_Matching.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/original/Cartesian_Tree.test.cpp
+      title: verify/original/Cartesian_Tree.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/original/Ceil_Quotients.test.cpp
       title: verify/original/Ceil_Quotients.test.cpp

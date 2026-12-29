@@ -261,8 +261,8 @@ data:
   timestamp: '2026-12-20 13:52:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yukicoder/Modulo_Order.test.cpp
   - verify/original/Divisors.test.cpp
+  - verify/yukicoder/Modulo_Order.test.cpp
 documentation_of: Integer/Divisors.hpp
 layout: document
 redirect_from:

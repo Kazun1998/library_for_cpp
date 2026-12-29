@@ -25,14 +25,18 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Cartesian_Tree.test.cpp
+    title: verify/original/Cartesian_Tree.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/tree/Cartesian_Tree.test.cpp
     title: verify/yosupo_library_checker/tree/Cartesian_Tree.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    document_title: "i \u306E\u5DE6\u306E\u5B50\u3068\u3057\u3066 j \u3092\u8A2D\u5B9A\
-      \u3059\u308B"
+    document_title: "\u5217\u306B\u5BFE\u3059\u308B Cartesian Tree (\u901A\u308A\u304C\
+      \u3051\u9806\u304C\u6DFB\u5B57\u306E\u9806, \u89AA\u306E\u5024\u304C\u5B50\u306E\
+      \u5024\u3088\u308A\u5C0F\u3055\u3044\u4E8C\u5206\u6728)"
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Sequence/Cartesian_Tree.hpp
   bundledCode: "#line 2 \"Sequence/Cartesian_Tree.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Sequence/Cartesian_Tree.hpp\n\
@@ -225,63 +229,93 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 6 \"Sequence/Cartesian_Tree.hpp\"\n\ntemplate<typename O>\n\
-    class Cartesian_Tree {\n    public:\n    bool reversal;\n    int root;\n    vector<int>\
-    \ left, right, parent;\n\n    Cartesian_Tree() = default;\n    Cartesian_Tree(const\
-    \ vector<O> &data, bool reversal = false): left(data.size(), -1), right(data.size(),\
-    \ -1), parent(data.size(), -1), root(-1), reversal(reversal) {\n        build_up(data);\n\
-    \    }\n\n    inline bool is_root(const int i) const { return root == i; }\n\n\
-    \    private:\n    /// @brief i \u306E\u5DE6\u306E\u5B50\u3068\u3057\u3066 j \u3092\
-    \u8A2D\u5B9A\u3059\u308B\n    /// @param i \u89AA\n    /// @param j \u5DE6\u306E\
-    \u5B50\n    void set_left(const int i, const int j) {\n        left[i] = j;\n\
-    \        parent[j] = i;\n    }\n\n    /// @brief i \u306E\u53F3\u306E\u5B50\u3068\
-    \u3057\u3066 j \u3092\u8A2D\u5B9A\u3059\u308B\n    /// @param i \u89AA\n    ///\
-    \ @param j \u53F3\u306E\u5B50\n    void set_right(const int i, const int j) {\n\
-    \        right[i] = j;\n        parent[j] = i;\n    }\n\n    /// @brief \u9802\
-    \u70B9 i \u3092\u6839\u306B\u8A2D\u5B9A\u3059\u308B\n    /// @param i \u6839\n\
-    \    void set_root(const int i) {\n        root = i;\n    }\n\n    bool should_pop(const\
-    \ vector<O> &data, const int x, const int y) {\n        if (reversal) { return\
-    \ data[x] <= data[y]; }\n        else { return data[x] >= data[y]; }\n    }\n\n\
-    \    void build_up(const vector<O> &data) {\n        vector<int> stack;\n\n  \
-    \      for (int i = 0; i < data.size(); i++) {\n            if (i == 0) {\n  \
-    \              stack.emplace_back(0);\n                set_root(0);\n        \
-    \        continue;\n            }\n\n            int last_pop = -1;\n        \
-    \    while (!stack.empty() && should_pop(data, stack.back(), i)) {\n         \
-    \       last_pop = stack.back();\n                stack.pop_back();\n        \
-    \    }\n\n            // \u5DE6\u306E\u5B50\u306B\u95A2\u3059\u308B\u8A2D\u5B9A\
-    \n            if (last_pop != -1) {\n                set_left(i, last_pop);\n\
-    \            }\n\n            if (stack.empty()) {\n                set_root(i);\n\
-    \            } else {\n                set_right(stack.back(), i);\n         \
-    \   }\n\n            stack.emplace_back(i);\n        }\n    }\n};\n"
+    \    }\n};\n#line 6 \"Sequence/Cartesian_Tree.hpp\"\n\n/// @brief \u5217\u306B\
+    \u5BFE\u3059\u308B Cartesian Tree (\u901A\u308A\u304C\u3051\u9806\u304C\u6DFB\u5B57\
+    \u306E\u9806, \u89AA\u306E\u5024\u304C\u5B50\u306E\u5024\u3088\u308A\u5C0F\u3055\
+    \u3044\u4E8C\u5206\u6728)\n/// @tparam O \u5217\u306E\u8981\u7D20\u306E\u578B\
+    \ (\u5168\u9806\u5E8F)\n/// @note \u5217\u306E\u8981\u7D20\u306F\u4E92\u3044\u306B\
+    \u7570\u306A\u308B\u3053\u3068\u3092\u60F3\u5B9A\u3057\u3066\u3044\u308B.\ntemplate<typename\
+    \ O>\nclass Cartesian_Tree {\n    public:\n    /// @brief true \u306E\u3068\u304D\
+    , \u5927\u5C0F\u3092\u9006\u8EE2\u3059\u308B (\u89AA\u306E\u5024\u304C\u5B50\u306E\
+    \u5024\u3088\u308A\u5927\u304D\u3044\u6728\u306B\u306A\u308B)\n    bool reversal\
+    \ = false;\n\n    /// @brief \u6839 (\u7A7A\u5217\u306E\u3068\u304D\u306F -1)\n\
+    \    int root = -1;\n\n    /// @brief \u5DE6\u306E\u5B50, \u53F3\u306E\u5B50,\
+    \ \u89AA (\u5B58\u5728\u3057\u306A\u3044\u3068\u304D\u306F -1)\n    vector<int>\
+    \ left, right, parent;\n\n    /// @brief \u7A7A\u5217\u306B\u5BFE\u3059\u308B\
+    \ Cartesian Tree \u3092\u4F5C\u308B\n    Cartesian_Tree() = default;\n\n    ///\
+    \ @brief data \u306B\u5BFE\u3059\u308B Cartesian Tree \u3092\u69CB\u7BC9\u3059\
+    \u308B\n    /// @param data \u5217 (\u8981\u7D20\u306F\u4E92\u3044\u306B\u7570\
+    \u306A\u308B)\n    /// @param reversal true \u306E\u3068\u304D, \u5927\u5C0F\u3092\
+    \u9006\u8EE2\u3059\u308B\n    Cartesian_Tree(const vector<O> &data, bool reversal\
+    \ = false): reversal(reversal), left(data.size(), -1), right(data.size(), -1),\
+    \ parent(data.size(), -1) {\n        build_up(data);\n    }\n\n    /// @brief\
+    \ \u9802\u70B9 i \u306F\u6839\u304B?\n    inline bool is_root(const int i) const\
+    \ { return root == i; }\n\n    private:\n    /// @brief i \u306E\u5DE6\u306E\u5B50\
+    \u3068\u3057\u3066 j \u3092\u8A2D\u5B9A\u3059\u308B\n    /// @param i \u89AA\n\
+    \    /// @param j \u5DE6\u306E\u5B50\n    void set_left(const int i, const int\
+    \ j) {\n        left[i] = j;\n        parent[j] = i;\n    }\n\n    /// @brief\
+    \ i \u306E\u53F3\u306E\u5B50\u3068\u3057\u3066 j \u3092\u8A2D\u5B9A\u3059\u308B\
+    \n    /// @param i \u89AA\n    /// @param j \u53F3\u306E\u5B50\n    void set_right(const\
+    \ int i, const int j) {\n        right[i] = j;\n        parent[j] = i;\n    }\n\
+    \n    /// @brief \u9802\u70B9 i \u3092\u8FFD\u52A0\u3059\u308B\u3068\u304D, \u53F3\
+    \u7AEF\u306E\u30D1\u30B9\u4E0A\u306E\u9802\u70B9 x (< i) \u306F i \u306E\u5B50\
+    \u5B6B\u306B\u306A\u308B\u304B?\n    bool should_pop(const vector<O> &data, const\
+    \ int x, const int i) const {\n        return reversal ? data[x] <= data[i] :\
+    \ data[x] >= data[i];\n    }\n\n    void build_up(const vector<O> &data) {\n \
+    \       // \u6839\u304B\u3089\u53F3\u306E\u5B50\u3092\u8FBF\u3063\u3066\u3067\u304D\
+    \u308B\u30D1\u30B9\u4E0A\u306E\u9802\u70B9 (\u672B\u5C3E\u304C\u6700\u3082\u6DF1\
+    \u3044\u9802\u70B9)\n        vector<int> path;\n\n        for (int i = 0; i <\
+    \ (int)data.size(); i++) {\n            int last_pop = -1;\n            while\
+    \ (!path.empty() && should_pop(data, path.back(), i)) {\n                last_pop\
+    \ = path.back();\n                path.pop_back();\n            }\n\n        \
+    \    if (last_pop != -1) { set_left(i, last_pop); }\n\n            if (path.empty())\
+    \ {\n                root = i;\n            } else {\n                set_right(path.back(),\
+    \ i);\n            }\n\n            path.emplace_back(i);\n        }\n    }\n\
+    };\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Sequence/Cartesian_Tree.hpp\n\
-    \n#include\"../template/template.hpp\"\n\ntemplate<typename O>\nclass Cartesian_Tree\
-    \ {\n    public:\n    bool reversal;\n    int root;\n    vector<int> left, right,\
-    \ parent;\n\n    Cartesian_Tree() = default;\n    Cartesian_Tree(const vector<O>\
-    \ &data, bool reversal = false): left(data.size(), -1), right(data.size(), -1),\
-    \ parent(data.size(), -1), root(-1), reversal(reversal) {\n        build_up(data);\n\
-    \    }\n\n    inline bool is_root(const int i) const { return root == i; }\n\n\
-    \    private:\n    /// @brief i \u306E\u5DE6\u306E\u5B50\u3068\u3057\u3066 j \u3092\
-    \u8A2D\u5B9A\u3059\u308B\n    /// @param i \u89AA\n    /// @param j \u5DE6\u306E\
-    \u5B50\n    void set_left(const int i, const int j) {\n        left[i] = j;\n\
-    \        parent[j] = i;\n    }\n\n    /// @brief i \u306E\u53F3\u306E\u5B50\u3068\
-    \u3057\u3066 j \u3092\u8A2D\u5B9A\u3059\u308B\n    /// @param i \u89AA\n    ///\
-    \ @param j \u53F3\u306E\u5B50\n    void set_right(const int i, const int j) {\n\
-    \        right[i] = j;\n        parent[j] = i;\n    }\n\n    /// @brief \u9802\
-    \u70B9 i \u3092\u6839\u306B\u8A2D\u5B9A\u3059\u308B\n    /// @param i \u6839\n\
-    \    void set_root(const int i) {\n        root = i;\n    }\n\n    bool should_pop(const\
-    \ vector<O> &data, const int x, const int y) {\n        if (reversal) { return\
-    \ data[x] <= data[y]; }\n        else { return data[x] >= data[y]; }\n    }\n\n\
-    \    void build_up(const vector<O> &data) {\n        vector<int> stack;\n\n  \
-    \      for (int i = 0; i < data.size(); i++) {\n            if (i == 0) {\n  \
-    \              stack.emplace_back(0);\n                set_root(0);\n        \
-    \        continue;\n            }\n\n            int last_pop = -1;\n        \
-    \    while (!stack.empty() && should_pop(data, stack.back(), i)) {\n         \
-    \       last_pop = stack.back();\n                stack.pop_back();\n        \
-    \    }\n\n            // \u5DE6\u306E\u5B50\u306B\u95A2\u3059\u308B\u8A2D\u5B9A\
-    \n            if (last_pop != -1) {\n                set_left(i, last_pop);\n\
-    \            }\n\n            if (stack.empty()) {\n                set_root(i);\n\
-    \            } else {\n                set_right(stack.back(), i);\n         \
-    \   }\n\n            stack.emplace_back(i);\n        }\n    }\n};"
+    \n#include\"../template/template.hpp\"\n\n/// @brief \u5217\u306B\u5BFE\u3059\u308B\
+    \ Cartesian Tree (\u901A\u308A\u304C\u3051\u9806\u304C\u6DFB\u5B57\u306E\u9806\
+    , \u89AA\u306E\u5024\u304C\u5B50\u306E\u5024\u3088\u308A\u5C0F\u3055\u3044\u4E8C\
+    \u5206\u6728)\n/// @tparam O \u5217\u306E\u8981\u7D20\u306E\u578B (\u5168\u9806\
+    \u5E8F)\n/// @note \u5217\u306E\u8981\u7D20\u306F\u4E92\u3044\u306B\u7570\u306A\
+    \u308B\u3053\u3068\u3092\u60F3\u5B9A\u3057\u3066\u3044\u308B.\ntemplate<typename\
+    \ O>\nclass Cartesian_Tree {\n    public:\n    /// @brief true \u306E\u3068\u304D\
+    , \u5927\u5C0F\u3092\u9006\u8EE2\u3059\u308B (\u89AA\u306E\u5024\u304C\u5B50\u306E\
+    \u5024\u3088\u308A\u5927\u304D\u3044\u6728\u306B\u306A\u308B)\n    bool reversal\
+    \ = false;\n\n    /// @brief \u6839 (\u7A7A\u5217\u306E\u3068\u304D\u306F -1)\n\
+    \    int root = -1;\n\n    /// @brief \u5DE6\u306E\u5B50, \u53F3\u306E\u5B50,\
+    \ \u89AA (\u5B58\u5728\u3057\u306A\u3044\u3068\u304D\u306F -1)\n    vector<int>\
+    \ left, right, parent;\n\n    /// @brief \u7A7A\u5217\u306B\u5BFE\u3059\u308B\
+    \ Cartesian Tree \u3092\u4F5C\u308B\n    Cartesian_Tree() = default;\n\n    ///\
+    \ @brief data \u306B\u5BFE\u3059\u308B Cartesian Tree \u3092\u69CB\u7BC9\u3059\
+    \u308B\n    /// @param data \u5217 (\u8981\u7D20\u306F\u4E92\u3044\u306B\u7570\
+    \u306A\u308B)\n    /// @param reversal true \u306E\u3068\u304D, \u5927\u5C0F\u3092\
+    \u9006\u8EE2\u3059\u308B\n    Cartesian_Tree(const vector<O> &data, bool reversal\
+    \ = false): reversal(reversal), left(data.size(), -1), right(data.size(), -1),\
+    \ parent(data.size(), -1) {\n        build_up(data);\n    }\n\n    /// @brief\
+    \ \u9802\u70B9 i \u306F\u6839\u304B?\n    inline bool is_root(const int i) const\
+    \ { return root == i; }\n\n    private:\n    /// @brief i \u306E\u5DE6\u306E\u5B50\
+    \u3068\u3057\u3066 j \u3092\u8A2D\u5B9A\u3059\u308B\n    /// @param i \u89AA\n\
+    \    /// @param j \u5DE6\u306E\u5B50\n    void set_left(const int i, const int\
+    \ j) {\n        left[i] = j;\n        parent[j] = i;\n    }\n\n    /// @brief\
+    \ i \u306E\u53F3\u306E\u5B50\u3068\u3057\u3066 j \u3092\u8A2D\u5B9A\u3059\u308B\
+    \n    /// @param i \u89AA\n    /// @param j \u53F3\u306E\u5B50\n    void set_right(const\
+    \ int i, const int j) {\n        right[i] = j;\n        parent[j] = i;\n    }\n\
+    \n    /// @brief \u9802\u70B9 i \u3092\u8FFD\u52A0\u3059\u308B\u3068\u304D, \u53F3\
+    \u7AEF\u306E\u30D1\u30B9\u4E0A\u306E\u9802\u70B9 x (< i) \u306F i \u306E\u5B50\
+    \u5B6B\u306B\u306A\u308B\u304B?\n    bool should_pop(const vector<O> &data, const\
+    \ int x, const int i) const {\n        return reversal ? data[x] <= data[i] :\
+    \ data[x] >= data[i];\n    }\n\n    void build_up(const vector<O> &data) {\n \
+    \       // \u6839\u304B\u3089\u53F3\u306E\u5B50\u3092\u8FBF\u3063\u3066\u3067\u304D\
+    \u308B\u30D1\u30B9\u4E0A\u306E\u9802\u70B9 (\u672B\u5C3E\u304C\u6700\u3082\u6DF1\
+    \u3044\u9802\u70B9)\n        vector<int> path;\n\n        for (int i = 0; i <\
+    \ (int)data.size(); i++) {\n            int last_pop = -1;\n            while\
+    \ (!path.empty() && should_pop(data, path.back(), i)) {\n                last_pop\
+    \ = path.back();\n                path.pop_back();\n            }\n\n        \
+    \    if (last_pop != -1) { set_left(i, last_pop); }\n\n            if (path.empty())\
+    \ {\n                root = i;\n            } else {\n                set_right(path.back(),\
+    \ i);\n            }\n\n            path.emplace_back(i);\n        }\n    }\n\
+    };\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -293,14 +327,178 @@ data:
   isVerificationFile: false
   path: Sequence/Cartesian_Tree.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-29 09:21:42+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/tree/Cartesian_Tree.test.cpp
+  - verify/original/Cartesian_Tree.test.cpp
 documentation_of: Sequence/Cartesian_Tree.hpp
 layout: document
-redirect_from:
-- /library/Sequence/Cartesian_Tree.hpp
-- /library/Sequence/Cartesian_Tree.hpp.html
-title: "i \u306E\u5DE6\u306E\u5B50\u3068\u3057\u3066 j \u3092\u8A2D\u5B9A\u3059\u308B"
+title: Cartesian Tree
 ---
+
+## Outline
+
+要素が互いに異なる長さ $N$ の列 $a$ に対して, 最小値の位置を根とし, その左側と右側の列に対する木をそれぞれ左右の部分木とすることを再帰的に繰り返して得られる二分木 (Cartesian Tree) を求める.
+
+列の先頭から順に頂点を追加し, 根から右の子を辿ってできるパスをスタックで管理することによって, $O(N)$ 時間で構築する.
+
+## Theory
+
+列の添字は $0$-indexed とする. 整数 $l \leq r$ に対し, $[l, r)$ は $l$ 以上 $r$ 未満の整数全体の集合を表す.
+
+### 理論付け
+
+<div class="definition" markdown="1">
+
+定義 1
+---
+
+$X$ を全順序集合とし, $a = (a_0, \dots, a_{N-1})$ を要素が互いに異なる $X$ 上の列とする. $0 \leq l \leq r \leq N$ に対し, $[l, r)$ を頂点集合とする二分木 $T(l, r)$ を以下で再帰的に定義する.
+
+* $l = r$ のとき, $T(l, r)$ は空の木とする.
+* $l < r$ のとき, $a_l, \dots, a_{r-1}$ の最小値を $a_m$ とする ($a$ の要素は互いに異なるので, $m$ はただ一つに定まる). $T(l, r)$ は, $m$ を根, $T(l, m)$ を左部分木, $T(m+1, r)$ を右部分木とする二分木とする.
+
+$T(0, N)$ を $a$ の Cartesian Tree という.
+
+</div>
+
+定義より, Cartesian Tree の頂点を通りがけ順 (左部分木, 根, 右部分木の順) に並べると $0, 1, \dots, N-1$ となり, 親の値は子の値より小さい.
+
+### アルゴリズム
+
+$k = 0, 1, \dots, N-1$ の順に, $T(0, k)$ から $T(0, k+1)$ を構成する. このとき変化するのは, 次で定義するパスの周辺だけである.
+
+<div class="definition" markdown="1">
+
+定義 2
+---
+
+空でない二分木に対し, 根から始めて右の子が存在する限り右の子を辿って得られる頂点の列 $(s_0, \dots, s_{t-1})$ を, その二分木の右端のパスという. 空の木の右端のパスは空列とする.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 3
+---
+
+$0 \leq k < N$ とし, $T(0, k)$ の右端のパスを $(s_0, \dots, s_{t-1})$ とする. このとき, 次が成り立つ.
+
+* (1) $a_{s_0} < a_{s_1} < \dots < a_{s_{t-1}}$.
+* (2) $a_{s_j} < a_k$ を満たす $j$ の個数を $p$ とすると, $a_{s_j} < a_k$ となるのは $0 \leq j < p$ のとき, かつそのときに限る.
+* (3) $T(0, k+1)$ は, $T(0, k)$ に対して次の操作を行って得られる.
+  * $p < t$ のとき, $s_p$ を根とする部分木を切り離し, $k$ の左部分木とする.
+  * $p \geq 1$ のとき $k$ を $s_{p-1}$ の右の子とし, $p = 0$ のとき $k$ を全体の根とする.
+* (4) $T(0, k+1)$ の右端のパスは $(s_0, \dots, s_{p-1}, k)$ である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$l_0 := 0$, $l_j := s_{j-1} + 1$ ($1 \leq j \leq t$) とおく. 定義 1 より, $0 \leq j < t$ に対し, $s_j$ を根とする $T(0, k)$ の部分木は $T(l_j, k)$ であり, $a_{s_j}$ は $a_{l_j}, \dots, a_{k-1}$ の最小値である. また, 右端のパスは $s_{t-1}$ で終わるので $T(l_t, k)$ は空であり, $l_t = k$ である.
+
+(1) $1 \leq j < t$ のとき, $s_j \in [l_j, k) \subset [l_{j-1}, k)$ かつ $s_j \neq s_{j-1}$ である. $a_{s_{j-1}}$ は $a_{l_{j-1}}, \dots, a_{k-1}$ の最小値であり, $a$ の要素は互いに異なるので, $a_{s_{j-1}} < a_{s_j}$ である.
+
+(2) (1) より, $a_{s_j} < a_k$ ならば $j$ より小さい任意の $i$ に対しても $a_{s_i} < a_k$ なので, 主張が従う.
+
+(3) $0 \leq j < p$ とする. $a_{s_j} < a_k$ なので, $a_{s_j}$ は $a_{l_j}, \dots, a_k$ の最小値でもある. よって, $T(l_j, k+1)$ は $s_j$ を根, $T(l_j, s_j)$ を左部分木, $T(l_{j+1}, k+1)$ を右部分木とする二分木である. 一方, $T(l_j, k)$ は $s_j$ を根, $T(l_j, s_j)$ を左部分木, $T(l_{j+1}, k)$ を右部分木とする二分木である. これを $j = 0, 1, \dots, p-1$ の順に用いると, $T(0, k+1)$ は, $T(0, k)$ における部分木 $T(l_p, k)$ を $T(l_p, k+1)$ に置き換えたものである.
+
+$p < t$ のとき, $a$ の要素は互いに異なるので $a_k < a_{s_p}$ であり, $a_{l_p}, \dots, a_k$ の最小値は $a_k$ である. $p = t$ のとき, $l_p = k$ なので, 最小値はやはり $a_k$ である. よって, $T(l_p, k+1)$ は, $k$ を根, $T(l_p, k)$ を左部分木, 空の木を右部分木とする二分木である. $T(l_p, k)$ は, $p < t$ のときは $s_p$ を根とする部分木であり, $p = t$ のときは空の木なので, 主張が従う.
+
+(4) (3) の証明より, $T(0, k+1)$ の根から右の子を辿ると $s_0, \dots, s_{p-1}, k$ となり, $k$ は右の子を持たない.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 4
+---
+
+右端のパスをスタックで管理し, 命題 3 の操作を $k = 0, 1, \dots, N-1$ の順に行うと, $a$ の Cartesian Tree を $O(N)$ 時間で求めることができる. ただし, $X$ の元の比較は $O(1)$ 時間でできるとする.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+命題 3 (2) より, スタックの末尾 $s$ が $a_s \geq a_k$ を満たす限り取り出すことを繰り返すと, スタックには $s_0, \dots, s_{p-1}$ が残り, $p < t$ のとき, 最後に取り出した頂点が $s_p$ である. その後 $k$ を末尾に追加すると, 命題 3 (4) より, スタックは $T(0, k+1)$ の右端のパスになる.
+
+各頂点がスタックに追加されるのはちょうど $1$ 回なので, 取り出されるのは高々 $1$ 回である. $a_s < a_k$ となって繰り返しを終える比較は各 $k$ で高々 $1$ 回なので, 比較の回数は高々 $2N$ 回である. それ以外の操作は各 $k$ で $O(1)$ 時間なので, 全体で $O(N)$ 時間である.
+
+</div>
+
+### 具体例
+
+$a = (3, 1, 4, 2, 5)$ とする. 最小値 $1$ は添字 $1$ にあるので, $1$ が根になる. 各頂点の親と子は次のとおりである ($-1$ は存在しないことを表す).
+
+|添字 $i$|$0$|$1$|$2$|$3$|$4$|
+|:---:|:---:|:---:|:---:|:---:|:---:|
+|$a_i$|$3$|$1$|$4$|$2$|$5$|
+|親|$1$|$-1$|$3$|$1$|$3$|
+|左の子|$-1$|$0$|$-1$|$2$|$-1$|
+|右の子|$-1$|$3$|$-1$|$4$|$-1$|
+
+### 実装
+
+* `build_up` の変数 `path` が右端のパスを管理するスタックであり, 変数 `i` が命題 3 の $k$ に対応する.
+* `last_pop` は最後に取り出した頂点であり, 命題 3 の $s_p$ に対応する. $p = t$ のときは $-1$ である.
+* `reversal` が `true` のときは, $X$ の順序を逆にして同じアルゴリズムを適用する.
+
+## Contents
+
+列 `data` の長さを $N$ とする. 頂点は `data` の添字 $0, 1, \dots, N-1$ で表される.
+
+### Constructor
+
+```cpp
+(1) Cartesian_Tree()
+(2) Cartesian_Tree(const vector<O> &data, bool reversal = false)
+```
+
+* (1) 空列に対する Cartesian Tree を作る.
+* (2) 列 `data` に対する Cartesian Tree を構築する.
+  * `reversal` が `false` のとき, 親の値は子の値より小さくなる (根は最小値の位置).
+  * `reversal` が `true` のとき, 親の値は子の値より大きくなる (根は最大値の位置).
+* **制約**
+  * `O` は `operator<=` と `operator>=` によって全順序集合になる.
+  * `data` の要素は互いに異なる (満たさない場合の検査は行わない).
+* **計算量**
+  * (1) $O(1)$ 時間.
+  * (2) $O(N)$ 時間.
+
+### メンバ変数
+
+```cpp
+bool reversal
+int root
+vector<int> left, right, parent
+```
+
+* `reversal`: コンストラクタで指定した `reversal` の値.
+* `root`: 根. $N = 0$ のときは $-1$.
+* `left[i]`, `right[i]`, `parent[i]`: それぞれ頂点 $i$ の左の子, 右の子, 親. 存在しないときは $-1$. 特に, 根の親は $-1$ である.
+
+### is_root
+
+```cpp
+bool is_root(const int i)
+```
+
+* 頂点 $i$ が根かどうかを判定する.
+* **制約**
+  * $0 \leq i < N$.
+* **計算量**
+  * $O(1)$ 時間.
+
+## History
+
+|日付|内容|
+|:---:|:---|
+|2026/12/29| ドキュメントの作成 <br> 既定コンストラクタで `root`, `reversal` が初期化されない問題を修正 |
+|2025/12/07| Cartesian Tree の実装 |

@@ -296,8 +296,8 @@ data:
   timestamp: '2026-12-27 11:38:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/number_theory/Enumerate_Quotients.test.cpp
   - verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp
+  - verify/yosupo_library_checker/number_theory/Enumerate_Quotients.test.cpp
   - verify/original/Ceil_Quotients.test.cpp
 documentation_of: Integer/Quotients.hpp
 layout: document

@@ -448,8 +448,8 @@ data:
   timestamp: '2026-12-29 00:00:40+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yukicoder/2654.test.cpp
   - verify/original/Ordered_Multiset.test.cpp
+  - verify/yukicoder/2654.test.cpp
 documentation_of: Data_Structure/Ordered_Multiset.hpp
 layout: document
 title: "\u9806\u5E8F\u4ED8\u304D\u591A\u91CD\u96C6\u5408"
