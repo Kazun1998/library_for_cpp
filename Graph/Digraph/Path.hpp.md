@@ -46,6 +46,9 @@ data:
     path: verify/aizu_online_judge/grl/1C.test.cpp
     title: verify/aizu_online_judge/grl/1C.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Eulerian_Trail.test.cpp
+    title: verify/original/Eulerian_Trail.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
     title: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
   _isVerificationFailed: false
@@ -373,6 +376,7 @@ data:
   - verify/aizu_online_judge/grl/1C.test.cpp
   - verify/aizu_online_judge/grl/1B.test.cpp
   - verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
+  - verify/original/Eulerian_Trail.test.cpp
 documentation_of: Graph/Digraph/Path.hpp
 layout: document
 redirect_from:

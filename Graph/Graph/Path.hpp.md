@@ -34,6 +34,9 @@ data:
     title: "\u7121\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Eulerian_Trail.test.cpp
+    title: verify/original/Eulerian_Trail.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
     title: verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
   _isVerificationFailed: false
@@ -326,6 +329,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
+  - verify/original/Eulerian_Trail.test.cpp
 documentation_of: Graph/Graph/Path.hpp
 layout: document
 redirect_from:

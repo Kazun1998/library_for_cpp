@@ -338,25 +338,28 @@ data:
     \ path) {\n                vertices.emplace_back(arc.target);\n            }\n\
     \        }\n    };\n}\n#line 7 \"Graph/Digraph/Eulerian_Trail.hpp\"\n\nnamespace\
     \ digraph {\n    template<typename W>\n    optional<Path<W>> Eulerian_Trail(const\
-    \ Digraph<W> &D) {\n        int n = D.order();\n        int m = D.size();\n  \
-    \      int start = -1, goal = -1;\n\n        // \u5FC5\u8981\u6761\u4EF6\u306E\
-    \u5224\u5B9A\n        for (int v = 0; v < n; ++v) {\n            int r = D.out_degree(v)\
-    \ - D.in_degree(v);\n            if (abs<int>(r) >= 2) return nullopt;\n\n   \
-    \         if (r == 1) {\n                if (start != -1) return nullopt;\n\n\
-    \                start = v;\n            } else if (r == -1) {\n             \
-    \   goal = v;\n            }\n        }\n\n        // start, goal \u306E\u6C7A\
-    \u5B9A\n        if (start == -1) {\n            for (int v = 0; v < n; ++v) {\n\
-    \                if (D.out_degree(v) > 0) {\n                    start = goal\
-    \ = v;\n                    break;\n                }\n            }\n\n     \
-    \       if (start == -1) start = goal = 0;\n        }\n\n        vector<int> iter(n,\
-    \ 0);\n        vector<Arc<W>> path;\n        auto dfs = [&](auto self, const int\
-    \ v) -> void {\n            const auto &arcs = D.successors(v);\n            while\
-    \ (iter[v] < arcs.size()) {\n                const Arc<W> &arc = D.get_arc(arcs[iter[v]++]);\n\
-    \                self(self, arc.target);\n                path.emplace_back(arc);\n\
-    \            }\n        };\n\n        dfs(dfs, start);\n\n        // \u5341\u5206\
-    \u6027\u306E\u30C1\u30A7\u30C3\u30AF\n        if (path.size() < m) return nullopt;\n\
-    \n        reverse(path.begin(), path.end());\n        return Path<W>(start, path);\n\
-    \    }\n}\n#line 5 \"verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp\"\
+    \ Digraph<W> &D) {\n        int n = D.order();\n        int m = D.size();\n\n\
+    \        // \u6B69\u9053\u306F 1 \u500B\u4EE5\u4E0A\u306E\u9802\u70B9\u3092\u6301\
+    \u3064\u306E\u3067, \u4F4D\u6570 0 \u306E\u30B0\u30E9\u30D5\u306B Eulerian Trail\
+    \ \u306F\u5B58\u5728\u3057\u306A\u3044.\n        if (n == 0) { return nullopt;\
+    \ }\n\n        int start = -1, goal = -1;\n\n        // \u5FC5\u8981\u6761\u4EF6\
+    \u306E\u5224\u5B9A\n        for (int v = 0; v < n; ++v) {\n            int r =\
+    \ D.out_degree(v) - D.in_degree(v);\n            if (abs<int>(r) >= 2) return\
+    \ nullopt;\n\n            if (r == 1) {\n                if (start != -1) return\
+    \ nullopt;\n\n                start = v;\n            } else if (r == -1) {\n\
+    \                goal = v;\n            }\n        }\n\n        // start, goal\
+    \ \u306E\u6C7A\u5B9A\n        if (start == -1) {\n            for (int v = 0;\
+    \ v < n; ++v) {\n                if (D.out_degree(v) > 0) {\n                \
+    \    start = goal = v;\n                    break;\n                }\n      \
+    \      }\n\n            if (start == -1) start = goal = 0;\n        }\n\n    \
+    \    vector<int> iter(n, 0);\n        vector<Arc<W>> path;\n        auto dfs =\
+    \ [&](auto self, const int v) -> void {\n            const auto &arcs = D.successors(v);\n\
+    \            while (iter[v] < arcs.size()) {\n                const Arc<W> &arc\
+    \ = D.get_arc(arcs[iter[v]++]);\n                self(self, arc.target);\n   \
+    \             path.emplace_back(arc);\n            }\n        };\n\n        dfs(dfs,\
+    \ start);\n\n        // \u5341\u5206\u6027\u306E\u30C1\u30A7\u30C3\u30AF\n   \
+    \     if (path.size() < m) return nullopt;\n\n        reverse(path.begin(), path.end());\n\
+    \        return Path<W>(start, path);\n    }\n}\n#line 5 \"verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp\"\
     \n\nusing namespace digraph;\n\noptional<Path<>> verify() {\n    int n, m;\n \
     \   cin >> n >> m;\n    auto D = Digraph(n);\n    for (int j = 0; j < m; ++j)\
     \ {\n        int u, v; scanf(\"%d%d\", &u, &v);\n        D.add_arc(u, v);\n  \
@@ -396,7 +399,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-30 18:09:20+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp

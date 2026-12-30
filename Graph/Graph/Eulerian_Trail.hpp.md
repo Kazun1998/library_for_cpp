@@ -34,6 +34,9 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Eulerian_Trail.test.cpp
+    title: verify/original/Eulerian_Trail.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
     title: verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
   _isVerificationFailed: false
@@ -305,7 +308,10 @@ data:
     \ path) {\n                vertices.emplace_back(edge.target);\n            }\n\
     \        }\n    };\n}\n#line 7 \"Graph/Graph/Eulerian_Trail.hpp\"\n\nnamespace\
     \ graph {\n    template<typename W>\n    optional<Path> Eulerian_Trail(const Graph<W>\
-    \ &G) {\n        int n = G.order();\n        int m = G.size();\n        int start\
+    \ &G) {\n        int n = G.order();\n        int m = G.size();\n\n        // \u6B69\
+    \u9053\u306F 1 \u500B\u4EE5\u4E0A\u306E\u9802\u70B9\u3092\u6301\u3064\u306E\u3067\
+    , \u4F4D\u6570 0 \u306E\u30B0\u30E9\u30D5\u306B Eulerian Trail \u306F\u5B58\u5728\
+    \u3057\u306A\u3044.\n        if (n == 0) { return nullopt; }\n\n        int start\
     \ = -1, goal = -1;\n\n        // \u5FC5\u8981\u6761\u4EF6\u306E\u5224\u5B9A\n\
     \        for (int v = 0; v < n; ++v) {\n            if (G.degree(v) % 2 == 1)\
     \ {\n                if (start == -1) start = v;\n                else if (goal\
@@ -328,20 +334,23 @@ data:
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Graph/Eulerian_Trail.hpp\n\
     \n#include \"Graph.hpp\"\n#include \"Path.hpp\"\n\nnamespace graph {\n    template<typename\
     \ W>\n    optional<Path> Eulerian_Trail(const Graph<W> &G) {\n        int n =\
-    \ G.order();\n        int m = G.size();\n        int start = -1, goal = -1;\n\n\
-    \        // \u5FC5\u8981\u6761\u4EF6\u306E\u5224\u5B9A\n        for (int v = 0;\
-    \ v < n; ++v) {\n            if (G.degree(v) % 2 == 1) {\n                if (start\
-    \ == -1) start = v;\n                else if (goal == -1) goal = v;\n        \
-    \        else return nullopt;\n            }\n        }\n\n        // start, goal\
-    \ \u306E\u6C7A\u5B9A\n        if (start == -1) {\n            for (int v = 0;\
-    \ v < n; ++v) {\n                if (G.degree(v) > 0) {\n                    start\
-    \ = goal = v;\n                    break;\n                }\n            }\n\n\
-    \            if (start == -1) start = goal = 0;\n        }\n\n        vector<int>\
-    \ iter(n, 0);\n        vector<bool> saw_edge_ids(m + G.edge_id_offset, false);\n\
-    \        vector<Oriented_Edge> path;\n\n        auto dfs = [&](auto self, const\
-    \ int v) -> void {\n            const auto &edges = G.incidence(v);\n        \
-    \    while (iter[v] < edges.size()) {\n                const Oriented_Edge &edge\
-    \ = edges[iter[v]++];\n                if (saw_edge_ids[edge.id]) { continue;\
+    \ G.order();\n        int m = G.size();\n\n        // \u6B69\u9053\u306F 1 \u500B\
+    \u4EE5\u4E0A\u306E\u9802\u70B9\u3092\u6301\u3064\u306E\u3067, \u4F4D\u6570 0 \u306E\
+    \u30B0\u30E9\u30D5\u306B Eulerian Trail \u306F\u5B58\u5728\u3057\u306A\u3044.\n\
+    \        if (n == 0) { return nullopt; }\n\n        int start = -1, goal = -1;\n\
+    \n        // \u5FC5\u8981\u6761\u4EF6\u306E\u5224\u5B9A\n        for (int v =\
+    \ 0; v < n; ++v) {\n            if (G.degree(v) % 2 == 1) {\n                if\
+    \ (start == -1) start = v;\n                else if (goal == -1) goal = v;\n \
+    \               else return nullopt;\n            }\n        }\n\n        // start,\
+    \ goal \u306E\u6C7A\u5B9A\n        if (start == -1) {\n            for (int v\
+    \ = 0; v < n; ++v) {\n                if (G.degree(v) > 0) {\n               \
+    \     start = goal = v;\n                    break;\n                }\n     \
+    \       }\n\n            if (start == -1) start = goal = 0;\n        }\n\n   \
+    \     vector<int> iter(n, 0);\n        vector<bool> saw_edge_ids(m + G.edge_id_offset,\
+    \ false);\n        vector<Oriented_Edge> path;\n\n        auto dfs = [&](auto\
+    \ self, const int v) -> void {\n            const auto &edges = G.incidence(v);\n\
+    \            while (iter[v] < edges.size()) {\n                const Oriented_Edge\
+    \ &edge = edges[iter[v]++];\n                if (saw_edge_ids[edge.id]) { continue;\
     \ }\n                saw_edge_ids[edge.id] = true;\n                self(self,\
     \ edge.target);\n                path.emplace_back(edge);\n            }\n   \
     \     };\n\n        dfs(dfs, start);\n\n        // \u5341\u5206\u6027\u306E\u30C1\
@@ -361,10 +370,11 @@ data:
   isVerificationFile: false
   path: Graph/Graph/Eulerian_Trail.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-30 18:09:20+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
+  - verify/original/Eulerian_Trail.test.cpp
 documentation_of: Graph/Graph/Eulerian_Trail.hpp
 layout: document
 title: "\u7121\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
@@ -376,12 +386,15 @@ title: "\u7121\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
 
 ## Definition
 
+* 歩道は $1$ 個以上の頂点を持つとする. 特に, $1$ 個の頂点のみからなる長さ $0$ の列も歩道である.
 * 同じ弧を通らない歩道を路という.
 * 全ての弧を通る路を Eulerian Trail という.
 
 ## Theory
 
-以下は同値になる.
+$G$ の位数が $0$ のとき, $G$ には歩道が存在しないので, Eulerian Trail も存在しない.
+
+$G$ の位数が $1$ 以上のとき, 以下は同値になる.
 
 * (a) $G$ は Eulerian Trail を持つ.
 * (b) 以下が全て従う.

@@ -34,6 +34,9 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Eulerian_Trail.test.cpp
+    title: verify/original/Eulerian_Trail.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
     title: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
   _isVerificationFailed: false
@@ -334,29 +337,35 @@ data:
     \ path) {\n                vertices.emplace_back(arc.target);\n            }\n\
     \        }\n    };\n}\n#line 7 \"Graph/Digraph/Eulerian_Trail.hpp\"\n\nnamespace\
     \ digraph {\n    template<typename W>\n    optional<Path<W>> Eulerian_Trail(const\
-    \ Digraph<W> &D) {\n        int n = D.order();\n        int m = D.size();\n  \
-    \      int start = -1, goal = -1;\n\n        // \u5FC5\u8981\u6761\u4EF6\u306E\
-    \u5224\u5B9A\n        for (int v = 0; v < n; ++v) {\n            int r = D.out_degree(v)\
-    \ - D.in_degree(v);\n            if (abs<int>(r) >= 2) return nullopt;\n\n   \
-    \         if (r == 1) {\n                if (start != -1) return nullopt;\n\n\
-    \                start = v;\n            } else if (r == -1) {\n             \
-    \   goal = v;\n            }\n        }\n\n        // start, goal \u306E\u6C7A\
-    \u5B9A\n        if (start == -1) {\n            for (int v = 0; v < n; ++v) {\n\
-    \                if (D.out_degree(v) > 0) {\n                    start = goal\
-    \ = v;\n                    break;\n                }\n            }\n\n     \
-    \       if (start == -1) start = goal = 0;\n        }\n\n        vector<int> iter(n,\
-    \ 0);\n        vector<Arc<W>> path;\n        auto dfs = [&](auto self, const int\
-    \ v) -> void {\n            const auto &arcs = D.successors(v);\n            while\
-    \ (iter[v] < arcs.size()) {\n                const Arc<W> &arc = D.get_arc(arcs[iter[v]++]);\n\
-    \                self(self, arc.target);\n                path.emplace_back(arc);\n\
-    \            }\n        };\n\n        dfs(dfs, start);\n\n        // \u5341\u5206\
-    \u6027\u306E\u30C1\u30A7\u30C3\u30AF\n        if (path.size() < m) return nullopt;\n\
-    \n        reverse(path.begin(), path.end());\n        return Path<W>(start, path);\n\
-    \    }\n}\n"
+    \ Digraph<W> &D) {\n        int n = D.order();\n        int m = D.size();\n\n\
+    \        // \u6B69\u9053\u306F 1 \u500B\u4EE5\u4E0A\u306E\u9802\u70B9\u3092\u6301\
+    \u3064\u306E\u3067, \u4F4D\u6570 0 \u306E\u30B0\u30E9\u30D5\u306B Eulerian Trail\
+    \ \u306F\u5B58\u5728\u3057\u306A\u3044.\n        if (n == 0) { return nullopt;\
+    \ }\n\n        int start = -1, goal = -1;\n\n        // \u5FC5\u8981\u6761\u4EF6\
+    \u306E\u5224\u5B9A\n        for (int v = 0; v < n; ++v) {\n            int r =\
+    \ D.out_degree(v) - D.in_degree(v);\n            if (abs<int>(r) >= 2) return\
+    \ nullopt;\n\n            if (r == 1) {\n                if (start != -1) return\
+    \ nullopt;\n\n                start = v;\n            } else if (r == -1) {\n\
+    \                goal = v;\n            }\n        }\n\n        // start, goal\
+    \ \u306E\u6C7A\u5B9A\n        if (start == -1) {\n            for (int v = 0;\
+    \ v < n; ++v) {\n                if (D.out_degree(v) > 0) {\n                \
+    \    start = goal = v;\n                    break;\n                }\n      \
+    \      }\n\n            if (start == -1) start = goal = 0;\n        }\n\n    \
+    \    vector<int> iter(n, 0);\n        vector<Arc<W>> path;\n        auto dfs =\
+    \ [&](auto self, const int v) -> void {\n            const auto &arcs = D.successors(v);\n\
+    \            while (iter[v] < arcs.size()) {\n                const Arc<W> &arc\
+    \ = D.get_arc(arcs[iter[v]++]);\n                self(self, arc.target);\n   \
+    \             path.emplace_back(arc);\n            }\n        };\n\n        dfs(dfs,\
+    \ start);\n\n        // \u5341\u5206\u6027\u306E\u30C1\u30A7\u30C3\u30AF\n   \
+    \     if (path.size() < m) return nullopt;\n\n        reverse(path.begin(), path.end());\n\
+    \        return Path<W>(start, path);\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Digraph/Eulerian_Trail.hpp\n\
     \n#include \"Digraph.hpp\"\n#include \"Path.hpp\"\n\nnamespace digraph {\n   \
     \ template<typename W>\n    optional<Path<W>> Eulerian_Trail(const Digraph<W>\
-    \ &D) {\n        int n = D.order();\n        int m = D.size();\n        int start\
+    \ &D) {\n        int n = D.order();\n        int m = D.size();\n\n        // \u6B69\
+    \u9053\u306F 1 \u500B\u4EE5\u4E0A\u306E\u9802\u70B9\u3092\u6301\u3064\u306E\u3067\
+    , \u4F4D\u6570 0 \u306E\u30B0\u30E9\u30D5\u306B Eulerian Trail \u306F\u5B58\u5728\
+    \u3057\u306A\u3044.\n        if (n == 0) { return nullopt; }\n\n        int start\
     \ = -1, goal = -1;\n\n        // \u5FC5\u8981\u6761\u4EF6\u306E\u5224\u5B9A\n\
     \        for (int v = 0; v < n; ++v) {\n            int r = D.out_degree(v) -\
     \ D.in_degree(v);\n            if (abs<int>(r) >= 2) return nullopt;\n\n     \
@@ -389,10 +398,11 @@ data:
   isVerificationFile: false
   path: Graph/Digraph/Eulerian_Trail.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-30 18:09:20+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
+  - verify/original/Eulerian_Trail.test.cpp
 documentation_of: Graph/Digraph/Eulerian_Trail.hpp
 layout: document
 title: "\u6709\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
@@ -404,12 +414,15 @@ title: "\u6709\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
 
 ## Definition
 
+* 歩道は $1$ 個以上の頂点を持つとする. 特に, $1$ 個の頂点のみからなる長さ $0$ の列も歩道である.
 * 同じ弧を通らない歩道を路という.
 * 全ての弧を通る路を Eulerian Trail という.
 
 ## Theory
 
-以下は同値になる.
+$D$ の位数が $0$ のとき, $D$ には歩道が存在しないので, Eulerian Trail も存在しない.
+
+$D$ の位数が $1$ 以上のとき, 以下は同値になる.
 
 * (a) $D$ は Eulerian Trail を持つ.
 * (b) 以下が全て従う.
@@ -419,7 +432,7 @@ title: "\u6709\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
     * (ロ) 以下が全て成り立つ.
       * (A) $d_{\text{out}}(s) = d_{\text{in}}(s) + 1$ となる $s \in V$ がただ一つ存在する.
       * (B) $d_{\text{out}}(t) = d_{\text{in}}(t) - 1$ となる $t \in V$ がただ一つ存在する.
-      * (C) (A), (B) 以外の残りの頂点 $v \in V$ は全て $d_{\text{out}}(t) = d_{\text{in}}(t)$ である.
+      * (C) (A), (B) 以外の残りの頂点 $v \in V$ は全て $d_{\text{out}}(v) = d_{\text{in}}(v)$ である.
 
 ## History
 

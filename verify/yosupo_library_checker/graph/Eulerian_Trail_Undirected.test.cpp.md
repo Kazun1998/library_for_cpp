@@ -309,7 +309,10 @@ data:
     \ path) {\n                vertices.emplace_back(edge.target);\n            }\n\
     \        }\n    };\n}\n#line 7 \"Graph/Graph/Eulerian_Trail.hpp\"\n\nnamespace\
     \ graph {\n    template<typename W>\n    optional<Path> Eulerian_Trail(const Graph<W>\
-    \ &G) {\n        int n = G.order();\n        int m = G.size();\n        int start\
+    \ &G) {\n        int n = G.order();\n        int m = G.size();\n\n        // \u6B69\
+    \u9053\u306F 1 \u500B\u4EE5\u4E0A\u306E\u9802\u70B9\u3092\u6301\u3064\u306E\u3067\
+    , \u4F4D\u6570 0 \u306E\u30B0\u30E9\u30D5\u306B Eulerian Trail \u306F\u5B58\u5728\
+    \u3057\u306A\u3044.\n        if (n == 0) { return nullopt; }\n\n        int start\
     \ = -1, goal = -1;\n\n        // \u5FC5\u8981\u6761\u4EF6\u306E\u5224\u5B9A\n\
     \        for (int v = 0; v < n; ++v) {\n            if (G.degree(v) % 2 == 1)\
     \ {\n                if (start == -1) start = v;\n                else if (goal\
@@ -366,7 +369,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-30 18:09:20+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp

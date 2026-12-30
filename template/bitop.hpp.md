@@ -871,6 +871,9 @@ data:
     path: verify/original/Dual_Heap.test.cpp
     title: verify/original/Dual_Heap.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Eulerian_Trail.test.cpp
+    title: verify/original/Eulerian_Trail.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Fraction.test.cpp
     title: verify/original/Fraction.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1785,6 +1788,7 @@ data:
   - verify/original/AVL_Tree.test.cpp
   - verify/original/Lazy_Segment_Tree_Binary_Search.test.cpp
   - verify/original/Project_Selection_Problem.test.cpp
+  - verify/original/Eulerian_Trail.test.cpp
   - verify/original/Binary_Trie.test.cpp
   - verify/original/Coloring_Union_Find.test.cpp
   - verify/original/Tower.test.cpp

@@ -109,6 +109,9 @@ data:
     path: verify/original/Count_Spanning_Trees.test.cpp
     title: verify/original/Count_Spanning_Trees.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Eulerian_Trail.test.cpp
+    title: verify/original/Eulerian_Trail.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Strongly_Connected_Components.test.cpp
     title: verify/original/Strongly_Connected_Components.test.cpp
   - icon: ':heavy_check_mark:'
@@ -412,6 +415,7 @@ data:
   - verify/original/Count_Spanning_Trees.test.cpp
   - verify/original/Strongly_Connected_Components.test.cpp
   - verify/original/Two_SAT.test.cpp
+  - verify/original/Eulerian_Trail.test.cpp
 documentation_of: Graph/Common.hpp
 layout: document
 redirect_from:

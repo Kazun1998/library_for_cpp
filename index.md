@@ -1015,6 +1015,9 @@ data:
       path: verify/original/Dual_Heap.test.cpp
       title: verify/original/Dual_Heap.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Eulerian_Trail.test.cpp
+      title: verify/original/Eulerian_Trail.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Fraction.test.cpp
       title: verify/original/Fraction.test.cpp
     - icon: ':heavy_check_mark:'
