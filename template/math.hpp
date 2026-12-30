@@ -217,6 +217,8 @@ ll floor_sqrt(const ll &N) { return isqrt(N); }
 
 // ceil(sqrt(N)) を求める (N < 0 のときは, 0 とする).
 ll ceil_sqrt(const ll &N) {
+    if (N <= 0) { return 0; }
+
     ll x = isqrt(N);
     return x * x == N ? x : x + 1;
 }
