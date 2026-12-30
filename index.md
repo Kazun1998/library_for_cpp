@@ -1066,6 +1066,9 @@ data:
       path: verify/original/Potentialized_Union_Find.test.cpp
       title: verify/original/Potentialized_Union_Find.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Project_Selection_Problem.test.cpp
+      title: verify/original/Project_Selection_Problem.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Q_Analog_Combination_Calculator.test.cpp
       title: verify/original/Q_Analog_Combination_Calculator.test.cpp
     - icon: ':heavy_check_mark:'

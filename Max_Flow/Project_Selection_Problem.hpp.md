@@ -31,12 +31,18 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Project_Selection_Problem.test.cpp
+    title: verify/original/Project_Selection_Problem.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/1984.test.cpp
     title: verify/yukicoder/1984.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
+    document_title: "\u9802\u70B9 x \u304C set_all_zero, set_all_one \u304C\u5185\u90E8\
+      \u3067\u4F5C\u3063\u305F\u88DC\u52A9\u9802\u70B9\u304B\u3069\u3046\u304B\u3092\
+      \u5224\u5B9A\u3059\u308B"
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Max_Flow/Project_Selection_Problem.hpp
   bundledCode: "#line 2 \"Max_Flow/Project_Selection_Problem.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Max_Flow/Project_Selection_Problem.hpp\n\
@@ -461,52 +467,63 @@ data:
     \        vector<vector<bool>> guard;\n\n        V add_vertex_inner() {\n     \
     \       V n = ver_num++;\n            indivi.emplace_back(vector<ET>{ET(0), ET(0)});\n\
     \            guard.emplace_back(vector<bool>{true, true});\n            return\
-    \ n;\n        }\n\n        public:\n        ET ans;\n        vector<bool> choice;\n\
-    \        Project_Selection_Problem(const int N):\n            N(N), ver_num(N\
-    \ + 2), source(N), target(N + 1),\n            base(0), indivi(N + 2, { ET(0),\
-    \ ET(0) }), guard(N + 2, {false, false})\n            {}\n\n        V add_vertex()\
-    \ {\n            V n = ver_num++;\n            indivi.emplace_back(vector<ET>{ET(0),\
-    \ ET(0)});\n            guard.emplace_back(vector<bool>{false, false});\n    \
-    \        return n;\n        }\n\n        vector<V> add_vertices(const int k) {\n\
-    \            vector<V> ids;\n            for (int i = 1; i <= k; i++) {\n    \
-    \            ids.emplace_back(add_vertex());\n            }\n\n            return\
-    \ ids;\n        }\n\n        void set_zero_one(const V x, const V y, ET a) {\n\
-    \            assert(a.is_negative(true));\n\n            pair<V, V> arc(x, y);\n\
-    \            mutual.emplace_back(arc, -a);\n        }\n\n        inline void set_zero(const\
-    \ V x, const ET a) { indivi[x][0] += a; }\n        inline void set_one(const V\
-    \ x, const ET a) { indivi[x][1] += a; }\n\n        void set_all_zero(const vector<V>&\
+    \ n;\n        }\n\n        /// @brief \u9802\u70B9 x \u304C set_all_zero, set_all_one\
+    \ \u304C\u5185\u90E8\u3067\u4F5C\u3063\u305F\u88DC\u52A9\u9802\u70B9\u304B\u3069\
+    \u3046\u304B\u3092\u5224\u5B9A\u3059\u308B\n        inline bool is_auxiliary(const\
+    \ V x) const { return guard[x][0] || guard[x][1]; }\n\n        public:\n     \
+    \   ET ans;\n        vector<bool> choice;\n        Project_Selection_Problem(const\
+    \ int N):\n            N(N), ver_num(N + 2), source(N), target(N + 1),\n     \
+    \       base(0), indivi(N + 2, { ET(0), ET(0) }), guard(N + 2, {false, false})\n\
+    \            {}\n\n        V add_vertex() {\n            V n = ver_num++;\n  \
+    \          indivi.emplace_back(vector<ET>{ET(0), ET(0)});\n            guard.emplace_back(vector<bool>{false,\
+    \ false});\n            return n;\n        }\n\n        vector<V> add_vertices(const\
+    \ int k) {\n            vector<V> ids;\n            for (int i = 1; i <= k; i++)\
+    \ {\n                ids.emplace_back(add_vertex());\n            }\n\n      \
+    \      return ids;\n        }\n\n        void set_zero_one(const V x, const V\
+    \ y, ET a) {\n            assert(a.is_negative(true));\n\n            pair<V,\
+    \ V> arc(x, y);\n            mutual.emplace_back(arc, -a);\n        }\n\n    \
+    \    inline void set_zero(const V x, const ET a) { indivi[x][0] += a; }\n    \
+    \    inline void set_one(const V x, const ET a) { indivi[x][1] += a; }\n\n   \
+    \     void set_all_zero(const vector<V>& Xs, const ET a) {\n            assert(a.is_positive(true));\n\
+    \n            V k = add_vertex_inner();\n            base += a;\n\n          \
+    \  indivi[k][0] -= a;\n            guard[k][0] = false;\n\n            for(V x:\
+    \ Xs) {\n                pair<V, V> arc(k, x);\n                mutual.emplace_back(arc,\
+    \ ET::inf);\n            }\n        }\n\n        void set_all_one(const vector<V>&\
     \ Xs, const ET a) {\n            assert(a.is_positive(true));\n\n            V\
-    \ k = add_vertex_inner();\n            base += a;\n\n            indivi[k][0]\
-    \ -= a;\n            guard[k][0] = false;\n\n            for(V x: Xs) {\n    \
-    \            pair<V, V> arc(k, x);\n                mutual.emplace_back(arc, ET::inf);\n\
-    \            }\n        }\n\n        void set_all_one(const vector<V>& Xs, const\
-    \ ET a) {\n            assert(a.is_positive());\n\n            V k = add_vertex_inner();\n\
-    \            base += a;\n\n            indivi[k][1] -= a;\n            guard[k][1]\
-    \ = false;\n\n            for(V x: Xs) {\n                pair<V, V> arc(x, k);\n\
-    \                mutual.emplace_back(arc, ET::inf);\n            }\n        }\n\
-    \n        void set_not_equal(const V x, const V y, const ET a) {\n           \
-    \ assert(a.is_negative(true));\n\n            set_zero_one(x, y, a);\n       \
-    \     set_zero_one(y, x, a);\n        }\n\n        void set_equal(const V x, const\
-    \ V y, const ET a) {\n            set_all_zero({x, y}, a);\n            set_all_one({x,\
-    \ y}, a);\n        }\n\n        void ban_zero(const V x) { set_zero(x, -ET::inf);\
-    \ }\n        void ban_one(const V x) { set_one(x, -ET::inf); }\n\n        void\
-    \ force_zero(const V x) { ban_one(x); }\n        void force_one(const V x) { ban_zero(x);\
-    \ }\n\n        void solve() {\n            max_flow::Max_Flow<ET> F(ver_num);\n\
-    \n            for (int i = 0; i < N; i++) {\n                F.add_arc(source,\
-    \ i, 0);\n                F.add_arc(i, target, 0);\n\n                if (indivi[i][0].is_positive(true))\
-    \ {\n                    base += indivi[i][0];\n                    F.add_arc(source,\
+    \ k = add_vertex_inner();\n            base += a;\n\n            indivi[k][1]\
+    \ -= a;\n            guard[k][1] = false;\n\n            for(V x: Xs) {\n    \
+    \            pair<V, V> arc(x, k);\n                mutual.emplace_back(arc, ET::inf);\n\
+    \            }\n        }\n\n        void set_not_equal(const V x, const V y,\
+    \ const ET a) {\n            assert(a.is_negative(true));\n\n            set_zero_one(x,\
+    \ y, a);\n            set_zero_one(y, x, a);\n        }\n\n        void set_equal(const\
+    \ V x, const V y, const ET a) {\n            set_all_zero({x, y}, a);\n      \
+    \      set_all_one({x, y}, a);\n        }\n\n        void ban_zero(const V x)\
+    \ { set_zero(x, -ET::inf); }\n        void ban_one(const V x) { set_one(x, -ET::inf);\
+    \ }\n\n        void force_zero(const V x) { ban_one(x); }\n        void force_one(const\
+    \ V x) { ban_zero(x); }\n\n        void solve() {\n            max_flow::Max_Flow<ET>\
+    \ F(ver_num);\n\n            // solve \u3092\u8907\u6570\u56DE\u547C\u3093\u3067\
+    \u3082\u7D50\u679C\u304C\u5909\u308F\u3089\u306A\u3044\u3088\u3046\u306B, base\
+    \ \u81EA\u4F53\u306F\u5909\u66F4\u3057\u306A\u3044.\n            ET total = base;\n\
+    \n            // \u901A\u5E38\u306E\u9802\u70B9 (\u30B3\u30F3\u30B9\u30C8\u30E9\
+    \u30AF\u30BF\u3067\u4F5C\u3063\u305F\u9802\u70B9\u3068 add_vertex \u3067\u8FFD\
+    \u52A0\u3057\u305F\u9802\u70B9)\n            for (int i = 0; i < ver_num; i++)\
+    \ {\n                if (i == source || i == target || is_auxiliary(i)) { continue;\
+    \ }\n\n                F.add_arc(source, i, 0);\n                F.add_arc(i,\
+    \ target, 0);\n\n                if (indivi[i][0].is_positive(true)) {\n     \
+    \               total += indivi[i][0];\n                    F.add_arc(source,\
     \ i, indivi[i][0]);\n                } else {\n                    F.add_arc(i,\
     \ target, -indivi[i][0]);\n                }\n\n                if (indivi[i][1].is_positive(true))\
-    \ {\n                    base += indivi[i][1];\n                    F.add_arc(i,\
+    \ {\n                    total += indivi[i][1];\n                    F.add_arc(i,\
     \ target, indivi[i][1]);\n                } else {\n                    F.add_arc(source,\
-    \ i, -indivi[i][1]);\n                }\n            }\n\n            for (int\
-    \ i = target + 1; i < ver_num; i++) {\n                if (!guard[i][0]) { F.add_arc(source,\
-    \ i, -indivi[i][0]); }\n                if (!guard[i][1]) { F.add_arc(i, target,\
-    \ -indivi[i][1]); }\n            }\n\n            for(auto &[arc, a]: mutual)\
-    \ {\n                V x, y;\n                tie(x, y) = arc;\n             \
-    \   F.add_arc(x, y, a);\n            }\n\n            ET alpha = F.max_flow(source,\
-    \ target);\n            ans = base - alpha;\n            choice = F.min_cut(source);\n\
-    \        }\n    };\n}\n"
+    \ i, -indivi[i][1]);\n                }\n            }\n\n            // \u88DC\
+    \u52A9\u9802\u70B9\n            for (int i = target + 1; i < ver_num; i++) {\n\
+    \                unless (is_auxiliary(i)) { continue; }\n\n                unless\
+    \ (guard[i][0]) { F.add_arc(source, i, -indivi[i][0]); }\n                unless\
+    \ (guard[i][1]) { F.add_arc(i, target, -indivi[i][1]); }\n            }\n\n  \
+    \          for(auto &[arc, a]: mutual) {\n                V x, y;\n          \
+    \      tie(x, y) = arc;\n                F.add_arc(x, y, a);\n            }\n\n\
+    \            ET alpha = F.max_flow(source, target);\n            ans = total -\
+    \ alpha;\n            choice = F.min_cut(source);\n        }\n    };\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Max_Flow/Project_Selection_Problem.hpp\n\
     \n#include\"../Algebra/Extended_Algebra.hpp\"\n#include\"Max_Flow.hpp\"\n\nnamespace\
     \ projection_selection_problem {\n    template<typename T>\n    class Project_Selection_Problem\
@@ -516,52 +533,63 @@ data:
     \        vector<vector<bool>> guard;\n\n        V add_vertex_inner() {\n     \
     \       V n = ver_num++;\n            indivi.emplace_back(vector<ET>{ET(0), ET(0)});\n\
     \            guard.emplace_back(vector<bool>{true, true});\n            return\
-    \ n;\n        }\n\n        public:\n        ET ans;\n        vector<bool> choice;\n\
-    \        Project_Selection_Problem(const int N):\n            N(N), ver_num(N\
-    \ + 2), source(N), target(N + 1),\n            base(0), indivi(N + 2, { ET(0),\
-    \ ET(0) }), guard(N + 2, {false, false})\n            {}\n\n        V add_vertex()\
-    \ {\n            V n = ver_num++;\n            indivi.emplace_back(vector<ET>{ET(0),\
-    \ ET(0)});\n            guard.emplace_back(vector<bool>{false, false});\n    \
-    \        return n;\n        }\n\n        vector<V> add_vertices(const int k) {\n\
-    \            vector<V> ids;\n            for (int i = 1; i <= k; i++) {\n    \
-    \            ids.emplace_back(add_vertex());\n            }\n\n            return\
-    \ ids;\n        }\n\n        void set_zero_one(const V x, const V y, ET a) {\n\
-    \            assert(a.is_negative(true));\n\n            pair<V, V> arc(x, y);\n\
-    \            mutual.emplace_back(arc, -a);\n        }\n\n        inline void set_zero(const\
-    \ V x, const ET a) { indivi[x][0] += a; }\n        inline void set_one(const V\
-    \ x, const ET a) { indivi[x][1] += a; }\n\n        void set_all_zero(const vector<V>&\
+    \ n;\n        }\n\n        /// @brief \u9802\u70B9 x \u304C set_all_zero, set_all_one\
+    \ \u304C\u5185\u90E8\u3067\u4F5C\u3063\u305F\u88DC\u52A9\u9802\u70B9\u304B\u3069\
+    \u3046\u304B\u3092\u5224\u5B9A\u3059\u308B\n        inline bool is_auxiliary(const\
+    \ V x) const { return guard[x][0] || guard[x][1]; }\n\n        public:\n     \
+    \   ET ans;\n        vector<bool> choice;\n        Project_Selection_Problem(const\
+    \ int N):\n            N(N), ver_num(N + 2), source(N), target(N + 1),\n     \
+    \       base(0), indivi(N + 2, { ET(0), ET(0) }), guard(N + 2, {false, false})\n\
+    \            {}\n\n        V add_vertex() {\n            V n = ver_num++;\n  \
+    \          indivi.emplace_back(vector<ET>{ET(0), ET(0)});\n            guard.emplace_back(vector<bool>{false,\
+    \ false});\n            return n;\n        }\n\n        vector<V> add_vertices(const\
+    \ int k) {\n            vector<V> ids;\n            for (int i = 1; i <= k; i++)\
+    \ {\n                ids.emplace_back(add_vertex());\n            }\n\n      \
+    \      return ids;\n        }\n\n        void set_zero_one(const V x, const V\
+    \ y, ET a) {\n            assert(a.is_negative(true));\n\n            pair<V,\
+    \ V> arc(x, y);\n            mutual.emplace_back(arc, -a);\n        }\n\n    \
+    \    inline void set_zero(const V x, const ET a) { indivi[x][0] += a; }\n    \
+    \    inline void set_one(const V x, const ET a) { indivi[x][1] += a; }\n\n   \
+    \     void set_all_zero(const vector<V>& Xs, const ET a) {\n            assert(a.is_positive(true));\n\
+    \n            V k = add_vertex_inner();\n            base += a;\n\n          \
+    \  indivi[k][0] -= a;\n            guard[k][0] = false;\n\n            for(V x:\
+    \ Xs) {\n                pair<V, V> arc(k, x);\n                mutual.emplace_back(arc,\
+    \ ET::inf);\n            }\n        }\n\n        void set_all_one(const vector<V>&\
     \ Xs, const ET a) {\n            assert(a.is_positive(true));\n\n            V\
-    \ k = add_vertex_inner();\n            base += a;\n\n            indivi[k][0]\
-    \ -= a;\n            guard[k][0] = false;\n\n            for(V x: Xs) {\n    \
-    \            pair<V, V> arc(k, x);\n                mutual.emplace_back(arc, ET::inf);\n\
-    \            }\n        }\n\n        void set_all_one(const vector<V>& Xs, const\
-    \ ET a) {\n            assert(a.is_positive());\n\n            V k = add_vertex_inner();\n\
-    \            base += a;\n\n            indivi[k][1] -= a;\n            guard[k][1]\
-    \ = false;\n\n            for(V x: Xs) {\n                pair<V, V> arc(x, k);\n\
-    \                mutual.emplace_back(arc, ET::inf);\n            }\n        }\n\
-    \n        void set_not_equal(const V x, const V y, const ET a) {\n           \
-    \ assert(a.is_negative(true));\n\n            set_zero_one(x, y, a);\n       \
-    \     set_zero_one(y, x, a);\n        }\n\n        void set_equal(const V x, const\
-    \ V y, const ET a) {\n            set_all_zero({x, y}, a);\n            set_all_one({x,\
-    \ y}, a);\n        }\n\n        void ban_zero(const V x) { set_zero(x, -ET::inf);\
-    \ }\n        void ban_one(const V x) { set_one(x, -ET::inf); }\n\n        void\
-    \ force_zero(const V x) { ban_one(x); }\n        void force_one(const V x) { ban_zero(x);\
-    \ }\n\n        void solve() {\n            max_flow::Max_Flow<ET> F(ver_num);\n\
-    \n            for (int i = 0; i < N; i++) {\n                F.add_arc(source,\
-    \ i, 0);\n                F.add_arc(i, target, 0);\n\n                if (indivi[i][0].is_positive(true))\
-    \ {\n                    base += indivi[i][0];\n                    F.add_arc(source,\
+    \ k = add_vertex_inner();\n            base += a;\n\n            indivi[k][1]\
+    \ -= a;\n            guard[k][1] = false;\n\n            for(V x: Xs) {\n    \
+    \            pair<V, V> arc(x, k);\n                mutual.emplace_back(arc, ET::inf);\n\
+    \            }\n        }\n\n        void set_not_equal(const V x, const V y,\
+    \ const ET a) {\n            assert(a.is_negative(true));\n\n            set_zero_one(x,\
+    \ y, a);\n            set_zero_one(y, x, a);\n        }\n\n        void set_equal(const\
+    \ V x, const V y, const ET a) {\n            set_all_zero({x, y}, a);\n      \
+    \      set_all_one({x, y}, a);\n        }\n\n        void ban_zero(const V x)\
+    \ { set_zero(x, -ET::inf); }\n        void ban_one(const V x) { set_one(x, -ET::inf);\
+    \ }\n\n        void force_zero(const V x) { ban_one(x); }\n        void force_one(const\
+    \ V x) { ban_zero(x); }\n\n        void solve() {\n            max_flow::Max_Flow<ET>\
+    \ F(ver_num);\n\n            // solve \u3092\u8907\u6570\u56DE\u547C\u3093\u3067\
+    \u3082\u7D50\u679C\u304C\u5909\u308F\u3089\u306A\u3044\u3088\u3046\u306B, base\
+    \ \u81EA\u4F53\u306F\u5909\u66F4\u3057\u306A\u3044.\n            ET total = base;\n\
+    \n            // \u901A\u5E38\u306E\u9802\u70B9 (\u30B3\u30F3\u30B9\u30C8\u30E9\
+    \u30AF\u30BF\u3067\u4F5C\u3063\u305F\u9802\u70B9\u3068 add_vertex \u3067\u8FFD\
+    \u52A0\u3057\u305F\u9802\u70B9)\n            for (int i = 0; i < ver_num; i++)\
+    \ {\n                if (i == source || i == target || is_auxiliary(i)) { continue;\
+    \ }\n\n                F.add_arc(source, i, 0);\n                F.add_arc(i,\
+    \ target, 0);\n\n                if (indivi[i][0].is_positive(true)) {\n     \
+    \               total += indivi[i][0];\n                    F.add_arc(source,\
     \ i, indivi[i][0]);\n                } else {\n                    F.add_arc(i,\
     \ target, -indivi[i][0]);\n                }\n\n                if (indivi[i][1].is_positive(true))\
-    \ {\n                    base += indivi[i][1];\n                    F.add_arc(i,\
+    \ {\n                    total += indivi[i][1];\n                    F.add_arc(i,\
     \ target, indivi[i][1]);\n                } else {\n                    F.add_arc(source,\
-    \ i, -indivi[i][1]);\n                }\n            }\n\n            for (int\
-    \ i = target + 1; i < ver_num; i++) {\n                if (!guard[i][0]) { F.add_arc(source,\
-    \ i, -indivi[i][0]); }\n                if (!guard[i][1]) { F.add_arc(i, target,\
-    \ -indivi[i][1]); }\n            }\n\n            for(auto &[arc, a]: mutual)\
-    \ {\n                V x, y;\n                tie(x, y) = arc;\n             \
-    \   F.add_arc(x, y, a);\n            }\n\n            ET alpha = F.max_flow(source,\
-    \ target);\n            ans = base - alpha;\n            choice = F.min_cut(source);\n\
-    \        }\n    };\n}\n"
+    \ i, -indivi[i][1]);\n                }\n            }\n\n            // \u88DC\
+    \u52A9\u9802\u70B9\n            for (int i = target + 1; i < ver_num; i++) {\n\
+    \                unless (is_auxiliary(i)) { continue; }\n\n                unless\
+    \ (guard[i][0]) { F.add_arc(source, i, -indivi[i][0]); }\n                unless\
+    \ (guard[i][1]) { F.add_arc(i, target, -indivi[i][1]); }\n            }\n\n  \
+    \          for(auto &[arc, a]: mutual) {\n                V x, y;\n          \
+    \      tie(x, y) = arc;\n                F.add_arc(x, y, a);\n            }\n\n\
+    \            ET alpha = F.max_flow(source, target);\n            ans = total -\
+    \ alpha;\n            choice = F.min_cut(source);\n        }\n    };\n}\n"
   dependsOn:
   - Algebra/Extended_Algebra.hpp
   - template/template.hpp
@@ -575,9 +603,10 @@ data:
   isVerificationFile: false
   path: Max_Flow/Project_Selection_Problem.hpp
   requiredBy: []
-  timestamp: '2026-12-13 20:35:08+09:00'
+  timestamp: '2026-12-30 17:56:19+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/original/Project_Selection_Problem.test.cpp
   - verify/yukicoder/1984.test.cpp
 documentation_of: Max_Flow/Project_Selection_Problem.hpp
 layout: document
@@ -729,7 +758,7 @@ $$ \max_{x} g(x) = C - \min_{x} \kappa(x) $$
 
 容量 $+\infty$ の弧があっても, 容量が有限のカットが存在する (つまり $g(x) > -\infty$ となる $x$ が存在する) ならば, $+\infty$ を有限の容量の総和より大きい実数に置き換えても最小カットは変わらない. よって, 容量が実数の場合の最大流最小カット定理がそのまま使え, 最大流を $1$ 回求めることで最適値と最適解が求まる.
 
-実装の `solve()` は, 命題 4 の証明の通りにグラフを作る. `base` が $C$ であり, `ans` $=$ `base` $-$ (最大流量) が最適値, `choice` $=$ `min_cut(source)` が最小カットである. `choice[i]` が `true` であることは $i \in T$, すなわち $x_i = 1$ を意味する.
+実装の `solve()` は, 命題 4 の証明の通りにグラフを作る. `solve()` 内の変数 `total` が $C$ であり, `ans` $=$ `total` $-$ (最大流量) が最適値, `choice` $=$ `min_cut(source)` が最小カットである. `choice[i]` が `true` であることは $i \in T$, すなわち $x_i = 1$ を意味する.
 
 <div class="proposition" markdown="1">
 

@@ -34,6 +34,9 @@ data:
     path: verify/original/Max_Flow.test.cpp
     title: verify/original/Max_Flow.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Project_Selection_Problem.test.cpp
+    title: verify/original/Project_Selection_Problem.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/1984.test.cpp
     title: verify/yukicoder/1984.test.cpp
   _isVerificationFailed: false
@@ -520,6 +523,7 @@ data:
   verifiedWith:
   - verify/aizu_online_judge/grl/6A.test.cpp
   - verify/original/Max_Flow.test.cpp
+  - verify/original/Project_Selection_Problem.test.cpp
   - verify/yukicoder/1984.test.cpp
 documentation_of: Max_Flow/Max_Flow.hpp
 layout: document

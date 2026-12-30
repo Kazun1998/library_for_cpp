@@ -31,6 +31,9 @@ data:
     title: Project Selection Problem
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Project_Selection_Problem.test.cpp
+    title: verify/original/Project_Selection_Problem.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/1780.test.cpp
     title: verify/yukicoder/1780.test.cpp
   - icon: ':heavy_check_mark:'
@@ -427,6 +430,7 @@ data:
   timestamp: '2026-12-04 00:00:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/original/Project_Selection_Problem.test.cpp
   - verify/yukicoder/1780.test.cpp
   - verify/yukicoder/1984.test.cpp
 documentation_of: Algebra/Extended_Algebra.hpp

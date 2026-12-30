@@ -922,6 +922,9 @@ data:
     path: verify/original/Potentialized_Union_Find.test.cpp
     title: verify/original/Potentialized_Union_Find.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Project_Selection_Problem.test.cpp
+    title: verify/original/Project_Selection_Problem.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Q_Analog_Combination_Calculator.test.cpp
     title: verify/original/Q_Analog_Combination_Calculator.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1803,6 +1806,7 @@ data:
   - verify/original/Two_SAT.test.cpp
   - verify/original/AVL_Tree.test.cpp
   - verify/original/Lazy_Segment_Tree_Binary_Search.test.cpp
+  - verify/original/Project_Selection_Problem.test.cpp
   - verify/original/Binary_Trie.test.cpp
   - verify/original/Coloring_Union_Find.test.cpp
   - verify/original/Tower.test.cpp
