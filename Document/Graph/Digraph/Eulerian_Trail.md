@@ -9,12 +9,15 @@ documentation_of: //Graph/Digraph/Eulerian_Trail.hpp
 
 ## Definition
 
+* 歩道は $1$ 個以上の頂点を持つとする. 特に, $1$ 個の頂点のみからなる長さ $0$ の列も歩道である.
 * 同じ弧を通らない歩道を路という.
 * 全ての弧を通る路を Eulerian Trail という.
 
 ## Theory
 
-以下は同値になる.
+$D$ の位数が $0$ のとき, $D$ には歩道が存在しないので, Eulerian Trail も存在しない.
+
+$D$ の位数が $1$ 以上のとき, 以下は同値になる.
 
 * (a) $D$ は Eulerian Trail を持つ.
 * (b) 以下が全て従う.
@@ -24,7 +27,7 @@ documentation_of: //Graph/Digraph/Eulerian_Trail.hpp
     * (ロ) 以下が全て成り立つ.
       * (A) $d_{\text{out}}(s) = d_{\text{in}}(s) + 1$ となる $s \in V$ がただ一つ存在する.
       * (B) $d_{\text{out}}(t) = d_{\text{in}}(t) - 1$ となる $t \in V$ がただ一つ存在する.
-      * (C) (A), (B) 以外の残りの頂点 $v \in V$ は全て $d_{\text{out}}(t) = d_{\text{in}}(t)$ である.
+      * (C) (A), (B) 以外の残りの頂点 $v \in V$ は全て $d_{\text{out}}(v) = d_{\text{in}}(v)$ である.
 
 ## History
 
