@@ -43,6 +43,9 @@ data:
     path: verify/original/Group_Action_Union_Find.test.cpp
     title: verify/original/Group_Action_Union_Find.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Minimum_Spanning_Tree.test.cpp
+    title: verify/original/Minimum_Spanning_Tree.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Todd_Coxeter.test.cpp
     title: verify/original/Todd_Coxeter.test.cpp
   - icon: ':heavy_check_mark:'
@@ -407,6 +410,7 @@ data:
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Union_Find.test.cpp
   - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
+  - verify/original/Minimum_Spanning_Tree.test.cpp
   - verify/original/Group_Action_Union_Find.test.cpp
   - verify/original/Todd_Coxeter.test.cpp
   - verify/original/Union_Find.test.cpp

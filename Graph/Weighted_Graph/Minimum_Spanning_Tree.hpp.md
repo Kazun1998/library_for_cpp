@@ -37,6 +37,9 @@ data:
     title: "Prim \u6CD5"
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Minimum_Spanning_Tree.test.cpp
+    title: verify/original/Minimum_Spanning_Tree.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
     title: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
   - icon: ':heavy_check_mark:'
@@ -330,6 +333,7 @@ data:
   verifiedWith:
   - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
   - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
+  - verify/original/Minimum_Spanning_Tree.test.cpp
 documentation_of: Graph/Weighted_Graph/Minimum_Spanning_Tree.hpp
 layout: document
 redirect_from:

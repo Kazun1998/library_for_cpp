@@ -34,12 +34,19 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Minimum_Spanning_Tree.test.cpp
+    title: verify/original/Minimum_Spanning_Tree.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
     title: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
+    document_title: "Prim \u6CD5\u3067\u6700\u5C0F\u5168\u57DF\u6728\u3092\u6C42\u3081\
+      \u308B. G \u304C\u975E\u9023\u7D50\u306E\u3068\u304D\u306F, \u6700\u5C0F\u5168\
+      \u57DF\u68EE (\u5404\u9023\u7D50\u6210\u5206\u306E\u6700\u5C0F\u5168\u57DF\u6728\
+      \u3092\u5408\u308F\u305B\u305F\u3082\u306E) \u3092\u6C42\u3081\u308B."
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Weighted_Graph/Prim.hpp
   bundledCode: "#line 2 \"Graph/Weighted_Graph/Prim.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Weighted_Graph/Prim.hpp\n\
@@ -301,37 +308,56 @@ data:
     \n#line 6 \"Graph/Weighted_Graph/Minimum_Spanning_Tree.hpp\"\n\nnamespace weighted_graph\
     \ {\n    template<typename W>\n    struct Minimum_Spanning_Tree {\n        vector<graph::Edge<W>>\
     \ edges;\n        W weight;\n    };\n}\n#line 8 \"Graph/Weighted_Graph/Prim.hpp\"\
-    \n\nnamespace weighted_graph {\n    template<typename W>\n    Minimum_Spanning_Tree<W>\
-    \ Prim(const graph::Graph<W> &G) {\n        using Edge = graph::Edge<W>;\n   \
-    \     if (G.order() == 0) { return { vector<Edge>(), W(0) }; }\n\n        vector<bool>\
-    \ seen(G.order(), false);\n\n        // (\u91CD\u307F, \u8FBA ID, \u5230\u9054\
-    \u5148)\n        using Item = tuple<W, int, int>;\n        priority_queue<Item,\
+    \n\nnamespace weighted_graph {\n    /// @brief Prim \u6CD5\u3067\u6700\u5C0F\u5168\
+    \u57DF\u6728\u3092\u6C42\u3081\u308B. G \u304C\u975E\u9023\u7D50\u306E\u3068\u304D\
+    \u306F, \u6700\u5C0F\u5168\u57DF\u68EE (\u5404\u9023\u7D50\u6210\u5206\u306E\u6700\
+    \u5C0F\u5168\u57DF\u6728\u3092\u5408\u308F\u305B\u305F\u3082\u306E) \u3092\u6C42\
+    \u3081\u308B.\n    /// @param G \u91CD\u307F\u4ED8\u304D\u7121\u5411\u30B0\u30E9\
+    \u30D5\n    /// @return \u6700\u5C0F\u5168\u57DF\u68EE\u306E\u8FBA\u3068\u91CD\
+    \u307F\u306E\u7DCF\u548C\n    template<typename W>\n    Minimum_Spanning_Tree<W>\
+    \ Prim(const graph::Graph<W> &G) {\n        using Edge = graph::Edge<W>;\n\n \
+    \       vector<bool> seen(G.order(), false);\n\n        // (\u91CD\u307F, \u8FBA\
+    \ ID, \u5230\u9054\u5148)\n        using Item = tuple<W, int, int>;\n        priority_queue<Item,\
     \ vector<Item>, greater<Item>> Q;\n        auto push_incidences = [&](int v) {\n\
     \            for (const auto &edge: G.incidence(v)) {\n                if (!seen[edge.target])\
     \ { Q.emplace(G.get_edge(edge.id).weight, edge.id, edge.target); }\n         \
-    \   }\n        };\n\n        seen[0] = true;\n        push_incidences(0);\n\n\
-    \        vector<Edge> tree_edges;\n        W tree_weight = 0;\n\n        while\
-    \ (!Q.empty()) {\n            auto [w, id, t] = Q.top(); Q.pop();\n          \
-    \  if (seen[t]) { continue; }\n\n            seen[t] = true;\n            tree_weight\
-    \ += w;\n            tree_edges.emplace_back(G.get_edge(id));\n\n            push_incidences(t);\n\
-    \        }\n\n        return { tree_edges, tree_weight };\n    }\n}\n"
+    \   }\n        };\n\n        vector<Edge> tree_edges;\n        W tree_weight =\
+    \ 0;\n\n        // \u9023\u7D50\u6210\u5206\u3054\u3068\u306B, \u756A\u53F7\u304C\
+    \u6700\u5C0F\u306E\u9802\u70B9\u3092\u59CB\u70B9\u3068\u3057\u3066\u6700\u5C0F\
+    \u5168\u57DF\u6728\u3092\u6C42\u3081\u308B.\n        for (int s = 0; s < G.order();\
+    \ s++) {\n            if (seen[s]) { continue; }\n\n            seen[s] = true;\n\
+    \            push_incidences(s);\n\n            while (!Q.empty()) {\n       \
+    \         auto [w, id, t] = Q.top(); Q.pop();\n                if (seen[t]) {\
+    \ continue; }\n\n                seen[t] = true;\n                tree_weight\
+    \ += w;\n                tree_edges.emplace_back(G.get_edge(id));\n\n        \
+    \        push_incidences(t);\n            }\n        }\n\n        return { tree_edges,\
+    \ tree_weight };\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Weighted_Graph/Prim.hpp\n\
     \n#include\"../../template/template.hpp\"\n#include\"../Graph/Graph.hpp\"\n#include\"\
-    Minimum_Spanning_Tree.hpp\"\n\nnamespace weighted_graph {\n    template<typename\
+    Minimum_Spanning_Tree.hpp\"\n\nnamespace weighted_graph {\n    /// @brief Prim\
+    \ \u6CD5\u3067\u6700\u5C0F\u5168\u57DF\u6728\u3092\u6C42\u3081\u308B. G \u304C\
+    \u975E\u9023\u7D50\u306E\u3068\u304D\u306F, \u6700\u5C0F\u5168\u57DF\u68EE (\u5404\
+    \u9023\u7D50\u6210\u5206\u306E\u6700\u5C0F\u5168\u57DF\u6728\u3092\u5408\u308F\
+    \u305B\u305F\u3082\u306E) \u3092\u6C42\u3081\u308B.\n    /// @param G \u91CD\u307F\
+    \u4ED8\u304D\u7121\u5411\u30B0\u30E9\u30D5\n    /// @return \u6700\u5C0F\u5168\
+    \u57DF\u68EE\u306E\u8FBA\u3068\u91CD\u307F\u306E\u7DCF\u548C\n    template<typename\
     \ W>\n    Minimum_Spanning_Tree<W> Prim(const graph::Graph<W> &G) {\n        using\
-    \ Edge = graph::Edge<W>;\n        if (G.order() == 0) { return { vector<Edge>(),\
-    \ W(0) }; }\n\n        vector<bool> seen(G.order(), false);\n\n        // (\u91CD\
-    \u307F, \u8FBA ID, \u5230\u9054\u5148)\n        using Item = tuple<W, int, int>;\n\
-    \        priority_queue<Item, vector<Item>, greater<Item>> Q;\n        auto push_incidences\
-    \ = [&](int v) {\n            for (const auto &edge: G.incidence(v)) {\n     \
-    \           if (!seen[edge.target]) { Q.emplace(G.get_edge(edge.id).weight, edge.id,\
-    \ edge.target); }\n            }\n        };\n\n        seen[0] = true;\n    \
-    \    push_incidences(0);\n\n        vector<Edge> tree_edges;\n        W tree_weight\
-    \ = 0;\n\n        while (!Q.empty()) {\n            auto [w, id, t] = Q.top();\
-    \ Q.pop();\n            if (seen[t]) { continue; }\n\n            seen[t] = true;\n\
-    \            tree_weight += w;\n            tree_edges.emplace_back(G.get_edge(id));\n\
-    \n            push_incidences(t);\n        }\n\n        return { tree_edges, tree_weight\
-    \ };\n    }\n}\n"
+    \ Edge = graph::Edge<W>;\n\n        vector<bool> seen(G.order(), false);\n\n \
+    \       // (\u91CD\u307F, \u8FBA ID, \u5230\u9054\u5148)\n        using Item =\
+    \ tuple<W, int, int>;\n        priority_queue<Item, vector<Item>, greater<Item>>\
+    \ Q;\n        auto push_incidences = [&](int v) {\n            for (const auto\
+    \ &edge: G.incidence(v)) {\n                if (!seen[edge.target]) { Q.emplace(G.get_edge(edge.id).weight,\
+    \ edge.id, edge.target); }\n            }\n        };\n\n        vector<Edge>\
+    \ tree_edges;\n        W tree_weight = 0;\n\n        // \u9023\u7D50\u6210\u5206\
+    \u3054\u3068\u306B, \u756A\u53F7\u304C\u6700\u5C0F\u306E\u9802\u70B9\u3092\u59CB\
+    \u70B9\u3068\u3057\u3066\u6700\u5C0F\u5168\u57DF\u6728\u3092\u6C42\u3081\u308B\
+    .\n        for (int s = 0; s < G.order(); s++) {\n            if (seen[s]) { continue;\
+    \ }\n\n            seen[s] = true;\n            push_incidences(s);\n\n      \
+    \      while (!Q.empty()) {\n                auto [w, id, t] = Q.top(); Q.pop();\n\
+    \                if (seen[t]) { continue; }\n\n                seen[t] = true;\n\
+    \                tree_weight += w;\n                tree_edges.emplace_back(G.get_edge(id));\n\
+    \n                push_incidences(t);\n            }\n        }\n\n        return\
+    \ { tree_edges, tree_weight };\n    }\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -346,10 +372,11 @@ data:
   isVerificationFile: false
   path: Graph/Weighted_Graph/Prim.hpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-30 18:15:22+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
+  - verify/original/Minimum_Spanning_Tree.test.cpp
 documentation_of: Graph/Weighted_Graph/Prim.hpp
 layout: document
 title: "Prim \u6CD5"
@@ -358,6 +385,8 @@ title: "Prim \u6CD5"
 ## Outline
 
 重み付き無向グラフ $G$ の最小全域木 $T$ を Prim 法で求める.
+
+$G$ が非連結のときは, 最小全域森 ($G$ の各連結成分の最小全域木を合わせたもの) を求める. $G$ の位数を $N \geq 1$ とすると, 求めた辺の本数が $N - 1$ であることと, $G$ が連結であることは同値である.
 
 ## History
 

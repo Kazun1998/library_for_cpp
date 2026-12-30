@@ -37,12 +37,19 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Minimum_Spanning_Tree.test.cpp
+    title: verify/original/Minimum_Spanning_Tree.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
     title: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
+    document_title: "Kruskal \u6CD5\u3067\u6700\u5C0F\u5168\u57DF\u6728\u3092\u6C42\
+      \u3081\u308B. G \u304C\u975E\u9023\u7D50\u306E\u3068\u304D\u306F, \u6700\u5C0F\
+      \u5168\u57DF\u68EE (\u5404\u9023\u7D50\u6210\u5206\u306E\u6700\u5C0F\u5168\u57DF\
+      \u6728\u3092\u5408\u308F\u305B\u305F\u3082\u306E) \u3092\u6C42\u3081\u308B."
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Weighted_Graph/Kruskal.hpp
   bundledCode: "#line 2 \"Graph/Weighted_Graph/Kruskal.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Weighted_Graph/Kruskal.hpp\n\
@@ -372,12 +379,18 @@ data:
     \   res.emplace_back();\n                res.back().reserve(-data[r]);\n     \
     \       }\n            res[id[r]].emplace_back(x);\n        }\n\n        return\
     \ res;\n    }\n};\n#line 9 \"Graph/Weighted_Graph/Kruskal.hpp\"\n\nnamespace weighted_graph\
-    \ {\n    template<typename W>\n    Minimum_Spanning_Tree<W> Kruskal(const graph::Graph<W>\
-    \ &G) {\n        using Edge = graph::Edge<W>;\n\n        Union_Find U(G.order());\n\
-    \        vector<Edge> edges;\n        for (int id = G.edge_id_offset; id < G.edge_id_offset\
-    \ + G.size(); ++id) {\n            edges.emplace_back(G.get_edge(id));\n     \
-    \   }\n\n        vector<Edge> tree_edges;\n        W tree_weight = 0;\n\n    \
-    \    sort(edges.begin(), edges.end(), [](const Edge &e, const Edge &f) { return\
+    \ {\n    /// @brief Kruskal \u6CD5\u3067\u6700\u5C0F\u5168\u57DF\u6728\u3092\u6C42\
+    \u3081\u308B. G \u304C\u975E\u9023\u7D50\u306E\u3068\u304D\u306F, \u6700\u5C0F\
+    \u5168\u57DF\u68EE (\u5404\u9023\u7D50\u6210\u5206\u306E\u6700\u5C0F\u5168\u57DF\
+    \u6728\u3092\u5408\u308F\u305B\u305F\u3082\u306E) \u3092\u6C42\u3081\u308B.\n\
+    \    /// @param G \u91CD\u307F\u4ED8\u304D\u7121\u5411\u30B0\u30E9\u30D5\n   \
+    \ /// @return \u6700\u5C0F\u5168\u57DF\u68EE\u306E\u8FBA\u3068\u91CD\u307F\u306E\
+    \u7DCF\u548C\n    template<typename W>\n    Minimum_Spanning_Tree<W> Kruskal(const\
+    \ graph::Graph<W> &G) {\n        using Edge = graph::Edge<W>;\n\n        Union_Find\
+    \ U(G.order());\n        vector<Edge> edges;\n        for (int id = G.edge_id_offset;\
+    \ id < G.edge_id_offset + G.size(); ++id) {\n            edges.emplace_back(G.get_edge(id));\n\
+    \        }\n\n        vector<Edge> tree_edges;\n        W tree_weight = 0;\n\n\
+    \        sort(edges.begin(), edges.end(), [](const Edge &e, const Edge &f) { return\
     \ e.weight < f.weight; } );\n\n        for (const auto &edge: edges) {\n     \
     \       if (!U.unite(edge.source, edge.target)) { continue; }\n\n            tree_edges.emplace_back(edge);\n\
     \            tree_weight += edge.weight;\n        }\n\n        return Minimum_Spanning_Tree<W>\
@@ -385,7 +398,13 @@ data:
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Weighted_Graph/Kruskal.hpp\n\
     \n#include\"../../template/template.hpp\"\n#include\"../Graph/Graph.hpp\"\n#include\"\
     Minimum_Spanning_Tree.hpp\"\n#include\"../../Union_Find/Union_Find.hpp\"\n\nnamespace\
-    \ weighted_graph {\n    template<typename W>\n    Minimum_Spanning_Tree<W> Kruskal(const\
+    \ weighted_graph {\n    /// @brief Kruskal \u6CD5\u3067\u6700\u5C0F\u5168\u57DF\
+    \u6728\u3092\u6C42\u3081\u308B. G \u304C\u975E\u9023\u7D50\u306E\u3068\u304D\u306F\
+    , \u6700\u5C0F\u5168\u57DF\u68EE (\u5404\u9023\u7D50\u6210\u5206\u306E\u6700\u5C0F\
+    \u5168\u57DF\u6728\u3092\u5408\u308F\u305B\u305F\u3082\u306E) \u3092\u6C42\u3081\
+    \u308B.\n    /// @param G \u91CD\u307F\u4ED8\u304D\u7121\u5411\u30B0\u30E9\u30D5\
+    \n    /// @return \u6700\u5C0F\u5168\u57DF\u68EE\u306E\u8FBA\u3068\u91CD\u307F\
+    \u306E\u7DCF\u548C\n    template<typename W>\n    Minimum_Spanning_Tree<W> Kruskal(const\
     \ graph::Graph<W> &G) {\n        using Edge = graph::Edge<W>;\n\n        Union_Find\
     \ U(G.order());\n        vector<Edge> edges;\n        for (int id = G.edge_id_offset;\
     \ id < G.edge_id_offset + G.size(); ++id) {\n            edges.emplace_back(G.get_edge(id));\n\
@@ -410,10 +429,11 @@ data:
   isVerificationFile: false
   path: Graph/Weighted_Graph/Kruskal.hpp
   requiredBy: []
-  timestamp: '2026-12-18 01:04:37+09:00'
+  timestamp: '2026-12-30 18:15:22+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
+  - verify/original/Minimum_Spanning_Tree.test.cpp
 documentation_of: Graph/Weighted_Graph/Kruskal.hpp
 layout: document
 title: "Kruskal \u6CD5"
@@ -422,6 +442,8 @@ title: "Kruskal \u6CD5"
 ## Outline
 
 重み付き無向グラフ $G$ の最小全域木 $T$ を Kruskal 法で求める.
+
+$G$ が非連結のときは, 最小全域森 ($G$ の各連結成分の最小全域木を合わせたもの) を求める. $G$ の位数を $N \geq 1$ とすると, 求めた辺の本数が $N - 1$ であることと, $G$ が連結であることは同値である.
 
 ## History
 

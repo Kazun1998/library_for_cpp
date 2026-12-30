@@ -1051,6 +1051,9 @@ data:
       path: verify/original/Min_Cost_Flow.test.cpp
       title: verify/original/Min_Cost_Flow.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Minimum_Spanning_Tree.test.cpp
+      title: verify/original/Minimum_Spanning_Tree.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Odd_Montgomery_Multiplication.test.cpp
       title: verify/original/Odd_Montgomery_Multiplication.test.cpp
     - icon: ':heavy_check_mark:'

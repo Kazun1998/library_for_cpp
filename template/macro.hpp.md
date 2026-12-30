@@ -907,6 +907,9 @@ data:
     path: verify/original/Min_Cost_Flow.test.cpp
     title: verify/original/Min_Cost_Flow.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Minimum_Spanning_Tree.test.cpp
+    title: verify/original/Minimum_Spanning_Tree.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Odd_Montgomery_Multiplication.test.cpp
     title: verify/original/Odd_Montgomery_Multiplication.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1761,6 +1764,7 @@ data:
   - verify/original/Segment_Tree.test.cpp
   - verify/original/Double_Add_Convolution.test.cpp
   - verify/original/Integer_Inequality.test.cpp
+  - verify/original/Minimum_Spanning_Tree.test.cpp
   - verify/original/Disjoint_Sparse_Table.test.cpp
   - verify/original/Trie.test.cpp
   - verify/original/Subtree_Monoid_Vertex_Query.test.cpp

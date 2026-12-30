@@ -305,24 +305,33 @@ data:
     \n#line 6 \"Graph/Weighted_Graph/Minimum_Spanning_Tree.hpp\"\n\nnamespace weighted_graph\
     \ {\n    template<typename W>\n    struct Minimum_Spanning_Tree {\n        vector<graph::Edge<W>>\
     \ edges;\n        W weight;\n    };\n}\n#line 8 \"Graph/Weighted_Graph/Prim.hpp\"\
-    \n\nnamespace weighted_graph {\n    template<typename W>\n    Minimum_Spanning_Tree<W>\
-    \ Prim(const graph::Graph<W> &G) {\n        using Edge = graph::Edge<W>;\n   \
-    \     if (G.order() == 0) { return { vector<Edge>(), W(0) }; }\n\n        vector<bool>\
-    \ seen(G.order(), false);\n\n        // (\u91CD\u307F, \u8FBA ID, \u5230\u9054\
-    \u5148)\n        using Item = tuple<W, int, int>;\n        priority_queue<Item,\
+    \n\nnamespace weighted_graph {\n    /// @brief Prim \u6CD5\u3067\u6700\u5C0F\u5168\
+    \u57DF\u6728\u3092\u6C42\u3081\u308B. G \u304C\u975E\u9023\u7D50\u306E\u3068\u304D\
+    \u306F, \u6700\u5C0F\u5168\u57DF\u68EE (\u5404\u9023\u7D50\u6210\u5206\u306E\u6700\
+    \u5C0F\u5168\u57DF\u6728\u3092\u5408\u308F\u305B\u305F\u3082\u306E) \u3092\u6C42\
+    \u3081\u308B.\n    /// @param G \u91CD\u307F\u4ED8\u304D\u7121\u5411\u30B0\u30E9\
+    \u30D5\n    /// @return \u6700\u5C0F\u5168\u57DF\u68EE\u306E\u8FBA\u3068\u91CD\
+    \u307F\u306E\u7DCF\u548C\n    template<typename W>\n    Minimum_Spanning_Tree<W>\
+    \ Prim(const graph::Graph<W> &G) {\n        using Edge = graph::Edge<W>;\n\n \
+    \       vector<bool> seen(G.order(), false);\n\n        // (\u91CD\u307F, \u8FBA\
+    \ ID, \u5230\u9054\u5148)\n        using Item = tuple<W, int, int>;\n        priority_queue<Item,\
     \ vector<Item>, greater<Item>> Q;\n        auto push_incidences = [&](int v) {\n\
     \            for (const auto &edge: G.incidence(v)) {\n                if (!seen[edge.target])\
     \ { Q.emplace(G.get_edge(edge.id).weight, edge.id, edge.target); }\n         \
-    \   }\n        };\n\n        seen[0] = true;\n        push_incidences(0);\n\n\
-    \        vector<Edge> tree_edges;\n        W tree_weight = 0;\n\n        while\
-    \ (!Q.empty()) {\n            auto [w, id, t] = Q.top(); Q.pop();\n          \
-    \  if (seen[t]) { continue; }\n\n            seen[t] = true;\n            tree_weight\
-    \ += w;\n            tree_edges.emplace_back(G.get_edge(id));\n\n            push_incidences(t);\n\
-    \        }\n\n        return { tree_edges, tree_weight };\n    }\n}\n#line 5 \"\
-    verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp\"\n\
-    \nusing namespace weighted_graph;\n\nint main() {\n    int N, M; cin >> N >> M;\n\
-    \    graph::Graph<ll> G(N);\n\n    for (int j = 0; j < M; j++) {\n        int\
-    \ a, b; ll c;\n        scanf(\"%d%d%lld\", &a, &b, &c);\n        G.add_edge(a,\
+    \   }\n        };\n\n        vector<Edge> tree_edges;\n        W tree_weight =\
+    \ 0;\n\n        // \u9023\u7D50\u6210\u5206\u3054\u3068\u306B, \u756A\u53F7\u304C\
+    \u6700\u5C0F\u306E\u9802\u70B9\u3092\u59CB\u70B9\u3068\u3057\u3066\u6700\u5C0F\
+    \u5168\u57DF\u6728\u3092\u6C42\u3081\u308B.\n        for (int s = 0; s < G.order();\
+    \ s++) {\n            if (seen[s]) { continue; }\n\n            seen[s] = true;\n\
+    \            push_incidences(s);\n\n            while (!Q.empty()) {\n       \
+    \         auto [w, id, t] = Q.top(); Q.pop();\n                if (seen[t]) {\
+    \ continue; }\n\n                seen[t] = true;\n                tree_weight\
+    \ += w;\n                tree_edges.emplace_back(G.get_edge(id));\n\n        \
+    \        push_incidences(t);\n            }\n        }\n\n        return { tree_edges,\
+    \ tree_weight };\n    }\n}\n#line 5 \"verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp\"\
+    \n\nusing namespace weighted_graph;\n\nint main() {\n    int N, M; cin >> N >>\
+    \ M;\n    graph::Graph<ll> G(N);\n\n    for (int j = 0; j < M; j++) {\n      \
+    \  int a, b; ll c;\n        scanf(\"%d%d%lld\", &a, &b, &c);\n        G.add_edge(a,\
     \ b, c);\n    }\n\n    Minimum_Spanning_Tree T = Prim(G);\n\n    cout << T.weight\
     \ << endl;\n    for (int k = 0; k < T.edges.size(); k++) {\n        cout << (k\
     \ ? \" \" : \"\") << T.edges[k].id;\n    }\n\n    cout << \"\\n\";\n}\n"
@@ -349,7 +358,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 00:00:35+09:00'
+  timestamp: '2026-12-30 18:15:22+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
