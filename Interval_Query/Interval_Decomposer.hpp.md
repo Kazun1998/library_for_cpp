@@ -1,25 +1,25 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
@@ -349,13 +349,13 @@ data:
   path: Interval_Query/Interval_Decomposer.hpp
   requiredBy:
   - Interval_Query/Interval_Query.hpp
-  - Interval_Query/Sqrt_Decomposer.hpp
   - Interval_Query/Binary_Decomposer.hpp
+  - Interval_Query/Sqrt_Decomposer.hpp
   timestamp: '2026-12-30 18:32:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
   - verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
+  - verify/yosupo_library_checker/data_structure/Point_Add_Range_Sum-2.test.cpp
 documentation_of: Interval_Query/Interval_Decomposer.hpp
 layout: document
 title: Interval Decomposer

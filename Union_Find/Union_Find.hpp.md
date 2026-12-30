@@ -1,32 +1,32 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
     path: Algebra/Todd_Coxeter.hpp
     title: "Todd\u2013Coxeter \u6CD5"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Weighted_Graph/Kruskal.hpp
     title: "Kruskal \u6CD5"
   - icon: ':heavy_check_mark:'
@@ -54,12 +54,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Union_Find.test.cpp
     title: verify/yosupo_library_checker/data_structure/Union_Find.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
     title: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "N \u9802\u70B9\u306E\u7A7A\u30B0\u30E9\u30D5\u3092\u751F\u6210\
       \u3059\u308B."
@@ -434,20 +434,20 @@ data:
   isVerificationFile: false
   path: Union_Find/Union_Find.hpp
   requiredBy:
-  - Algebra/Todd_Coxeter.hpp
   - Graph/Weighted_Graph/Kruskal.hpp
   - Union_Find/Group_Action_Union_Find.hpp
   - Union_Find/Coloring_Union_Find.hpp
+  - Algebra/Todd_Coxeter.hpp
   timestamp: '2026-12-30 18:32:21+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/data_structure/Union_Find.test.cpp
   - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
-  - verify/original/Minimum_Spanning_Tree.test.cpp
-  - verify/original/Group_Action_Union_Find.test.cpp
-  - verify/original/Todd_Coxeter.test.cpp
+  - verify/yosupo_library_checker/data_structure/Union_Find.test.cpp
   - verify/original/Union_Find.test.cpp
   - verify/original/Coloring_Union_Find.test.cpp
+  - verify/original/Group_Action_Union_Find.test.cpp
+  - verify/original/Minimum_Spanning_Tree.test.cpp
+  - verify/original/Todd_Coxeter.test.cpp
 documentation_of: Union_Find/Union_Find.hpp
 layout: document
 title: Union Find

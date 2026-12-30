@@ -1,50 +1,50 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Common.hpp
     title: "\u91CD\u307F\u306A\u3057\u3092\u8868\u3059\u578B"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Digraph/Eulerian_Trail.hpp
     title: "\u6709\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Digraph/Path.hpp
     title: Graph/Digraph/Path.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Digraph/Strongly_Connected_Components.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3"
   - icon: ':heavy_check_mark:'
     path: Graph/Weighted_Digraph/Bellman_Ford.hpp
     title: "Bellman-Ford \u6CD5"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Weighted_Digraph/Dijkstra.hpp
     title: Graph/Weighted_Digraph/Dijkstra.hpp
   - icon: ':heavy_check_mark:'
     path: Graph/Weighted_Digraph/Warshall_Floyd.hpp
     title: "Warshall-Floyd \u6CD5"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Math/Two_SAT.hpp
     title: 2-SAT
   _extendedVerifiedWith:
@@ -63,21 +63,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/original/Two_SAT.test.cpp
     title: verify/original/Two_SAT.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
     title: verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
     title: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
     title: verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/other/two_sat.test.cpp
     title: verify/yosupo_library_checker/other/two_sat.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "\u5F27"
     links:
@@ -503,24 +503,24 @@ data:
   path: Graph/Digraph/Digraph.hpp
   requiredBy:
   - Math/Two_SAT.hpp
-  - Graph/Weighted_Digraph/Warshall_Floyd.hpp
-  - Graph/Weighted_Digraph/Bellman_Ford.hpp
-  - Graph/Weighted_Digraph/Dijkstra.hpp
-  - Graph/Digraph/Eulerian_Trail.hpp
   - Graph/Digraph/Path.hpp
   - Graph/Digraph/Strongly_Connected_Components.hpp
+  - Graph/Digraph/Eulerian_Trail.hpp
+  - Graph/Weighted_Digraph/Dijkstra.hpp
+  - Graph/Weighted_Digraph/Bellman_Ford.hpp
+  - Graph/Weighted_Digraph/Warshall_Floyd.hpp
   timestamp: '2026-12-30 18:32:21+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/aizu_online_judge/grl/1C.test.cpp
   - verify/aizu_online_judge/grl/1B.test.cpp
+  - verify/aizu_online_judge/grl/1C.test.cpp
   - verify/yosupo_library_checker/other/two_sat.test.cpp
+  - verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
   - verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
   - verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
-  - verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
+  - verify/original/Eulerian_Trail.test.cpp
   - verify/original/Strongly_Connected_Components.test.cpp
   - verify/original/Two_SAT.test.cpp
-  - verify/original/Eulerian_Trail.test.cpp
 documentation_of: Graph/Digraph/Digraph.hpp
 layout: document
 title: "\u6709\u5411 Graph"
