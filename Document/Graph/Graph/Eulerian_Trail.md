@@ -9,12 +9,15 @@ documentation_of: //Graph/Graph/Eulerian_Trail.hpp
 
 ## Definition
 
+* 歩道は $1$ 個以上の頂点を持つとする. 特に, $1$ 個の頂点のみからなる長さ $0$ の列も歩道である.
 * 同じ弧を通らない歩道を路という.
 * 全ての弧を通る路を Eulerian Trail という.
 
 ## Theory
 
-以下は同値になる.
+$G$ の位数が $0$ のとき, $G$ には歩道が存在しないので, Eulerian Trail も存在しない.
+
+$G$ の位数が $1$ 以上のとき, 以下は同値になる.
 
 * (a) $G$ は Eulerian Trail を持つ.
 * (b) 以下が全て従う.
