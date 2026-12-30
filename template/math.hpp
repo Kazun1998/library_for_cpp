@@ -202,12 +202,12 @@ tuple<T, T, T> Extended_Euclid(T a, T b) {
 }
 
 // floor(sqrt(N)) を求める (N < 0 のときは, 0 とする).
-ll isqrt(const ll &N) { 
+ll isqrt(const ll &N) {
     if (N <= 0) { return 0; }
 
     ll x = sqrtl(N);
-    while ((x + 1) * (x + 1) <= N) { x++; }
-    while (x * x > N) { x--; }
+    while (product_le(x + 1, x + 1, N)) { x++; }
+    while (product_gt(x, x, N)) { x--; }
 
     return x;
 }
