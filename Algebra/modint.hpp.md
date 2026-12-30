@@ -87,6 +87,9 @@ data:
     title: Taylor Shift
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Count_Spanning_Trees.test.cpp
+    title: verify/original/Count_Spanning_Trees.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Partition_Q.test.cpp
     title: verify/original/Partition_Q.test.cpp
   - icon: ':heavy_check_mark:'
@@ -572,6 +575,7 @@ data:
   - verify/yosupo_library_checker/convolution/Gcd_Convolution.test.cpp
   - verify/yosupo_library_checker/convolution/Lcm_Convolution.test.cpp
   - verify/yosupo_library_checker/subset_power_series/subset_convolution.test.cpp
+  - verify/original/Count_Spanning_Trees.test.cpp
   - verify/original/Q_Analog_Combination_Calculator.test.cpp
   - verify/original/Partition_Q.test.cpp
   - verify/yukicoder/1358.test.cpp

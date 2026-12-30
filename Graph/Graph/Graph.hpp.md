@@ -76,6 +76,9 @@ data:
     path: verify/aizu_online_judge/grl/3B.test.cpp
     title: verify/aizu_online_judge/grl/3B.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Count_Spanning_Trees.test.cpp
+    title: verify/original/Count_Spanning_Trees.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
     title: verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
   - icon: ':heavy_check_mark:'
@@ -460,6 +463,7 @@ data:
   - verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
   - verify/yosupo_library_checker/graph/Enumerate_Triangles.test.cpp
   - verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
+  - verify/original/Count_Spanning_Trees.test.cpp
 documentation_of: Graph/Graph/Graph.hpp
 layout: document
 title: "\u7121\u5411 Graph"

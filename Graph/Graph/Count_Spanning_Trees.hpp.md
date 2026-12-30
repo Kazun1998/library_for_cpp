@@ -34,6 +34,9 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Count_Spanning_Trees.test.cpp
+    title: verify/original/Count_Spanning_Trees.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
     title: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
   _isVerificationFailed: false
@@ -441,13 +444,14 @@ data:
     \u4F9D\u5B58\u3057\u3001\u901A\u5E38 O(V^3) \u3068\u306A\u308B\u3002\n     * @tparam\
     \ F \u8A08\u7B97\u306B\u4F7F\u7528\u3059\u308B\u4F53\u306E\u578B (\u4F8B: modint\
     \ \u306A\u3069)\n     * @param G \u5BFE\u8C61\u3068\u306A\u308B\u7121\u5411\u30B0\
-    \u30E9\u30D5\n     * @return F \u5168\u57DF\u6728\u306E\u500B\u6570\n     */\n\
-    \    template<typename F, typename W>\n    F Count_Spanning_Trees(const Graph<W>\
-    \ &G) {\n        vector<vector<int>> L_pre = G.laplacian_matrix();\n\n       \
-    \ const int n = G.order();\n        Field_Matrix<F> L(n - 1);\n        for (int\
-    \ i = 0; i < n - 1; ++i) {\n            for (int j = 0; j < n - 1; ++j) {\n  \
-    \              L[i, j] = F(L_pre[i][j]);\n            }\n        }\n\n       \
-    \ return Determinant(L);\n    }\n};\n"
+    \u30E9\u30D5\n     * @return F \u5168\u57DF\u6728\u306E\u500B\u6570 (\u4F4D\u6570\
+    \ 0 \u306E\u30B0\u30E9\u30D5\u306B\u5BFE\u3057\u3066\u306F 0 \u3068\u7D04\u675F\
+    \u3059\u308B)\n     */\n    template<typename F, typename W>\n    F Count_Spanning_Trees(const\
+    \ Graph<W> &G) {\n        const int n = G.order();\n        if (n == 0) { return\
+    \ F(0); }\n\n        vector<vector<int>> L_pre = G.laplacian_matrix();\n\n   \
+    \     Field_Matrix<F> L(n - 1);\n        for (int i = 0; i < n - 1; ++i) {\n \
+    \           for (int j = 0; j < n - 1; ++j) {\n                L[i, j] = F(L_pre[i][j]);\n\
+    \            }\n        }\n\n        return Determinant(L);\n    }\n};\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Graph/Count_Spanning_Trees.hpp\n\
     \n#include \"../../template/template.hpp\"\n#include \"../../Linear_Algebra/Field_Matrix.hpp\"\
     \n#include \"Graph.hpp\"\n\nnamespace graph {\n    /**\n     * @brief \u30B0\u30E9\
@@ -462,12 +466,13 @@ data:
     \u308B\u3002\n     * @tparam F \u8A08\u7B97\u306B\u4F7F\u7528\u3059\u308B\u4F53\
     \u306E\u578B (\u4F8B: modint \u306A\u3069)\n     * @param G \u5BFE\u8C61\u3068\
     \u306A\u308B\u7121\u5411\u30B0\u30E9\u30D5\n     * @return F \u5168\u57DF\u6728\
-    \u306E\u500B\u6570\n     */\n    template<typename F, typename W>\n    F Count_Spanning_Trees(const\
-    \ Graph<W> &G) {\n        vector<vector<int>> L_pre = G.laplacian_matrix();\n\n\
-    \        const int n = G.order();\n        Field_Matrix<F> L(n - 1);\n       \
-    \ for (int i = 0; i < n - 1; ++i) {\n            for (int j = 0; j < n - 1; ++j)\
-    \ {\n                L[i, j] = F(L_pre[i][j]);\n            }\n        }\n\n \
-    \       return Determinant(L);\n    }\n};\n"
+    \u306E\u500B\u6570 (\u4F4D\u6570 0 \u306E\u30B0\u30E9\u30D5\u306B\u5BFE\u3057\u3066\
+    \u306F 0 \u3068\u7D04\u675F\u3059\u308B)\n     */\n    template<typename F, typename\
+    \ W>\n    F Count_Spanning_Trees(const Graph<W> &G) {\n        const int n = G.order();\n\
+    \        if (n == 0) { return F(0); }\n\n        vector<vector<int>> L_pre = G.laplacian_matrix();\n\
+    \n        Field_Matrix<F> L(n - 1);\n        for (int i = 0; i < n - 1; ++i) {\n\
+    \            for (int j = 0; j < n - 1; ++j) {\n                L[i, j] = F(L_pre[i][j]);\n\
+    \            }\n        }\n\n        return Determinant(L);\n    }\n};\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -482,10 +487,11 @@ data:
   isVerificationFile: false
   path: Graph/Graph/Count_Spanning_Trees.hpp
   requiredBy: []
-  timestamp: '2026-11-29 20:51:32+09:00'
+  timestamp: '2026-12-30 18:00:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
+  - verify/original/Count_Spanning_Trees.test.cpp
 documentation_of: Graph/Graph/Count_Spanning_Trees.hpp
 layout: document
 title: "\u5168\u57DF\u6728\u306E\u8A08\u4E0A"
@@ -499,6 +505,8 @@ title: "\u5168\u57DF\u6728\u306E\u8A08\u4E0A"
 
 無向グラフ $G = (V, E)$ における部分木のうち, 頂点集合が $V$ である部分木のことを, $G$ の全域木という.
 
+ただし, 位数 $0$ のグラフの全域木の個数は $0$ と約束する.
+
 ## Theory
 
 行列木定理を用いる.
@@ -509,7 +517,7 @@ $$ L := D - A $$
 
 である.
 
-このとき, 以下が成り立つ.
+このとき, $G$ の位数が $1$ 以上ならば, 以下が成り立つ.
 
 * $L$ の余因子は取り除く行と列に関わらず一致する.
 * $G$ における全域木の数は $L$ における (任意の) 余因子と一致する.
@@ -522,7 +530,7 @@ template<typename F>
 F Count_Spanning_Trees(const Graph &G)
 ```
 
-* 無向グラフ $G = (V, E)$ における全域木の数を求める
+* 無向グラフ $G = (V, E)$ における全域木の数を求める. $G$ の位数が $0$ のときは $0$ を返す.
 * **引数**
   * $G$ : 無向グラフ
 * **計算量** : $G$ の位数とサイズを $N, M$ とすると, $O \left(N^3 \right)$ 時間.

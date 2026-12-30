@@ -446,15 +446,16 @@ data:
     \u4F9D\u5B58\u3057\u3001\u901A\u5E38 O(V^3) \u3068\u306A\u308B\u3002\n     * @tparam\
     \ F \u8A08\u7B97\u306B\u4F7F\u7528\u3059\u308B\u4F53\u306E\u578B (\u4F8B: modint\
     \ \u306A\u3069)\n     * @param G \u5BFE\u8C61\u3068\u306A\u308B\u7121\u5411\u30B0\
-    \u30E9\u30D5\n     * @return F \u5168\u57DF\u6728\u306E\u500B\u6570\n     */\n\
-    \    template<typename F, typename W>\n    F Count_Spanning_Trees(const Graph<W>\
-    \ &G) {\n        vector<vector<int>> L_pre = G.laplacian_matrix();\n\n       \
-    \ const int n = G.order();\n        Field_Matrix<F> L(n - 1);\n        for (int\
-    \ i = 0; i < n - 1; ++i) {\n            for (int j = 0; j < n - 1; ++j) {\n  \
-    \              L[i, j] = F(L_pre[i][j]);\n            }\n        }\n\n       \
-    \ return Determinant(L);\n    }\n};\n#line 2 \"Algebra/modint.hpp\"\n\n// Source:\
-    \ https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/modint.hpp\n\n\
-    #line 6 \"Algebra/modint.hpp\"\n\ntemplate<int M>\nclass modint {\n    public:\n\
+    \u30E9\u30D5\n     * @return F \u5168\u57DF\u6728\u306E\u500B\u6570 (\u4F4D\u6570\
+    \ 0 \u306E\u30B0\u30E9\u30D5\u306B\u5BFE\u3057\u3066\u306F 0 \u3068\u7D04\u675F\
+    \u3059\u308B)\n     */\n    template<typename F, typename W>\n    F Count_Spanning_Trees(const\
+    \ Graph<W> &G) {\n        const int n = G.order();\n        if (n == 0) { return\
+    \ F(0); }\n\n        vector<vector<int>> L_pre = G.laplacian_matrix();\n\n   \
+    \     Field_Matrix<F> L(n - 1);\n        for (int i = 0; i < n - 1; ++i) {\n \
+    \           for (int j = 0; j < n - 1; ++j) {\n                L[i, j] = F(L_pre[i][j]);\n\
+    \            }\n        }\n\n        return Determinant(L);\n    }\n};\n#line\
+    \ 2 \"Algebra/modint.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/modint.hpp\n\
+    \n#line 6 \"Algebra/modint.hpp\"\n\ntemplate<int M>\nclass modint {\n    public:\n\
     \    static constexpr int _mod = M; \n    uint64_t x;\n\n    public:\n    static\
     \ constexpr int mod() { return _mod; }\n\n    static modint raw(int v) {\n   \
     \     modint a;\n        a.x = v;\n        return a;\n    }\n\n    // \u521D\u671F\
@@ -520,7 +521,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
   requiredBy: []
-  timestamp: '2026-11-29 20:51:32+09:00'
+  timestamp: '2026-12-30 18:00:21+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp

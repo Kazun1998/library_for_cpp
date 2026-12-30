@@ -106,6 +106,9 @@ data:
     path: verify/aizu_online_judge/grl/3B.test.cpp
     title: verify/aizu_online_judge/grl/3B.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Count_Spanning_Trees.test.cpp
+    title: verify/original/Count_Spanning_Trees.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Strongly_Connected_Components.test.cpp
     title: verify/original/Strongly_Connected_Components.test.cpp
   - icon: ':heavy_check_mark:'
@@ -406,6 +409,7 @@ data:
   - verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
   - verify/yosupo_library_checker/graph/Enumerate_Triangles.test.cpp
   - verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
+  - verify/original/Count_Spanning_Trees.test.cpp
   - verify/original/Strongly_Connected_Components.test.cpp
   - verify/original/Two_SAT.test.cpp
 documentation_of: Graph/Common.hpp

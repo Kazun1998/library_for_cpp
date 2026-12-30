@@ -997,6 +997,9 @@ data:
       path: verify/original/Composite.test.cpp
       title: verify/original/Composite.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/original/Count_Spanning_Trees.test.cpp
+      title: verify/original/Count_Spanning_Trees.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/original/Digit.test.cpp
       title: verify/original/Digit.test.cpp
     - icon: ':heavy_check_mark:'

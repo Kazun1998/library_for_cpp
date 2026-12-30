@@ -853,6 +853,9 @@ data:
     path: verify/original/Composite.test.cpp
     title: verify/original/Composite.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Count_Spanning_Trees.test.cpp
+    title: verify/original/Count_Spanning_Trees.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Digit.test.cpp
     title: verify/original/Digit.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1745,6 +1748,7 @@ data:
   - verify/original/enumerable.test.cpp
   - verify/original/Permutation.test.cpp
   - verify/original/Min_Cost_Flow.test.cpp
+  - verify/original/Count_Spanning_Trees.test.cpp
   - verify/original/Pollard_Rho.test.cpp
   - verify/original/Additive_Treap.test.cpp
   - verify/original/Composite.test.cpp

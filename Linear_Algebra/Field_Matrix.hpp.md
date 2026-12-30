@@ -46,6 +46,9 @@ data:
     title: Linear_Algebra/Reduction.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/original/Count_Spanning_Trees.test.cpp
+    title: verify/original/Count_Spanning_Trees.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
     title: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
   - icon: ':heavy_check_mark:'
@@ -554,6 +557,7 @@ data:
   - verify/yosupo_library_checker/linear_algebra/Power_Matrix.test.cpp
   - verify/yosupo_library_checker/linear_algebra/Rank.test.cpp
   - verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
+  - verify/original/Count_Spanning_Trees.test.cpp
 documentation_of: Linear_Algebra/Field_Matrix.hpp
 layout: document
 title: "\u4F53\u4E0A\u306E\u884C\u5217"
