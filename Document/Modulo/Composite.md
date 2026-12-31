@@ -101,7 +101,7 @@ $$ x \equiv a + mc'p_0 \pmod{\operatorname{lcm}(m, n)} $$
 
 #### 2 要素版
 ```cpp
-Modulo Composite(Modulo A, Modulo B)
+Modulo Composite(const Modulo &A, const Modulo &B)
 ```
 
 * 剰余類 $A, B$ の共通部分を求める.
@@ -125,7 +125,7 @@ Modulo Composite(const T& first, const Args&... rest)
 * 途中で合成できない組が現れた場合, 例外 `IncompatibleModuloComposite` を送出する.
 
 ```cpp
-Modulo Composite(vector<Modulo> As)
+Modulo Composite(const vector<Modulo> &As)
 ```
 
 * `Modulo` の列 `As` を先頭から順に合成し, それらの共通部分の剰余類を求める.
@@ -136,6 +136,7 @@ Modulo Composite(vector<Modulo> As)
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/21| 列版の引数を const 参照に変更 |
 |2026/12/13| 法の最小公倍数が大きいときにオーバーフローする不具合を修正 |
 |2026/08/19| document 作成 |
 |2025/08/22| Solve 系関数作成 |

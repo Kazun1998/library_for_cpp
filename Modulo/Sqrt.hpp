@@ -5,7 +5,7 @@
 #include"Modulo.hpp"
 
 namespace modulo {
-    /// @brief Legendre 記号 (A/p) を求める.
+    /// @brief Legendre 記号 (A/p) を求める. ただし, 法 p = A.n は素数とする.
     /// @param A
     /// @return A = 0 ならば 0, A が平方剰余ならば 1, A が平方非剰余ならば -1.
     int Legendre(const Modulo &A) {
@@ -14,13 +14,13 @@ namespace modulo {
         return pow(A, (A.n - 1) / 2).is_member(1) ? 1 : -1;
     }
 
-    /// @brief X * X = A を満たす Y を 1 つ求める. 存在しない場合は NotExist 例外を raise.
+    /// @brief X * X = A を満たす X を 1 つ求める. ただし, 法 p = A.n は素数とする.
     /// @param A
-    /// @return X * X = A を満たす Y のどれか 1 つ
+    /// @return X * X = A を満たす X のどれか 1 つ. 存在しない場合は nullopt.
     optional<Modulo> Sqrt(const Modulo &A) {
         if (Legendre(A) == -1) return nullopt;
 
-        ll p = A.n;
+        const ll p = A.n;
         if (A.is_zero()) return A;
         else if (p == 2) return A;
         else if (p % 4 == 3) return pow(A, (p + 1) / 4);
@@ -30,7 +30,7 @@ namespace modulo {
         }
 
         ll q = p - 1, s = 0;
-        while (safe_mod(q, 2) == 0) { q >>= 1; s++; }
+        while (is_even(q)) { q >>= 1; s++; }
 
         random_device device;
         Modulo z;

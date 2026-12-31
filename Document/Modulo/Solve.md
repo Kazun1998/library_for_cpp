@@ -86,7 +86,7 @@ Modulo Solve_Congruence_Equation(ll a, ll b, ll m)
 ### Solve_System_of_Congruence_Equations
 
 ```cpp
-Modulo Solve_System_of_Congruence_Equations(vector<tuple<ll, ll, ll>> equations)
+Modulo Solve_System_of_Congruence_Equations(const vector<tuple<ll, ll, ll>> &equations)
 ```
 
 * $(a_i, b_i, m_i)$ の列 `equations` に対して, 連立線形合同方程式
