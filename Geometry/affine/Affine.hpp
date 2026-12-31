@@ -1,7 +1,8 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Geometry/affine/Affine.hpp
+
 #include "../base.hpp"
-#include <utility>
 
 namespace geometry {
     template<typename R>
@@ -52,7 +53,7 @@ namespace geometry {
         static constexpr Affine rotation(const R px, const R py, const R theta) {
             // 1. 点 (px, py) を原点に移動させる平行移動: translation(-px, -py)
             // 2. 原点中心に theta だけ反時計回りに回転移動: rotation(theta)
-            // 3. 原点を点 (px, py) に移動させる平行移動: translation(px, py) 
+            // 3. 原点を点 (px, py) に移動させる平行移動: translation(px, py)
 
             return translation(px, py) * rotation(theta) * translation(-px, -py);
         }

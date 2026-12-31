@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Geometry/affine/Line_Affine.hpp
+
 #include "Affine.hpp"
 #include "../object/Line.hpp"
 #include "Point_Affine.hpp"
