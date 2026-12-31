@@ -4,6 +4,7 @@
 
 #include "../template/template.hpp"
 #include "../Integer/Prime.hpp"
+#include "../Math/Extended_Euclid.hpp"
 #include "Modulo.hpp"
 
 namespace modulo {
