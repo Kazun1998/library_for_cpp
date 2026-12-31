@@ -2,13 +2,13 @@
 
 #include"../../../template/template.hpp"
 #include"../../../Algebra/modint.hpp"
-#include"../../../Union_Find/Potentilized_Union_Find.hpp"
+#include"../../../Union_Find/Potentialized_Union_Find.hpp"
 
 using mint = modint<998244353>;
 
 int main() {
     int N, Q; cin >> N >> Q;
-    Potentilized_Union_Find<mint> U(N, add<mint>, mint(0), neg<mint>);
+    Potentialized_Union_Find<mint> U(N, add<mint>, mint(0), neg<mint>);
 
     for (int q = 0; q < Q; q++) {
         int t; scanf("%d", &t);

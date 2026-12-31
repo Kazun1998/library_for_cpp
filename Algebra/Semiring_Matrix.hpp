@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/Semiring_Matrix.hpp
+
 #include "../template/template.hpp"
 #include "Extended_Algebra.hpp"
 
@@ -81,14 +83,7 @@ Semiring_Matrix<Semiring, ADD, zero, MUL, one> power(Semiring_Matrix<Semiring, A
     assert(A.row == A.col);
     assert(n >= 0);
 
-    auto res = Semiring_Matrix<Semiring, ADD, zero, MUL, one>::identity(A.row);
-
-    while (n > 0) {
-        if (n & 1) res *= A;
-        A *= A;
-        n >>= 1;
-    }
-    return res;
+    return binary_power(A, n, Semiring_Matrix<Semiring, ADD, zero, MUL, one>::identity(A.row));
 }
 
 namespace semiring_ops {

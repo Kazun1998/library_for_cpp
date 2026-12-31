@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Data_Structure/Ordered_Multiset.hpp
+
 #include "../template/template.hpp"
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>
@@ -182,7 +184,10 @@ class Ordered_Multiset {
     /// @param equal `true` にすると, 「未満」が「以下」になる.
     /// @return x 以下の最大の値
     std::optional<T> previous(const T& x, bool equal = false) const {
-        return safe_kth(count_less(x, equal) - 1);
+        // safe_kth は負の番号を末尾からの位置とみなすので, 該当する元がない場合を先に除く.
+        int rank = count_less(x, equal) - 1;
+        if (rank < 0) return std::nullopt;
+        return safe_kth(rank);
     }
 
     // その他

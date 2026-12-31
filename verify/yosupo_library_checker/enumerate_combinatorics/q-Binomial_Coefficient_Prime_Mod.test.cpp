@@ -11,7 +11,7 @@ int main() {
     mint::set_mod(m);
     mint q; cin >> q;
 
-    Q_Analog_Calculator<mint> calc(q, min(m, 10000000));
+    Q_Analog_Combination_Calculator<mint> calc(q, min(m, 10000000));
 
     for (int t = 0; t < T; t++) {
         int n, k; scanf("%d%d", &n, &k);
