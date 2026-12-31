@@ -8,6 +8,9 @@
 #include"../../Union_Find/Union_Find.hpp"
 
 namespace weighted_graph {
+    /// @brief Kruskal 法で最小全域木を求める. G が非連結のときは, 最小全域森 (各連結成分の最小全域木を合わせたもの) を求める.
+    /// @param G 重み付き無向グラフ
+    /// @return 最小全域森の辺と重みの総和
     template<typename W>
     Minimum_Spanning_Tree<W> Kruskal(const graph::Graph<W> &G) {
         using Edge = graph::Edge<W>;

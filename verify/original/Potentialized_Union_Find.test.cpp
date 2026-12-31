@@ -142,8 +142,20 @@ void verify_random() {
     }
 }
 
+// 頂点を順に結合しても木が鎖にならず, find の再帰でスタックオーバーフローしないことを確認する.
+void verify_path() {
+    const int n = 1000000;
+    Potentialized_Union_Find<int> U(n, [](const int &a, const int &b) { return a + b; }, 0, [](const int &a) { return -a; });
+    for (int i = 0; i + 1 < n; i++) { assert(U.unite(i, i + 1, 1)); }
+
+    // P(i) = 1 + P(i + 1) なので, P(0) - P(n - 1) = n - 1 である.
+    assert(U.potential(0, n - 1) == n - 1);
+    assert(U.size(0) == n && U.group_count() == 1);
+}
+
 int main() {
     verify_int();
     verify_random();
+    verify_path();
     cout << "Hello World" << endl;
 }

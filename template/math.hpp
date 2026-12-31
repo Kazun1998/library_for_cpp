@@ -92,6 +92,42 @@ bool is_non_negative(const T &x) { return x >= 0; }
 template<typename T>
 bool is_non_positive(const T &x) { return x <= 0; }
 
+// 積の比較に関する関数
+
+// a * b と N を, オーバーフローを起こさずに比較する (a, b, N は 64 bit 以下の整数型. 符号の有無が混在してもよい).
+template<integral T, integral U, integral V>
+constexpr strong_ordering compare_product(const T a, const U b, const V N) {
+    static_assert(sizeof(T) <= 8 && sizeof(U) <= 8 && sizeof(V) <= 8);
+
+    // 符号なし 64 bit 整数を含まなければ, 全て ll で表せるので ll で計算する. 含むときだけ __int128_t を使う.
+    constexpr bool fits_in_ll = in_range<ll>(numeric_limits<T>::max()) && in_range<ll>(numeric_limits<U>::max()) && in_range<ll>(numeric_limits<V>::max());
+    using Wide = conditional_t<fits_in_ll, ll, __int128_t>;
+
+    Wide product;
+    if (__builtin_mul_overflow(static_cast<Wide>(a), static_cast<Wide>(b), &product)) {
+        // 真の積は Wide の範囲外なので, N との大小は積の符号だけで決まる.
+        return (a < 0) == (b < 0) ? strong_ordering::greater : strong_ordering::less;
+    }
+
+    return product <=> static_cast<Wide>(N);
+}
+
+// a * b <= N かどうかを, オーバーフローを起こさずに判定する.
+template<integral T, integral U, integral V>
+constexpr bool product_le(const T a, const U b, const V N) { return compare_product(a, b, N) <= 0; }
+
+// a * b < N かどうかを, オーバーフローを起こさずに判定する.
+template<integral T, integral U, integral V>
+constexpr bool product_lt(const T a, const U b, const V N) { return compare_product(a, b, N) < 0; }
+
+// a * b >= N かどうかを, オーバーフローを起こさずに判定する.
+template<integral T, integral U, integral V>
+constexpr bool product_ge(const T a, const U b, const V N) { return compare_product(a, b, N) >= 0; }
+
+// a * b > N かどうかを, オーバーフローを起こさずに判定する.
+template<integral T, integral U, integral V>
+constexpr bool product_gt(const T a, const U b, const V N) { return compare_product(a, b, N) > 0; }
+
 // 指数に関する関数
 
 // 繰り返し二乗法により, res に x の n 乗を掛けた値を求める (n <= 0 のときは res).
@@ -166,12 +202,12 @@ tuple<T, T, T> Extended_Euclid(T a, T b) {
 }
 
 // floor(sqrt(N)) を求める (N < 0 のときは, 0 とする).
-ll isqrt(const ll &N) { 
+ll isqrt(const ll &N) {
     if (N <= 0) { return 0; }
 
     ll x = sqrtl(N);
-    while ((x + 1) * (x + 1) <= N) { x++; }
-    while (x * x > N) { x--; }
+    while (product_le(x + 1, x + 1, N)) { x++; }
+    while (product_gt(x, x, N)) { x--; }
 
     return x;
 }
@@ -181,6 +217,8 @@ ll floor_sqrt(const ll &N) { return isqrt(N); }
 
 // ceil(sqrt(N)) を求める (N < 0 のときは, 0 とする).
 ll ceil_sqrt(const ll &N) {
+    if (N <= 0) { return 0; }
+
     ll x = isqrt(N);
     return x * x == N ? x : x + 1;
 }
