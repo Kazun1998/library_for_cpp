@@ -81,7 +81,7 @@ void run(const ADD &add, const DEL &del, const REM &rem)
     * `add`: 要素が追加される時の処理 (引数は追加する要素の列におけるインデックス).
     * `del`: 要素が削除される時の処理 (引数は削除する要素の列におけるインデックス).
     * `rem`: 結果を保存するときの処理 (引数はクエリのインデックス).
-* **計算量**: クエリの数を $Q$ 個, `add`, `del` の計算量を $O(\alpha)$ 時間, `rem` の計算量を $O(\beta)$ 時間として, 合計 $O(\alpha N \sqrt{Q} + \beta Q)$ 時間.
+* **計算量**: クエリの数を $Q$ 個, `add`, `del` の計算量を $O(\alpha)$ 時間, `rem` の計算量を $O(\beta)$ 時間として, 合計 $O(\alpha N \sqrt{Q} + \beta Q + Q (\log N + \log Q))$ 時間. 最後の項は, 訪問順の計算とソートによる.
 * 内部的には, 下記の左右分離版に対して `run(add, add, del, del, rem)` を呼び出す.
 
 ### run (左右分離版)
@@ -98,7 +98,7 @@ void run(const ADD_L &add_left, const ADD_R &add_right, const DEL_L &del_left, c
   * `del_left`: 左端の要素が削除される時の処理 (引数は削除する要素の列におけるインデックス).
   * `del_right`: 右端の要素が削除される時の処理 (引数は削除する要素の列におけるインデックス).
   * `rem`: 結果を保存するときの処理 (引数はクエリのインデックス).
-* **計算量**: クエリの数を $Q$ 個, `add_left`, `add_right`, `del_left`, `del_right` の計算量を $O(\alpha)$ 時間, `rem` の計算量を $O(\beta)$ 時間として, 合計 $O(\alpha N \sqrt{Q} + \beta Q)$ 時間.
+* **計算量**: クエリの数を $Q$ 個, `add_left`, `add_right`, `del_left`, `del_right` の計算量を $O(\alpha)$ 時間, `rem` の計算量を $O(\beta)$ 時間として, 合計 $O(\alpha N \sqrt{Q} + \beta Q + Q (\log N + \log Q))$ 時間. 最後の項は, 訪問順の計算とソートによる.
 
 ### (private) hilbert_order
 
@@ -108,10 +108,11 @@ static long long hilbert_order(int x, int y, int pow, int rotate)
 
 * 一辺 $2^{\mathrm{pow}}$ の正方形上に描かれたヒルベルト曲線において, 座標 $(x, y)$ が何番目 ($0$-indexed) に訪問されるかを再帰的に計算する.
 * `rotate` は, 現在の正方形が基本パターン(左下 → 左上 → 右上 → 右下 の順に子正方形を訪れるパターン)に対してどれだけ回転・反転しているかを表す状態であり, $0, 1, 2, 3$ の $4$ 通りをとる. 詳細はヘッダ内のコメントを参照.
-* `run` の内部で, 各クエリ $(L, R)$ に対して `hilbert_order(L, R, pow, 0)` (ただし `pow` はコンストラクタで $2^{\mathrm{pow}} \ge N$ となるよう計算済み) を計算し, その値でクエリをソートすることで, ヒルベルト曲線順を実現している.
+* `run` の内部で, 各クエリ $(L, R)$ に対して `hilbert_order(L, R, pow, 0)` (ただし `pow` はコンストラクタで $2^{\mathrm{pow}} > N$ となるよう計算済み. $R = N$ もありうるので, 等号は含まない) を計算し, その値でクエリをソートすることで, ヒルベルト曲線順を実現している.
 
 ## History
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/31| 数列の長さが $2$ 冪のとき, 右端が $N$ であるクエリの座標が曲線の範囲を外れる不具合を修正 |
 |2026/09/27| Hilbert_Mo クラスの実装 |
