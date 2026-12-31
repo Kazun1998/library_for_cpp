@@ -54,7 +54,6 @@ Solution<I, V, W, Q> knapsack_01_meet_in_the_middle(const vector<Item<I, V, W>> 
 * **制約**
   * $w_i \geq 0$
   * $W \geq 0$
-  * 重さの総和が型 `W` に収まる.
 * **計算量**: $O(N 2^{N/2})$ 時間, $O(2^{N/2})$ 空間
 
 ## History

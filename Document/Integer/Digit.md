@@ -277,7 +277,6 @@ ll From_Digits(const vector<ll> &digits, const ll b = 10)
   * $b \geq 2$ (満たさない場合は `BaseException` が送出される).
 * **注意**
   * `digits` の各要素が $0$ 以上 $b$ 未満であるかは検査しない. `digits` $= (c_{L-1}, \dots, c_1, c_0)$ とするとき, 範囲外の要素があっても $\displaystyle \sum_{i=0}^{L-1} c_i b^i$ をそのまま計算した値を返す ($L$ は `digits` の長さ).
-  * オーバーフローに注意.
 * **計算量** : $L$ を `digits` の長さとして, $O(L)$ 時間.
 
 ## History

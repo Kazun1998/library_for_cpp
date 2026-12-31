@@ -80,7 +80,6 @@ Result<W> Warshall_Floyd(const digraph::Digraph<W> &D)
 * 重み付き有向グラフ $D$ の全頂点対の最短路を求める. 名前空間は `weighted_digraph::warshall_floyd` である.
 * **引数**
   * $D$ : 重み付き有向グラフ ([`digraph::Digraph<W>`](../Digraph/Digraph.html)). 多重弧や自己ループがあってもよい.
-* **制約** : 重みの和が `W` の範囲に収まる.
 * **計算量** : $D$ の位数を $N$ とすると, $O(N^3)$ 時間, $O(N^2)$ 空間.
 
 ### Result

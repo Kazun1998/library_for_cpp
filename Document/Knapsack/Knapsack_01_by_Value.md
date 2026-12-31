@@ -83,7 +83,6 @@ Solution<I, V, W, Q> knapsack_01_by_value(const vector<Item<I, V, W>> &items, co
 * **制約**
   * $v_i \geq 0, w_i \geq 0$
   * $W \geq 0$
-  * $W + 1$ が型 `W` に収まる.
 * **計算量**: $O(NV)$ 時間, $O(NV)$ 空間
 
 ## History

@@ -553,7 +553,6 @@ mint q_nHr(const int n, const int r)
 * $q$ -重複組合せの数 $\dbinom{n+r-1}{r} _q$ を計算する. ただし, $n = r = 0$ のときは $1$ とする. $r \lt 0$ のときは $0$ を返す.
 * **制約**
   * $n \geq 0$.
-  * $n + r - 1$ は `int` に収まる.
 * **計算量**
   * `q_nCr(n + r - 1, r)` と同じ.
 
@@ -566,7 +565,6 @@ mint q_multinomial_coefficient(const vector<int> &ks)
 * `ks` を $(k_1, \dots, k_m)$ として, $q$ -多項係数 $\dbinom{k_1+\dots+k_m}{k_1, \dots, k_m} _q$ を計算する.
 * **制約**
   * $k_i \geq 0$.
-  * $k_1 + \dots + k_m$ は `int` に収まる.
 * **計算量**
   * `q_nCr` の $m$ 回分.
 
@@ -577,8 +575,6 @@ mint q_catalan(const int n)
 ```
 
 * $q$ -Catalan 数 $C_n(q)$ を計算する. $n \lt 0$ のときは $0$ を返す.
-* **制約**
-  * $2n$ は `int` に収まる.
 * **計算量**
   * `q_nCr` の $2$ 回分.
 
