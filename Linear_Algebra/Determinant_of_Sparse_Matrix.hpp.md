@@ -264,10 +264,10 @@ data:
     \ https://github.com/Kazun1998/library_for_cpp/blob/main/Linear_Algebra/Find_Linear_Recurrence.hpp\n\
     \n#line 6 \"Linear_Algebra/Find_Linear_Recurrence.hpp\"\n\n/**\n * @brief Berlekamp-Massey\u6CD5\
     \u306B\u3088\u308B\u6700\u77ED\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u767A\u898B\
-    \n * @details \n * \u4E0E\u3048\u3089\u308C\u305F\u6570\u5217 a \u306B\u5BFE\u3057\
+    \n * @details\n * \u4E0E\u3048\u3089\u308C\u305F\u6570\u5217 a \u306B\u5BFE\u3057\
     \u3066, a[i] = \\sum_{j=1}^d c[j-1] a[i-j] \u3092\u6E80\u305F\u3059\u6700\u5C0F\
     \u306E d \u3068\u4FC2\u6570\u5217 c \u3092\u6C42\u3081\u308B.\n * \u623B\u308A\
-    \u5024\u306F [c[0], c[1], ..., c[d-1]].\n * \n * @tparam F \u4F53\u306E\u8981\u7D20\
+    \u5024\u306F [c[0], c[1], ..., c[d-1]].\n *\n * @tparam F \u4F53\u306E\u8981\u7D20\
     \u306E\u578B\uFF08\u52A0\u6E1B\u4E57\u9664\u304C\u5B9A\u7FA9\u3055\u308C\u3066\
     \u304A\u308A\u3001F(0), F(1), .inverse() \u7B49\u3092\u6301\u3064\u3053\u3068\uFF09\
     \n * @param a \u6570\u5217\n * @return vector<F> \u6F38\u5316\u5F0F\u306E\u4FC2\
@@ -381,7 +381,7 @@ data:
   isVerificationFile: false
   path: Linear_Algebra/Determinant_of_Sparse_Matrix.hpp
   requiredBy: []
-  timestamp: '2026-12-31 11:09:14+09:00'
+  timestamp: '2026-12-31 12:28:32+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/linear_algebra/Determinant_of_Sparse_Matrix.test.cpp

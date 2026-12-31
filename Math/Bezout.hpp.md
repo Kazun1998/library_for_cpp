@@ -25,8 +25,14 @@ data:
   - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: Math/Equation.hpp
+    title: "\u9023\u7ACB 1 \u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F"
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Equation.test.cpp
+    title: verify/original/Equation.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/yukicoder/1358.test.cpp
     title: verify/yukicoder/1358.test.cpp
@@ -568,10 +574,12 @@ data:
   - Math/Extended_Euclid.hpp
   isVerificationFile: false
   path: Math/Bezout.hpp
-  requiredBy: []
+  requiredBy:
+  - Math/Equation.hpp
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/original/Equation.test.cpp
   - verify/yukicoder/1358.test.cpp
 documentation_of: Math/Bezout.hpp
 layout: document

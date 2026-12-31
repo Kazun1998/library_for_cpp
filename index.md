@@ -545,6 +545,9 @@ data:
       path: Math/Enumerate_Powers.hpp
       title: "\u51AA\u4E57\u306E\u5217\u6319"
     - icon: ':heavy_check_mark:'
+      path: Math/Equation.hpp
+      title: "\u9023\u7ACB 1 \u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F"
+    - icon: ':heavy_check_mark:'
       path: Math/Extended_Euclid.hpp
       title: "\u62E1\u5F35 Euclid \u306E\u4E92\u9664\u6CD5"
     - icon: ':heavy_check_mark:'
@@ -1047,6 +1050,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/original/Dual_Heap.test.cpp
       title: verify/original/Dual_Heap.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/original/Equation.test.cpp
+      title: verify/original/Equation.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/original/Eulerian_Trail.test.cpp
       title: verify/original/Eulerian_Trail.test.cpp
