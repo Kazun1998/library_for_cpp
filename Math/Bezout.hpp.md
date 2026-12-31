@@ -2,6 +2,9 @@
 data:
   _extendedDependsOn:
   - icon: ':question:'
+    path: Math/Extended_Euclid.hpp
+    title: "\u62E1\u5F35 Euclid \u306E\u4E92\u9664\u6CD5"
+  - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
   - icon: ':question:'
@@ -176,14 +179,8 @@ data:
     \ static_cast<__uint128_t>(s) * t % m; });\n}\n\ntemplate<typename T>\nT sum(const\
     \ vector<T> &X) {\n    T y = T(0);\n    for (auto &&x: X) { y += x; }\n    return\
     \ y;\n}\n\ntemplate<typename T>\nT gcd(const T x, const T y) {\n    return y ==\
-    \ 0 ? x : gcd(y, x % y);\n}\n\n// a x + b y = gcd(a, b) \u3092\u6E80\u305F\u3059\
-    \u6574\u6570\u306E\u7D44 (a, b) \u306B\u5BFE\u3057\u3066, (x, y, gcd(a, b)) \u3092\
-    \u6C42\u3081\u308B.\ntemplate<integral T>\ntuple<T, T, T> Extended_Euclid(T a,\
-    \ T b) {\n    T s = 1, t = 0, u = 0, v = 1;\n    while (b) {\n        auto [q,\
-    \ r] = divmod(a, b);\n        a = b;\n        b = r;\n        tie(s, t) = make_pair(t,\
-    \ s - q * t);\n        tie(u, v) = make_pair(v, u - q * v);\n    }\n\n    return\
-    \ make_tuple(s, u, a);\n}\n\n// floor(sqrt(N)) \u3092\u6C42\u3081\u308B (N < 0\
-    \ \u306E\u3068\u304D\u306F, 0 \u3068\u3059\u308B).\nll isqrt(const ll &N) {\n\
+    \ 0 ? x : gcd(y, x % y);\n}\n\n// floor(sqrt(N)) \u3092\u6C42\u3081\u308B (N <\
+    \ 0 \u306E\u3068\u304D\u306F, 0 \u3068\u3059\u308B).\nll isqrt(const ll &N) {\n\
     \    if (N <= 0) { return 0; }\n\n    ll x = sqrtl(N);\n    while (product_le(x\
     \ + 1, x + 1, N)) { x++; }\n    while (product_gt(x, x, N)) { x--; }\n\n    return\
     \ x;\n}\n\n// floor(sqrt(N)) \u3092\u6C42\u3081\u308B (N < 0 \u306E\u3068\u304D\
@@ -263,70 +260,86 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 6 \"Math/Bezout.hpp\"\n\nnamespace bezout {\n    namespace detail\
-    \ {\n        /// @brief a x + b y = c \u306E\u89E3\u306E 1 \u3064 (x0, y0) \u3068\
-    , a' = a / g, b' = b / g \u3092\u6C42\u3081\u308B. \u4E00\u822C\u89E3\u306F x\
-    \ = x0 + b' k, y = y0 - a' k (k \u306F\u6574\u6570).\n        /// @note c' p,\
-    \ c' q \u304C T \u306B\u53CE\u307E\u308B\u3068\u304D\u306F (x0, y0) = (c' p, c'\
-    \ q). \u53CE\u307E\u3089\u306A\u3044\u3068\u304D\u306F x0 \u3092 [0, |b'|) \u306B\
-    \u6B63\u898F\u5316\u3057\u3066\u8A08\u7B97\u3059\u308B (\u4E2D\u9593\u8A08\u7B97\
-    \u306F __int128). (a, b) != (0, 0) \u3068\u3059\u308B.\n        /// @param hint\
-    \ (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059.\n        /// @return\
-    \ {x0, y0, a', b'}. \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F\
-    \ std::nullopt.\n        template<integral T>\n        optional<tuple<T, T, T,\
-    \ T>> particular(const T a, const T b, const T c, const pair<T, T> &hint) {\n\
-    \            const auto [p, q] = hint;\n            // \u901A\u5E38\u306F T \u306E\
-    \u307E\u307E\u8A08\u7B97\u3057, \u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3059\
-    \u308B\u3068\u304D\u3060\u3051 __int128 \u3092\u4F7F\u3046.\n            T g,\
-    \ ap, bq;\n            if (__builtin_mul_overflow(a, p, &ap) || __builtin_mul_overflow(b,\
-    \ q, &bq) || __builtin_add_overflow(ap, bq, &g)) {\n                g = static_cast<T>(static_cast<__int128>(a)\
-    \ * p + static_cast<__int128>(b) * q);\n            }\n\n            if (safe_mod(c,\
-    \ g) != 0) { return nullopt; }\n\n            const T a1 = a / g, b1 = b / g,\
-    \ c1 = c / g;\n\n            T x0, y0;\n            if (b1 == 0) {\n         \
-    \       // a1 = \xB11 \u306A\u306E\u3067, x = c1 / a1 = c1 * a1 \u3067\u56FA\u5B9A\
-    .\n                x0 = c1 * a1; y0 = 0;\n            } else if (a1 == 0) {\n\
-    \                // b1 = \xB11 \u306A\u306E\u3067, y = c1 / b1 = c1 * b1 \u3067\
-    \u56FA\u5B9A.\n                x0 = 0; y0 = c1 * b1;\n            } else if (T\
-    \ cp, cq; !__builtin_mul_overflow(c1, p, &cp) && !__builtin_mul_overflow(c1, q,\
-    \ &cq)) {\n                // \u6EA2\u308C\u306A\u3044\u3068\u304D\u306F, \u305D\
-    \u306E\u307E\u307E x0 = c1 p, y0 = c1 q \u3068\u3059\u308B.\n                x0\
-    \ = cp; y0 = cq;\n            } else {\n                // \u6EA2\u308C\u308B\u3068\
-    \u304D\u306F, x0 \u3092 [0, |b1|) \u306B\u6B63\u898F\u5316\u3057\u3066, y0 = (c1\
-    \ - a1 x0) / b1 \u3068\u3059\u308B.\n                const T m = b1 > 0 ? b1 :\
-    \ -b1;\n\n                __int128 r = (static_cast<__int128>(c1) * p) % m;\n\
-    \                if (r < 0) { r += m; }\n                x0 = static_cast<T>(r);\n\
-    \                y0 = static_cast<T>((static_cast<__int128>(c1) - static_cast<__int128>(a1)\
-    \ * x0) / b1);\n            }\n\n            return make_tuple(x0, y0, a1, b1);\n\
-    \        }\n\n        /// @brief lo <= s + d k <= hi \u3092\u6E80\u305F\u3059\u6574\
-    \u6570 k \u306E\u7BC4\u56F2\u3092 [kl, kr] \u306B\u5236\u9650\u3059\u308B. lo,\
-    \ hi \u304C nullopt \u306E\u3068\u304D\u306F, \u305D\u306E\u5074\u306E\u5236\u9650\
-    \u306F\u306A\u3044. kl, kr \u304C nullopt \u306E\u3068\u304D\u306F, \u305D\u306E\
-    \u5074\u304C\u975E\u6709\u754C\u3067\u3042\u308B\u3053\u3068\u3092\u8868\u3059\
-    .\n        /// @return d = 0 \u306E\u3068\u304D, \u6761\u4EF6 lo <= s <= hi \u304C\
-    \u6210\u308A\u7ACB\u3064\u304B. d != 0 \u306E\u3068\u304D, \u5E38\u306B true.\n\
-    \        template<integral T>\n        bool restrict_range(optional<T> &kl, optional<T>\
-    \ &kr, const optional<T> lo, const optional<T> hi, const T s, const T d) {\n \
-    \           if (d == 0) { return (!lo || *lo <= s) && (!hi || s <= *hi); }\n\n\
-    \            optional<T> l, r;\n            if (d > 0) {\n                if (lo)\
-    \ { l = div_ceil<T, T>(*lo - s, d); }\n                if (hi) { r = div_floor<T,\
-    \ T>(*hi - s, d); }\n            } else {\n                if (hi) { l = div_ceil<T,\
-    \ T>(s - *hi, -d); }\n                if (lo) { r = div_floor<T, T>(s - *lo, -d);\
-    \ }\n            }\n\n            if (l && (!kl || *kl < *l)) { kl = l; }\n  \
-    \          if (r && (!kr || *r < *kr)) { kr = r; }\n            return true;\n\
-    \        }\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x\
-    \ + b y = c \u306E\u89E3 (x, y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B.\n   \
-    \ /// @param hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059\
-    .\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\
-    \u5408\u306F std::nullopt.\n    template<integral T>\n    optional<pair<T, T>>\
-    \ Find_Particular_Solution(const T a, const T b, const T c, const pair<T, T> &hint)\
-    \ {\n        if (a == 0 && b == 0) {\n            if (c == 0) { return pair<T,\
-    \ T>(0, 0); }\n            return nullopt;\n        }\n\n        auto res = detail::particular<T>(a,\
-    \ b, c, hint);\n        if (!res) { return nullopt; }\n\n        auto [x0, y0,\
-    \ a1, b1] = res.value();\n        return pair<T, T>(x0, y0);\n    }\n\n    ///\
-    \ @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3 (x,\
-    \ y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B.\n    /// @return \u89E3 (x, y).\
-    \ \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n\
-    \    template<integral T>\n    optional<pair<T, T>> Find_Particular_Solution(const\
+    \    }\n};\n#line 2 \"Math/Extended_Euclid.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Extended_Euclid.hpp\n\
+    \n#line 6 \"Math/Extended_Euclid.hpp\"\n\n// a x + b y = gcd(a, b) \u3092\u6E80\
+    \u305F\u3059\u6574\u6570\u306E\u7D44 (x, y) \u3068 gcd(a, b) (>= 0) \u3092, \u62E1\
+    \u5F35 Euclid \u306E\u4E92\u9664\u6CD5\u306B\u3088\u308A\u6C42\u3081\u308B. \u8FD4\
+    \u308A\u5024\u306F (x, y, gcd(a, b)).\n// T \u306F\u7B26\u53F7\u4ED8\u304D\u6574\
+    \u6570\u578B\u3067, a, b \u306F T \u306E\u6700\u5C0F\u5024\u3067\u306F\u306A\u3044\
+    \u3068\u3059\u308B.\ntemplate<integral T>\ntuple<T, T, T> Extended_Euclid(T a,\
+    \ T b) {\n    // |a|, |b| \u306B\u5BFE\u3057\u3066\u8A08\u7B97\u3057, \u6700\u5F8C\
+    \u306B x, y \u306E\u7B26\u53F7\u3092 a, b \u306E\u7B26\u53F7\u306B\u5408\u308F\
+    \u305B\u308B.\n    const bool a_negative = is_negative(a), b_negative = is_negative(b);\n\
+    \    if (a_negative) { a = -a; }\n    if (b_negative) { b = -b; }\n\n    // \u4E0D\
+    \u5909\u6761\u4EF6: (\u5143\u306E |a|) * s + (\u5143\u306E |b|) * u = a, (\u5143\
+    \u306E |a|) * t + (\u5143\u306E |b|) * v = b.\n    T s = 1, t = 0, u = 0, v =\
+    \ 1;\n    while (b) {\n        T q = a / b;\n        tie(a, b) = make_pair(b,\
+    \ a - q * b);\n        tie(s, t) = make_pair(t, s - q * t);\n        tie(u, v)\
+    \ = make_pair(v, u - q * v);\n    }\n\n    if (a_negative) { s = -s; }\n    if\
+    \ (b_negative) { u = -u; }\n\n    return make_tuple(s, u, a);\n}\n#line 7 \"Math/Bezout.hpp\"\
+    \n\nnamespace bezout {\n    namespace detail {\n        /// @brief a x + b y =\
+    \ c \u306E\u89E3\u306E 1 \u3064 (x0, y0) \u3068, a' = a / g, b' = b / g \u3092\
+    \u6C42\u3081\u308B. \u4E00\u822C\u89E3\u306F x = x0 + b' k, y = y0 - a' k (k \u306F\
+    \u6574\u6570).\n        /// @note c' p, c' q \u304C T \u306B\u53CE\u307E\u308B\
+    \u3068\u304D\u306F (x0, y0) = (c' p, c' q). \u53CE\u307E\u3089\u306A\u3044\u3068\
+    \u304D\u306F x0 \u3092 [0, |b'|) \u306B\u6B63\u898F\u5316\u3057\u3066\u8A08\u7B97\
+    \u3059\u308B (\u4E2D\u9593\u8A08\u7B97\u306F __int128). (a, b) != (0, 0) \u3068\
+    \u3059\u308B.\n        /// @param hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\
+    \u6E80\u305F\u3059.\n        /// @return {x0, y0, a', b'}. \u89E3\u304C\u5B58\u5728\
+    \u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n        template<integral\
+    \ T>\n        optional<tuple<T, T, T, T>> particular(const T a, const T b, const\
+    \ T c, const pair<T, T> &hint) {\n            const auto [p, q] = hint;\n    \
+    \        // \u901A\u5E38\u306F T \u306E\u307E\u307E\u8A08\u7B97\u3057, \u30AA\u30FC\
+    \u30D0\u30FC\u30D5\u30ED\u30FC\u3059\u308B\u3068\u304D\u3060\u3051 __int128 \u3092\
+    \u4F7F\u3046.\n            T g, ap, bq;\n            if (__builtin_mul_overflow(a,\
+    \ p, &ap) || __builtin_mul_overflow(b, q, &bq) || __builtin_add_overflow(ap, bq,\
+    \ &g)) {\n                g = static_cast<T>(static_cast<__int128>(a) * p + static_cast<__int128>(b)\
+    \ * q);\n            }\n\n            if (safe_mod(c, g) != 0) { return nullopt;\
+    \ }\n\n            const T a1 = a / g, b1 = b / g, c1 = c / g;\n\n           \
+    \ T x0, y0;\n            if (b1 == 0) {\n                // a1 = \xB11 \u306A\u306E\
+    \u3067, x = c1 / a1 = c1 * a1 \u3067\u56FA\u5B9A.\n                x0 = c1 * a1;\
+    \ y0 = 0;\n            } else if (a1 == 0) {\n                // b1 = \xB11 \u306A\
+    \u306E\u3067, y = c1 / b1 = c1 * b1 \u3067\u56FA\u5B9A.\n                x0 =\
+    \ 0; y0 = c1 * b1;\n            } else if (T cp, cq; !__builtin_mul_overflow(c1,\
+    \ p, &cp) && !__builtin_mul_overflow(c1, q, &cq)) {\n                // \u6EA2\
+    \u308C\u306A\u3044\u3068\u304D\u306F, \u305D\u306E\u307E\u307E x0 = c1 p, y0 =\
+    \ c1 q \u3068\u3059\u308B.\n                x0 = cp; y0 = cq;\n            } else\
+    \ {\n                // \u6EA2\u308C\u308B\u3068\u304D\u306F, x0 \u3092 [0, |b1|)\
+    \ \u306B\u6B63\u898F\u5316\u3057\u3066, y0 = (c1 - a1 x0) / b1 \u3068\u3059\u308B\
+    .\n                const T m = b1 > 0 ? b1 : -b1;\n\n                __int128\
+    \ r = (static_cast<__int128>(c1) * p) % m;\n                if (r < 0) { r +=\
+    \ m; }\n                x0 = static_cast<T>(r);\n                y0 = static_cast<T>((static_cast<__int128>(c1)\
+    \ - static_cast<__int128>(a1) * x0) / b1);\n            }\n\n            return\
+    \ make_tuple(x0, y0, a1, b1);\n        }\n\n        /// @brief lo <= s + d k <=\
+    \ hi \u3092\u6E80\u305F\u3059\u6574\u6570 k \u306E\u7BC4\u56F2\u3092 [kl, kr]\
+    \ \u306B\u5236\u9650\u3059\u308B. lo, hi \u304C nullopt \u306E\u3068\u304D\u306F\
+    , \u305D\u306E\u5074\u306E\u5236\u9650\u306F\u306A\u3044. kl, kr \u304C nullopt\
+    \ \u306E\u3068\u304D\u306F, \u305D\u306E\u5074\u304C\u975E\u6709\u754C\u3067\u3042\
+    \u308B\u3053\u3068\u3092\u8868\u3059.\n        /// @return d = 0 \u306E\u3068\u304D\
+    , \u6761\u4EF6 lo <= s <= hi \u304C\u6210\u308A\u7ACB\u3064\u304B. d != 0 \u306E\
+    \u3068\u304D, \u5E38\u306B true.\n        template<integral T>\n        bool restrict_range(optional<T>\
+    \ &kl, optional<T> &kr, const optional<T> lo, const optional<T> hi, const T s,\
+    \ const T d) {\n            if (d == 0) { return (!lo || *lo <= s) && (!hi ||\
+    \ s <= *hi); }\n\n            optional<T> l, r;\n            if (d > 0) {\n  \
+    \              if (lo) { l = div_ceil<T, T>(*lo - s, d); }\n                if\
+    \ (hi) { r = div_floor<T, T>(*hi - s, d); }\n            } else {\n          \
+    \      if (hi) { l = div_ceil<T, T>(s - *hi, -d); }\n                if (lo) {\
+    \ r = div_floor<T, T>(s - *lo, -d); }\n            }\n\n            if (l && (!kl\
+    \ || *kl < *l)) { kl = l; }\n            if (r && (!kr || *r < *kr)) { kr = r;\
+    \ }\n            return true;\n        }\n    }\n\n    /// @brief 1\u6B21\u4E0D\
+    \u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3 (x, y) \u3092 1 \u7D44\u898B\
+    \u3064\u3051\u308B.\n    /// @param hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\
+    \u6E80\u305F\u3059.\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\u5728\u3057\
+    \u306A\u3044\u5834\u5408\u306F std::nullopt.\n    template<integral T>\n    optional<pair<T,\
+    \ T>> Find_Particular_Solution(const T a, const T b, const T c, const pair<T,\
+    \ T> &hint) {\n        if (a == 0 && b == 0) {\n            if (c == 0) { return\
+    \ pair<T, T>(0, 0); }\n            return nullopt;\n        }\n\n        auto\
+    \ res = detail::particular<T>(a, b, c, hint);\n        if (!res) { return nullopt;\
+    \ }\n\n        auto [x0, y0, a1, b1] = res.value();\n        return pair<T, T>(x0,\
+    \ y0);\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b\
+    \ y = c \u306E\u89E3 (x, y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B.\n    ///\
+    \ @return \u89E3 (x, y). \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\
+    \u306F std::nullopt.\n    template<integral T>\n    optional<pair<T, T>> Find_Particular_Solution(const\
     \ T a, const T b, const T c) {\n        auto [p, q, g] = Extended_Euclid<T>(a,\
     \ b);\n        return Find_Particular_Solution<T>(a, b, c, {p, q});\n    }\n\n\
     \    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3\
@@ -404,70 +417,70 @@ data:
     \ [p, q, g] = Extended_Euclid<T>(a, b);\n        return Find_Non_Negative_Solution<T>(a,\
     \ b, c, {p, q});\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Bezout.hpp\n\
-    \n#include\"../template/template.hpp\"\n\nnamespace bezout {\n    namespace detail\
-    \ {\n        /// @brief a x + b y = c \u306E\u89E3\u306E 1 \u3064 (x0, y0) \u3068\
-    , a' = a / g, b' = b / g \u3092\u6C42\u3081\u308B. \u4E00\u822C\u89E3\u306F x\
-    \ = x0 + b' k, y = y0 - a' k (k \u306F\u6574\u6570).\n        /// @note c' p,\
-    \ c' q \u304C T \u306B\u53CE\u307E\u308B\u3068\u304D\u306F (x0, y0) = (c' p, c'\
-    \ q). \u53CE\u307E\u3089\u306A\u3044\u3068\u304D\u306F x0 \u3092 [0, |b'|) \u306B\
-    \u6B63\u898F\u5316\u3057\u3066\u8A08\u7B97\u3059\u308B (\u4E2D\u9593\u8A08\u7B97\
-    \u306F __int128). (a, b) != (0, 0) \u3068\u3059\u308B.\n        /// @param hint\
-    \ (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059.\n        /// @return\
-    \ {x0, y0, a', b'}. \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F\
-    \ std::nullopt.\n        template<integral T>\n        optional<tuple<T, T, T,\
-    \ T>> particular(const T a, const T b, const T c, const pair<T, T> &hint) {\n\
-    \            const auto [p, q] = hint;\n            // \u901A\u5E38\u306F T \u306E\
-    \u307E\u307E\u8A08\u7B97\u3057, \u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3059\
-    \u308B\u3068\u304D\u3060\u3051 __int128 \u3092\u4F7F\u3046.\n            T g,\
-    \ ap, bq;\n            if (__builtin_mul_overflow(a, p, &ap) || __builtin_mul_overflow(b,\
-    \ q, &bq) || __builtin_add_overflow(ap, bq, &g)) {\n                g = static_cast<T>(static_cast<__int128>(a)\
-    \ * p + static_cast<__int128>(b) * q);\n            }\n\n            if (safe_mod(c,\
-    \ g) != 0) { return nullopt; }\n\n            const T a1 = a / g, b1 = b / g,\
-    \ c1 = c / g;\n\n            T x0, y0;\n            if (b1 == 0) {\n         \
-    \       // a1 = \xB11 \u306A\u306E\u3067, x = c1 / a1 = c1 * a1 \u3067\u56FA\u5B9A\
-    .\n                x0 = c1 * a1; y0 = 0;\n            } else if (a1 == 0) {\n\
-    \                // b1 = \xB11 \u306A\u306E\u3067, y = c1 / b1 = c1 * b1 \u3067\
-    \u56FA\u5B9A.\n                x0 = 0; y0 = c1 * b1;\n            } else if (T\
-    \ cp, cq; !__builtin_mul_overflow(c1, p, &cp) && !__builtin_mul_overflow(c1, q,\
-    \ &cq)) {\n                // \u6EA2\u308C\u306A\u3044\u3068\u304D\u306F, \u305D\
-    \u306E\u307E\u307E x0 = c1 p, y0 = c1 q \u3068\u3059\u308B.\n                x0\
-    \ = cp; y0 = cq;\n            } else {\n                // \u6EA2\u308C\u308B\u3068\
-    \u304D\u306F, x0 \u3092 [0, |b1|) \u306B\u6B63\u898F\u5316\u3057\u3066, y0 = (c1\
-    \ - a1 x0) / b1 \u3068\u3059\u308B.\n                const T m = b1 > 0 ? b1 :\
-    \ -b1;\n\n                __int128 r = (static_cast<__int128>(c1) * p) % m;\n\
-    \                if (r < 0) { r += m; }\n                x0 = static_cast<T>(r);\n\
-    \                y0 = static_cast<T>((static_cast<__int128>(c1) - static_cast<__int128>(a1)\
-    \ * x0) / b1);\n            }\n\n            return make_tuple(x0, y0, a1, b1);\n\
-    \        }\n\n        /// @brief lo <= s + d k <= hi \u3092\u6E80\u305F\u3059\u6574\
-    \u6570 k \u306E\u7BC4\u56F2\u3092 [kl, kr] \u306B\u5236\u9650\u3059\u308B. lo,\
-    \ hi \u304C nullopt \u306E\u3068\u304D\u306F, \u305D\u306E\u5074\u306E\u5236\u9650\
-    \u306F\u306A\u3044. kl, kr \u304C nullopt \u306E\u3068\u304D\u306F, \u305D\u306E\
-    \u5074\u304C\u975E\u6709\u754C\u3067\u3042\u308B\u3053\u3068\u3092\u8868\u3059\
-    .\n        /// @return d = 0 \u306E\u3068\u304D, \u6761\u4EF6 lo <= s <= hi \u304C\
-    \u6210\u308A\u7ACB\u3064\u304B. d != 0 \u306E\u3068\u304D, \u5E38\u306B true.\n\
-    \        template<integral T>\n        bool restrict_range(optional<T> &kl, optional<T>\
-    \ &kr, const optional<T> lo, const optional<T> hi, const T s, const T d) {\n \
-    \           if (d == 0) { return (!lo || *lo <= s) && (!hi || s <= *hi); }\n\n\
-    \            optional<T> l, r;\n            if (d > 0) {\n                if (lo)\
-    \ { l = div_ceil<T, T>(*lo - s, d); }\n                if (hi) { r = div_floor<T,\
-    \ T>(*hi - s, d); }\n            } else {\n                if (hi) { l = div_ceil<T,\
-    \ T>(s - *hi, -d); }\n                if (lo) { r = div_floor<T, T>(s - *lo, -d);\
-    \ }\n            }\n\n            if (l && (!kl || *kl < *l)) { kl = l; }\n  \
-    \          if (r && (!kr || *r < *kr)) { kr = r; }\n            return true;\n\
-    \        }\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x\
-    \ + b y = c \u306E\u89E3 (x, y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B.\n   \
-    \ /// @param hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\u3059\
-    .\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\
-    \u5408\u306F std::nullopt.\n    template<integral T>\n    optional<pair<T, T>>\
-    \ Find_Particular_Solution(const T a, const T b, const T c, const pair<T, T> &hint)\
-    \ {\n        if (a == 0 && b == 0) {\n            if (c == 0) { return pair<T,\
-    \ T>(0, 0); }\n            return nullopt;\n        }\n\n        auto res = detail::particular<T>(a,\
-    \ b, c, hint);\n        if (!res) { return nullopt; }\n\n        auto [x0, y0,\
-    \ a1, b1] = res.value();\n        return pair<T, T>(x0, y0);\n    }\n\n    ///\
-    \ @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3 (x,\
-    \ y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B.\n    /// @return \u89E3 (x, y).\
-    \ \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F std::nullopt.\n\
-    \    template<integral T>\n    optional<pair<T, T>> Find_Particular_Solution(const\
+    \n#include\"../template/template.hpp\"\n#include\"Extended_Euclid.hpp\"\n\nnamespace\
+    \ bezout {\n    namespace detail {\n        /// @brief a x + b y = c \u306E\u89E3\
+    \u306E 1 \u3064 (x0, y0) \u3068, a' = a / g, b' = b / g \u3092\u6C42\u3081\u308B\
+    . \u4E00\u822C\u89E3\u306F x = x0 + b' k, y = y0 - a' k (k \u306F\u6574\u6570\
+    ).\n        /// @note c' p, c' q \u304C T \u306B\u53CE\u307E\u308B\u3068\u304D\
+    \u306F (x0, y0) = (c' p, c' q). \u53CE\u307E\u3089\u306A\u3044\u3068\u304D\u306F\
+    \ x0 \u3092 [0, |b'|) \u306B\u6B63\u898F\u5316\u3057\u3066\u8A08\u7B97\u3059\u308B\
+    \ (\u4E2D\u9593\u8A08\u7B97\u306F __int128). (a, b) != (0, 0) \u3068\u3059\u308B\
+    .\n        /// @param hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\u6E80\u305F\
+    \u3059.\n        /// @return {x0, y0, a', b'}. \u89E3\u304C\u5B58\u5728\u3057\u306A\
+    \u3044\u5834\u5408\u306F std::nullopt.\n        template<integral T>\n       \
+    \ optional<tuple<T, T, T, T>> particular(const T a, const T b, const T c, const\
+    \ pair<T, T> &hint) {\n            const auto [p, q] = hint;\n            // \u901A\
+    \u5E38\u306F T \u306E\u307E\u307E\u8A08\u7B97\u3057, \u30AA\u30FC\u30D0\u30FC\u30D5\
+    \u30ED\u30FC\u3059\u308B\u3068\u304D\u3060\u3051 __int128 \u3092\u4F7F\u3046.\n\
+    \            T g, ap, bq;\n            if (__builtin_mul_overflow(a, p, &ap) ||\
+    \ __builtin_mul_overflow(b, q, &bq) || __builtin_add_overflow(ap, bq, &g)) {\n\
+    \                g = static_cast<T>(static_cast<__int128>(a) * p + static_cast<__int128>(b)\
+    \ * q);\n            }\n\n            if (safe_mod(c, g) != 0) { return nullopt;\
+    \ }\n\n            const T a1 = a / g, b1 = b / g, c1 = c / g;\n\n           \
+    \ T x0, y0;\n            if (b1 == 0) {\n                // a1 = \xB11 \u306A\u306E\
+    \u3067, x = c1 / a1 = c1 * a1 \u3067\u56FA\u5B9A.\n                x0 = c1 * a1;\
+    \ y0 = 0;\n            } else if (a1 == 0) {\n                // b1 = \xB11 \u306A\
+    \u306E\u3067, y = c1 / b1 = c1 * b1 \u3067\u56FA\u5B9A.\n                x0 =\
+    \ 0; y0 = c1 * b1;\n            } else if (T cp, cq; !__builtin_mul_overflow(c1,\
+    \ p, &cp) && !__builtin_mul_overflow(c1, q, &cq)) {\n                // \u6EA2\
+    \u308C\u306A\u3044\u3068\u304D\u306F, \u305D\u306E\u307E\u307E x0 = c1 p, y0 =\
+    \ c1 q \u3068\u3059\u308B.\n                x0 = cp; y0 = cq;\n            } else\
+    \ {\n                // \u6EA2\u308C\u308B\u3068\u304D\u306F, x0 \u3092 [0, |b1|)\
+    \ \u306B\u6B63\u898F\u5316\u3057\u3066, y0 = (c1 - a1 x0) / b1 \u3068\u3059\u308B\
+    .\n                const T m = b1 > 0 ? b1 : -b1;\n\n                __int128\
+    \ r = (static_cast<__int128>(c1) * p) % m;\n                if (r < 0) { r +=\
+    \ m; }\n                x0 = static_cast<T>(r);\n                y0 = static_cast<T>((static_cast<__int128>(c1)\
+    \ - static_cast<__int128>(a1) * x0) / b1);\n            }\n\n            return\
+    \ make_tuple(x0, y0, a1, b1);\n        }\n\n        /// @brief lo <= s + d k <=\
+    \ hi \u3092\u6E80\u305F\u3059\u6574\u6570 k \u306E\u7BC4\u56F2\u3092 [kl, kr]\
+    \ \u306B\u5236\u9650\u3059\u308B. lo, hi \u304C nullopt \u306E\u3068\u304D\u306F\
+    , \u305D\u306E\u5074\u306E\u5236\u9650\u306F\u306A\u3044. kl, kr \u304C nullopt\
+    \ \u306E\u3068\u304D\u306F, \u305D\u306E\u5074\u304C\u975E\u6709\u754C\u3067\u3042\
+    \u308B\u3053\u3068\u3092\u8868\u3059.\n        /// @return d = 0 \u306E\u3068\u304D\
+    , \u6761\u4EF6 lo <= s <= hi \u304C\u6210\u308A\u7ACB\u3064\u304B. d != 0 \u306E\
+    \u3068\u304D, \u5E38\u306B true.\n        template<integral T>\n        bool restrict_range(optional<T>\
+    \ &kl, optional<T> &kr, const optional<T> lo, const optional<T> hi, const T s,\
+    \ const T d) {\n            if (d == 0) { return (!lo || *lo <= s) && (!hi ||\
+    \ s <= *hi); }\n\n            optional<T> l, r;\n            if (d > 0) {\n  \
+    \              if (lo) { l = div_ceil<T, T>(*lo - s, d); }\n                if\
+    \ (hi) { r = div_floor<T, T>(*hi - s, d); }\n            } else {\n          \
+    \      if (hi) { l = div_ceil<T, T>(s - *hi, -d); }\n                if (lo) {\
+    \ r = div_floor<T, T>(s - *lo, -d); }\n            }\n\n            if (l && (!kl\
+    \ || *kl < *l)) { kl = l; }\n            if (r && (!kr || *r < *kr)) { kr = r;\
+    \ }\n            return true;\n        }\n    }\n\n    /// @brief 1\u6B21\u4E0D\
+    \u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3 (x, y) \u3092 1 \u7D44\u898B\
+    \u3064\u3051\u308B.\n    /// @param hint (p, q) \u306F a p + b q = gcd(a, b) \u3092\
+    \u6E80\u305F\u3059.\n    /// @return \u89E3 (x, y). \u89E3\u304C\u5B58\u5728\u3057\
+    \u306A\u3044\u5834\u5408\u306F std::nullopt.\n    template<integral T>\n    optional<pair<T,\
+    \ T>> Find_Particular_Solution(const T a, const T b, const T c, const pair<T,\
+    \ T> &hint) {\n        if (a == 0 && b == 0) {\n            if (c == 0) { return\
+    \ pair<T, T>(0, 0); }\n            return nullopt;\n        }\n\n        auto\
+    \ res = detail::particular<T>(a, b, c, hint);\n        if (!res) { return nullopt;\
+    \ }\n\n        auto [x0, y0, a1, b1] = res.value();\n        return pair<T, T>(x0,\
+    \ y0);\n    }\n\n    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b\
+    \ y = c \u306E\u89E3 (x, y) \u3092 1 \u7D44\u898B\u3064\u3051\u308B.\n    ///\
+    \ @return \u89E3 (x, y). \u89E3\u304C\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\
+    \u306F std::nullopt.\n    template<integral T>\n    optional<pair<T, T>> Find_Particular_Solution(const\
     \ T a, const T b, const T c) {\n        auto [p, q, g] = Extended_Euclid<T>(a,\
     \ b);\n        return Find_Particular_Solution<T>(a, b, c, {p, q});\n    }\n\n\
     \    /// @brief 1\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F a x + b y = c \u306E\u89E3\
@@ -552,10 +565,11 @@ data:
   - template/macro.hpp
   - template/bitop.hpp
   - template/exception.hpp
+  - Math/Extended_Euclid.hpp
   isVerificationFile: false
   path: Math/Bezout.hpp
   requiredBy: []
-  timestamp: '2026-12-31 10:50:02+09:00'
+  timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/yukicoder/1358.test.cpp

@@ -64,7 +64,7 @@ data:
         \u306E\u691C\u7D22"
   - name: Calculate
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Calculate/Hungarian.hpp
       title: "Hungarian \u6CD5"
     - icon: ':heavy_check_mark:'
@@ -78,7 +78,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Convolution/Bitwise_And_Convolution.hpp
       title: Convolution/Bitwise_And_Convolution.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Convolution/Bitwise_Or_Convolution.hpp
       title: Convolution/Bitwise_Or_Convolution.hpp
     - icon: ':question:'
@@ -109,7 +109,7 @@ data:
       path: Convolution/Min_Plus_Convolution_Convex_Arbitrary.hpp
       title: "\u51F8\u5217\u3068\u4EFB\u610F\u306E\u5217\u306E min-plus \u7573\u307F\
         \u8FBC\u307F"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Convolution/Semilattice_Convolution_Base.hpp
       title: "\u6DFB\u5B57\u304C\u534A\u675F\u3067\u3042\u308B\u7573\u307F\u8FBC\u307F"
     - icon: ':x:'
@@ -122,7 +122,7 @@ data:
       path: Counting/Combination_Calculator.hpp
       title: "\u7D44\u307F\u5408\u308F\u305B\u8AD6\u306B\u95A2\u3059\u308B\u57FA\u672C\
         \u7684\u306A\u8A08\u7B97"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Counting/Q_Analog_Combination_Calculator.hpp
       title: "$q$ -\u985E\u4F3C\u306B\u3088\u308B\u7D44\u307F\u5408\u308F\u305B\u8AD6\
         \u306B\u95A2\u3059\u308B\u57FA\u672C\u7684\u306A\u8A08\u7B97"
@@ -185,7 +185,7 @@ data:
       title: "Monoid \u91CD\u307F\u4ED8\u304D Functional Graph"
   - name: Geometry
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/base.hpp
       title: Geometry/base.hpp
   - name: Geometry/distance
@@ -215,10 +215,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: Geometry/object/Line.hpp
       title: Geometry/object/Line.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/object/Point.hpp
       title: "\u70B9"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/object/Polygon.hpp
       title: "\u591A\u89D2\u5F62"
     - icon: ':heavy_check_mark:'
@@ -275,13 +275,13 @@ data:
       title: "\u4E09\u89D2\u5F62\u306E\u5185\u63A5\u5186"
   - name: Geometry/utility
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/utility/Argument_Sort.hpp
       title: Geometry/utility/Argument_Sort.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/utility/Convex_Hull.hpp
       title: Geometry/utility/Convex_Hull.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Geometry/utility/Counter_Clockwise.hpp
       title: Geometry/utility/Counter_Clockwise.hpp
     - icon: ':heavy_check_mark:'
@@ -300,10 +300,10 @@ data:
     - icon: ':question:'
       path: Graph/Digraph/Digraph.hpp
       title: "\u6709\u5411 Graph"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Digraph/Eulerian_Trail.hpp
       title: "\u6709\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Digraph/Path.hpp
       title: Graph/Digraph/Path.hpp
     - icon: ':question:'
@@ -314,22 +314,22 @@ data:
     - icon: ':warning:'
       path: Graph/Graph/Bipartition.hpp
       title: "\u4E8C\u90E8\u30B0\u30E9\u30D5"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Chromatic_Number.hpp
       title: "\u5F69\u8272\u6570"
     - icon: ':heavy_check_mark:'
       path: Graph/Graph/Connected_Components.hpp
       title: "\u9023\u7D50\u6210\u5206"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Count_Spanning_Trees.hpp
       title: "\u5168\u57DF\u6728\u306E\u8A08\u4E0A"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Enumerate_Cliques.hpp
       title: "Clique \u306B\u95A2\u3059\u308B\u8A08\u7B97"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Enumerate_Triangles.hpp
       title: Graph/Graph/Enumerate_Triangles.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Eulerian_Trail.hpp
       title: "\u7121\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"
     - icon: ':question:'
@@ -338,7 +338,7 @@ data:
     - icon: ':question:'
       path: Graph/Graph/Lowlink.hpp
       title: Lowlink
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Graph/Path.hpp
       title: Graph/Graph/Path.hpp
     - icon: ':x:'
@@ -349,7 +349,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/Weighted_Digraph/Bellman_Ford.hpp
       title: "Bellman-Ford \u6CD5"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Weighted_Digraph/Dijkstra.hpp
       title: Graph/Weighted_Digraph/Dijkstra.hpp
     - icon: ':heavy_check_mark:'
@@ -357,13 +357,13 @@ data:
       title: "Warshall-Floyd \u6CD5"
   - name: Graph/Weighted_Graph
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Weighted_Graph/Kruskal.hpp
       title: "Kruskal \u6CD5"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Weighted_Graph/Minimum_Spanning_Tree.hpp
       title: Graph/Weighted_Graph/Minimum_Spanning_Tree.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Weighted_Graph/Prim.hpp
       title: "Prim \u6CD5"
   - name: Heuristic
@@ -525,6 +525,9 @@ data:
     - icon: ':x:'
       path: Math/Enumerate_Powers.hpp
       title: "\u51AA\u4E57\u306E\u5217\u6319"
+    - icon: ':question:'
+      path: Math/Extended_Euclid.hpp
+      title: "\u62E1\u5F35 Euclid \u306E\u4E92\u9664\u6CD5"
     - icon: ':x:'
       path: Math/Floor_Linear_Sum.hpp
       title: Floor Linear Sum
@@ -819,7 +822,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Union_Find/Potentialized_Union_Find.hpp
       title: "\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u4ED8\u304D Union Find"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: Union_Find/Union_Find.hpp
       title: Union Find
   - name: template
@@ -1022,6 +1025,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/original/Eulerian_Trail.test.cpp
       title: verify/original/Eulerian_Trail.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/original/Extended_Euclid.test.cpp
+      title: verify/original/Extended_Euclid.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/original/Fraction.test.cpp
       title: verify/original/Fraction.test.cpp
@@ -1250,50 +1256,50 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/Subset_Sum.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/Subset_Sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
       title: verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
   - name: verify/yosupo_library_checker/geometry
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/geometry/Argument_Sort.test.cpp
       title: verify/yosupo_library_checker/geometry/Argument_Sort.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
       title: verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
   - name: verify/yosupo_library_checker/graph
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Assignment_Problem.test.cpp
       title: verify/yosupo_library_checker/graph/Assignment_Problem.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
       title: verify/yosupo_library_checker/graph/Chromatic_Number.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
       title: verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
       title: verify/yosupo_library_checker/graph/Directed_Dijkstra.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Enumerate_Cliques.test.cpp
       title: verify/yosupo_library_checker/graph/Enumerate_Cliques.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Enumerate_Triangles.test.cpp
       title: verify/yosupo_library_checker/graph/Enumerate_Triangles.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
       title: verify/yosupo_library_checker/graph/Eulerian_Trail_Directed.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
       title: verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
       title: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Kruskal.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
       title: verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
       title: verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
     - icon: ':x:'

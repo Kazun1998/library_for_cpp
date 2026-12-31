@@ -122,7 +122,7 @@ data:
   isVerificationFile: false
   path: Calculate/Slope_Trick.hpp
   requiredBy: []
-  timestamp: '2026-12-31 10:50:02+09:00'
+  timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/yukicoder/2654.test.cpp
