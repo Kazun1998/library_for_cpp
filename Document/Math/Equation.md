@@ -75,7 +75,6 @@ optional<pair<T, T>> Find_Linear_System(T a, T b, T p, T c, T d, T q)
 * 連立方程式 $ax + by = p, ~ cx + dy = q$ の整数解 $(x, y)$ を $1$ 組求める. 整数解が存在しない場合は `nullopt` を返す.
 * **制約**
   * `T` は符号付き整数型.
-  * $ad - bc, ~ pd - qb, ~ aq - cp, ~ bq, ~ dp$ の計算の途中の値が全て `T` に収まる.
 * **計算量**
   * $D \neq 0$ のとき, $O(1)$ 時間.
   * $D = 0$ のとき, 拡張 Euclid の互除法を行うので, $M = \max(\lvert a \rvert, \lvert b \rvert, \lvert c \rvert, \lvert d \rvert)$ として, $O(\log M)$ 時間.

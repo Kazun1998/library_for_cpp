@@ -527,8 +527,6 @@ friend constexpr Gaussian_Integer operator*(const Gaussian_Integer &x, const Gau
   * `alpha + beta`: $\alpha + \beta = (a + c) + (b + d) i$
   * `alpha - beta`: $\alpha - \beta = (a - c) + (b - d) i$
   * `alpha * beta`: $\alpha \beta = (ac - bd) + (ad + bc) i$
-* **注意**
-  * 計算途中の値が `R` の範囲に収まらない場合, オーバーフローする.
 * **計算量**
   * $O(1)$ 時間.
 
@@ -547,8 +545,6 @@ friend Gaussian_Integer operator%(const Gaussian_Integer &x, const Gaussian_Inte
   * 条件を満たす $(q, r)$ は一意とは限らない (注意 17).
 * **制約**
   * $\beta \neq 0$. $\beta = 0$ のときは `invalid_argument` を送出する.
-* **注意**
-  * 計算途中で $\alpha \overline{\beta}$ の実部・虚部と $N(\beta)$ を計算するので, これらが `R` の範囲に収まらない場合, オーバーフローする.
 * **計算量**
   * $O(1)$ 時間.
 
@@ -580,8 +576,6 @@ constexpr R norm() const
 ```
 
 * $\alpha = a + bi$ のノルム $N(\alpha) = \lvert \alpha \rvert^2 = a^2 + b^2$ (定義 4, 命題 5 (1)) を返す.
-* **注意**
-  * $a^2 + b^2$ が `R` の範囲に収まらない場合, オーバーフローする.
 * **計算量**
   * $O(1)$ 時間.
 
@@ -619,8 +613,6 @@ constexpr Gaussian_Integer<R> pow(const Gaussian_Integer<R> &alpha, long long n)
   * $n = 0$ のときは, $\alpha = 0$ の場合も含めて $1$ を返す.
 * **制約**
   * $n \geq 0$ (満たさないときは `assert` に失敗する).
-* **注意**
-  * 計算途中の値が `R` の範囲に収まらない場合, オーバーフローする. $\lvert \alpha \rvert^n$ が `R` の最大値以下ならば, オーバーフローしない.
 * **計算量**
   * Gauss 整数の乗法を $O(\log n)$ 回行うので, $n \geq 1$ のとき $O(\log n)$ 時間.
 

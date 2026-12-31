@@ -151,7 +151,6 @@ tuple<T, T, T> Extended_Euclid(T a, T b)
   * $b = 0$ のときは $(\varepsilon_a, 0, \lvert a \rvert)$, $a = 0, b \neq 0$ のときは $(0, \varepsilon_b, \lvert b \rvert)$ である. 特に, $a = b = 0$ のときは $(1, 0, 0)$ である.
 * **制約**
   * `T` は符号付き整数型.
-  * $a, b$ は `T` の最小値ではない ($\lvert a \rvert, \lvert b \rvert$ が `T` で表せる).
 * **計算量**
   * $a, b \neq 0$ のとき, $O(1 + \log \min(\lvert a \rvert, \lvert b \rvert))$.
   * $a = 0$ または $b = 0$ のとき, $O(1)$.
