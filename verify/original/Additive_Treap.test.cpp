@@ -35,9 +35,35 @@ void verify() {
             int k = 0;
             ll sum = 0;
             for (ll y: S) {
+                assert(T.worst_sum(k) == sum);
                 assert(T.first_sum(k) == sum);
                 assert(T.kth(k++) == y);
                 sum += y;
+            }
+
+            k = 0;
+            sum = 0;
+            for (auto it = S.rbegin(); it != S.rend(); ++it) {
+                assert(T.best_sum(k) == sum);
+                assert(T.last_sum(k) == sum);
+                assert(T.kth_max(k++) == *it);
+                sum += *it;
+            }
+
+            // k が範囲外のときは, 0 個または全ての要素の総和とする.
+            assert(T.worst_sum(-1) == 0 && T.best_sum(-1) == 0);
+            assert(T.worst_sum(k) == sum && T.best_sum(k) == sum);
+            assert(T.worst_sum(k + 1) == sum && T.best_sum(k + 1) == sum);
+
+            // 範囲外の番号は無視され, l >= r のときは 0 とする.
+            vector<ll> A(S.begin(), S.end());
+            int n = A.size();
+            for (int l = -2; l <= n + 2; l++) {
+                for (int r = -2; r <= n + 2; r++) {
+                    ll expected = 0;
+                    for (int i = max(l, 0); i < min(r, n); i++) { expected += A[i]; }
+                    assert(T.rank_sum(l, r) == expected);
+                }
             }
         }
     }
