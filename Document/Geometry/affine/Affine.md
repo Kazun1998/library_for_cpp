@@ -18,9 +18,9 @@ documentation_of: //Geometry/affine/Affine.hpp
 
 $2$ 次正方行列 $M$ とベクトル $\boldsymbol{v}$ によって
 
-$$ f(\boldsymbol{x}) = M \boldsymbol{x} + \boldsymbol{v} $$
+$$ F(\boldsymbol{x}) = M \boldsymbol{x} + \boldsymbol{v} $$
 
-と表される写像 $f$ を, (平面の) Affine 変換という.
+と表される写像 $F$ を, (平面の) Affine 変換という.
 
 </div>
 
@@ -29,9 +29,9 @@ $$ f(\boldsymbol{x}) = M \boldsymbol{x} + \boldsymbol{v} $$
 命題 2
 ---
 
-Affine 変換 $f(\boldsymbol{x}) = M \boldsymbol{x} + \boldsymbol{v}, ~ g(\boldsymbol{x}) = N \boldsymbol{x} + \boldsymbol{w}$ に対して, 合成 $f \circ g$ も Affine 変換であり,
+Affine 変換 $F(\boldsymbol{x}) = M \boldsymbol{x} + \boldsymbol{v}, ~ G(\boldsymbol{x}) = N \boldsymbol{x} + \boldsymbol{w}$ に対して, 合成 $F \circ G$ も Affine 変換であり,
 
-$$ (f \circ g)(\boldsymbol{x}) = (MN) \boldsymbol{x} + (M \boldsymbol{w} + \boldsymbol{v}) $$
+$$ (F \circ G)(\boldsymbol{x}) = (MN) \boldsymbol{x} + (M \boldsymbol{w} + \boldsymbol{v}) $$
 
 である.
 
@@ -42,7 +42,7 @@ $$ (f \circ g)(\boldsymbol{x}) = (MN) \boldsymbol{x} + (M \boldsymbol{w} + \bold
 証明
 ---
 
-$f(g(\boldsymbol{x})) = M (N \boldsymbol{x} + \boldsymbol{w}) + \boldsymbol{v} = (MN) \boldsymbol{x} + (M \boldsymbol{w} + \boldsymbol{v})$ である.
+$F(G(\boldsymbol{x})) = M (N \boldsymbol{x} + \boldsymbol{w}) + \boldsymbol{v} = (MN) \boldsymbol{x} + (M \boldsymbol{w} + \boldsymbol{v})$ である.
 
 </div>
 
@@ -76,7 +76,7 @@ pair<R, R> apply(const R x, const R y) const
 Affine operator*(const Affine& other) const
 ```
 
-* `f * g` は合成 $f \circ g$ を表す. つまり, **右側の `g` が先に作用する**.
+* `F * G` は合成 $F \circ G$ を表す. つまり, **右側の `G` が先に作用する**.
 
 ### identity
 
