@@ -3,6 +3,7 @@
 // Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Modulo.hpp
 
 #include"../template/template.hpp"
+#include "../Math/Extended_Euclid.hpp"
 
 namespace modulo {
     class DifferentModulus : public exception {

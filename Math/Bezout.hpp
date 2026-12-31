@@ -3,6 +3,7 @@
 // Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Bezout.hpp
 
 #include"../template/template.hpp"
+#include"Extended_Euclid.hpp"
 
 namespace bezout {
     namespace detail {
