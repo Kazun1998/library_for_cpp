@@ -1,13 +1,15 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Order.hpp
+
 #include"Modulo.hpp"
 #include"../Integer/Euler_Totient.hpp"
 #include"../Integer/Divisors.hpp"
 
 namespace modulo {
     // X の位数を求める
-    ll Order(const Modulo &X, ll irreversible = -1) { 
-        ll phi = Euler_Totient(X.n);
+    ll Order(const Modulo &X, const ll irreversible = -1) {
+        const ll phi = Euler_Totient(X.n);
 
         ll a = X.n + 1;
         for (ll k = 1; k * k <= phi; k++) {

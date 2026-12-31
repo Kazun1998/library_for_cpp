@@ -12,7 +12,7 @@ Monoid $M$ の静的な列 $S = (S_0, S_1, \dots, S_{N-1})$ に対する区間�
 
 ## Contents
 
-### Constructer
+### Constructor
 
 ```cpp
 Disjoint_Sparse_Table D(const std::vector<M> &data, const std::function<M(M, M)> op, const M unit)
@@ -39,3 +39,9 @@ M S.product(int l, int r, bool left_close = true, bool right_close = true)
 * **制約**
   * 積を取る区間が $[0, N)$ に含まれる.
 * **計算量** : $O(1)$ 時間
+
+## History
+
+|日付|内容|
+|:---:|:---|
+|2026/12/13| 要素数が 1 のときに範囲外アクセスする不具合と, 単体で include できない不具合を修正 |

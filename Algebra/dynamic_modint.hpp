@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Algebra/dynamic_modint.hpp
+
 #include"../template/template.hpp"
 
 template<int id>
@@ -103,12 +105,6 @@ template<int id>
 dynamic_modint<id> pow(dynamic_modint<id> x, long long n) {
     if (n < 0) { return pow(x, -n).inverse(); }
 
-    auto res = dynamic_modint<id>(1);
-    for (; n; n >>= 1) {
-        if (n & 1) { res *= x; }
-        x *= x;
-    }
-
-    return res;
+    return binary_power(x, n, dynamic_modint<id>(1));
 }
 

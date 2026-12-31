@@ -1,151 +1,138 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Modulo.hpp
+
 #include"../template/template.hpp"
+#include "../Math/Extended_Euclid.hpp"
 
 namespace modulo {
     class DifferentModulus : public exception {
-        public: // publicに指定
+        public:
         const char* what() const noexcept override { return "異なる法同士の四則演算です"; }
     };
+
+    class NotInvertible : public exception {
+        public:
+        const char* what() const noexcept override { return "可逆ではない元の逆元を求めようとしました"; }
+    };
+
+    // a * b を m で割った余りを求める (0 <= a, b < m < 2^63).
+    ll mul_mod(const ll a, const ll b, const ll m) {
+        // a, b < m <= 2^32 ならば積が 64 bit に収まるので, 遅い 128 bit の剰余を避ける.
+        if (m <= (1LL << 32)) { return static_cast<ll>(static_cast<uint64_t>(a) * static_cast<uint64_t>(b) % static_cast<uint64_t>(m)); }
+
+        return static_cast<ll>(static_cast<__int128>(a) * b % m);
+    }
 
     struct Modulo {
         long long a, n;
 
-        public:
         // 初期化
-        constexpr Modulo(): a(0), n(1) {}
-        constexpr Modulo(const long long a, const long long n): a((a % n + n) % n), n(n) {}
-
-        // 10進文字列(long long に収まらない巨大数も可)からの初期化
-        constexpr Modulo(const string &s, const long long n): n(n) {
-            size_t i = 0;
-            long long sign = 1;
-            if (!s.empty() && (s[0] == '+' || s[0] == '-')) {
-                sign = (s[0] == '-') ? -1 : 1;
-                i = 1;
-            }
-
-            long long val = 0;
-            for (; i < s.size(); ++i) { val = (val * 10 + (s[i] - '0')) % n; }
-
-            a = (sign * val % n + n) % n;
-        }
+        Modulo(): a(0), n(1) {}
+        explicit Modulo(long long a, long long n): a(safe_mod(a, n)), n(n) {}
 
         // マイナス元
-        constexpr Modulo operator-() const { return Modulo(-a, n); }
+        Modulo operator-() const { return Modulo(0, n) -= *this; }
 
         // 加法
-        constexpr Modulo& operator+=(const Modulo &y) {
+        Modulo& operator+=(const Modulo &y) {
             if (n != y.n) { throw DifferentModulus(); }
 
-            if ((a += y.a) >= n) a -= n;
+            // a + y.a は n が大きいとオーバーフローするので, n - y.a と比較する.
+            if (a >= n - y.a) { a -= n - y.a; }
+            else { a += y.a; }
             return *this;
         }
 
-        constexpr Modulo& operator+=(const long long &y) { return (*this) += Modulo(y, n); }
+        Modulo& operator+=(const long long &y) { return (*this) += Modulo(y, n); }
 
-        friend constexpr Modulo operator+(const Modulo &x, const Modulo &y) { return Modulo(x) += y ; }
-        friend constexpr Modulo operator+(const Modulo &x, const long long &a) { return x + Modulo(a, x.n); }
-        friend constexpr Modulo operator+(const long long &a, const Modulo &x) { return Modulo(a, x.n) + x; }
+        friend Modulo operator+(const Modulo &x, const Modulo &y) { return Modulo(x) += y; }
+        friend Modulo operator+(const Modulo &x, const long long &a) { return x + Modulo(a, x.n); }
+        friend Modulo operator+(const long long &a, const Modulo &x) { return Modulo(a, x.n) + x; }
 
         // 減法
-        constexpr Modulo& operator-=(const Modulo &y) {
+        Modulo& operator-=(const Modulo &y) {
             if (n != y.n) { throw DifferentModulus(); }
-            if ((a += (n - y.a)) >= n) a -= n;
+
+            if (a >= y.a) { a -= y.a; }
+            else { a += n - y.a; }
             return *this;
         }
 
-        constexpr Modulo& operator-=(const long long &y) { return (*this) -= Modulo(y, n); }
+        Modulo& operator-=(const long long &y) { return (*this) -= Modulo(y, n); }
 
-        friend constexpr Modulo operator-(const Modulo &x, const Modulo &y) { return Modulo(x) -= y; }
-        friend constexpr Modulo operator-(const Modulo &x, const long long &a) { return x - Modulo(a, x.n); }
-        friend constexpr Modulo operator-(const long long &a, const Modulo &x) { return Modulo(a, x.n) - x; }
+        friend Modulo operator-(const Modulo &x, const Modulo &y) { return Modulo(x) -= y; }
+        friend Modulo operator-(const Modulo &x, const long long &a) { return x - Modulo(a, x.n); }
+        friend Modulo operator-(const long long &a, const Modulo &x) { return Modulo(a, x.n) - x; }
 
         // 乗法
-        constexpr Modulo& operator*=(const Modulo &y) {
+        Modulo& operator*=(const Modulo &y) {
             if (n != y.n) { throw DifferentModulus(); }
-            (a *= y.a) %= n;
+
+            a = mul_mod(a, y.a, n);
             return *this;
         }
 
-        constexpr Modulo& operator*=(const long long &y){return (*this) *= Modulo(y, n); }
+        Modulo& operator*=(const long long &y) { return (*this) *= Modulo(y, n); }
 
-        friend constexpr Modulo operator*(const Modulo &x, const Modulo &y) { return Modulo(x) *= y; }
-        friend constexpr Modulo operator*(const Modulo &x, const long long &a) { return x * Modulo(a,x.n); }
-        friend constexpr Modulo operator*(const long long &a, const Modulo &x) { return Modulo(a, x.n) * x; }
+        friend Modulo operator*(const Modulo &x, const Modulo &y) { return Modulo(x) *= y; }
+        friend Modulo operator*(const Modulo &x, const long long &a) { return x * Modulo(a, x.n); }
+        friend Modulo operator*(const long long &a, const Modulo &x) { return Modulo(a, x.n) * x; }
 
         // 除法
-        constexpr Modulo& operator/=(const Modulo &y){
+        Modulo& operator/=(const Modulo &y) {
             if (n != y.n) { throw DifferentModulus(); }
             return (*this) *= y.inverse();
         }
 
-        constexpr Modulo& operator/=(const long long &y) {return (*this ) /= Modulo(y, n); }
+        Modulo& operator/=(const long long &y) { return (*this) /= Modulo(y, n); }
 
-        friend constexpr Modulo operator/(const Modulo &x, const Modulo &y) { return Modulo(x) /= y; }
-        friend constexpr Modulo operator/(const Modulo &x, const long long &a) { return x / Modulo(a, x.n); }
-        friend constexpr Modulo operator/(const long long &a, const Modulo &x) { return Modulo(a, x.n) / x; }
+        friend Modulo operator/(const Modulo &x, const Modulo &y) { return Modulo(x) /= y; }
+        friend Modulo operator/(const Modulo &x, const long long &a) { return x / Modulo(a, x.n); }
+        friend Modulo operator/(const long long &a, const Modulo &x) { return Modulo(a, x.n) / x; }
 
-        // 退化
-        constexpr Modulo& degenerate(const int m){
+        // 退化: 法を n の約数 m に落とす.
+        Modulo& degenerate(const long long m) {
+            assert(m > 0 && n % m == 0);
+
             a %= m; n = m;
             return *this;
         }
 
         // モジュラー逆元
-        constexpr bool invertible() const {
-            long long x = a, y = n;
-            while (y) { swap(x = x % y, y); }
-            return x == 1;
-        }
+        bool invertible() const { return gcd(a, n) == 1; }
 
-        constexpr Modulo inverse() const{
-            long long s = 1, t = 0;
-            long long x = a, y = n;
-            while (y){
-                auto q = x / y;
-                swap(x -= q * y, y);
-                swap(s -= q * t, t);
-            }
+        Modulo inverse() const {
+            unless (invertible()) { throw NotInvertible(); }
 
+            const auto [s, _, g] = Extended_Euclid(a, n);
             return Modulo(s, n);
         }
 
-        // include?
-        bool is_member(const ll x) const { return safe_mod(x - a, n) == 0; }
+        // x がこの剰余類に属するか?
+        bool is_member(const ll x) const { return safe_mod(x, n) == a; }
 
-        bool is_zero() const { return is_member(0); }
+        bool is_zero() const { return a == 0; }
 
-        // 比較
-        friend constexpr bool operator==(const Modulo &x, const Modulo &y) { return x.n==y.n && x.a==y.a; }
-        friend constexpr bool operator==(const Modulo &x, const long long &a) { return (x.a - a) % x.n == 0; }
-        friend constexpr bool operator==(const long long &a, const Modulo &x) { return (a - x.a) % x.n == 0; }
-
-        friend constexpr bool operator!=(const Modulo &x, const Modulo &y) { return !(x == y); }
-        friend constexpr bool operator!=(const Modulo &x, const long long &a) { return (x.a - a)% x.n != 0; }
-        friend constexpr bool operator!=(const long long &a, const Modulo &x) { return (a - x.a)% x.n != 0; }
+        // 比較 (!= と, 左右を入れ替えた比較は C++20 の書き換えで導出される)
+        friend bool operator==(const Modulo &x, const Modulo &y) = default;
+        friend bool operator==(const Modulo &x, const long long &a) { return x.is_member(a); }
 
         // 入力
         friend istream &operator>>(istream &is, Modulo &x) {
             long long b, m;
             is >> b >> m;
             x = Modulo(b, m);
-            return (is);
+            return is;
         }
 
         // 出力
         friend ostream &operator<<(ostream &os, const Modulo &x) { return os << x.a << " (mod " << x.n << ")"; }
     };
 
-    constexpr Modulo pow(Modulo x, long long n) {
-        if (n < 0) { return pow(x, -n).inverse(); }
+    Modulo pow(const Modulo &x, const long long n) {
+        if (n < 0) { return pow(x.inverse(), -n); }
 
-        auto res = Modulo(1, x.n);
-        for (; n; n >>= 1) {
-            if (n & 1) { res *= x; }
-            x *= x;
-        }
-
-        return res;
+        return binary_power(x, n, Modulo(1, x.n));
     }
 }

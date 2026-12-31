@@ -44,4 +44,5 @@ vector<int> Suffix_Array(const string &S)
 
 |日付|内容|
 |:---:|:---|
+|2026/12/13| ソートの比較関数が狭義弱順序を満たさない不具合を修正 |
 |2026/04/05| Suffix Array 実装 |
