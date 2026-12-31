@@ -264,8 +264,9 @@ class Additive_Treap {
         return std::max(0, upper - lower);
     }
 
-    /// @brief 先頭 k 個の要素の総和を求める.
-    T first_sum(int k) const {
+    /// @brief 小さい方から k 個の要素の総和を求める.
+    /// @note k <= 0, k >= size() のときは O(1) 時間.
+    T worst_sum(int k) const {
         if (k <= 0) return T(0);
         if (k >= (int)size()) return all_sum();
         Node* cur = root;
@@ -284,16 +285,20 @@ class Additive_Treap {
         return res;
     }
 
-    /// @brief 末尾 k 個の要素の総和を求める.
-    T last_sum(int k) const {
-        return all_sum() - first_sum(size() - k);
+    /// @brief 小さい方から l 番目以上 r 番目未満 (0-indexed) の要素の総和を求める.
+    T rank_sum(int l, int r) const {
+        if (l >= r) return T(0);
+        return worst_sum(r) - worst_sum(l);
     }
 
-    /// @brief 下位 k 個の要素の総和を求める (sum_first のエイリアス).
-    T worst_sum(int k) const { return first_sum(k); }
+    /// @brief 大きい方から k 個の要素の総和を求める.
+    T best_sum(int k) const { return rank_sum((int)size() - k, size()); }
 
-    /// @brief 上位 k 個の要素の総和を求める (sum_last のエイリアス).
-    T best_sum(int k) const { return last_sum(k); }
+    /// @brief 先頭 k 個の要素の総和を求める (worst_sum のエイリアス).
+    T first_sum(int k) const { return worst_sum(k); }
+
+    /// @brief 末尾 k 個の要素の総和を求める (best_sum のエイリアス).
+    T last_sum(int k) const { return best_sum(k); }
 
     /// @brief 累積和が target 以上となる最初の要素のインデックスを返す.
     /// @note 全ての要素が非負であることを前提とする.
