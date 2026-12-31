@@ -95,7 +95,7 @@ class Potentialized_Union_Find {
             a = neg(a);
         }
 
-        if (rank[x] == rank[y]) { rank[x]++; }
+        if (rank[x] == rank[y]) { rank[y]++; }
 
         valid[y] = valid[x] && valid[y];
 
