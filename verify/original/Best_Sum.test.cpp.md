@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: Data_Structure/Best_Sum.hpp
-    title: Best Sum
+    title: Best Sum / Worst Sum
   - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp

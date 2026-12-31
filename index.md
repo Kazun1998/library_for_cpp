@@ -136,7 +136,7 @@ data:
       title: "\u52A0\u6CD5\u7684 Treap"
     - icon: ':heavy_check_mark:'
       path: Data_Structure/Best_Sum.hpp
-      title: Best Sum
+      title: Best Sum / Worst Sum
     - icon: ':heavy_check_mark:'
       path: Data_Structure/Binary_Trie.hpp
       title: "Binary Trie \u6728"
