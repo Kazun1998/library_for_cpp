@@ -163,6 +163,15 @@ data:
     path: Functional_Graph/Monoid_Functional_Graph.hpp
     title: "Monoid \u91CD\u307F\u4ED8\u304D Functional Graph"
   - icon: ':heavy_check_mark:'
+    path: Geometry/affine/Affine.hpp
+    title: "\u5E73\u9762\u306E Affine \u5909\u63DB"
+  - icon: ':heavy_check_mark:'
+    path: Geometry/affine/Line_Affine.hpp
+    title: "\u76F4\u7DDA\u306B\u95A2\u3059\u308B Affine \u5909\u63DB"
+  - icon: ':heavy_check_mark:'
+    path: Geometry/affine/Point_Affine.hpp
+    title: "\u70B9\u306B\u95A2\u3059\u308B Affine \u5909\u63DB"
+  - icon: ':heavy_check_mark:'
     path: Geometry/base.hpp
     title: Geometry/base.hpp
   - icon: ':heavy_check_mark:'
@@ -580,7 +589,7 @@ data:
   - icon: ':warning:'
     path: Others/Topological_Sort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u30BD\u30FC\u30C8"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Queries/Hilbert_Mo.hpp
     title: Hilbert_Mo
   - icon: ':heavy_check_mark:'
@@ -732,7 +741,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Union_Find/Union_Find.hpp
     title: Union Find
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
   _extendedVerifiedWith:
@@ -848,6 +857,9 @@ data:
     path: verify/original/Additive_Treap.test.cpp
     title: verify/original/Additive_Treap.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Affine.test.cpp
+    title: verify/original/Affine.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Best_Sum.test.cpp
     title: verify/original/Best_Sum.test.cpp
   - icon: ':heavy_check_mark:'
@@ -904,7 +916,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/original/Group_Action_Union_Find.test.cpp
     title: verify/original/Group_Action_Union_Find.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/original/Hilbert_Mo.test.cpp
     title: verify/original/Hilbert_Mo.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1081,7 +1093,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
     title: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
     title: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1366,9 +1378,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yukicoder/Modulo_Order.test.cpp
     title: verify/yukicoder/Modulo_Order.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/template/exception.hpp
@@ -1479,6 +1491,9 @@ data:
   - Functional_Graph/Functional_Graph.hpp
   - Geometry/reflection/Reflection_Point_Line.hpp
   - Geometry/reflection/Reflection_Point_Point.hpp
+  - Geometry/affine/Point_Affine.hpp
+  - Geometry/affine/Line_Affine.hpp
+  - Geometry/affine/Affine.hpp
   - Geometry/relationship/Relationship_Circle_and_Circle.hpp
   - Geometry/relationship/Parallel_Orthogonal_Line_Line.hpp
   - Geometry/tangent/Tangent_Point_from_Point_to_Circle.hpp
@@ -1624,7 +1639,7 @@ data:
   - Tree/Heavy_Light_Decomposition.hpp
   - Tree/Tree.hpp
   timestamp: '2026-10-15 23:30:06+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/aizu_online_judge/cgl/7A.test.cpp
   - verify/aizu_online_judge/cgl/1C.test.cpp
@@ -1827,6 +1842,7 @@ data:
   - verify/original/Tower.test.cpp
   - verify/original/Ceil_Quotients.test.cpp
   - verify/original/math.test.cpp
+  - verify/original/Affine.test.cpp
   - verify/yukicoder/2654.test.cpp
   - verify/yukicoder/1780.test.cpp
   - verify/yukicoder/3166.test.cpp

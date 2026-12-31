@@ -7,28 +7,31 @@ data:
   - icon: ':heavy_check_mark:'
     path: Geometry/object/Point.hpp
     title: "\u70B9"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: Geometry/affine/Line_Affine.hpp
+    title: "\u76F4\u7DDA\u306B\u95A2\u3059\u308B Affine \u5909\u63DB"
   - icon: ':heavy_check_mark:'
     path: Geometry/distance/Distance_Line_and_Point.hpp
     title: Geometry/distance/Distance_Line_and_Point.hpp
@@ -99,6 +102,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/aizu_online_judge/cgl/7G.test.cpp
     title: verify/aizu_online_judge/cgl/7G.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Affine.test.cpp
+    title: verify/original/Affine.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/original/Polygon.test.cpp
     title: verify/original/Polygon.test.cpp
@@ -430,6 +436,7 @@ data:
   path: Geometry/utility/Counter_Clockwise.hpp
   requiredBy:
   - Geometry/reflection/Reflection_Point_Line.hpp
+  - Geometry/affine/Line_Affine.hpp
   - Geometry/relationship/Parallel_Orthogonal_Line_Line.hpp
   - Geometry/tangent/Common_Tangent_Points.hpp
   - Geometry/triangle_center/Circumcenter.hpp
@@ -457,6 +464,7 @@ data:
   - verify/aizu_online_judge/cgl/2A.test.cpp
   - verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
   - verify/original/Polygon.test.cpp
+  - verify/original/Affine.test.cpp
 documentation_of: Geometry/utility/Counter_Clockwise.hpp
 layout: document
 redirect_from:

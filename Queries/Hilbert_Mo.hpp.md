@@ -1,38 +1,38 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/original/Hilbert_Mo.test.cpp
     title: verify/original/Hilbert_Mo.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
     title: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     document_title: "\u30D2\u30EB\u30D9\u30EB\u30C8\u66F2\u7DDA\u4E0A\u3067\u5EA7\u6A19\
       \ (x, y) \u304C\u4F55\u756A\u76EE\u306B\u8A2A\u554F\u3055\u308C\u308B\u304B\u3092\
@@ -537,7 +537,7 @@ data:
   path: Queries/Hilbert_Mo.hpp
   requiredBy: []
   timestamp: '2026-12-31 12:30:00+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
   - verify/original/Hilbert_Mo.test.cpp
