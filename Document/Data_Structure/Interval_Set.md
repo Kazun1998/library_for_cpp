@@ -38,17 +38,17 @@ documentation_of: //Data_Structure/Interval_Set.hpp
 ### begin / end
 
 ```cpp
-constexpr typename set<Node>::iterator begin()
-constexpr typename set<Node>::iterator end()
+constexpr typename set<Interval>::iterator begin()
+constexpr typename set<Interval>::iterator end()
 ```
 
-* 内部で管理している区間集合（`std::set<Node>`）のイテレータを返す.
-* イテレータをデリファレンスすることで `Node` オブジェクトが得られ、`it->l` (左端), `it->r` (右端), `it->val` (値) にアクセスできる.
+* 内部で管理している区間集合（`std::set<Interval>`）のイテレータを返す.
+* イテレータをデリファレンスすることで `Interval` オブジェクトが得られ、`it->l` (左端), `it->r` (右端), `it->val` (値) にアクセスできる.
 
 ### get
 
 ```cpp
-constexpr typename set<Node>::iterator get(const T &p) const
+constexpr typename set<Interval>::iterator get(const T &p) const
 ```
 
 * 点 $p$ を含む区間のイテレータを求める.
@@ -57,7 +57,7 @@ constexpr typename set<Node>::iterator get(const T &p) const
 ### lower_bound
 
 ```cpp
-constexpr typename set<Node>::iterator lower_bound(const T &p)
+constexpr typename set<Interval>::iterator lower_bound(const T &p)
 ```
 
 * 点 $p$ を含む区間、または $p$ より右側にある最初の区間のイテレータを求める.
@@ -153,3 +153,10 @@ constexpr size_t size() const
   * `del`: 既存の区間（またはその一部）が削除される際に呼び出される関数オブジェクト.
     * シグネチャ: `void(T left, T right, V value)`
     * 渡される引数: 削除される直前の区間（または分割される前の元区間）の左端、右端、およびその値.
+
+## History
+
+|日付|内容|
+|:---:|:---|
+|2026/12/13| 負の座標で空区間が残る不具合と, `get_mex` が区間に含まれる値を返す不具合を修正 |
+|2026/12/13| `update`, `erase` は, 空区間を受け取ったときは何もしないように修正 |

@@ -13,7 +13,7 @@ int main() {
     reverse(quotients.begin(), quotients.end());
     cout << quotients.size() << endl;
     for (int i = 0; i < quotients.size(); i ++) {
-        cout << get<0>(quotients[i]) << (i < quotients.size() ? " " : "");
+        cout << quotients[i].q << (i + 1 < quotients.size() ? " " : "");
     }
     cout << endl;
 }
