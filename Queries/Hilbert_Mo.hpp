@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Queries/Hilbert_Mo.hpp
+
 #include "../template/template.hpp"
 
 class Hilbert_Mo {
@@ -67,8 +69,9 @@ class Hilbert_Mo {
     /// @brief ヒルベルト曲線を用いた Mo's algorithm を扱うクエリ列を初期化する
     /// @param N 列の要素数(添字は [0, N) の範囲を想定)
     Hilbert_Mo(const int N): N(N), query_count(0), left(0), right(0) {
+        // 右端は N もとりうるので, 0 以上 N 以下の座標が全て収まるようにする.
         pow = 0;
-        while ((1 << pow) < max(1, N)) pow++;
+        while ((1 << pow) <= N) pow++;
     }
 
     /// @brief 閉区間 [l, r] に関するクエリを追加する
