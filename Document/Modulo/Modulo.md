@@ -137,13 +137,16 @@ $n = mq$ を満たす整数 $q$ をとる. $x \in a + n \mathbb{Z}$ とすると
 ```cpp
 Modulo()
 explicit Modulo(long long a, long long n)
+explicit Modulo(const string &s, long long n)
 ```
 
 * 引数なしの場合, $0 + 1 \mathbb{Z}$ を表す.
-* 引数ありの場合, $a + n \mathbb{Z}$ を表す. $a$ は負でもよい.
+* 引数 `a`, `n` の場合, $a + n \mathbb{Z}$ を表す. $a$ は負でもよい.
+* 引数 `s`, `n` の場合, 文字列 `s` が $10$ 進表記で表す整数を $a$ として, $a + n \mathbb{Z}$ を表す. $a$ は `long long` に収まらなくてもよい.
 * **制約**
     * $n \geq 1$
-* **計算量**: $O(1)$ 時間.
+    * `s` は数字のみからなる文字列, またはその先頭に符号 (`+`, `-`) を $1$ つ付けたもの.
+* **計算量**: 文字列からの場合は, `s` の長さを $L$ として $O(L)$ 時間. それ以外は $O(1)$ 時間.
 
 ### 四則演算
 
@@ -234,4 +237,5 @@ ostream &operator<<(ostream &os, const Modulo &x)
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/31| 10 進表記の文字列からのコンストラクタを追加 |
 |2026/12/21| 法が大きいときのオーバーフロー, `degenerate` の引数の切り捨て, `==` が法を比較しない不具合を修正. 逆元が存在しない場合に `NotInvertible` を送出するように変更. document 作成 |

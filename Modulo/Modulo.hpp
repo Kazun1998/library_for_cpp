@@ -31,6 +31,15 @@ namespace modulo {
         Modulo(): a(0), n(1) {}
         explicit Modulo(long long a, long long n): a(safe_mod(a, n)), n(n) {}
 
+        // 10 進表記の文字列からの初期化 (long long に収まらない整数でもよい. 先頭に符号を 1 つ付けてもよい).
+        explicit Modulo(const string &s, long long n): Modulo(0, n) {
+            const Modulo ten(10, n);
+            const bool has_sign = !s.empty() && (s[0] == '+' || s[0] == '-');
+            for (size_t i = has_sign ? 1 : 0; i < s.size(); ++i) { *this = *this * ten + (s[i] - '0'); }
+
+            if (has_sign && s[0] == '-') { *this = -*this; }
+        }
+
         // マイナス元
         Modulo operator-() const { return Modulo(0, n) -= *this; }
 
