@@ -435,6 +435,7 @@ int U.group_count() const
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/24|結合時に根のランクが増えず, 木が鎖になり得る不具合を修正|
 |2026/12/18|クラス名とファイル名の綴りを `Potentilized` から `Potentialized` に修正 <br> `add_vertex`, `add_vertices`, `members`, `group_potentials`, `representatives`, `groups` を追加 <br> 結合後に矛盾がある場合, `unite` が `false` を返すように修正|
 |2026/12/13|`is_valid` が代表元の状態を参照しない不具合を修正|
 |2025/11/24|ポテンシャルの群が非可換群である場合にも対応|

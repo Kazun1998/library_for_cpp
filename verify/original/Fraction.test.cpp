@@ -49,6 +49,27 @@ void verify() {
         assert(c == Fraction<long long>(3, 2));
     }
 
+    // 自分自身を渡す複合代入
+    {
+        using F = Fraction<long long>;
+        for (F f : {F(3, 4), F(-3, 4), F(2), F(1, 4)}) {
+            f /= f;
+            assert(f == F(1));
+        }
+
+        F f(3, 4);
+        f += f;
+        assert(f == F(3, 2));
+
+        f = F(3, 4);
+        f -= f;
+        assert(f == F(0));
+
+        f = F(3, 4);
+        f *= f;
+        assert(f == F(9, 16));
+    }
+
     // Comparison
     {
         Fraction<long long> a(1, 2);

@@ -7,10 +7,12 @@
 #include"Minimum_Spanning_Tree.hpp"
 
 namespace weighted_graph {
+    /// @brief Prim 法で最小全域木を求める. G が非連結のときは, 最小全域森 (各連結成分の最小全域木を合わせたもの) を求める.
+    /// @param G 重み付き無向グラフ
+    /// @return 最小全域森の辺と重みの総和
     template<typename W>
     Minimum_Spanning_Tree<W> Prim(const graph::Graph<W> &G) {
         using Edge = graph::Edge<W>;
-        if (G.order() == 0) { return { vector<Edge>(), W(0) }; }
 
         vector<bool> seen(G.order(), false);
 
@@ -23,21 +25,26 @@ namespace weighted_graph {
             }
         };
 
-        seen[0] = true;
-        push_incidences(0);
-
         vector<Edge> tree_edges;
         W tree_weight = 0;
 
-        while (!Q.empty()) {
-            auto [w, id, t] = Q.top(); Q.pop();
-            if (seen[t]) { continue; }
+        // 連結成分ごとに, 番号が最小の頂点を始点として最小全域木を求める.
+        for (int s = 0; s < G.order(); s++) {
+            if (seen[s]) { continue; }
 
-            seen[t] = true;
-            tree_weight += w;
-            tree_edges.emplace_back(G.get_edge(id));
+            seen[s] = true;
+            push_incidences(s);
 
-            push_incidences(t);
+            while (!Q.empty()) {
+                auto [w, id, t] = Q.top(); Q.pop();
+                if (seen[t]) { continue; }
+
+                seen[t] = true;
+                tree_weight += w;
+                tree_edges.emplace_back(G.get_edge(id));
+
+                push_incidences(t);
+            }
         }
 
         return { tree_edges, tree_weight };
