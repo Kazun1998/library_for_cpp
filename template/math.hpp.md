@@ -402,8 +402,16 @@ data:
     path: Knapsack/Base.hpp
     title: "Knapsack \u554F\u984C\u306E Base \u30AF\u30E9\u30B9"
   - icon: ':heavy_check_mark:'
-    path: Knapsack/Knapsack_01.hpp
-    title: "0-1 Knapsack \u554F\u984C"
+    path: Knapsack/Knapsack_01_Meet_in_the_Middle.hpp
+    title: "0-1 Knapsack \u554F\u984C (\u534A\u5206\u5168\u5217\u6319)"
+  - icon: ':heavy_check_mark:'
+    path: Knapsack/Knapsack_01_by_Value.hpp
+    title: "0-1 Knapsack \u554F\u984C (\u4FA1\u5024\u306B\u7740\u76EE\u3057\u305F\u52D5\
+      \u7684\u8A08\u753B\u6CD5)"
+  - icon: ':heavy_check_mark:'
+    path: Knapsack/Knapsack_01_by_Weight.hpp
+    title: "0-1 Knapsack \u554F\u984C (\u5BB9\u91CF\u306B\u7740\u76EE\u3057\u305F\u52D5\
+      \u7684\u8A08\u753B\u6CD5)"
   - icon: ':heavy_check_mark:'
     path: Knapsack/Knapsack_Infinity.hpp
     title: "Knapsack \u554F\u984C"
@@ -908,6 +916,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/original/Interval_Set.test.cpp
     title: verify/original/Interval_Set.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Knapsack_01.test.cpp
+    title: verify/original/Knapsack_01.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Knapsack_Infinity.test.cpp
+    title: verify/original/Knapsack_Infinity.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/original/Knapsack_Limitation.test.cpp
     title: verify/original/Knapsack_Limitation.test.cpp
@@ -1794,10 +1808,12 @@ data:
   - Modulo_Polynomial/Fast_Power_Series.hpp
   - Modulo_Polynomial/Bernoulli_Number.hpp
   - Modulo_Polynomial/Taylor_Shift.hpp
+  - Knapsack/Knapsack_01_Meet_in_the_Middle.hpp
   - Knapsack/Base.hpp
   - Knapsack/Knapsack_Limitation.hpp
+  - Knapsack/Knapsack_01_by_Weight.hpp
   - Knapsack/Knapsack_Infinity.hpp
-  - Knapsack/Knapsack_01.hpp
+  - Knapsack/Knapsack_01_by_Value.hpp
   - Tree/Subtree_Isomorphism_Hash.hpp
   - Tree/Rerooting.hpp
   - Tree/Centroid_Decomposition.hpp
@@ -1972,6 +1988,7 @@ data:
   - verify/original/Polygon.test.cpp
   - verify/original/Odd_Montgomery_Multiplication.test.cpp
   - verify/original/Best_Sum.test.cpp
+  - verify/original/Knapsack_01.test.cpp
   - verify/original/Functional_Graph.test.cpp
   - verify/original/Cartesian_Tree.test.cpp
   - verify/original/Dual_Heap.test.cpp
@@ -2001,6 +2018,7 @@ data:
   - verify/original/Two_SAT.test.cpp
   - verify/original/AVL_Tree.test.cpp
   - verify/original/Lazy_Segment_Tree_Binary_Search.test.cpp
+  - verify/original/Knapsack_Infinity.test.cpp
   - verify/original/Project_Selection_Problem.test.cpp
   - verify/original/Eulerian_Trail.test.cpp
   - verify/original/Integer_Sqrt.test.cpp

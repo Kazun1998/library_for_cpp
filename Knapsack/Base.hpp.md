@@ -24,8 +24,16 @@ data:
     title: template/utility.hpp
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
-    path: Knapsack/Knapsack_01.hpp
-    title: "0-1 Knapsack \u554F\u984C"
+    path: Knapsack/Knapsack_01_Meet_in_the_Middle.hpp
+    title: "0-1 Knapsack \u554F\u984C (\u534A\u5206\u5168\u5217\u6319)"
+  - icon: ':heavy_check_mark:'
+    path: Knapsack/Knapsack_01_by_Value.hpp
+    title: "0-1 Knapsack \u554F\u984C (\u4FA1\u5024\u306B\u7740\u76EE\u3057\u305F\u52D5\
+      \u7684\u8A08\u753B\u6CD5)"
+  - icon: ':heavy_check_mark:'
+    path: Knapsack/Knapsack_01_by_Weight.hpp
+    title: "0-1 Knapsack \u554F\u984C (\u5BB9\u91CF\u306B\u7740\u76EE\u3057\u305F\u52D5\
+      \u7684\u8A08\u753B\u6CD5)"
   - icon: ':heavy_check_mark:'
     path: Knapsack/Knapsack_Infinity.hpp
     title: "Knapsack \u554F\u984C"
@@ -48,6 +56,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/aizu_online_judge/dpl1/1H.test.cpp
     title: verify/aizu_online_judge/dpl1/1H.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Knapsack_01.test.cpp
+    title: verify/original/Knapsack_01.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Knapsack_Infinity.test.cpp
+    title: verify/original/Knapsack_Infinity.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/original/Knapsack_Limitation.test.cpp
     title: verify/original/Knapsack_Limitation.test.cpp
@@ -278,37 +292,38 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 7 \"Knapsack/Base.hpp\"\n\nnamespace knapsack_problem {\n  \
+    \    }\n};\n#line 6 \"Knapsack/Base.hpp\"\n\nnamespace knapsack_problem {\n  \
     \  template<std::copyable I, std::integral V, std::integral W>\n    struct Item\
-    \ {\n        I id;\n        V value;\n        W weight;\n\n        Item() = default;\n\
-    \        Item(const V value, const W weight): value(value), weight(weight) {}\n\
-    \        Item(const I id, const V value, const W weight): id(id), value(value),\
-    \ weight(weight) {}\n    };\n\n    template<std::copyable I, std::integral V,\
-    \ std::integral W, std::integral Q>\n    struct Solution {\n        private:\n\
-    \        static V calculate_total_value(const vector<Item<I, V, W>> &items, const\
-    \ vector<Q> &knapsack) {\n            V total_value = 0;\n            for (int\
-    \ i = 0; i < items.size(); ++i) {\n                total_value += items[i].value\
-    \ * knapsack[i];\n            }\n            return total_value;\n        }\n\n\
-    \        public:\n        const vector<Item<I, V, W>> items;\n        const vector<Q>\
-    \ knapsack;\n        const V total_value;\n\n        Solution(const vector<Item<I,\
-    \ V, W>> &items, const vector<Q> &knapsack): items(items), knapsack(knapsack),\
-    \ total_value(calculate_total_value(items, knapsack)){}\n    };\n}\n"
-  code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Knapsack/Base.hpp\n\
-    \n#include\"../template/template.hpp\"\n#include <concepts>\n\nnamespace knapsack_problem\
-    \ {\n    template<std::copyable I, std::integral V, std::integral W>\n    struct\
-    \ Item {\n        I id;\n        V value;\n        W weight;\n\n        Item()\
+    \ {\n        I id{};\n        V value{};\n        W weight{};\n\n        Item()\
     \ = default;\n        Item(const V value, const W weight): value(value), weight(weight)\
     \ {}\n        Item(const I id, const V value, const W weight): id(id), value(value),\
     \ weight(weight) {}\n    };\n\n    template<std::copyable I, std::integral V,\
     \ std::integral W, std::integral Q>\n    struct Solution {\n        private:\n\
     \        static V calculate_total_value(const vector<Item<I, V, W>> &items, const\
-    \ vector<Q> &knapsack) {\n            V total_value = 0;\n            for (int\
-    \ i = 0; i < items.size(); ++i) {\n                total_value += items[i].value\
+    \ vector<Q> &knapsack) {\n            V total_value = 0;\n            const int\
+    \ n = items.size();\n            for (int i = 0; i < n; ++i) {\n             \
+    \   total_value += items[i].value * knapsack[i];\n            }\n            return\
+    \ total_value;\n        }\n\n        public:\n        const vector<Item<I, V,\
+    \ W>> items;\n        const vector<Q> knapsack;\n        const V total_value;\n\
+    \n        Solution(const vector<Item<I, V, W>> &items, const vector<Q> &knapsack):\
+    \ items(items), knapsack(knapsack), total_value(calculate_total_value(items, knapsack))\
+    \ {}\n    };\n}\n"
+  code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Knapsack/Base.hpp\n\
+    \n#include \"../template/template.hpp\"\n\nnamespace knapsack_problem {\n    template<std::copyable\
+    \ I, std::integral V, std::integral W>\n    struct Item {\n        I id{};\n \
+    \       V value{};\n        W weight{};\n\n        Item() = default;\n       \
+    \ Item(const V value, const W weight): value(value), weight(weight) {}\n     \
+    \   Item(const I id, const V value, const W weight): id(id), value(value), weight(weight)\
+    \ {}\n    };\n\n    template<std::copyable I, std::integral V, std::integral W,\
+    \ std::integral Q>\n    struct Solution {\n        private:\n        static V\
+    \ calculate_total_value(const vector<Item<I, V, W>> &items, const vector<Q> &knapsack)\
+    \ {\n            V total_value = 0;\n            const int n = items.size();\n\
+    \            for (int i = 0; i < n; ++i) {\n                total_value += items[i].value\
     \ * knapsack[i];\n            }\n            return total_value;\n        }\n\n\
     \        public:\n        const vector<Item<I, V, W>> items;\n        const vector<Q>\
     \ knapsack;\n        const V total_value;\n\n        Solution(const vector<Item<I,\
     \ V, W>> &items, const vector<Q> &knapsack): items(items), knapsack(knapsack),\
-    \ total_value(calculate_total_value(items, knapsack)){}\n    };\n}\n"
+    \ total_value(calculate_total_value(items, knapsack)) {}\n    };\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -320,10 +335,12 @@ data:
   isVerificationFile: false
   path: Knapsack/Base.hpp
   requiredBy:
+  - Knapsack/Knapsack_01_Meet_in_the_Middle.hpp
   - Knapsack/Knapsack_Limitation.hpp
+  - Knapsack/Knapsack_01_by_Weight.hpp
   - Knapsack/Knapsack_Infinity.hpp
-  - Knapsack/Knapsack_01.hpp
-  timestamp: '2026-12-31 11:09:14+09:00'
+  - Knapsack/Knapsack_01_by_Value.hpp
+  timestamp: '2026-12-31 12:26:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/aizu_online_judge/dpl1/1C.test.cpp
@@ -331,7 +348,9 @@ data:
   - verify/aizu_online_judge/dpl1/1H.test.cpp
   - verify/aizu_online_judge/dpl1/1G.test.cpp
   - verify/aizu_online_judge/dpl1/1B.test.cpp
+  - verify/original/Knapsack_01.test.cpp
   - verify/original/Knapsack_Limitation.test.cpp
+  - verify/original/Knapsack_Infinity.test.cpp
 documentation_of: Knapsack/Base.hpp
 layout: document
 title: "Knapsack \u554F\u984C\u306E Base \u30AF\u30E9\u30B9"
@@ -367,12 +386,59 @@ Knapsack 問題
 
 以下は具体例である.
 
-* 任意の $i \in I$ に対して, $M_i = \\{0, 1\\}$ のとき: [0-1 Knapsack 問題](Knapsack_01.hpp)
+* 任意の $i \in I$ に対して, $M_i = \\{0, 1\\}$ のとき: 0-1 Knapsack 問題 (解法は後述)
 * 任意の $i \in I$ に対して, $M_i = \mathbb{N}$ のとき: [Knapsack 問題](Knapsack_Infinity.hpp)
 * 任意の $i \in I$ に対して, $M_i = \\{0, 1, \dots, m_i \\}$ のとき: [個数制限付き Knapsack 問題](Knapsack_Limitation.hpp)
+
+### 0-1 Knapsack 問題の解法
+
+アイテムの数を $N$, 容量を $W$, 価値の総和を $V$ とする. 制約に応じて, 以下の $3$ つの解法を使い分ける.
+
+|解法|時間計算量|適する場合|
+|:---|:---:|:---|
+|[容量に着目した動的計画法](Knapsack_01_by_Weight.hpp)|$O(NW)$|容量が小さい|
+|[価値に着目した動的計画法](Knapsack_01_by_Value.hpp)|$O(NV)$|価値の総和が小さい|
+|[半分全列挙](Knapsack_01_Meet_in_the_Middle.hpp)|$O(N 2^{N/2})$|アイテムの数が少ない|
+
+## Contents
+
+いずれも名前空間 `knapsack_problem` の中で定義されている.
+
+### Item
+
+```cpp
+template<copyable I, integral V, integral W>
+struct Item
+
+Item(const V value, const W weight)
+Item(const I id, const V value, const W weight)
+```
+
+* アイテムを表す構造体. `I`, `V`, `W` はそれぞれ識別子, 価値, 重さの型である.
+* **メンバ変数**
+  * `id`: 識別子. 解法の中では使われないので, 自由に使うことができる.
+  * `value`: 価値 $v_i$
+  * `weight`: 重さ $w_i$
+
+### Solution
+
+```cpp
+template<copyable I, integral V, integral W, integral Q>
+struct Solution
+
+Solution(const vector<Item<I, V, W>> &items, const vector<Q> &knapsack)
+```
+
+* Knapsack 問題の解を表す構造体. `Q` は個数の型である.
+* **メンバ変数**
+  * `items`: アイテムのリスト
+  * `knapsack`: 各アイテムを詰め込む個数 $x_i$ のリスト (順番は `items` と同じ)
+  * `total_value`: 価値の総和 $\displaystyle \sum_{i \in I} v_i x_i$
+* **計算量**: アイテムの数を $N$ として, $O(N)$ 時間
 
 ## History
 
 |日付|内容|
 |:---:|:---|
+|2026/12/27| Contents の追加 |
 |2026/03/31| Base に関する説明の追加 |

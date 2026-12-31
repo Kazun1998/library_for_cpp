@@ -30,6 +30,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/aizu_online_judge/dpl1/1C.test.cpp
     title: verify/aizu_online_judge/dpl1/1C.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Knapsack_Infinity.test.cpp
+    title: verify/original/Knapsack_Infinity.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -260,70 +263,83 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 7 \"Knapsack/Base.hpp\"\n\nnamespace knapsack_problem {\n  \
+    \    }\n};\n#line 6 \"Knapsack/Base.hpp\"\n\nnamespace knapsack_problem {\n  \
     \  template<std::copyable I, std::integral V, std::integral W>\n    struct Item\
-    \ {\n        I id;\n        V value;\n        W weight;\n\n        Item() = default;\n\
-    \        Item(const V value, const W weight): value(value), weight(weight) {}\n\
-    \        Item(const I id, const V value, const W weight): id(id), value(value),\
+    \ {\n        I id{};\n        V value{};\n        W weight{};\n\n        Item()\
+    \ = default;\n        Item(const V value, const W weight): value(value), weight(weight)\
+    \ {}\n        Item(const I id, const V value, const W weight): id(id), value(value),\
     \ weight(weight) {}\n    };\n\n    template<std::copyable I, std::integral V,\
     \ std::integral W, std::integral Q>\n    struct Solution {\n        private:\n\
     \        static V calculate_total_value(const vector<Item<I, V, W>> &items, const\
-    \ vector<Q> &knapsack) {\n            V total_value = 0;\n            for (int\
-    \ i = 0; i < items.size(); ++i) {\n                total_value += items[i].value\
-    \ * knapsack[i];\n            }\n            return total_value;\n        }\n\n\
-    \        public:\n        const vector<Item<I, V, W>> items;\n        const vector<Q>\
-    \ knapsack;\n        const V total_value;\n\n        Solution(const vector<Item<I,\
-    \ V, W>> &items, const vector<Q> &knapsack): items(items), knapsack(knapsack),\
-    \ total_value(calculate_total_value(items, knapsack)){}\n    };\n}\n#line 6 \"\
-    Knapsack/Knapsack_Infinity.hpp\"\n\nnamespace knapsack_problem {\n    template<copyable\
-    \ I, integral V, integral W, integral Q>\n    class Knapsack_Infinity {\n    \
-    \    using ItemList = vector<Item<I, V, W>>;\n\n        public:\n        /**\n\
-    \         * @brief \u500B\u6570\u5236\u9650\u306A\u3057\u30CA\u30C3\u30D7\u30B5\
-    \u30C3\u30AF\u554F\u984C\u3092\u52D5\u7684\u8A08\u753B\u6CD5\u3067\u89E3\u304F\
-    \n         * \n         * @param items \u8A70\u3081\u8FBC\u3080\u30A2\u30A4\u30C6\
-    \u30E0\u306E\u30EA\u30B9\u30C8\uFF08\u540C\u4E00\u30A2\u30A4\u30C6\u30E0\u3092\
-    \u4F55\u5EA6\u3067\u3082\u4F7F\u7528\u53EF\u80FD\uFF09\n         * @param capacity\
-    \ \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF\u306E\u5BB9\u91CF\n         * @return Solution<I,\
-    \ V, W, Q> \u6700\u9069\u89E3\u306E\u60C5\u5831\n         */\n        static Solution<I,\
-    \ V, W, Q> solve_by_weight(const vector<Item<I, V, W>> &items, const W capacity)\
-    \ {\n            int n = items.size();\n            vector<vector<V>> dp(n + 1,\
-    \ vector<V>(capacity + 1, 0));\n\n            for (int i = 1; i <= n; i++) {\n\
-    \                const Item<I, V, W> &item = items[i - 1];\n\n               \
-    \ for (W w = 0; w <= capacity; ++w) {\n                    dp[i][w] = dp[i - 1][w];\n\
-    \                    if (item.weight <= w) chmax(dp[i][w], dp[i][w - item.weight]\
-    \ + item.value);\n                }\n            }\n\n            W current_weight\
-    \ = static_cast<W>(argmax(dp[n]));\n            vector<Q> knapsack(n, 0);\n\n\
-    \            for (int i = n; i >= 1; --i) {\n                const Item<I, V,\
-    \ W> &item = items[i - 1];\n\n                while(item.weight <= current_weight\
-    \ && dp[i][current_weight] == dp[i][current_weight - item.weight] + item.value)\
-    \ {\n                    current_weight -= item.weight;\n                    knapsack[i\
-    \ - 1]++;\n                }\n            }\n\n            return Solution<I,\
-    \ V, W, Q>(items, knapsack);\n        }\n    };\n}\n"
+    \ vector<Q> &knapsack) {\n            V total_value = 0;\n            const int\
+    \ n = items.size();\n            for (int i = 0; i < n; ++i) {\n             \
+    \   total_value += items[i].value * knapsack[i];\n            }\n            return\
+    \ total_value;\n        }\n\n        public:\n        const vector<Item<I, V,\
+    \ W>> items;\n        const vector<Q> knapsack;\n        const V total_value;\n\
+    \n        Solution(const vector<Item<I, V, W>> &items, const vector<Q> &knapsack):\
+    \ items(items), knapsack(knapsack), total_value(calculate_total_value(items, knapsack))\
+    \ {}\n    };\n}\n#line 6 \"Knapsack/Knapsack_Infinity.hpp\"\n\nnamespace knapsack_problem\
+    \ {\n    /**\n     * @brief \u500B\u6570\u5236\u9650\u306A\u3057\u30CA\u30C3\u30D7\
+    \u30B5\u30C3\u30AF\u554F\u984C\u3092\u52D5\u7684\u8A08\u753B\u6CD5\u3067\u89E3\
+    \u304F\n     *\n     * @tparam Q \u500B\u6570\u306E\u578B\n     * @param items\
+    \ \u8A70\u3081\u8FBC\u3080\u30A2\u30A4\u30C6\u30E0\u306E\u30EA\u30B9\u30C8 (\u540C\
+    \u4E00\u30A2\u30A4\u30C6\u30E0\u3092\u4F55\u5EA6\u3067\u3082\u4F7F\u7528\u53EF\
+    \u80FD)\n     * @param capacity \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF\u306E\u5BB9\
+    \u91CF\n     * @return Solution<I, V, W, Q> \u6700\u9069\u89E3\u306E\u60C5\u5831\
+    \n     * @throw NotExist \u91CD\u3055\u304C 0 \u3067\u4FA1\u5024\u304C\u6B63\u306E\
+    \u30A2\u30A4\u30C6\u30E0\u304C\u5B58\u5728\u3059\u308B\u5834\u5408 (\u4FA1\u5024\
+    \u306E\u7DCF\u548C\u304C\u3044\u304F\u3089\u3067\u3082\u5927\u304D\u304F\u306A\
+    \u308B)\n     */\n    template<integral Q = int, copyable I, integral V, integral\
+    \ W>\n    Solution<I, V, W, Q> knapsack_infinity_by_weight(const vector<Item<I,\
+    \ V, W>> &items, const type_identity_t<W> capacity) {\n        const int n = items.size();\n\
+    \        for (const auto &item: items) {\n            if (item.weight == 0 &&\
+    \ item.value > 0) throw NotExist();\n        }\n\n        vector<vector<V>> dp(n\
+    \ + 1, vector<V>(capacity + 1, 0));\n\n        for (int i = 1; i <= n; ++i) {\n\
+    \            const auto &item = items[i - 1];\n            dp[i] = dp[i - 1];\n\
+    \n            // \u91CD\u3055\u304C 0 \u306E\u30A2\u30A4\u30C6\u30E0\u306E\u4FA1\
+    \u5024\u306F 0 \u4EE5\u4E0B\u306A\u306E\u3067, \u4F7F\u3046\u5FC5\u8981\u306F\u306A\
+    \u3044.\n            if (item.weight == 0) continue;\n\n            for (W w =\
+    \ item.weight; w <= capacity; ++w) {\n                chmax(dp[i][w], dp[i][w\
+    \ - item.weight] + item.value);\n            }\n        }\n\n        W current_weight\
+    \ = capacity;\n        vector<Q> knapsack(n, 0);\n\n        for (int i = n; i\
+    \ >= 1; --i) {\n            // \u30A2\u30A4\u30C6\u30E0 i \u3092\u3053\u308C\u4EE5\
+    \u4E0A\u4F7F\u308F\u305A\u306B\u6700\u9069\u5024\u3092\u9054\u6210\u3067\u304D\
+    \u308B\u3088\u3046\u306B\u306A\u308B\u307E\u3067, \u4F7F\u3044\u7D9A\u3051\u308B\
+    .\n            while (dp[i][current_weight] != dp[i - 1][current_weight]) {\n\
+    \                current_weight -= items[i - 1].weight;\n                ++knapsack[i\
+    \ - 1];\n            }\n        }\n\n        return Solution<I, V, W, Q>(items,\
+    \ knapsack);\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Knapsack/Knapsack_Infinity.hpp\n\
-    \n#include\"Base.hpp\"\n\nnamespace knapsack_problem {\n    template<copyable\
-    \ I, integral V, integral W, integral Q>\n    class Knapsack_Infinity {\n    \
-    \    using ItemList = vector<Item<I, V, W>>;\n\n        public:\n        /**\n\
-    \         * @brief \u500B\u6570\u5236\u9650\u306A\u3057\u30CA\u30C3\u30D7\u30B5\
-    \u30C3\u30AF\u554F\u984C\u3092\u52D5\u7684\u8A08\u753B\u6CD5\u3067\u89E3\u304F\
-    \n         * \n         * @param items \u8A70\u3081\u8FBC\u3080\u30A2\u30A4\u30C6\
-    \u30E0\u306E\u30EA\u30B9\u30C8\uFF08\u540C\u4E00\u30A2\u30A4\u30C6\u30E0\u3092\
-    \u4F55\u5EA6\u3067\u3082\u4F7F\u7528\u53EF\u80FD\uFF09\n         * @param capacity\
-    \ \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF\u306E\u5BB9\u91CF\n         * @return Solution<I,\
-    \ V, W, Q> \u6700\u9069\u89E3\u306E\u60C5\u5831\n         */\n        static Solution<I,\
-    \ V, W, Q> solve_by_weight(const vector<Item<I, V, W>> &items, const W capacity)\
-    \ {\n            int n = items.size();\n            vector<vector<V>> dp(n + 1,\
-    \ vector<V>(capacity + 1, 0));\n\n            for (int i = 1; i <= n; i++) {\n\
-    \                const Item<I, V, W> &item = items[i - 1];\n\n               \
-    \ for (W w = 0; w <= capacity; ++w) {\n                    dp[i][w] = dp[i - 1][w];\n\
-    \                    if (item.weight <= w) chmax(dp[i][w], dp[i][w - item.weight]\
-    \ + item.value);\n                }\n            }\n\n            W current_weight\
-    \ = static_cast<W>(argmax(dp[n]));\n            vector<Q> knapsack(n, 0);\n\n\
-    \            for (int i = n; i >= 1; --i) {\n                const Item<I, V,\
-    \ W> &item = items[i - 1];\n\n                while(item.weight <= current_weight\
-    \ && dp[i][current_weight] == dp[i][current_weight - item.weight] + item.value)\
-    \ {\n                    current_weight -= item.weight;\n                    knapsack[i\
-    \ - 1]++;\n                }\n            }\n\n            return Solution<I,\
-    \ V, W, Q>(items, knapsack);\n        }\n    };\n}\n"
+    \n#include \"Base.hpp\"\n\nnamespace knapsack_problem {\n    /**\n     * @brief\
+    \ \u500B\u6570\u5236\u9650\u306A\u3057\u30CA\u30C3\u30D7\u30B5\u30C3\u30AF\u554F\
+    \u984C\u3092\u52D5\u7684\u8A08\u753B\u6CD5\u3067\u89E3\u304F\n     *\n     * @tparam\
+    \ Q \u500B\u6570\u306E\u578B\n     * @param items \u8A70\u3081\u8FBC\u3080\u30A2\
+    \u30A4\u30C6\u30E0\u306E\u30EA\u30B9\u30C8 (\u540C\u4E00\u30A2\u30A4\u30C6\u30E0\
+    \u3092\u4F55\u5EA6\u3067\u3082\u4F7F\u7528\u53EF\u80FD)\n     * @param capacity\
+    \ \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF\u306E\u5BB9\u91CF\n     * @return Solution<I,\
+    \ V, W, Q> \u6700\u9069\u89E3\u306E\u60C5\u5831\n     * @throw NotExist \u91CD\
+    \u3055\u304C 0 \u3067\u4FA1\u5024\u304C\u6B63\u306E\u30A2\u30A4\u30C6\u30E0\u304C\
+    \u5B58\u5728\u3059\u308B\u5834\u5408 (\u4FA1\u5024\u306E\u7DCF\u548C\u304C\u3044\
+    \u304F\u3089\u3067\u3082\u5927\u304D\u304F\u306A\u308B)\n     */\n    template<integral\
+    \ Q = int, copyable I, integral V, integral W>\n    Solution<I, V, W, Q> knapsack_infinity_by_weight(const\
+    \ vector<Item<I, V, W>> &items, const type_identity_t<W> capacity) {\n       \
+    \ const int n = items.size();\n        for (const auto &item: items) {\n     \
+    \       if (item.weight == 0 && item.value > 0) throw NotExist();\n        }\n\
+    \n        vector<vector<V>> dp(n + 1, vector<V>(capacity + 1, 0));\n\n       \
+    \ for (int i = 1; i <= n; ++i) {\n            const auto &item = items[i - 1];\n\
+    \            dp[i] = dp[i - 1];\n\n            // \u91CD\u3055\u304C 0 \u306E\u30A2\
+    \u30A4\u30C6\u30E0\u306E\u4FA1\u5024\u306F 0 \u4EE5\u4E0B\u306A\u306E\u3067, \u4F7F\
+    \u3046\u5FC5\u8981\u306F\u306A\u3044.\n            if (item.weight == 0) continue;\n\
+    \n            for (W w = item.weight; w <= capacity; ++w) {\n                chmax(dp[i][w],\
+    \ dp[i][w - item.weight] + item.value);\n            }\n        }\n\n        W\
+    \ current_weight = capacity;\n        vector<Q> knapsack(n, 0);\n\n        for\
+    \ (int i = n; i >= 1; --i) {\n            // \u30A2\u30A4\u30C6\u30E0 i \u3092\
+    \u3053\u308C\u4EE5\u4E0A\u4F7F\u308F\u305A\u306B\u6700\u9069\u5024\u3092\u9054\
+    \u6210\u3067\u304D\u308B\u3088\u3046\u306B\u306A\u308B\u307E\u3067, \u4F7F\u3044\
+    \u7D9A\u3051\u308B.\n            while (dp[i][current_weight] != dp[i - 1][current_weight])\
+    \ {\n                current_weight -= items[i - 1].weight;\n                ++knapsack[i\
+    \ - 1];\n            }\n        }\n\n        return Solution<I, V, W, Q>(items,\
+    \ knapsack);\n    }\n}\n"
   dependsOn:
   - Knapsack/Base.hpp
   - template/template.hpp
@@ -336,10 +352,11 @@ data:
   isVerificationFile: false
   path: Knapsack/Knapsack_Infinity.hpp
   requiredBy: []
-  timestamp: '2026-12-31 11:09:14+09:00'
+  timestamp: '2026-12-31 12:26:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/aizu_online_judge/dpl1/1C.test.cpp
+  - verify/original/Knapsack_Infinity.test.cpp
 documentation_of: Knapsack/Knapsack_Infinity.hpp
 layout: document
 title: "Knapsack \u554F\u984C"
@@ -347,11 +364,11 @@ title: "Knapsack \u554F\u984C"
 
 ## Outline
 
-Knapsack 問題を解く.
+各アイテムを何個でも使える Knapsack 問題の最適値と, 最適解の一例を求める.
 
-## Definition
+アイテムの数を $N$, 容量を $W$ として, $O(NW)$ 時間で求められる.
 
-以下で定義される最大化問題のことを, 「Knapsack 問題」という.
+## Theory
 
 <div class="problem" markdown="1">
 
@@ -365,8 +382,72 @@ Knapsack 問題
 
 </div>
 
+ただし, $v_i, w_i, W$ は非負整数とする.
+
+$w_i = 0$ であるアイテム $i$ は, 容量を消費せずにいくらでも使える. そのため, $v_i > 0$ ならば最適値は存在せず, $v_i = 0$ ならば使う必要がない. 以下, 全ての $i$ について $w_i \geq 1$ とする.
+
+### 容量に着目した動的計画法
+
+$0 \leq i \leq N, 0 \leq w \leq W$ に対して, 使えるアイテムを $1, 2, \dots, i$, 容量を $w$ に制限したときの最適値を $f(i, w)$ とする. 求めるべき値は $f(N, W)$ である.
+
+<div class="proposition" markdown="1">
+
+命題 1
+---
+
+$f(0, w) = 0$ である. また, $i \geq 1$ のとき, 以下が成り立つ.
+
+$$
+  f(i, w) = \begin{cases}
+    f(i - 1, w) & (w_i > w) \\
+    \max(f(i - 1, w), f(i, w - w_i) + v_i) & (w_i \leq w)
+  \end{cases}
+$$
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$i = 0$ のとき, 使えるアイテムは無いので, $f(0, w) = 0$ である.
+
+$i \geq 1$ とする. アイテム $i$ を $1$ 個も使わない詰め方における最適値は $f(i - 1, w)$ である. アイテム $i$ を $1$ 個以上使う詰め方は $w_i \leq w$ のときに限り存在する. この詰め方からアイテム $i$ を $1$ 個取り除いたものは, アイテム $1, 2, \dots, i$ を使う容量 $w - w_i$ の詰め方であり, 逆も成り立つ. よって, この場合の最適値は $f(i, w - w_i) + v_i$ である. $f(i, w)$ はこれらのうち大きい方である.
+
+</div>
+
+0-1 Knapsack 問題の漸化式との違いは, アイテム $i$ を使った後も再びアイテム $i$ を使えるので, $f(i - 1, w - w_i)$ ではなく $f(i, w - w_i)$ を参照することである. $w_i \geq 1$ なので, $w$ の昇順に計算すればよい.
+
+$f$ の引数の組は $(N + 1)(W + 1)$ 個であり, それぞれ $O(1)$ 時間で計算できるので, $f(N, W)$ は $O(NW)$ 時間で求められる.
+
+最適解は, $w = W$ から始めて $i = N, N - 1, \dots, 1$ の順に, $f(i, w) \neq f(i - 1, w)$ である間, $x_i$ を $1$ 増やして $w$ を $w - w_i$ に置き換えることを繰り返すことで復元できる. 繰り返しの度に $w$ は $1$ 以上減るので, 復元は $O(N + W)$ 時間で終わる.
+
+### 実装
+
+* `dp[i][w]` が $f(i, w)$ に対応する.
+
+## Contents
+
+### knapsack_infinity_by_weight
+
+```cpp
+template<integral Q = int, copyable I, integral V, integral W>
+Solution<I, V, W, Q> knapsack_infinity_by_weight(const vector<Item<I, V, W>> &items, const type_identity_t<W> capacity)
+```
+
+* 容量に着目した動的計画法によって, Knapsack 問題を解く. 名前空間 `knapsack_problem` の中で定義されている.
+* `I`, `V`, `W` は `items` から推論される. 個数の型 `Q` を変えるときは, `knapsack_infinity_by_weight<ll>(items, capacity)` のように指定する.
+* **返り値**: 最適解の情報 ([`Solution`](Base.hpp))
+* **制約**
+  * $w_i \geq 0$
+  * $W \geq 0$
+  * $w_i = 0$ かつ $v_i > 0$ であるアイテムが存在しない. 存在するときは, 例外 `NotExist` が送出される.
+* **計算量**: $O(NW)$ 時間, $O(NW)$ 空間
+
 ## History
 
 |日付|内容|
 |:---:|:---|
+|2026/12/27| クラス `Knapsack_Infinity` を廃止し, 自由関数に変更. 重さが $0$ のアイテムがあると停止しないことがある不具合を修正 |
 |2026/03/28| Knapsack_Infinity の実装 |
