@@ -539,8 +539,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
   - verify/original/Q_Analog_Combination_Calculator.test.cpp
+  - verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
 documentation_of: Counting/Q_Analog_Combination_Calculator.hpp
 layout: document
 title: "$q$ -\u985E\u4F3C\u306B\u3088\u308B\u7D44\u307F\u5408\u308F\u305B\u8AD6\u306B\

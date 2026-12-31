@@ -483,8 +483,8 @@ data:
   timestamp: '2026-12-31 12:30:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Modulo.test.cpp
   - verify/yukicoder/187.test.cpp
+  - verify/original/Modulo.test.cpp
 documentation_of: Modulo/Garner.hpp
 layout: document
 title: Garner

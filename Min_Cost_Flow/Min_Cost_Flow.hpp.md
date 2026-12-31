@@ -614,9 +614,9 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/aizu_online_judge/grl/6B.test.cpp
   - verify/original/Bipartite_Weighted_Matching.test.cpp
   - verify/original/Min_Cost_Flow.test.cpp
+  - verify/aizu_online_judge/grl/6B.test.cpp
 documentation_of: Min_Cost_Flow/Min_Cost_Flow.hpp
 layout: document
 title: "\u6700\u5C0F\u8CBB\u7528\u6D41"

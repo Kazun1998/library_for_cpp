@@ -360,8 +360,8 @@ data:
   timestamp: '2026-12-31 12:26:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/aizu_online_judge/dpl1/1H.test.cpp
   - verify/original/Knapsack_01.test.cpp
+  - verify/aizu_online_judge/dpl1/1H.test.cpp
 documentation_of: Knapsack/Knapsack_01_Meet_in_the_Middle.hpp
 layout: document
 title: "0-1 Knapsack \u554F\u984C (\u534A\u5206\u5168\u5217\u6319)"

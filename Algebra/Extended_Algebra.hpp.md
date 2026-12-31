@@ -461,9 +461,9 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Project_Selection_Problem.test.cpp
-  - verify/yukicoder/1780.test.cpp
   - verify/yukicoder/1984.test.cpp
+  - verify/yukicoder/1780.test.cpp
+  - verify/original/Project_Selection_Problem.test.cpp
 documentation_of: Algebra/Extended_Algebra.hpp
 layout: document
 redirect_from:

@@ -499,8 +499,8 @@ data:
   timestamp: '2026-12-31 12:30:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
   - verify/original/Tower.test.cpp
+  - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
 documentation_of: Modulo/Tower.hpp
 layout: document
 title: "\u6307\u6570\u30BF\u30EF\u30FC"

@@ -546,10 +546,10 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/other/two_sat.test.cpp
-  - verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
   - verify/original/Strongly_Connected_Components.test.cpp
   - verify/original/Two_SAT.test.cpp
+  - verify/yosupo_library_checker/other/two_sat.test.cpp
+  - verify/yosupo_library_checker/graph/Strongly_Connected_Components.test.cpp
 documentation_of: Graph/Digraph/Strongly_Connected_Components.hpp
 layout: document
 title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3"

@@ -406,8 +406,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
   - verify/original/Minimum_Spanning_Tree.test.cpp
+  - verify/yosupo_library_checker/graph/Minimum_Spanning_Tree_by_Prim.test.cpp
 documentation_of: Graph/Weighted_Graph/Prim.hpp
 layout: document
 title: "Prim \u6CD5"

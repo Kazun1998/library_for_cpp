@@ -457,8 +457,8 @@ data:
   timestamp: '2026-12-31 12:30:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Modulo.test.cpp
   - verify/yukicoder/Modulo_Order.test.cpp
+  - verify/original/Modulo.test.cpp
 documentation_of: Modulo/Order.hpp
 layout: document
 title: "\u5270\u4F59\u985E\u306E\u6307\u6570"

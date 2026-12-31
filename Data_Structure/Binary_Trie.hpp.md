@@ -539,8 +539,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/data_structure/Set_Xor-Min.test.cpp
   - verify/original/Binary_Trie.test.cpp
+  - verify/yosupo_library_checker/data_structure/Set_Xor-Min.test.cpp
 documentation_of: Data_Structure/Binary_Trie.hpp
 layout: document
 title: "Binary Trie \u6728"

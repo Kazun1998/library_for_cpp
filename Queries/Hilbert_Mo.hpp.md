@@ -539,8 +539,8 @@ data:
   timestamp: '2026-12-31 12:30:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
   - verify/original/Hilbert_Mo.test.cpp
+  - verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
 documentation_of: Queries/Hilbert_Mo.hpp
 layout: document
 title: Hilbert_Mo

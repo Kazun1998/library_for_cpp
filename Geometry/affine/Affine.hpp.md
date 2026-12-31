@@ -372,8 +372,8 @@ data:
   isVerificationFile: false
   path: Geometry/affine/Affine.hpp
   requiredBy:
-  - Geometry/affine/Point_Affine.hpp
   - Geometry/affine/Line_Affine.hpp
+  - Geometry/affine/Point_Affine.hpp
   timestamp: '2026-12-31 12:30:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
