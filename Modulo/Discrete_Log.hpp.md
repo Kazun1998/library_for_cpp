@@ -404,8 +404,8 @@ data:
   timestamp: '2026-12-31 12:30:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Modulo.test.cpp
   - verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
+  - verify/original/Modulo.test.cpp
 documentation_of: Modulo/Discrete_Log.hpp
 layout: document
 title: "\u96E2\u6563\u5BFE\u6570\u554F\u984C"

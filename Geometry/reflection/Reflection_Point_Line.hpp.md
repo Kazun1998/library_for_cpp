@@ -397,8 +397,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Affine.test.cpp
   - verify/aizu_online_judge/cgl/1B.test.cpp
+  - verify/original/Affine.test.cpp
 documentation_of: Geometry/reflection/Reflection_Point_Line.hpp
 layout: document
 title: "\u70B9\u306E\u76F4\u7DDA\u306B\u95A2\u3059\u308B\u5BFE\u79F0\u79FB\u52D5"

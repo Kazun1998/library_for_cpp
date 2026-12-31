@@ -635,9 +635,9 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Stern_Brocot_Tree.test.cpp
   - verify/yosupo_library_checker/number_theory/Stern-Brocot_Tree.test.cpp
   - verify/yosupo_library_checker/number_theory/Rational_Approximation.test.cpp
+  - verify/original/Stern_Brocot_Tree.test.cpp
 documentation_of: Math/Stern_Brocot_Tree.hpp
 layout: document
 title: "Stern Brocot \u6728"

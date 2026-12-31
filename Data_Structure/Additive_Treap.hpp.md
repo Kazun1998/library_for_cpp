@@ -620,8 +620,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yukicoder/2654.test.cpp
   - verify/original/Additive_Treap.test.cpp
+  - verify/yukicoder/2654.test.cpp
 documentation_of: Data_Structure/Additive_Treap.hpp
 layout: document
 title: "\u52A0\u6CD5\u7684 Treap"
@@ -738,7 +738,7 @@ $S_i := a_0 + a_1 + \dots + a_i$ とおく. 全ての $a_i$ は非負なので, 
 
 以下, 多重集合の要素数を $N$, 要素を昇順に並べた列を $A = (A_0, A_1, \dots, A_{N-1})$ とする. 計算量は, `T` の演算と比較が $O(1)$ 時間でできるとしたときのものである.
 
-`T` には, 比較演算と `+`, `-`, `+=`, `-=` が定義されていて, `T(0)` が加法の単位元である必要がある. 総和が `T` でオーバーフローしないように注意すること.
+`T` には, 比較演算と `+`, `-`, `+=`, `-=` が定義されていて, `T(0)` が加法の単位元である必要がある.
 
 ### Constructor
 

@@ -323,8 +323,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Disjoint_Sparse_Table.test.cpp
   - verify/yosupo_library_checker/data_structure/Static_Range_Sum.test.cpp
+  - verify/original/Disjoint_Sparse_Table.test.cpp
 documentation_of: Data_Structure/Disjoint_Sparse_Table.hpp
 layout: document
 title: Disjoint Sparse Table

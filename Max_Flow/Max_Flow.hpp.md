@@ -552,10 +552,10 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yukicoder/1984.test.cpp
-  - verify/original/Project_Selection_Problem.test.cpp
-  - verify/original/Max_Flow.test.cpp
   - verify/aizu_online_judge/grl/6A.test.cpp
+  - verify/original/Max_Flow.test.cpp
+  - verify/original/Project_Selection_Problem.test.cpp
+  - verify/yukicoder/1984.test.cpp
 documentation_of: Max_Flow/Max_Flow.hpp
 layout: document
 title: "\u6700\u5927\u6D41"

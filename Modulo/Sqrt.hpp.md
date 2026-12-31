@@ -428,8 +428,8 @@ data:
   timestamp: '2026-12-31 12:30:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Modulo.test.cpp
   - verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
+  - verify/original/Modulo.test.cpp
 documentation_of: Modulo/Sqrt.hpp
 layout: document
 title: "\u5E73\u65B9\u6839 mod"

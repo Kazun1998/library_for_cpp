@@ -365,32 +365,32 @@ data:
   isVerificationFile: false
   path: Math/Extended_Euclid.hpp
   requiredBy:
-  - Modulo/Garner.hpp
-  - Modulo/Sqrt.hpp
-  - Modulo/Tower.hpp
-  - Modulo/Solve.hpp
-  - Modulo/Discrete_Log.hpp
-  - Modulo/Modulo.hpp
-  - Modulo/Order.hpp
-  - Modulo/Composite.hpp
   - Math/Equation.hpp
   - Math/Bezout.hpp
+  - Modulo/Discrete_Log.hpp
+  - Modulo/Garner.hpp
+  - Modulo/Solve.hpp
+  - Modulo/Tower.hpp
+  - Modulo/Modulo.hpp
+  - Modulo/Sqrt.hpp
+  - Modulo/Order.hpp
+  - Modulo/Composite.hpp
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yukicoder/1358.test.cpp
-  - verify/yukicoder/2558.test.cpp
-  - verify/yukicoder/187.test.cpp
-  - verify/yukicoder/Modulo_Order.test.cpp
-  - verify/original/Tower.test.cpp
-  - verify/original/Modulo.test.cpp
-  - verify/original/Equation.test.cpp
-  - verify/original/Composite.test.cpp
-  - verify/original/Extended_Euclid.test.cpp
+  - verify/aizu_online_judge/ntl/1E.test.cpp
   - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
   - verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
   - verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
-  - verify/aizu_online_judge/ntl/1E.test.cpp
+  - verify/original/Modulo.test.cpp
+  - verify/original/Composite.test.cpp
+  - verify/original/Extended_Euclid.test.cpp
+  - verify/original/Equation.test.cpp
+  - verify/original/Tower.test.cpp
+  - verify/yukicoder/187.test.cpp
+  - verify/yukicoder/Modulo_Order.test.cpp
+  - verify/yukicoder/2558.test.cpp
+  - verify/yukicoder/1358.test.cpp
 documentation_of: Math/Extended_Euclid.hpp
 layout: document
 title: "\u62E1\u5F35 Euclid \u306E\u4E92\u9664\u6CD5"
@@ -544,7 +544,6 @@ tuple<T, T, T> Extended_Euclid(T a, T b)
   * $b = 0$ のときは $(\varepsilon_a, 0, \lvert a \rvert)$, $a = 0, b \neq 0$ のときは $(0, \varepsilon_b, \lvert b \rvert)$ である. 特に, $a = b = 0$ のときは $(1, 0, 0)$ である.
 * **制約**
   * `T` は符号付き整数型.
-  * $a, b$ は `T` の最小値ではない ($\lvert a \rvert, \lvert b \rvert$ が `T` で表せる).
 * **計算量**
   * $a, b \neq 0$ のとき, $O(1 + \log \min(\lvert a \rvert, \lvert b \rvert))$.
   * $a = 0$ または $b = 0$ のとき, $O(1)$.

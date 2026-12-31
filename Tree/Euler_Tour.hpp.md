@@ -427,14 +427,14 @@ data:
   isVerificationFile: false
   path: Tree/Euler_Tour.hpp
   requiredBy:
-  - Tree/Subtree_Monoid_Vertex_Query.hpp
   - Tree/Path_Group_Vertex_Query.hpp
+  - Tree/Subtree_Monoid_Vertex_Query.hpp
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Subtree_Monoid_Vertex_Query.test.cpp
   - verify/yosupo_library_checker/tree/Vertex_Add_Path_Sum.test.cpp
   - verify/yosupo_library_checker/tree/Vertex_Add_Subtree_Sum.test.cpp
+  - verify/original/Subtree_Monoid_Vertex_Query.test.cpp
 documentation_of: Tree/Euler_Tour.hpp
 layout: document
 title: "\u30AA\u30A4\u30E9\u30FC\u30C4\u30A2\u30FC (Euler Tour)"

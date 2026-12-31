@@ -521,8 +521,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Count_Spanning_Trees.test.cpp
   - verify/yosupo_library_checker/graph/Count_Spanning_Trees_Undirected.test.cpp
+  - verify/original/Count_Spanning_Trees.test.cpp
 documentation_of: Graph/Graph/Count_Spanning_Trees.hpp
 layout: document
 title: "\u5168\u57DF\u6728\u306E\u8A08\u4E0A"

@@ -404,8 +404,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Eulerian_Trail.test.cpp
   - verify/yosupo_library_checker/graph/Eulerian_Trail_Undirected.test.cpp
+  - verify/original/Eulerian_Trail.test.cpp
 documentation_of: Graph/Graph/Eulerian_Trail.hpp
 layout: document
 title: "\u7121\u5411 Graph \u306B\u304A\u3051\u308B Eulerian Trail"

@@ -361,8 +361,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Cartesian_Tree.test.cpp
   - verify/yosupo_library_checker/tree/Cartesian_Tree.test.cpp
+  - verify/original/Cartesian_Tree.test.cpp
 documentation_of: Sequence/Cartesian_Tree.hpp
 layout: document
 title: Cartesian Tree

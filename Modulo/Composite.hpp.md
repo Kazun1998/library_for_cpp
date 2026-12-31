@@ -415,8 +415,8 @@ data:
   timestamp: '2026-12-31 12:30:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yukicoder/2558.test.cpp
   - verify/original/Composite.test.cpp
+  - verify/yukicoder/2558.test.cpp
 documentation_of: Modulo/Composite.hpp
 layout: document
 title: "\u5270\u4F59\u985E\u306E\u5408\u6210"

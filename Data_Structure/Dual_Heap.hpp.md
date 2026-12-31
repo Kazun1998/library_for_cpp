@@ -328,8 +328,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Dual_Heap.test.cpp
   - verify/yosupo_library_checker/data_structure/Double-Ended_Priority_Queue.test.cpp
+  - verify/original/Dual_Heap.test.cpp
 documentation_of: Data_Structure/Dual_Heap.hpp
 layout: document
 title: Dual Heap

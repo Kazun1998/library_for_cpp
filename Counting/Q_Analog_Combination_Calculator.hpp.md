@@ -539,8 +539,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Q_Analog_Combination_Calculator.test.cpp
   - verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
+  - verify/original/Q_Analog_Combination_Calculator.test.cpp
 documentation_of: Counting/Q_Analog_Combination_Calculator.hpp
 layout: document
 title: "$q$ -\u985E\u4F3C\u306B\u3088\u308B\u7D44\u307F\u5408\u308F\u305B\u8AD6\u306B\
@@ -1097,7 +1097,6 @@ mint q_nHr(const int n, const int r)
 * $q$ -重複組合せの数 $\dbinom{n+r-1}{r} _q$ を計算する. ただし, $n = r = 0$ のときは $1$ とする. $r \lt 0$ のときは $0$ を返す.
 * **制約**
   * $n \geq 0$.
-  * $n + r - 1$ は `int` に収まる.
 * **計算量**
   * `q_nCr(n + r - 1, r)` と同じ.
 
@@ -1110,7 +1109,6 @@ mint q_multinomial_coefficient(const vector<int> &ks)
 * `ks` を $(k_1, \dots, k_m)$ として, $q$ -多項係数 $\dbinom{k_1+\dots+k_m}{k_1, \dots, k_m} _q$ を計算する.
 * **制約**
   * $k_i \geq 0$.
-  * $k_1 + \dots + k_m$ は `int` に収まる.
 * **計算量**
   * `q_nCr` の $m$ 回分.
 
@@ -1121,8 +1119,6 @@ mint q_catalan(const int n)
 ```
 
 * $q$ -Catalan 数 $C_n(q)$ を計算する. $n \lt 0$ のときは $0$ を返す.
-* **制約**
-  * $2n$ は `int` に収まる.
 * **計算量**
   * `q_nCr` の $2$ 回分.
 

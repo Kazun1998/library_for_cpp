@@ -616,8 +616,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/AVL_Tree.test.cpp
   - verify/yosupo_library_checker/data_structure/Ordered_Set.test.cpp
+  - verify/original/AVL_Tree.test.cpp
 documentation_of: Data_Structure/AVL_Tree.hpp
 layout: document
 title: "Adelson-Velskii-Landis \u6728"

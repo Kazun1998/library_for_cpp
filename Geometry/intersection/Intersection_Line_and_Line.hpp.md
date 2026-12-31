@@ -401,8 +401,8 @@ data:
   isVerificationFile: false
   path: Geometry/intersection/Intersection_Line_and_Line.hpp
   requiredBy:
-  - Geometry/triangle_center/Circumcircle.hpp
   - Geometry/triangle_center/Circumcenter.hpp
+  - Geometry/triangle_center/Circumcircle.hpp
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

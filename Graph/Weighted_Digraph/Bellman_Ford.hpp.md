@@ -728,7 +728,6 @@ weighted_digraph::bellman_ford::Result<W> Bellman_Ford(const digraph::Digraph<W>
 * **引数**
   * $D$ : 重み付き有向グラフ ([`digraph::Digraph<W>`](../Digraph/Digraph.html)). 多重弧や自己ループがあってもよい.
   * $\mathrm{start}$ : 始点.
-* **制約** : 重みの和が `W` の範囲に収まる.
 * **計算量** : $D$ の位数を $N$, サイズを $M$ とすると, $O(NM)$ 時間, $O(N)$ 空間.
 
 ### Result

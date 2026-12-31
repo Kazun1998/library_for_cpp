@@ -353,8 +353,8 @@ data:
   timestamp: '2026-12-31 12:26:35+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Knapsack_01.test.cpp
   - verify/aizu_online_judge/dpl1/1F.test.cpp
+  - verify/original/Knapsack_01.test.cpp
 documentation_of: Knapsack/Knapsack_01_by_Value.hpp
 layout: document
 title: "0-1 Knapsack \u554F\u984C (\u4FA1\u5024\u306B\u7740\u76EE\u3057\u305F\u52D5\
@@ -441,7 +441,6 @@ Solution<I, V, W, Q> knapsack_01_by_value(const vector<Item<I, V, W>> &items, co
 * **制約**
   * $v_i \geq 0, w_i \geq 0$
   * $W \geq 0$
-  * $W + 1$ が型 `W` に収まる.
 * **計算量**: $O(NV)$ 時間, $O(NV)$ 空間
 
 ## History

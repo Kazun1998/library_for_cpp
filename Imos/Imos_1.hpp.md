@@ -320,8 +320,8 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Imos_1.test.cpp
   - verify/aizu_online_judge/dsl/5A.test.cpp
+  - verify/original/Imos_1.test.cpp
 documentation_of: Imos/Imos_1.hpp
 layout: document
 title: "\u3044\u3082\u3059\u6CD5 (1 \u6B21\u5143 0 \u6B21)"

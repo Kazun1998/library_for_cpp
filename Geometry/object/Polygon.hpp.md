@@ -373,10 +373,10 @@ data:
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Polygon.test.cpp
-  - verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
-  - verify/aizu_online_judge/cgl/3A.test.cpp
   - verify/aizu_online_judge/cgl/4A.test.cpp
+  - verify/aizu_online_judge/cgl/3A.test.cpp
+  - verify/yosupo_library_checker/geometry/Static_Convex_Hull.test.cpp
+  - verify/original/Polygon.test.cpp
 documentation_of: Geometry/object/Polygon.hpp
 layout: document
 title: "\u591A\u89D2\u5F62"
@@ -553,8 +553,6 @@ R Double_Signed_Area(const Polygon<R> &X)
 
 * 符号付き面積の $2$ 倍 $2 S(\textrm{P})$ を返す.
 * 単純多角形の場合, 頂点が反時計回りならば正, 時計回りならば負になる (定理 4).
-* **制約**
-  * 計算の途中の値が `R` に収まること.
 * **計算量**
   * $O(n)$
 
@@ -567,8 +565,6 @@ Real Area(const Polygon<R> &X)
 
 * $\lvert S(\textrm{P}) \rvert$ を返す. 単純多角形の場合は, その面積である (系 5).
 * 頂点数が $2$ 以下の場合は $0$ を返す.
-* **制約**
-  * 計算の途中の値が `R` に収まること.
 * **計算量**
   * $O(n)$
 
