@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Data_Structure/Dual_Heap.hpp
+
 #include"../template/template.hpp"
 
 template<typename O>
@@ -20,7 +22,7 @@ class Dual_Heap {
         }
     }
 
-    Dual_Heap(): Dual_Heap({}) {};
+    Dual_Heap(): Dual_Heap(vector<O>{}) {}
 
     void push(const O &x) {
         _size++;

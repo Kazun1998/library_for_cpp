@@ -1,12 +1,19 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Graph/Eulerian_Trail.hpp
+
 #include "Graph.hpp"
 #include "Path.hpp"
 
 namespace graph {
-    optional<Path> Eulerian_Trail(const Graph &G) {
+    template<typename W>
+    optional<Path> Eulerian_Trail(const Graph<W> &G) {
         int n = G.order();
         int m = G.size();
+
+        // 歩道は 1 個以上の頂点を持つので, 位数 0 のグラフに Eulerian Trail は存在しない.
+        if (n == 0) { return nullopt; }
+
         int start = -1, goal = -1;
 
         // 必要条件の判定
@@ -32,16 +39,16 @@ namespace graph {
 
         vector<int> iter(n, 0);
         vector<bool> saw_edge_ids(m + G.edge_id_offset, false);
-        vector<Edge> path;
+        vector<Oriented_Edge> path;
 
         auto dfs = [&](auto self, const int v) -> void {
             const auto &edges = G.incidence(v);
             while (iter[v] < edges.size()) {
-                const Edge* edge = edges[iter[v]++];
-                if (saw_edge_ids[edge->id]) { continue; }
-                saw_edge_ids[edge->id] = true;
-                self(self, edge->target);
-                path.emplace_back(*edge);
+                const Oriented_Edge &edge = edges[iter[v]++];
+                if (saw_edge_ids[edge.id]) { continue; }
+                saw_edge_ids[edge.id] = true;
+                self(self, edge.target);
+                path.emplace_back(edge);
             }
         };
 

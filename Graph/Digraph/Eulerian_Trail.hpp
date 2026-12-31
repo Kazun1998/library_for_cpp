@@ -1,12 +1,19 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Graph/Digraph/Eulerian_Trail.hpp
+
 #include "Digraph.hpp"
 #include "Path.hpp"
 
 namespace digraph {
-    optional<Path> Eulerian_Trail(const Digraph &D) {
+    template<typename W>
+    optional<Path<W>> Eulerian_Trail(const Digraph<W> &D) {
         int n = D.order();
         int m = D.size();
+
+        // 歩道は 1 個以上の頂点を持つので, 位数 0 のグラフに Eulerian Trail は存在しない.
+        if (n == 0) { return nullopt; }
+
         int start = -1, goal = -1;
 
         // 必要条件の判定
@@ -36,13 +43,13 @@ namespace digraph {
         }
 
         vector<int> iter(n, 0);
-        vector<Arc> path;
+        vector<Arc<W>> path;
         auto dfs = [&](auto self, const int v) -> void {
             const auto &arcs = D.successors(v);
             while (iter[v] < arcs.size()) {
-                const Arc* arc = arcs[iter[v]++];
-                self(self, arc->target);
-                path.emplace_back(*arc);
+                const Arc<W> &arc = D.get_arc(arcs[iter[v]++]);
+                self(self, arc.target);
+                path.emplace_back(arc);
             }
         };
 
@@ -52,6 +59,6 @@ namespace digraph {
         if (path.size() < m) return nullopt;
 
         reverse(path.begin(), path.end());
-        return Path(start, path);
+        return Path<W>(start, path);
     }
 }

@@ -11,13 +11,24 @@ $X \in \mathbb{Z}/M \mathbb{Z}$ に対して, $X$ の位数を求める.
 
 $X \in \mathbb{Z}/M \mathbb{Z}$ の位数とは, $ X^K = 1 $ を満たす最小の正の整数 $K$ として定義される.
 
-位数が存在することに関する以下の命題を証明する.
+位数が存在することに関する以下の定理を証明する.
 
-> $X \in \mathbb{Z}/M \mathbb{Z}$ に対して, 以下は同値である.
-> * (a) $X^K = 1$ となる正の整数 $K$ が存在する.
-> * (b) $X$ は可逆である.
+<div class="theorem" markdown="1">
 
-### 証明
+定理 1
+---
+
+$X \in \mathbb{Z}/M \mathbb{Z}$ に対して, 以下は同値である.
+
+* (a) $X^K = 1$ となる正の整数 $K$ が存在する.
+* (b) $X$ は可逆である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
 
 * (a) ならば (b)
 
@@ -29,7 +40,7 @@ $M$ 個の値 $X^0, X^1, X^2, \dots, X^M$ について, 鳩ノ巣原理により
 
 $X$ は可逆であるため, $X^{b-a}=1$ である. $b-a \gt 0$ であるため, $X^K=1$ となる正の整数 $K$ が存在する.
 
-$\square$
+</div>
 
 これ以降, $X$ が可逆であるとして, $X$ の位数を求める.
 
@@ -54,7 +65,7 @@ $\mathbb{Z}/M \mathbb{Z}$ における可逆元からなる集合 $G := (\mathbb
 ## Contents
 
 ```cpp
-ll Order(const Modulo &X, ll irreversible = -1)
+ll Order(const Modulo &X, const ll irreversible = -1)
 ```
 * $X \in \mathbb{Z}/M \mathbb{Z}$ の位数を求める. $X$ が非可逆の場合, 返り値は `irreversible` となる.
 * **計算量** : $O\left(\sqrt{M} + d(M) \log M \right)$ 時間.

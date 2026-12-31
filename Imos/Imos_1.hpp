@@ -1,5 +1,7 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Imos/Imos_1.hpp
+
 #include "../template/template.hpp"
 
 template <typename T>
@@ -8,7 +10,7 @@ class Imos_1 {
     std::vector<T> lazy;
     int n;
 
-    bool push(const int t, const int x) {
+    bool push(const int t, const T x) {
         if (!(0 <= t && t < n)) return false;
 
         lazy[t] += x;
