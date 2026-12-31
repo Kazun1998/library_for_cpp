@@ -15,6 +15,31 @@ ll mod128(__int128 x, ll n) {
     return static_cast<ll>(r);
 }
 
+void verify_string() {
+    mt19937_64 rng(20261231);
+    for (ll n: vector<ll>{1, 2, 7, 10, 1000000007, (1LL << 62) + 135, LLONG_MAX}) {
+        for (ll x: vector<ll>{0, 1, -1, 9, 10, -10, LLONG_MAX, LLONG_MIN}) { assert(Modulo(to_string(x), n) == Modulo(x, n)); }
+        for (int trial = 0; trial < 1000; ++trial) {
+            const ll x = rng();
+            assert(Modulo(to_string(x), n) == Modulo(x, n));
+
+            // long long に収まらない整数: 文字列 S, T を連結すると S * 10^|T| + T になる.
+            const string S = to_string(rng()) + to_string(rng()), T = to_string(rng());
+            const Modulo expected = Modulo(S, n) * pow(Modulo(10, n), T.size()) + Modulo(T, n);
+            assert(Modulo(S + T, n) == expected);
+            assert(Modulo("+" + S + T, n) == expected);
+            assert(Modulo("-" + S + T, n) == -expected);
+        }
+    }
+
+    // 10^18 + 9 を法とする 10^30 の値 (__int128 での直接計算と比較)
+    const ll n = 1000000000000000009LL;
+    __int128 power = 1;
+    for (int i = 0; i < 30; ++i) { power *= 10; }
+    assert(Modulo("1" + string(30, '0'), n).a == mod128(power, n));
+    assert(Modulo("000123", 1000) == Modulo(123, 1000));
+}
+
 void verify_arithmetic() {
     mt19937_64 rng(998244353);
 
@@ -162,6 +187,7 @@ void verify_order() {
 }
 
 int main() {
+    verify_string();
     verify_arithmetic();
     verify_garner();
     verify_discrete_log();

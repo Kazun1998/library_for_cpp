@@ -1,7 +1,7 @@
 #define PROBLEM "https://onlinejudge.u-aizu.ac.jp/courses/library/7/DPL/1/DPL_1_H"
 
 #include"../../../template/template.hpp"
-#include"../../../Knapsack/Knapsack_01.hpp"
+#include"../../../Knapsack/Knapsack_01_Meet_in_the_Middle.hpp"
 
 using namespace knapsack_problem;
 
@@ -13,5 +13,5 @@ int main() {
         cin >> items[i].value >> items[i].weight;
     }
 
-    cout << Knapsack_01<int, ll, ll, int>::solve_meet_in_the_middle(items, W).total_value << endl;
+    cout << knapsack_01_meet_in_the_middle(items, W).total_value << endl;
 }

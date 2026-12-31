@@ -14,5 +14,5 @@ int main() {
         cin >> items[i].value >> items[i].weight >> limit[i];
     }
 
-    cout << Knapsack_Limitation<int, int, int, int>::solve_by_weight(items, limit, W).total_value << endl;
+    cout << knapsack_limitation_by_weight(items, limit, W).total_value << endl;
 }
