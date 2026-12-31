@@ -580,6 +580,9 @@ data:
   - icon: ':warning:'
     path: Others/Topological_Sort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u30BD\u30FC\u30C8"
+  - icon: ':x:'
+    path: Queries/Hilbert_Mo.hpp
+    title: Hilbert_Mo
   - icon: ':heavy_check_mark:'
     path: Queries/Mo.hpp
     title: Mo
@@ -729,7 +732,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Union_Find/Union_Find.hpp
     title: Union Find
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/template.hpp
     title: template/template.hpp
   _extendedVerifiedWith:
@@ -901,6 +904,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/original/Group_Action_Union_Find.test.cpp
     title: verify/original/Group_Action_Union_Find.test.cpp
+  - icon: ':x:'
+    path: verify/original/Hilbert_Mo.test.cpp
+    title: verify/original/Hilbert_Mo.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/original/Imos_1.test.cpp
     title: verify/original/Imos_1.test.cpp
@@ -1075,6 +1081,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
     title: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
+  - icon: ':x:'
+    path: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
+    title: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
     title: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
@@ -1357,9 +1366,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/yukicoder/Modulo_Order.test.cpp
     title: verify/yukicoder/Modulo_Order.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/template/bitop.hpp
@@ -1524,6 +1533,7 @@ data:
   - Geometry/utility/Argument_Sort.hpp
   - Geometry/utility/Convex_Hull.hpp
   - Queries/Monotone_Minima.hpp
+  - Queries/Hilbert_Mo.hpp
   - Queries/Mo.hpp
   - Queries/Two_Pointers.hpp
   - Summation/Sum_of_Exponential_Times_Polynomial_Limit.hpp
@@ -1640,7 +1650,7 @@ data:
   - Tree/Heavy_Light_Decomposition.hpp
   - Tree/Tree.hpp
   timestamp: '2026-10-15 23:30:06+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/aizu_online_judge/cgl/7A.test.cpp
   - verify/aizu_online_judge/cgl/1C.test.cpp
@@ -1735,6 +1745,7 @@ data:
   - verify/yosupo_library_checker/data_structure/Static_Range_Frequency.test.cpp
   - verify/yosupo_library_checker/data_structure/Union_Find_with_Potential.test.cpp
   - verify/yosupo_library_checker/data_structure/Double-Ended_Priority_Queue.test.cpp
+  - verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
   - verify/yosupo_library_checker/data_structure/Static_Range_Sum.test.cpp
   - verify/yosupo_library_checker/enumerate_combinatorics/Bell_Number.test.cpp
   - verify/yosupo_library_checker/enumerate_combinatorics/Binomial_Coefficient_Prime_Mod.test.cpp
@@ -1833,6 +1844,7 @@ data:
   - verify/original/AVL_Tree.test.cpp
   - verify/original/Lazy_Segment_Tree_Binary_Search.test.cpp
   - verify/original/Knapsack_Infinity.test.cpp
+  - verify/original/Hilbert_Mo.test.cpp
   - verify/original/Project_Selection_Problem.test.cpp
   - verify/original/Eulerian_Trail.test.cpp
   - verify/original/Integer_Sqrt.test.cpp

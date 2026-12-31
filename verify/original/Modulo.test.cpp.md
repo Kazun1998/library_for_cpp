@@ -28,25 +28,25 @@ data:
   - icon: ':heavy_check_mark:'
     path: Modulo/Sqrt.hpp
     title: "\u5E73\u65B9\u6839 mod"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
@@ -313,15 +313,23 @@ data:
     \ static_cast<uint64_t>(m)); }\n\n        return static_cast<ll>(static_cast<__int128>(a)\
     \ * b % m);\n    }\n\n    struct Modulo {\n        long long a, n;\n\n       \
     \ // \u521D\u671F\u5316\n        Modulo(): a(0), n(1) {}\n        explicit Modulo(long\
-    \ long a, long long n): a(safe_mod(a, n)), n(n) {}\n\n        // \u30DE\u30A4\u30CA\
-    \u30B9\u5143\n        Modulo operator-() const { return Modulo(0, n) -= *this;\
-    \ }\n\n        // \u52A0\u6CD5\n        Modulo& operator+=(const Modulo &y) {\n\
-    \            if (n != y.n) { throw DifferentModulus(); }\n\n            // a +\
-    \ y.a \u306F n \u304C\u5927\u304D\u3044\u3068\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\
-    \u30FC\u3059\u308B\u306E\u3067, n - y.a \u3068\u6BD4\u8F03\u3059\u308B.\n    \
-    \        if (a >= n - y.a) { a -= n - y.a; }\n            else { a += y.a; }\n\
-    \            return *this;\n        }\n\n        Modulo& operator+=(const long\
-    \ long &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
+    \ long a, long long n): a(safe_mod(a, n)), n(n) {}\n\n        // 10 \u9032\u8868\
+    \u8A18\u306E\u6587\u5B57\u5217\u304B\u3089\u306E\u521D\u671F\u5316 (long long\
+    \ \u306B\u53CE\u307E\u3089\u306A\u3044\u6574\u6570\u3067\u3082\u3088\u3044. \u5148\
+    \u982D\u306B\u7B26\u53F7\u3092 1 \u3064\u4ED8\u3051\u3066\u3082\u3088\u3044).\n\
+    \        explicit Modulo(const string &s, long long n): Modulo(0, n) {\n     \
+    \       const Modulo ten(10, n);\n            const bool has_sign = !s.empty()\
+    \ && (s[0] == '+' || s[0] == '-');\n            for (size_t i = has_sign ? 1 :\
+    \ 0; i < s.size(); ++i) { *this = *this * ten + (s[i] - '0'); }\n\n          \
+    \  if (has_sign && s[0] == '-') { *this = -*this; }\n        }\n\n        // \u30DE\
+    \u30A4\u30CA\u30B9\u5143\n        Modulo operator-() const { return Modulo(0,\
+    \ n) -= *this; }\n\n        // \u52A0\u6CD5\n        Modulo& operator+=(const\
+    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n\n  \
+    \          // a + y.a \u306F n \u304C\u5927\u304D\u3044\u3068\u30AA\u30FC\u30D0\
+    \u30FC\u30D5\u30ED\u30FC\u3059\u308B\u306E\u3067, n - y.a \u3068\u6BD4\u8F03\u3059\
+    \u308B.\n            if (a >= n - y.a) { a -= n - y.a; }\n            else { a\
+    \ += y.a; }\n            return *this;\n        }\n\n        Modulo& operator+=(const\
+    \ long long &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
     \ Modulo &x, const Modulo &y) { return Modulo(x) += y; }\n        friend Modulo\
     \ operator+(const Modulo &x, const long long &a) { return x + Modulo(a, x.n);\
     \ }\n        friend Modulo operator+(const long long &a, const Modulo &x) { return\
@@ -501,12 +509,29 @@ data:
     \ / k).is_member(1)) { a = phi / k; }\n        }\n\n        return a < X.n + 1\
     \ ? a : irreversible;\n    }\n}\n#line 9 \"verify/original/Modulo.test.cpp\"\n\
     \nusing namespace modulo;\n\nll mod128(__int128 x, ll n) {\n    __int128 r = x\
-    \ % n;\n    if (r < 0) r += n;\n    return static_cast<ll>(r);\n}\n\nvoid verify_arithmetic()\
-    \ {\n    mt19937_64 rng(998244353);\n\n    // \u5C0F\u3055\u3044\u6CD5\u304B\u3089\
-    \ 2^62 \u3092\u8D85\u3048\u308B\u6CD5\u307E\u3067, \u56DB\u5247\u6F14\u7B97\u3092\
-    \ __int128 \u3067\u306E\u76F4\u63A5\u8A08\u7B97\u3068\u7A81\u304D\u5408\u308F\u305B\
-    \u308B.\n    vector<ll> moduli = {1, 2, 3, 7, 1000000007, 998244353LL * 1000000007LL,\
-    \ (1LL << 62) + 135, LLONG_MAX};\n    for (ll n: moduli) {\n        for (int trial\
+    \ % n;\n    if (r < 0) r += n;\n    return static_cast<ll>(r);\n}\n\nvoid verify_string()\
+    \ {\n    mt19937_64 rng(20261231);\n    for (ll n: vector<ll>{1, 2, 7, 10, 1000000007,\
+    \ (1LL << 62) + 135, LLONG_MAX}) {\n        for (ll x: vector<ll>{0, 1, -1, 9,\
+    \ 10, -10, LLONG_MAX, LLONG_MIN}) { assert(Modulo(to_string(x), n) == Modulo(x,\
+    \ n)); }\n        for (int trial = 0; trial < 1000; ++trial) {\n            const\
+    \ ll x = rng();\n            assert(Modulo(to_string(x), n) == Modulo(x, n));\n\
+    \n            // long long \u306B\u53CE\u307E\u3089\u306A\u3044\u6574\u6570: \u6587\
+    \u5B57\u5217 S, T \u3092\u9023\u7D50\u3059\u308B\u3068 S * 10^|T| + T \u306B\u306A\
+    \u308B.\n            const string S = to_string(rng()) + to_string(rng()), T =\
+    \ to_string(rng());\n            const Modulo expected = Modulo(S, n) * pow(Modulo(10,\
+    \ n), T.size()) + Modulo(T, n);\n            assert(Modulo(S + T, n) == expected);\n\
+    \            assert(Modulo(\"+\" + S + T, n) == expected);\n            assert(Modulo(\"\
+    -\" + S + T, n) == -expected);\n        }\n    }\n\n    // 10^18 + 9 \u3092\u6CD5\
+    \u3068\u3059\u308B 10^30 \u306E\u5024 (__int128 \u3067\u306E\u76F4\u63A5\u8A08\
+    \u7B97\u3068\u6BD4\u8F03)\n    const ll n = 1000000000000000009LL;\n    __int128\
+    \ power = 1;\n    for (int i = 0; i < 30; ++i) { power *= 10; }\n    assert(Modulo(\"\
+    1\" + string(30, '0'), n).a == mod128(power, n));\n    assert(Modulo(\"000123\"\
+    , 1000) == Modulo(123, 1000));\n}\n\nvoid verify_arithmetic() {\n    mt19937_64\
+    \ rng(998244353);\n\n    // \u5C0F\u3055\u3044\u6CD5\u304B\u3089 2^62 \u3092\u8D85\
+    \u3048\u308B\u6CD5\u307E\u3067, \u56DB\u5247\u6F14\u7B97\u3092 __int128 \u3067\
+    \u306E\u76F4\u63A5\u8A08\u7B97\u3068\u7A81\u304D\u5408\u308F\u305B\u308B.\n  \
+    \  vector<ll> moduli = {1, 2, 3, 7, 1000000007, 998244353LL * 1000000007LL, (1LL\
+    \ << 62) + 135, LLONG_MAX};\n    for (ll n: moduli) {\n        for (int trial\
     \ = 0; trial < 1000; ++trial) {\n            ll x = rng(), y = rng();\n      \
     \      Modulo X(x, n), Y(y, n);\n\n            assert(0 <= X.a && X.a < n && X.a\
     \ == mod128(x, n));\n            assert((X + Y).a == mod128(static_cast<__int128>(x)\
@@ -574,20 +599,37 @@ data:
     \     Modulo Z(x, M);\n            for (ll k = 1; k <= M; ++k) {\n           \
     \     if (Z.is_member(1)) { expected = k; break; }\n                Z *= Modulo(x,\
     \ M);\n            }\n\n            assert(Order(Modulo(x, M)) == expected);\n\
-    \        }\n    }\n}\n\nint main() {\n    verify_arithmetic();\n    verify_garner();\n\
-    \    verify_discrete_log();\n    verify_sqrt();\n    verify_order();\n    cout\
-    \ << \"Hello World\" << endl;\n}\n"
+    \        }\n    }\n}\n\nint main() {\n    verify_string();\n    verify_arithmetic();\n\
+    \    verify_garner();\n    verify_discrete_log();\n    verify_sqrt();\n    verify_order();\n\
+    \    cout << \"Hello World\" << endl;\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n#include \"../../template/template.hpp\"\n#include \"../../Modulo/Modulo.hpp\"\
     \n#include \"../../Modulo/Garner.hpp\"\n#include \"../../Modulo/Discrete_Log.hpp\"\
     \n#include \"../../Modulo/Sqrt.hpp\"\n#include \"../../Modulo/Order.hpp\"\n\n\
     using namespace modulo;\n\nll mod128(__int128 x, ll n) {\n    __int128 r = x %\
-    \ n;\n    if (r < 0) r += n;\n    return static_cast<ll>(r);\n}\n\nvoid verify_arithmetic()\
-    \ {\n    mt19937_64 rng(998244353);\n\n    // \u5C0F\u3055\u3044\u6CD5\u304B\u3089\
-    \ 2^62 \u3092\u8D85\u3048\u308B\u6CD5\u307E\u3067, \u56DB\u5247\u6F14\u7B97\u3092\
-    \ __int128 \u3067\u306E\u76F4\u63A5\u8A08\u7B97\u3068\u7A81\u304D\u5408\u308F\u305B\
-    \u308B.\n    vector<ll> moduli = {1, 2, 3, 7, 1000000007, 998244353LL * 1000000007LL,\
-    \ (1LL << 62) + 135, LLONG_MAX};\n    for (ll n: moduli) {\n        for (int trial\
+    \ n;\n    if (r < 0) r += n;\n    return static_cast<ll>(r);\n}\n\nvoid verify_string()\
+    \ {\n    mt19937_64 rng(20261231);\n    for (ll n: vector<ll>{1, 2, 7, 10, 1000000007,\
+    \ (1LL << 62) + 135, LLONG_MAX}) {\n        for (ll x: vector<ll>{0, 1, -1, 9,\
+    \ 10, -10, LLONG_MAX, LLONG_MIN}) { assert(Modulo(to_string(x), n) == Modulo(x,\
+    \ n)); }\n        for (int trial = 0; trial < 1000; ++trial) {\n            const\
+    \ ll x = rng();\n            assert(Modulo(to_string(x), n) == Modulo(x, n));\n\
+    \n            // long long \u306B\u53CE\u307E\u3089\u306A\u3044\u6574\u6570: \u6587\
+    \u5B57\u5217 S, T \u3092\u9023\u7D50\u3059\u308B\u3068 S * 10^|T| + T \u306B\u306A\
+    \u308B.\n            const string S = to_string(rng()) + to_string(rng()), T =\
+    \ to_string(rng());\n            const Modulo expected = Modulo(S, n) * pow(Modulo(10,\
+    \ n), T.size()) + Modulo(T, n);\n            assert(Modulo(S + T, n) == expected);\n\
+    \            assert(Modulo(\"+\" + S + T, n) == expected);\n            assert(Modulo(\"\
+    -\" + S + T, n) == -expected);\n        }\n    }\n\n    // 10^18 + 9 \u3092\u6CD5\
+    \u3068\u3059\u308B 10^30 \u306E\u5024 (__int128 \u3067\u306E\u76F4\u63A5\u8A08\
+    \u7B97\u3068\u6BD4\u8F03)\n    const ll n = 1000000000000000009LL;\n    __int128\
+    \ power = 1;\n    for (int i = 0; i < 30; ++i) { power *= 10; }\n    assert(Modulo(\"\
+    1\" + string(30, '0'), n).a == mod128(power, n));\n    assert(Modulo(\"000123\"\
+    , 1000) == Modulo(123, 1000));\n}\n\nvoid verify_arithmetic() {\n    mt19937_64\
+    \ rng(998244353);\n\n    // \u5C0F\u3055\u3044\u6CD5\u304B\u3089 2^62 \u3092\u8D85\
+    \u3048\u308B\u6CD5\u307E\u3067, \u56DB\u5247\u6F14\u7B97\u3092 __int128 \u3067\
+    \u306E\u76F4\u63A5\u8A08\u7B97\u3068\u7A81\u304D\u5408\u308F\u305B\u308B.\n  \
+    \  vector<ll> moduli = {1, 2, 3, 7, 1000000007, 998244353LL * 1000000007LL, (1LL\
+    \ << 62) + 135, LLONG_MAX};\n    for (ll n: moduli) {\n        for (int trial\
     \ = 0; trial < 1000; ++trial) {\n            ll x = rng(), y = rng();\n      \
     \      Modulo X(x, n), Y(y, n);\n\n            assert(0 <= X.a && X.a < n && X.a\
     \ == mod128(x, n));\n            assert((X + Y).a == mod128(static_cast<__int128>(x)\
@@ -655,9 +697,9 @@ data:
     \     Modulo Z(x, M);\n            for (ll k = 1; k <= M; ++k) {\n           \
     \     if (Z.is_member(1)) { expected = k; break; }\n                Z *= Modulo(x,\
     \ M);\n            }\n\n            assert(Order(Modulo(x, M)) == expected);\n\
-    \        }\n    }\n}\n\nint main() {\n    verify_arithmetic();\n    verify_garner();\n\
-    \    verify_discrete_log();\n    verify_sqrt();\n    verify_order();\n    cout\
-    \ << \"Hello World\" << endl;\n}\n"
+    \        }\n    }\n}\n\nint main() {\n    verify_string();\n    verify_arithmetic();\n\
+    \    verify_garner();\n    verify_discrete_log();\n    verify_sqrt();\n    verify_order();\n\
+    \    cout << \"Hello World\" << endl;\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -678,7 +720,7 @@ data:
   isVerificationFile: true
   path: verify/original/Modulo.test.cpp
   requiredBy: []
-  timestamp: '2026-12-31 11:32:43+09:00'
+  timestamp: '2026-12-31 12:30:00+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/Modulo.test.cpp

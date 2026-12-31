@@ -668,6 +668,9 @@ data:
       title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u30BD\u30FC\u30C8"
   - name: Queries
     pages:
+    - icon: ':x:'
+      path: Queries/Hilbert_Mo.hpp
+      title: Hilbert_Mo
     - icon: ':heavy_check_mark:'
       path: Queries/Mo.hpp
       title: Mo
@@ -835,7 +838,7 @@ data:
       title: Union Find
   - name: template
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/bitop.hpp
       title: template/bitop.hpp
     - icon: ':heavy_check_mark:'
@@ -844,22 +847,22 @@ data:
     - icon: ':heavy_check_mark:'
       path: template/enumerable.hpp
       title: enumerable
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/exception.hpp
       title: template/exception.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/inout.hpp
       title: template/inout.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/macro.hpp
       title: template/macro.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/math.hpp
       title: template/math.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/template.hpp
       title: template/template.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template/utility.hpp
       title: template/utility.hpp
   verificationCategories:
@@ -1045,6 +1048,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/original/Group_Action_Union_Find.test.cpp
       title: verify/original/Group_Action_Union_Find.test.cpp
+    - icon: ':x:'
+      path: verify/original/Hilbert_Mo.test.cpp
+      title: verify/original/Hilbert_Mo.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/original/Imos_1.test.cpp
       title: verify/original/Imos_1.test.cpp
@@ -1226,6 +1232,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
       title: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct.test.cpp
+    - icon: ':x:'
+      path: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
+      title: verify/yosupo_library_checker/data_structure/Static_Range_Count_Distinct_Hilbert_Mo.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp
       title: verify/yosupo_library_checker/data_structure/Static_Range_Frequency-2.test.cpp

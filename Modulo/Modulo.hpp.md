@@ -4,25 +4,25 @@ data:
   - icon: ':heavy_check_mark:'
     path: Math/Extended_Euclid.hpp
     title: "\u62E1\u5F35 Euclid \u306E\u4E92\u9664\u6CD5"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
@@ -334,15 +334,23 @@ data:
     \ static_cast<uint64_t>(m)); }\n\n        return static_cast<ll>(static_cast<__int128>(a)\
     \ * b % m);\n    }\n\n    struct Modulo {\n        long long a, n;\n\n       \
     \ // \u521D\u671F\u5316\n        Modulo(): a(0), n(1) {}\n        explicit Modulo(long\
-    \ long a, long long n): a(safe_mod(a, n)), n(n) {}\n\n        // \u30DE\u30A4\u30CA\
-    \u30B9\u5143\n        Modulo operator-() const { return Modulo(0, n) -= *this;\
-    \ }\n\n        // \u52A0\u6CD5\n        Modulo& operator+=(const Modulo &y) {\n\
-    \            if (n != y.n) { throw DifferentModulus(); }\n\n            // a +\
-    \ y.a \u306F n \u304C\u5927\u304D\u3044\u3068\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\
-    \u30FC\u3059\u308B\u306E\u3067, n - y.a \u3068\u6BD4\u8F03\u3059\u308B.\n    \
-    \        if (a >= n - y.a) { a -= n - y.a; }\n            else { a += y.a; }\n\
-    \            return *this;\n        }\n\n        Modulo& operator+=(const long\
-    \ long &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
+    \ long a, long long n): a(safe_mod(a, n)), n(n) {}\n\n        // 10 \u9032\u8868\
+    \u8A18\u306E\u6587\u5B57\u5217\u304B\u3089\u306E\u521D\u671F\u5316 (long long\
+    \ \u306B\u53CE\u307E\u3089\u306A\u3044\u6574\u6570\u3067\u3082\u3088\u3044. \u5148\
+    \u982D\u306B\u7B26\u53F7\u3092 1 \u3064\u4ED8\u3051\u3066\u3082\u3088\u3044).\n\
+    \        explicit Modulo(const string &s, long long n): Modulo(0, n) {\n     \
+    \       const Modulo ten(10, n);\n            const bool has_sign = !s.empty()\
+    \ && (s[0] == '+' || s[0] == '-');\n            for (size_t i = has_sign ? 1 :\
+    \ 0; i < s.size(); ++i) { *this = *this * ten + (s[i] - '0'); }\n\n          \
+    \  if (has_sign && s[0] == '-') { *this = -*this; }\n        }\n\n        // \u30DE\
+    \u30A4\u30CA\u30B9\u5143\n        Modulo operator-() const { return Modulo(0,\
+    \ n) -= *this; }\n\n        // \u52A0\u6CD5\n        Modulo& operator+=(const\
+    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n\n  \
+    \          // a + y.a \u306F n \u304C\u5927\u304D\u3044\u3068\u30AA\u30FC\u30D0\
+    \u30FC\u30D5\u30ED\u30FC\u3059\u308B\u306E\u3067, n - y.a \u3068\u6BD4\u8F03\u3059\
+    \u308B.\n            if (a >= n - y.a) { a -= n - y.a; }\n            else { a\
+    \ += y.a; }\n            return *this;\n        }\n\n        Modulo& operator+=(const\
+    \ long long &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
     \ Modulo &x, const Modulo &y) { return Modulo(x) += y; }\n        friend Modulo\
     \ operator+(const Modulo &x, const long long &a) { return x + Modulo(a, x.n);\
     \ }\n        friend Modulo operator+(const long long &a, const Modulo &x) { return\
@@ -408,15 +416,23 @@ data:
     \ static_cast<uint64_t>(m)); }\n\n        return static_cast<ll>(static_cast<__int128>(a)\
     \ * b % m);\n    }\n\n    struct Modulo {\n        long long a, n;\n\n       \
     \ // \u521D\u671F\u5316\n        Modulo(): a(0), n(1) {}\n        explicit Modulo(long\
-    \ long a, long long n): a(safe_mod(a, n)), n(n) {}\n\n        // \u30DE\u30A4\u30CA\
-    \u30B9\u5143\n        Modulo operator-() const { return Modulo(0, n) -= *this;\
-    \ }\n\n        // \u52A0\u6CD5\n        Modulo& operator+=(const Modulo &y) {\n\
-    \            if (n != y.n) { throw DifferentModulus(); }\n\n            // a +\
-    \ y.a \u306F n \u304C\u5927\u304D\u3044\u3068\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\
-    \u30FC\u3059\u308B\u306E\u3067, n - y.a \u3068\u6BD4\u8F03\u3059\u308B.\n    \
-    \        if (a >= n - y.a) { a -= n - y.a; }\n            else { a += y.a; }\n\
-    \            return *this;\n        }\n\n        Modulo& operator+=(const long\
-    \ long &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
+    \ long a, long long n): a(safe_mod(a, n)), n(n) {}\n\n        // 10 \u9032\u8868\
+    \u8A18\u306E\u6587\u5B57\u5217\u304B\u3089\u306E\u521D\u671F\u5316 (long long\
+    \ \u306B\u53CE\u307E\u3089\u306A\u3044\u6574\u6570\u3067\u3082\u3088\u3044. \u5148\
+    \u982D\u306B\u7B26\u53F7\u3092 1 \u3064\u4ED8\u3051\u3066\u3082\u3088\u3044).\n\
+    \        explicit Modulo(const string &s, long long n): Modulo(0, n) {\n     \
+    \       const Modulo ten(10, n);\n            const bool has_sign = !s.empty()\
+    \ && (s[0] == '+' || s[0] == '-');\n            for (size_t i = has_sign ? 1 :\
+    \ 0; i < s.size(); ++i) { *this = *this * ten + (s[i] - '0'); }\n\n          \
+    \  if (has_sign && s[0] == '-') { *this = -*this; }\n        }\n\n        // \u30DE\
+    \u30A4\u30CA\u30B9\u5143\n        Modulo operator-() const { return Modulo(0,\
+    \ n) -= *this; }\n\n        // \u52A0\u6CD5\n        Modulo& operator+=(const\
+    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n\n  \
+    \          // a + y.a \u306F n \u304C\u5927\u304D\u3044\u3068\u30AA\u30FC\u30D0\
+    \u30FC\u30D5\u30ED\u30FC\u3059\u308B\u306E\u3067, n - y.a \u3068\u6BD4\u8F03\u3059\
+    \u308B.\n            if (a >= n - y.a) { a -= n - y.a; }\n            else { a\
+    \ += y.a; }\n            return *this;\n        }\n\n        Modulo& operator+=(const\
+    \ long long &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
     \ Modulo &x, const Modulo &y) { return Modulo(x) += y; }\n        friend Modulo\
     \ operator+(const Modulo &x, const long long &a) { return x + Modulo(a, x.n);\
     \ }\n        friend Modulo operator+(const long long &a, const Modulo &x) { return\
@@ -484,7 +500,7 @@ data:
   - Modulo/Sqrt.hpp
   - Modulo/Order.hpp
   - Modulo/Composite.hpp
-  timestamp: '2026-12-31 11:32:43+09:00'
+  timestamp: '2026-12-31 12:30:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
@@ -635,13 +651,16 @@ $n = mq$ を満たす整数 $q$ をとる. $x \in a + n \mathbb{Z}$ とすると
 ```cpp
 Modulo()
 explicit Modulo(long long a, long long n)
+explicit Modulo(const string &s, long long n)
 ```
 
 * 引数なしの場合, $0 + 1 \mathbb{Z}$ を表す.
-* 引数ありの場合, $a + n \mathbb{Z}$ を表す. $a$ は負でもよい.
+* 引数 `a`, `n` の場合, $a + n \mathbb{Z}$ を表す. $a$ は負でもよい.
+* 引数 `s`, `n` の場合, 文字列 `s` が $10$ 進表記で表す整数を $a$ として, $a + n \mathbb{Z}$ を表す. $a$ は `long long` に収まらなくてもよい.
 * **制約**
     * $n \geq 1$
-* **計算量**: $O(1)$ 時間.
+    * `s` は数字のみからなる文字列, またはその先頭に符号 (`+`, `-`) を $1$ つ付けたもの.
+* **計算量**: 文字列からの場合は, `s` の長さを $L$ として $O(L)$ 時間. それ以外は $O(1)$ 時間.
 
 ### 四則演算
 
@@ -732,4 +751,5 @@ ostream &operator<<(ostream &os, const Modulo &x)
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/31| 10 進表記の文字列からのコンストラクタを追加 |
 |2026/12/21| 法が大きいときのオーバーフロー, `degenerate` の引数の切り捨て, `==` が法を比較しない不具合を修正. 逆元が存在しない場合に `NotInvertible` を送出するように変更. document 作成 |
