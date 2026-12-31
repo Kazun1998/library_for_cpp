@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: Data_Structure/Additive_Treap.hpp
-    title: "key \u3092 1 \u3064\u524A\u9664\u3059\u308B."
+    title: "\u52A0\u6CD5\u7684 Treap"
   - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
@@ -122,7 +122,7 @@ data:
   isVerificationFile: false
   path: Calculate/Slope_Trick.hpp
   requiredBy: []
-  timestamp: '2026-12-30 18:32:21+09:00'
+  timestamp: '2026-12-31 09:34:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yukicoder/2654.test.cpp

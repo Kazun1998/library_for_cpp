@@ -380,17 +380,17 @@ data:
   isVerificationFile: false
   path: Counting/Combination_Calculator.hpp
   requiredBy:
-  - Counting/Q_Analog_Combination_Calculator.hpp
   - Math/Lagrange_Interpolation.hpp
-  - Summation/Sum_of_Exponential_Times_Polynomial.hpp
+  - Counting/Q_Analog_Combination_Calculator.hpp
   - Summation/Sum_of_Exponential_Times_Polynomial_Limit.hpp
+  - Summation/Sum_of_Exponential_Times_Polynomial.hpp
   timestamp: '2026-12-30 18:32:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/yosupo_library_checker/other/Sum_of_Exponential_Times_Polynomial_Limit.test.cpp
+  - verify/yosupo_library_checker/other/Sum_of_Exponential_Times_Polynomial.test.cpp
   - verify/yosupo_library_checker/enumerate_combinatorics/Binomial_Coefficient_Prime_Mod.test.cpp
   - verify/yosupo_library_checker/enumerate_combinatorics/q-Binomial_Coefficient_Prime_Mod.test.cpp
-  - verify/yosupo_library_checker/other/Sum_of_Exponential_Times_Polynomial.test.cpp
-  - verify/yosupo_library_checker/other/Sum_of_Exponential_Times_Polynomial_Limit.test.cpp
   - verify/original/Q_Analog_Combination_Calculator.test.cpp
 documentation_of: Counting/Combination_Calculator.hpp
 layout: document

@@ -133,7 +133,7 @@ data:
       title: "Adelson-Velskii-Landis \u6728"
     - icon: ':heavy_check_mark:'
       path: Data_Structure/Additive_Treap.hpp
-      title: "key \u3092 1 \u3064\u524A\u9664\u3059\u308B."
+      title: "\u52A0\u6CD5\u7684 Treap"
     - icon: ':heavy_check_mark:'
       path: Data_Structure/Best_Sum.hpp
       title: Best Sum

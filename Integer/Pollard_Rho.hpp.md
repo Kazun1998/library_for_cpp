@@ -465,8 +465,8 @@ data:
   timestamp: '2026-12-30 18:32:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yosupo_library_checker/number_theory/Factorize.test.cpp
   - verify/yosupo_library_checker/number_theory/Primitive_Root.test.cpp
+  - verify/yosupo_library_checker/number_theory/Factorize.test.cpp
   - verify/original/Pollard_Rho.test.cpp
 documentation_of: Integer/Pollard_Rho.hpp
 layout: document

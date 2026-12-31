@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
     path: Data_Structure/Additive_Treap.hpp
-    title: "key \u3092 1 \u3064\u524A\u9664\u3059\u308B."
+    title: "\u52A0\u6CD5\u7684 Treap"
   - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
@@ -382,23 +382,28 @@ data:
     \ l, const T r, bool l_equal = true, bool r_equal = false) const {\n        if\
     \ (l > r || (l == r && (!l_equal || !r_equal))) return 0;\n        int upper =\
     \ count_less(r, r_equal);\n        int lower = count_less(l, !l_equal);\n    \
-    \    return std::max(0, upper - lower);\n    }\n\n    /// @brief \u5148\u982D\
-    \ k \u500B\u306E\u8981\u7D20\u306E\u7DCF\u548C\u3092\u6C42\u3081\u308B.\n    T\
-    \ first_sum(int k) const {\n        if (k <= 0) return T(0);\n        if (k >=\
-    \ (int)size()) return all_sum();\n        Node* cur = root;\n        T res = T(0);\n\
-    \        while (cur) {\n            int left_size = get_size(cur->left);\n   \
-    \         if (k <= left_size) {\n                cur = cur->left;\n          \
-    \  } else {\n                res += get_weight(cur->left) + cur->key;\n      \
-    \          k -= left_size + 1;\n                if (k <= 0) break;\n         \
-    \       cur = cur->right;\n            }\n        }\n        return res;\n   \
+    \    return std::max(0, upper - lower);\n    }\n\n    /// @brief \u5C0F\u3055\u3044\
+    \u65B9\u304B\u3089 k \u500B\u306E\u8981\u7D20\u306E\u7DCF\u548C\u3092\u6C42\u3081\
+    \u308B.\n    /// @note k <= 0, k >= size() \u306E\u3068\u304D\u306F O(1) \u6642\
+    \u9593.\n    T worst_sum(int k) const {\n        if (k <= 0) return T(0);\n  \
+    \      if (k >= (int)size()) return all_sum();\n        Node* cur = root;\n  \
+    \      T res = T(0);\n        while (cur) {\n            int left_size = get_size(cur->left);\n\
+    \            if (k <= left_size) {\n                cur = cur->left;\n       \
+    \     } else {\n                res += get_weight(cur->left) + cur->key;\n   \
+    \             k -= left_size + 1;\n                if (k <= 0) break;\n      \
+    \          cur = cur->right;\n            }\n        }\n        return res;\n\
+    \    }\n\n    /// @brief \u5C0F\u3055\u3044\u65B9\u304B\u3089 l \u756A\u76EE\u4EE5\
+    \u4E0A r \u756A\u76EE\u672A\u6E80 (0-indexed) \u306E\u8981\u7D20\u306E\u7DCF\u548C\
+    \u3092\u6C42\u3081\u308B.\n    T rank_sum(int l, int r) const {\n        if (l\
+    \ >= r) return T(0);\n        return worst_sum(r) - worst_sum(l);\n    }\n\n \
+    \   /// @brief \u5927\u304D\u3044\u65B9\u304B\u3089 k \u500B\u306E\u8981\u7D20\
+    \u306E\u7DCF\u548C\u3092\u6C42\u3081\u308B.\n    T best_sum(int k) const { return\
+    \ rank_sum((int)size() - k, size()); }\n\n    /// @brief \u5148\u982D k \u500B\
+    \u306E\u8981\u7D20\u306E\u7DCF\u548C\u3092\u6C42\u3081\u308B (worst_sum \u306E\
+    \u30A8\u30A4\u30EA\u30A2\u30B9).\n    T first_sum(int k) const { return worst_sum(k);\
     \ }\n\n    /// @brief \u672B\u5C3E k \u500B\u306E\u8981\u7D20\u306E\u7DCF\u548C\
-    \u3092\u6C42\u3081\u308B.\n    T last_sum(int k) const {\n        return all_sum()\
-    \ - first_sum(size() - k);\n    }\n\n    /// @brief \u4E0B\u4F4D k \u500B\u306E\
-    \u8981\u7D20\u306E\u7DCF\u548C\u3092\u6C42\u3081\u308B (sum_first \u306E\u30A8\
-    \u30A4\u30EA\u30A2\u30B9).\n    T worst_sum(int k) const { return first_sum(k);\
-    \ }\n\n    /// @brief \u4E0A\u4F4D k \u500B\u306E\u8981\u7D20\u306E\u7DCF\u548C\
-    \u3092\u6C42\u3081\u308B (sum_last \u306E\u30A8\u30A4\u30EA\u30A2\u30B9).\n  \
-    \  T best_sum(int k) const { return last_sum(k); }\n\n    /// @brief \u7D2F\u7A4D\
+    \u3092\u6C42\u3081\u308B (best_sum \u306E\u30A8\u30A4\u30EA\u30A2\u30B9).\n  \
+    \  T last_sum(int k) const { return best_sum(k); }\n\n    /// @brief \u7D2F\u7A4D\
     \u548C\u304C target \u4EE5\u4E0A\u3068\u306A\u308B\u6700\u521D\u306E\u8981\u7D20\
     \u306E\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\u3092\u8FD4\u3059.\n    /// @note \u5168\
     \u3066\u306E\u8981\u7D20\u304C\u975E\u8CA0\u3067\u3042\u308B\u3053\u3068\u3092\
@@ -443,9 +448,25 @@ data:
     \ == int(S.erase(x)));\n            }\n\n            assert(T.size() == S.size());\n\
     \            assert(T.all_sum() == accumulate(S.begin(), S.end(), 0LL));\n\n \
     \           int k = 0;\n            ll sum = 0;\n            for (ll y: S) {\n\
-    \                assert(T.first_sum(k) == sum);\n                assert(T.kth(k++)\
-    \ == y);\n                sum += y;\n            }\n        }\n    }\n}\n\nint\
-    \ main() {\n    verify();\n    cout << \"Hello World\" << endl;\n}\n"
+    \                assert(T.worst_sum(k) == sum);\n                assert(T.first_sum(k)\
+    \ == sum);\n                assert(T.kth(k++) == y);\n                sum += y;\n\
+    \            }\n\n            k = 0;\n            sum = 0;\n            for (auto\
+    \ it = S.rbegin(); it != S.rend(); ++it) {\n                assert(T.best_sum(k)\
+    \ == sum);\n                assert(T.last_sum(k) == sum);\n                assert(T.kth_max(k++)\
+    \ == *it);\n                sum += *it;\n            }\n\n            // k \u304C\
+    \u7BC4\u56F2\u5916\u306E\u3068\u304D\u306F, 0 \u500B\u307E\u305F\u306F\u5168\u3066\
+    \u306E\u8981\u7D20\u306E\u7DCF\u548C\u3068\u3059\u308B.\n            assert(T.worst_sum(-1)\
+    \ == 0 && T.best_sum(-1) == 0);\n            assert(T.worst_sum(k) == sum && T.best_sum(k)\
+    \ == sum);\n            assert(T.worst_sum(k + 1) == sum && T.best_sum(k + 1)\
+    \ == sum);\n\n            // \u7BC4\u56F2\u5916\u306E\u756A\u53F7\u306F\u7121\u8996\
+    \u3055\u308C, l >= r \u306E\u3068\u304D\u306F 0 \u3068\u3059\u308B.\n        \
+    \    vector<ll> A(S.begin(), S.end());\n            int n = A.size();\n      \
+    \      for (int l = -2; l <= n + 2; l++) {\n                for (int r = -2; r\
+    \ <= n + 2; r++) {\n                    ll expected = 0;\n                   \
+    \ for (int i = max(l, 0); i < min(r, n); i++) { expected += A[i]; }\n        \
+    \            assert(T.rank_sum(l, r) == expected);\n                }\n      \
+    \      }\n        }\n    }\n}\n\nint main() {\n    verify();\n    cout << \"Hello\
+    \ World\" << endl;\n}\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n#include \"../../template/template.hpp\"\n#include \"../../Data_Structure/Additive_Treap.hpp\"\
     \n\n// \u30CE\u30FC\u30C9\u3092\u4E8C\u91CD\u306B\u89E3\u653E\u3057\u306A\u3044\
@@ -463,9 +484,25 @@ data:
     \ == int(S.erase(x)));\n            }\n\n            assert(T.size() == S.size());\n\
     \            assert(T.all_sum() == accumulate(S.begin(), S.end(), 0LL));\n\n \
     \           int k = 0;\n            ll sum = 0;\n            for (ll y: S) {\n\
-    \                assert(T.first_sum(k) == sum);\n                assert(T.kth(k++)\
-    \ == y);\n                sum += y;\n            }\n        }\n    }\n}\n\nint\
-    \ main() {\n    verify();\n    cout << \"Hello World\" << endl;\n}\n"
+    \                assert(T.worst_sum(k) == sum);\n                assert(T.first_sum(k)\
+    \ == sum);\n                assert(T.kth(k++) == y);\n                sum += y;\n\
+    \            }\n\n            k = 0;\n            sum = 0;\n            for (auto\
+    \ it = S.rbegin(); it != S.rend(); ++it) {\n                assert(T.best_sum(k)\
+    \ == sum);\n                assert(T.last_sum(k) == sum);\n                assert(T.kth_max(k++)\
+    \ == *it);\n                sum += *it;\n            }\n\n            // k \u304C\
+    \u7BC4\u56F2\u5916\u306E\u3068\u304D\u306F, 0 \u500B\u307E\u305F\u306F\u5168\u3066\
+    \u306E\u8981\u7D20\u306E\u7DCF\u548C\u3068\u3059\u308B.\n            assert(T.worst_sum(-1)\
+    \ == 0 && T.best_sum(-1) == 0);\n            assert(T.worst_sum(k) == sum && T.best_sum(k)\
+    \ == sum);\n            assert(T.worst_sum(k + 1) == sum && T.best_sum(k + 1)\
+    \ == sum);\n\n            // \u7BC4\u56F2\u5916\u306E\u756A\u53F7\u306F\u7121\u8996\
+    \u3055\u308C, l >= r \u306E\u3068\u304D\u306F 0 \u3068\u3059\u308B.\n        \
+    \    vector<ll> A(S.begin(), S.end());\n            int n = A.size();\n      \
+    \      for (int l = -2; l <= n + 2; l++) {\n                for (int r = -2; r\
+    \ <= n + 2; r++) {\n                    ll expected = 0;\n                   \
+    \ for (int i = max(l, 0); i < min(r, n); i++) { expected += A[i]; }\n        \
+    \            assert(T.rank_sum(l, r) == expected);\n                }\n      \
+    \      }\n        }\n    }\n}\n\nint main() {\n    verify();\n    cout << \"Hello\
+    \ World\" << endl;\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -478,7 +515,7 @@ data:
   isVerificationFile: true
   path: verify/original/Additive_Treap.test.cpp
   requiredBy: []
-  timestamp: '2026-12-30 18:32:21+09:00'
+  timestamp: '2026-12-31 09:34:57+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/Additive_Treap.test.cpp
