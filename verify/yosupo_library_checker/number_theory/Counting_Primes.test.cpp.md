@@ -327,18 +327,17 @@ data:
     \ = Quotients(N - 1);\n    for (auto &range: quotients) { range.q++; }\n    quotients.push_back({1,\
     \ N, N});\n\n    return quotients;\n}\n#line 8 \"Integer/Prime_Pi.hpp\"\n\nnamespace\
     \ prime {\n    /// @brief `N` \u4EE5\u4E0B\u306E\u7D20\u6570\u306E\u6570\u3092\
-    \u6C42\u3081\u308B.\n    /// @param N \n    /// @return `N` \u4EE5\u4E0B\u306E\
-    \u7D20\u6570\u306E\u6570\n    ll Prime_Pi(const ll N) {\n        if (N <= 0) {\
-    \ return 0; }\n\n        vector<ll> quotients;\n        for (auto &[q, l, r]:\
-    \ Quotients(N)) {\n            quotients.emplace_back(q);\n        }\n\n     \
-    \   unordered_map<ll, ll> S;\n        for (ll q: quotients) { S[q] = q - 1; }\n\
-    \n        ll N_sqrt = isqrt(N);\n        for (ll x = 2; x <= N_sqrt; x++) {\n\
-    \            if (S[x] <= S[x - 1]) { continue; }\n\n            for (ll n: quotients)\
-    \ {\n                if (n < x * x) { break; }\n\n                S[n] -= S[n\
-    \ / x] - S[x - 1];\n            }\n        }\n\n        return S[N];\n    }\n\
-    };\n#line 5 \"verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp\"\
-    \n\nint main() {\n    ll N; cin >> N;\n    cout << prime::Prime_Pi(N) << endl;\n\
-    }\n"
+    \u6C42\u3081\u308B.\n    /// @param N\n    /// @return `N` \u4EE5\u4E0B\u306E\u7D20\
+    \u6570\u306E\u6570\n    ll Prime_Pi(const ll N) {\n        if (N <= 0) { return\
+    \ 0; }\n\n        vector<ll> quotients;\n        for (const auto &[q, l, r]: Quotients(N))\
+    \ {\n            quotients.emplace_back(q);\n        }\n\n        unordered_map<ll,\
+    \ ll> S;\n        for (ll q: quotients) { S[q] = q - 1; }\n\n        ll N_sqrt\
+    \ = isqrt(N);\n        for (ll x = 2; x <= N_sqrt; x++) {\n            if (S[x]\
+    \ <= S[x - 1]) { continue; }\n\n            for (ll n: quotients) {\n        \
+    \        if (n < x * x) { break; }\n\n                S[n] -= S[n / x] - S[x -\
+    \ 1];\n            }\n        }\n\n        return S[N];\n    }\n};\n#line 5 \"\
+    verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp\"\n\nint\
+    \ main() {\n    ll N; cin >> N;\n    cout << prime::Prime_Pi(N) << endl;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/counting_primes\"\n\n#include\"\
     ../../../template/template.hpp\"\n#include\"../../../Integer/Prime_Pi.hpp\"\n\n\
     int main() {\n    ll N; cin >> N;\n    cout << prime::Prime_Pi(N) << endl;\n}\n"
@@ -356,7 +355,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp
   requiredBy: []
-  timestamp: '2026-12-31 11:09:14+09:00'
+  timestamp: '2026-12-31 19:15:53+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/number_theory/Counting_Primes.test.cpp
