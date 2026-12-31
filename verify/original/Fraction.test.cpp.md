@@ -276,36 +276,38 @@ data:
     \ Fraction& operator*=(const Fraction &rhs) {\n        T g1 = std::gcd(num, rhs.den);\n\
     \        T g2 = std::gcd(den, rhs.num);\n        num = (num / g1) * (rhs.num /\
     \ g2);\n        den = (den / g2) * (rhs.den / g1);\n        normalize();\n   \
-    \     return *this;\n    }\n\n    constexpr Fraction& operator/=(const Fraction\
-    \ &rhs) {\n        T g1 = std::gcd(num, rhs.num);\n        T g2 = std::gcd(den,\
-    \ rhs.den);\n        num = (num / g1) * (rhs.den / g2);\n        den = (den /\
-    \ g2) * (rhs.num / g1);\n        normalize();\n        return *this;\n    }\n\n\
-    \    friend constexpr Fraction operator+(const Fraction &lhs, const Fraction &rhs)\
-    \ { return Fraction(lhs) += rhs; }\n    friend constexpr Fraction operator-(const\
-    \ Fraction &lhs, const Fraction &rhs) { return Fraction(lhs) -= rhs; }\n    friend\
-    \ constexpr Fraction operator*(const Fraction &lhs, const Fraction &rhs) { return\
-    \ Fraction(lhs) *= rhs; }\n    friend constexpr Fraction operator/(const Fraction\
-    \ &lhs, const Fraction &rhs) { return Fraction(lhs) /= rhs; }\n\n    friend constexpr\
-    \ bool operator==(const Fraction &lhs, const Fraction &rhs) { return lhs.num ==\
-    \ rhs.num && lhs.den == rhs.den; }\n    friend constexpr bool operator!=(const\
-    \ Fraction &lhs, const Fraction &rhs) { return !(lhs == rhs); }\n    friend constexpr\
-    \ bool operator<(const Fraction &lhs, const Fraction &rhs) { return lhs.num *\
-    \ rhs.den < rhs.num * lhs.den; }\n    friend constexpr bool operator>(const Fraction\
-    \ &lhs, const Fraction &rhs) { return rhs < lhs; }\n    friend constexpr bool\
-    \ operator<=(const Fraction &lhs, const Fraction &rhs) { return !(rhs < lhs);\
-    \ }\n    friend constexpr bool operator>=(const Fraction &lhs, const Fraction\
-    \ &rhs) { return !(lhs < rhs); }\n\n    constexpr Fraction inv() const { return\
-    \ Fraction(den, num); }\n\n    constexpr double to_double() const { return (double)num\
-    \ / den; }\n\n    friend std::istream &operator>>(std::istream &is, Fraction &f)\
-    \ { T n, d; is >> n >> d; f = Fraction(n, d); return is; }\n    friend std::ostream\
-    \ &operator<<(std::ostream &os, const Fraction &f) { return os << f.num << \"\
-    \ \" << f.den; }\n};\n\ntemplate<std::integral T>\nconstexpr Fraction<T> abs(const\
-    \ Fraction<T> &f) {\n    return Fraction<T>(f.num < 0 ? -f.num : f.num, f.den);\n\
-    }\n\ntemplate<std::integral T>\nconstexpr Fraction<T> pow(const Fraction<T> &f,\
-    \ long long n) {\n    if (n < 0) return pow(f.inv(), -n);\n    return binary_power(f,\
-    \ n, Fraction<T>(1));\n}\n#line 5 \"verify/original/Fraction.test.cpp\"\n\nvoid\
-    \ verify() {\n    // Constructor & Normalize\n    {\n        Fraction<long long>\
-    \ f1(2, 4);\n        assert(f1.num == 1 && f1.den == 2);\n\n        Fraction<long\
+    \     return *this;\n    }\n\n    // f /= f \u306E\u3088\u3046\u306B\u81EA\u5206\
+    \u81EA\u8EAB\u3092\u6E21\u3055\u308C\u3066\u3082, \u66F4\u65B0\u5F8C\u306E\u5024\
+    \u3092\u8AAD\u307E\u306A\u3044\u3088\u3046\u306B\u5024\u6E21\u3057\u306B\u3059\
+    \u308B.\n    constexpr Fraction& operator/=(const Fraction rhs) {\n        T g1\
+    \ = std::gcd(num, rhs.num);\n        T g2 = std::gcd(den, rhs.den);\n        num\
+    \ = (num / g1) * (rhs.den / g2);\n        den = (den / g2) * (rhs.num / g1);\n\
+    \        normalize();\n        return *this;\n    }\n\n    friend constexpr Fraction\
+    \ operator+(const Fraction &lhs, const Fraction &rhs) { return Fraction(lhs) +=\
+    \ rhs; }\n    friend constexpr Fraction operator-(const Fraction &lhs, const Fraction\
+    \ &rhs) { return Fraction(lhs) -= rhs; }\n    friend constexpr Fraction operator*(const\
+    \ Fraction &lhs, const Fraction &rhs) { return Fraction(lhs) *= rhs; }\n    friend\
+    \ constexpr Fraction operator/(const Fraction &lhs, const Fraction &rhs) { return\
+    \ Fraction(lhs) /= rhs; }\n\n    friend constexpr bool operator==(const Fraction\
+    \ &lhs, const Fraction &rhs) { return lhs.num == rhs.num && lhs.den == rhs.den;\
+    \ }\n    friend constexpr bool operator!=(const Fraction &lhs, const Fraction\
+    \ &rhs) { return !(lhs == rhs); }\n    friend constexpr bool operator<(const Fraction\
+    \ &lhs, const Fraction &rhs) { return lhs.num * rhs.den < rhs.num * lhs.den; }\n\
+    \    friend constexpr bool operator>(const Fraction &lhs, const Fraction &rhs)\
+    \ { return rhs < lhs; }\n    friend constexpr bool operator<=(const Fraction &lhs,\
+    \ const Fraction &rhs) { return !(rhs < lhs); }\n    friend constexpr bool operator>=(const\
+    \ Fraction &lhs, const Fraction &rhs) { return !(lhs < rhs); }\n\n    constexpr\
+    \ Fraction inv() const { return Fraction(den, num); }\n\n    constexpr double\
+    \ to_double() const { return (double)num / den; }\n\n    friend std::istream &operator>>(std::istream\
+    \ &is, Fraction &f) { T n, d; is >> n >> d; f = Fraction(n, d); return is; }\n\
+    \    friend std::ostream &operator<<(std::ostream &os, const Fraction &f) { return\
+    \ os << f.num << \" \" << f.den; }\n};\n\ntemplate<std::integral T>\nconstexpr\
+    \ Fraction<T> abs(const Fraction<T> &f) {\n    return Fraction<T>(f.num < 0 ?\
+    \ -f.num : f.num, f.den);\n}\n\ntemplate<std::integral T>\nconstexpr Fraction<T>\
+    \ pow(const Fraction<T> &f, long long n) {\n    if (n < 0) return pow(f.inv(),\
+    \ -n);\n    return binary_power(f, n, Fraction<T>(1));\n}\n#line 5 \"verify/original/Fraction.test.cpp\"\
+    \n\nvoid verify() {\n    // Constructor & Normalize\n    {\n        Fraction<long\
+    \ long> f1(2, 4);\n        assert(f1.num == 1 && f1.den == 2);\n\n        Fraction<long\
     \ long> f2(2, -4);\n        assert(f2.num == -1 && f2.den == 2);\n\n        Fraction<long\
     \ long> f3(-2, -4);\n        assert(f3.num == 1 && f3.den == 2);\n\n        Fraction<long\
     \ long> f4(0, 5);\n        assert(f4.num == 0 && f4.den == 1);\n\n        Fraction<long\
@@ -318,16 +320,22 @@ data:
     \n        c = a;\n        c -= b;\n        assert(c == Fraction<long long>(1,\
     \ 6));\n\n        c = a;\n        c *= b;\n        assert(c == Fraction<long long>(1,\
     \ 6));\n\n        c = a;\n        c /= b;\n        assert(c == Fraction<long long>(3,\
-    \ 2));\n    }\n\n    // Comparison\n    {\n        Fraction<long long> a(1, 2);\n\
-    \        Fraction<long long> b(2, 4);\n        Fraction<long long> c(1, 3);\n\n\
-    \        assert(a == b);\n        assert(a != c);\n        assert(c < a);\n  \
-    \      assert(a > c);\n        assert(a >= b);\n        assert(a <= b);\n    }\n\
-    \n    // Unary -\n    {\n        Fraction<long long> a(1, 2);\n        assert(-a\
-    \ == Fraction<long long>(-1, 2));\n    }\n\n    // inv\n    {\n        Fraction<long\
-    \ long> a(2, 3);\n        assert(a.inv() == Fraction<long long>(3, 2));\n    }\n\
-    \n    // abs\n    {\n        Fraction<long long> a(-1, 2);\n        assert(abs(a)\
-    \ == Fraction<long long>(1, 2));\n        assert(abs(Fraction<long long>(1, 2))\
-    \ == Fraction<long long>(1, 2));\n    }\n\n    // pow\n    {\n        Fraction<long\
+    \ 2));\n    }\n\n    // \u81EA\u5206\u81EA\u8EAB\u3092\u6E21\u3059\u8907\u5408\
+    \u4EE3\u5165\n    {\n        using F = Fraction<long long>;\n        for (F f\
+    \ : {F(3, 4), F(-3, 4), F(2), F(1, 4)}) {\n            f /= f;\n            assert(f\
+    \ == F(1));\n        }\n\n        F f(3, 4);\n        f += f;\n        assert(f\
+    \ == F(3, 2));\n\n        f = F(3, 4);\n        f -= f;\n        assert(f == F(0));\n\
+    \n        f = F(3, 4);\n        f *= f;\n        assert(f == F(9, 16));\n    }\n\
+    \n    // Comparison\n    {\n        Fraction<long long> a(1, 2);\n        Fraction<long\
+    \ long> b(2, 4);\n        Fraction<long long> c(1, 3);\n\n        assert(a ==\
+    \ b);\n        assert(a != c);\n        assert(c < a);\n        assert(a > c);\n\
+    \        assert(a >= b);\n        assert(a <= b);\n    }\n\n    // Unary -\n \
+    \   {\n        Fraction<long long> a(1, 2);\n        assert(-a == Fraction<long\
+    \ long>(-1, 2));\n    }\n\n    // inv\n    {\n        Fraction<long long> a(2,\
+    \ 3);\n        assert(a.inv() == Fraction<long long>(3, 2));\n    }\n\n    //\
+    \ abs\n    {\n        Fraction<long long> a(-1, 2);\n        assert(abs(a) ==\
+    \ Fraction<long long>(1, 2));\n        assert(abs(Fraction<long long>(1, 2)) ==\
+    \ Fraction<long long>(1, 2));\n    }\n\n    // pow\n    {\n        Fraction<long\
     \ long> a(2, 3);\n        assert(pow(a, 0) == Fraction<long long>(1));\n     \
     \   assert(pow(a, 1) == a);\n        assert(pow(a, 2) == Fraction<long long>(4,\
     \ 9));\n        assert(pow(a, -1) == Fraction<long long>(3, 2));\n        assert(pow(a,\
@@ -351,16 +359,22 @@ data:
     \n        c = a;\n        c -= b;\n        assert(c == Fraction<long long>(1,\
     \ 6));\n\n        c = a;\n        c *= b;\n        assert(c == Fraction<long long>(1,\
     \ 6));\n\n        c = a;\n        c /= b;\n        assert(c == Fraction<long long>(3,\
-    \ 2));\n    }\n\n    // Comparison\n    {\n        Fraction<long long> a(1, 2);\n\
-    \        Fraction<long long> b(2, 4);\n        Fraction<long long> c(1, 3);\n\n\
-    \        assert(a == b);\n        assert(a != c);\n        assert(c < a);\n  \
-    \      assert(a > c);\n        assert(a >= b);\n        assert(a <= b);\n    }\n\
-    \n    // Unary -\n    {\n        Fraction<long long> a(1, 2);\n        assert(-a\
-    \ == Fraction<long long>(-1, 2));\n    }\n\n    // inv\n    {\n        Fraction<long\
-    \ long> a(2, 3);\n        assert(a.inv() == Fraction<long long>(3, 2));\n    }\n\
-    \n    // abs\n    {\n        Fraction<long long> a(-1, 2);\n        assert(abs(a)\
-    \ == Fraction<long long>(1, 2));\n        assert(abs(Fraction<long long>(1, 2))\
-    \ == Fraction<long long>(1, 2));\n    }\n\n    // pow\n    {\n        Fraction<long\
+    \ 2));\n    }\n\n    // \u81EA\u5206\u81EA\u8EAB\u3092\u6E21\u3059\u8907\u5408\
+    \u4EE3\u5165\n    {\n        using F = Fraction<long long>;\n        for (F f\
+    \ : {F(3, 4), F(-3, 4), F(2), F(1, 4)}) {\n            f /= f;\n            assert(f\
+    \ == F(1));\n        }\n\n        F f(3, 4);\n        f += f;\n        assert(f\
+    \ == F(3, 2));\n\n        f = F(3, 4);\n        f -= f;\n        assert(f == F(0));\n\
+    \n        f = F(3, 4);\n        f *= f;\n        assert(f == F(9, 16));\n    }\n\
+    \n    // Comparison\n    {\n        Fraction<long long> a(1, 2);\n        Fraction<long\
+    \ long> b(2, 4);\n        Fraction<long long> c(1, 3);\n\n        assert(a ==\
+    \ b);\n        assert(a != c);\n        assert(c < a);\n        assert(a > c);\n\
+    \        assert(a >= b);\n        assert(a <= b);\n    }\n\n    // Unary -\n \
+    \   {\n        Fraction<long long> a(1, 2);\n        assert(-a == Fraction<long\
+    \ long>(-1, 2));\n    }\n\n    // inv\n    {\n        Fraction<long long> a(2,\
+    \ 3);\n        assert(a.inv() == Fraction<long long>(3, 2));\n    }\n\n    //\
+    \ abs\n    {\n        Fraction<long long> a(-1, 2);\n        assert(abs(a) ==\
+    \ Fraction<long long>(1, 2));\n        assert(abs(Fraction<long long>(1, 2)) ==\
+    \ Fraction<long long>(1, 2));\n    }\n\n    // pow\n    {\n        Fraction<long\
     \ long> a(2, 3);\n        assert(pow(a, 0) == Fraction<long long>(1));\n     \
     \   assert(pow(a, 1) == a);\n        assert(pow(a, 2) == Fraction<long long>(4,\
     \ 9));\n        assert(pow(a, -1) == Fraction<long long>(3, 2));\n        assert(pow(a,\
@@ -380,7 +394,7 @@ data:
   isVerificationFile: true
   path: verify/original/Fraction.test.cpp
   requiredBy: []
-  timestamp: '2026-12-30 18:32:21+09:00'
+  timestamp: '2026-12-31 10:47:28+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/Fraction.test.cpp

@@ -622,8 +622,8 @@ data:
   timestamp: '2026-12-31 09:34:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/yukicoder/2654.test.cpp
   - verify/original/Additive_Treap.test.cpp
+  - verify/yukicoder/2654.test.cpp
 documentation_of: Data_Structure/Additive_Treap.hpp
 layout: document
 title: "\u52A0\u6CD5\u7684 Treap"
