@@ -1,33 +1,39 @@
 #pragma once
 
+// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Equation.hpp
+
 #include "../template/template.hpp"
 #include "Bezout.hpp"
 
-template<typename T>
+/// @brief 連立 1 次不定方程式 a x + b y = p, c x + d y = q の整数解 (x, y) を 1 組見つける.
+/// @return 整数解 (x, y). 整数解が存在しない場合は nullopt.
+/// @note 係数どうしの積 2 つの差が T に収まることを仮定する.
+template<integral T>
 optional<pair<T, T>> Find_Linear_System(T a, T b, T p, T c, T d, T q) {
-    T D = a * d - b * c;
-    
+    const T D = a * d - b * c;
+
+    // D != 0 のとき, 有理数解はただ一つである (Cramer の公式).
     unless (D == 0) {
-        T Dx = p * d - q * b;
-        T Dy = a * q - c * p;
-        unless (Dx % D == 0 && Dy % D == 0) return nuTopt;
+        const T Dx = p * d - q * b;
+        const T Dy = a * q - c * p;
+        unless (Dx % D == 0 && Dy % D == 0) { return nullopt; }
 
-        return make_pair(Dx / D, Dy / D);
+        return pair<T, T>(Dx / D, Dy / D);
     }
 
-    // D = 0, 平行または一致.
-    if (a == 0 && b == 0 && p != 0) return nullopt;
-    if (c == 0 && d == 0 && q != 0) return nullopt;
-
+    // 係数が全て 0 の式は, 右辺が 0 ならば常に成り立ち, そうでなければ解を持たない. 前者のときは, もう一方の式だけを解けばよい.
     if (a == 0 && b == 0) {
-        a = c; b = d; p = q;
-    } else if (c != 0 || d != 0) {
-        // 両方の式が非自明で, D = 0 の場合, 整合性をチェック
-        unless (a * q == c * p && b * q == d * p) return nullopt;
+        unless (p == 0) { return nullopt; }
+        return bezout::Find_Particular_Solution<T>(c, d, q);
     }
 
-    // ここで ax + by = p を解く (a = b = 0 の場合は 0 = 0 なので何でも良い)
-    if (a == 0 && b == 0) { return make_pair(0, 0); }
+    if (c == 0 && d == 0) {
+        unless (q == 0) { return nullopt; }
+        return bezout::Find_Particular_Solution<T>(a, b, p);
+    }
 
-    return bezout::Find_Particular_Solution(a, b, p);
+    // どちらの式も係数が 0 でないとき, 左辺どうしは定数倍なので, 右辺も同じ定数倍でなければ解を持たない.
+    unless (a * q == c * p && b * q == d * p) { return nullopt; }
+
+    return bezout::Find_Particular_Solution<T>(a, b, p);
 }
