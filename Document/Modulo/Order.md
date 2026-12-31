@@ -65,7 +65,7 @@ $\mathbb{Z}/M \mathbb{Z}$ における可逆元からなる集合 $G := (\mathbb
 ## Contents
 
 ```cpp
-ll Order(const Modulo &X, ll irreversible = -1)
+ll Order(const Modulo &X, const ll irreversible = -1)
 ```
 * $X \in \mathbb{Z}/M \mathbb{Z}$ の位数を求める. $X$ が非可逆の場合, 返り値は `irreversible` となる.
 * **計算量** : $O\left(\sqrt{M} + d(M) \log M \right)$ 時間.

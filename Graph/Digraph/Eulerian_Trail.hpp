@@ -10,6 +10,10 @@ namespace digraph {
     optional<Path<W>> Eulerian_Trail(const Digraph<W> &D) {
         int n = D.order();
         int m = D.size();
+
+        // 歩道は 1 個以上の頂点を持つので, 位数 0 のグラフに Eulerian Trail は存在しない.
+        if (n == 0) { return nullopt; }
+
         int start = -1, goal = -1;
 
         // 必要条件の判定

@@ -80,6 +80,10 @@ class Treap {
 
     ~Treap() { clear(root); }
 
+    // ノードを生ポインタで所有するので, コピーは禁止する.
+    Treap(const Treap&) = delete;
+    Treap& operator=(const Treap&) = delete;
+
     size_t size() const { return get_size(root); }
 
     bool empty() const { return size() == 0; }

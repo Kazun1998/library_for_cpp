@@ -184,7 +184,10 @@ class Ordered_Multiset {
     /// @param equal `true` にすると, 「未満」が「以下」になる.
     /// @return x 以下の最大の値
     std::optional<T> previous(const T& x, bool equal = false) const {
-        return safe_kth(count_less(x, equal) - 1);
+        // safe_kth は負の番号を末尾からの位置とみなすので, 該当する元がない場合を先に除く.
+        int rank = count_less(x, equal) - 1;
+        if (rank < 0) return std::nullopt;
+        return safe_kth(rank);
     }
 
     // その他

@@ -22,9 +22,24 @@ int Legendre(const Modulo &A)
     * $A = 0$ のときは $\left(\frac{a}{P}\right) = 0$.
     * $A \neq 0$ かつ, $A$ が平方剰余のときは $\left(\frac{a}{P}\right) = 1$.
     * $A$ が平方非剰余のときは $\left(\frac{a}{P}\right) = -1$.
+* **制約**
+    * $A$ の法 $P$ は素数.
+* **計算量**: $O(\log P)$ 時間.
+
+### Sqrt
+
+```cpp
+optional<Modulo> Sqrt(const Modulo &A)
+```
+
+* $X^2 = A$ を満たす $X \in \mathbb{Z}/P\mathbb{Z}$ を $1$ つ求める. 存在しない場合は `nullopt` を返す.
+* **制約**
+    * $A$ の法 $P$ は素数.
+* **計算量**: $P - 1 = 2^s q ~ (q \text{ は奇数})$ として, 期待 $O(s^2 + \log P)$ 時間.
 
 ## History
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/21| `Sqrt` の説明を追加 |
 |2026/01/01|Sqrt 関連メソッド実装|

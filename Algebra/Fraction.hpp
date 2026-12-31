@@ -47,7 +47,8 @@ class Fraction {
         return *this;
     }
 
-    constexpr Fraction& operator/=(const Fraction &rhs) {
+    // f /= f のように自分自身を渡されても, 更新後の値を読まないように値渡しにする.
+    constexpr Fraction& operator/=(const Fraction rhs) {
         T g1 = std::gcd(num, rhs.num);
         T g2 = std::gcd(den, rhs.den);
         num = (num / g1) * (rhs.den / g2);

@@ -26,6 +26,9 @@ namespace projection_selection_problem {
             return n;
         }
 
+        /// @brief 頂点 x が set_all_zero, set_all_one が内部で作った補助頂点かどうかを判定する
+        inline bool is_auxiliary(const V x) const { return guard[x][0] || guard[x][1]; }
+
         public:
         ET ans;
         vector<bool> choice;
@@ -76,7 +79,7 @@ namespace projection_selection_problem {
         }
 
         void set_all_one(const vector<V>& Xs, const ET a) {
-            assert(a.is_positive());
+            assert(a.is_positive(true));
 
             V k = add_vertex_inner();
             base += a;
@@ -111,28 +114,37 @@ namespace projection_selection_problem {
         void solve() {
             max_flow::Max_Flow<ET> F(ver_num);
 
-            for (int i = 0; i < N; i++) {
+            // solve を複数回呼んでも結果が変わらないように, base 自体は変更しない.
+            ET total = base;
+
+            // 通常の頂点 (コンストラクタで作った頂点と add_vertex で追加した頂点)
+            for (int i = 0; i < ver_num; i++) {
+                if (i == source || i == target || is_auxiliary(i)) { continue; }
+
                 F.add_arc(source, i, 0);
                 F.add_arc(i, target, 0);
 
                 if (indivi[i][0].is_positive(true)) {
-                    base += indivi[i][0];
+                    total += indivi[i][0];
                     F.add_arc(source, i, indivi[i][0]);
                 } else {
                     F.add_arc(i, target, -indivi[i][0]);
                 }
 
                 if (indivi[i][1].is_positive(true)) {
-                    base += indivi[i][1];
+                    total += indivi[i][1];
                     F.add_arc(i, target, indivi[i][1]);
                 } else {
                     F.add_arc(source, i, -indivi[i][1]);
                 }
             }
 
+            // 補助頂点
             for (int i = target + 1; i < ver_num; i++) {
-                if (!guard[i][0]) { F.add_arc(source, i, -indivi[i][0]); }
-                if (!guard[i][1]) { F.add_arc(i, target, -indivi[i][1]); }
+                unless (is_auxiliary(i)) { continue; }
+
+                unless (guard[i][0]) { F.add_arc(source, i, -indivi[i][0]); }
+                unless (guard[i][1]) { F.add_arc(i, target, -indivi[i][1]); }
             }
 
             for(auto &[arc, a]: mutual) {
@@ -142,7 +154,7 @@ namespace projection_selection_problem {
             }
 
             ET alpha = F.max_flow(source, target);
-            ans = base - alpha;
+            ans = total - alpha;
             choice = F.min_cut(source);
         }
     };
