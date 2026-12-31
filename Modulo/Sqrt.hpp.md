@@ -1,40 +1,47 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
+    path: Math/Extended_Euclid.hpp
+    title: "\u62E1\u5F35 Euclid \u306E\u4E92\u9664\u6CD5"
+  - icon: ':heavy_check_mark:'
     path: Modulo/Modulo.hpp
-    title: Modulo/Modulo.hpp
-  - icon: ':question:'
+    title: "\u5270\u4F59\u985E"
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Modulo.test.cpp
+    title: verify/original/Modulo.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
     title: verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    document_title: "Legendre \u8A18\u53F7 (A/p) \u3092\u6C42\u3081\u308B."
+    document_title: "Legendre \u8A18\u53F7 (A/p) \u3092\u6C42\u3081\u308B. \u305F\u3060\
+      \u3057, \u6CD5 p = A.n \u306F\u7D20\u6570\u3068\u3059\u308B."
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Sqrt.hpp
   bundledCode: "#line 2 \"Modulo/Sqrt.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Sqrt.hpp\n\
@@ -259,115 +266,144 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 6 \"Modulo/Modulo.hpp\"\n\nnamespace modulo {\n    class DifferentModulus\
-    \ : public exception {\n        public: // public\u306B\u6307\u5B9A\n        const\
-    \ char* what() const noexcept override { return \"\u7570\u306A\u308B\u6CD5\u540C\
-    \u58EB\u306E\u56DB\u5247\u6F14\u7B97\u3067\u3059\"; }\n    };\n\n    struct Modulo\
-    \ {\n        long long a, n;\n\n        public:\n        // \u521D\u671F\u5316\
-    \n        Modulo(): a(0), n(1) {}\n        Modulo(long long a, long long n): a((a\
-    \ % n + n) % n), n(n) {}\n\n        // \u30DE\u30A4\u30CA\u30B9\u5143\n      \
-    \  Modulo operator-() const { return Modulo(-a, n); }\n\n        // \u52A0\u6CD5\
-    \n        Modulo& operator+=(const Modulo &y) {\n            if (n != y.n) { throw\
-    \ DifferentModulus(); }\n    \n            if ((a += y.a) >= n) a -= n;\n    \
-    \        return *this;\n        }\n\n        Modulo& operator+=(const long long\
-    \ &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
-    \ Modulo &x, const Modulo &y) { return Modulo(x) += y ; }\n        friend Modulo\
+    \    }\n};\n#line 2 \"Math/Extended_Euclid.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Extended_Euclid.hpp\n\
+    \n#line 6 \"Math/Extended_Euclid.hpp\"\n\n// a x + b y = gcd(a, b) \u3092\u6E80\
+    \u305F\u3059\u6574\u6570\u306E\u7D44 (x, y) \u3068 gcd(a, b) (>= 0) \u3092, \u62E1\
+    \u5F35 Euclid \u306E\u4E92\u9664\u6CD5\u306B\u3088\u308A\u6C42\u3081\u308B. \u8FD4\
+    \u308A\u5024\u306F (x, y, gcd(a, b)).\n// T \u306F\u7B26\u53F7\u4ED8\u304D\u6574\
+    \u6570\u578B\u3067, a, b \u306F T \u306E\u6700\u5C0F\u5024\u3067\u306F\u306A\u3044\
+    \u3068\u3059\u308B.\ntemplate<integral T>\ntuple<T, T, T> Extended_Euclid(T a,\
+    \ T b) {\n    // |a|, |b| \u306B\u5BFE\u3057\u3066\u8A08\u7B97\u3057, \u6700\u5F8C\
+    \u306B x, y \u306E\u7B26\u53F7\u3092 a, b \u306E\u7B26\u53F7\u306B\u5408\u308F\
+    \u305B\u308B.\n    const bool a_negative = is_negative(a), b_negative = is_negative(b);\n\
+    \    if (a_negative) { a = -a; }\n    if (b_negative) { b = -b; }\n\n    // \u4E0D\
+    \u5909\u6761\u4EF6: (\u5143\u306E |a|) * s + (\u5143\u306E |b|) * u = a, (\u5143\
+    \u306E |a|) * t + (\u5143\u306E |b|) * v = b.\n    T s = 1, t = 0, u = 0, v =\
+    \ 1;\n    while (b) {\n        T q = a / b;\n        tie(a, b) = make_pair(b,\
+    \ a - q * b);\n        tie(s, t) = make_pair(t, s - q * t);\n        tie(u, v)\
+    \ = make_pair(v, u - q * v);\n    }\n\n    if (a_negative) { s = -s; }\n    if\
+    \ (b_negative) { u = -u; }\n\n    return make_tuple(s, u, a);\n}\n#line 7 \"Modulo/Modulo.hpp\"\
+    \n\nnamespace modulo {\n    class DifferentModulus : public exception {\n    \
+    \    public:\n        const char* what() const noexcept override { return \"\u7570\
+    \u306A\u308B\u6CD5\u540C\u58EB\u306E\u56DB\u5247\u6F14\u7B97\u3067\u3059\"; }\n\
+    \    };\n\n    class NotInvertible : public exception {\n        public:\n   \
+    \     const char* what() const noexcept override { return \"\u53EF\u9006\u3067\
+    \u306F\u306A\u3044\u5143\u306E\u9006\u5143\u3092\u6C42\u3081\u3088\u3046\u3068\
+    \u3057\u307E\u3057\u305F\"; }\n    };\n\n    // a * b \u3092 m \u3067\u5272\u3063\
+    \u305F\u4F59\u308A\u3092\u6C42\u3081\u308B (0 <= a, b < m < 2^63).\n    ll mul_mod(const\
+    \ ll a, const ll b, const ll m) {\n        // a, b < m <= 2^32 \u306A\u3089\u3070\
+    \u7A4D\u304C 64 bit \u306B\u53CE\u307E\u308B\u306E\u3067, \u9045\u3044 128 bit\
+    \ \u306E\u5270\u4F59\u3092\u907F\u3051\u308B.\n        if (m <= (1LL << 32)) {\
+    \ return static_cast<ll>(static_cast<uint64_t>(a) * static_cast<uint64_t>(b) %\
+    \ static_cast<uint64_t>(m)); }\n\n        return static_cast<ll>(static_cast<__int128>(a)\
+    \ * b % m);\n    }\n\n    struct Modulo {\n        long long a, n;\n\n       \
+    \ // \u521D\u671F\u5316\n        Modulo(): a(0), n(1) {}\n        explicit Modulo(long\
+    \ long a, long long n): a(safe_mod(a, n)), n(n) {}\n\n        // \u30DE\u30A4\u30CA\
+    \u30B9\u5143\n        Modulo operator-() const { return Modulo(0, n) -= *this;\
+    \ }\n\n        // \u52A0\u6CD5\n        Modulo& operator+=(const Modulo &y) {\n\
+    \            if (n != y.n) { throw DifferentModulus(); }\n\n            // a +\
+    \ y.a \u306F n \u304C\u5927\u304D\u3044\u3068\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\
+    \u30FC\u3059\u308B\u306E\u3067, n - y.a \u3068\u6BD4\u8F03\u3059\u308B.\n    \
+    \        if (a >= n - y.a) { a -= n - y.a; }\n            else { a += y.a; }\n\
+    \            return *this;\n        }\n\n        Modulo& operator+=(const long\
+    \ long &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
+    \ Modulo &x, const Modulo &y) { return Modulo(x) += y; }\n        friend Modulo\
     \ operator+(const Modulo &x, const long long &a) { return x + Modulo(a, x.n);\
     \ }\n        friend Modulo operator+(const long long &a, const Modulo &x) { return\
     \ Modulo(a, x.n) + x; }\n\n        // \u6E1B\u6CD5\n        Modulo& operator-=(const\
-    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n    \
-    \        if ((a += (n - y.a)) >= n) a -= n;\n            return *this;\n     \
-    \   }\n\n        Modulo& operator-=(const long long &y) { return (*this) -= Modulo(y,\
-    \ n); }\n\n        friend Modulo operator-(const Modulo &x, const Modulo &y) {\
-    \ return Modulo(x) -= y; }\n        friend Modulo operator-(const Modulo &x, const\
-    \ long long &a) { return x - Modulo(a, x.n); }\n        friend Modulo operator-(const\
-    \ long long &a, const Modulo &x) { return Modulo(a, x.n) - x; }\n\n        //\
-    \ \u4E57\u6CD5\n        Modulo& operator*=(const Modulo &y) {\n            if\
-    \ (n != y.n) { throw DifferentModulus(); }\n            (a *= y.a) %= n;\n   \
-    \         return *this;\n        }\n\n        Modulo& operator*=(const long long\
-    \ &y){return (*this) *= Modulo(y, n); }\n\n        friend Modulo operator*(const\
-    \ Modulo &x, const Modulo &y) { return Modulo(x) *= y; }\n        friend Modulo\
-    \ operator*(const Modulo &x, const long long &a) { return x * Modulo(a,x.n); }\n\
-    \        friend Modulo operator*(const long long &a, const Modulo &x) { return\
-    \ Modulo(a, x.n) * x; }\n\n        // \u9664\u6CD5\n        Modulo& operator/=(const\
-    \ Modulo &y){\n            if (n != y.n) { throw DifferentModulus(); }\n     \
-    \       return (*this) *= y.inverse();\n        }\n\n        Modulo& operator/=(const\
-    \ long long &y) {return (*this ) /= Modulo(y, n); }\n\n        friend Modulo operator/(const\
-    \ Modulo &x, const Modulo &y) { return Modulo(x) /= y; }\n        friend Modulo\
-    \ operator/(const Modulo &x, const long long &a) { return x / Modulo(a, x.n);\
-    \ }\n        friend Modulo operator/(const long long &a, const Modulo &x) { return\
-    \ Modulo(a, x.n) / x; }\n\n        // \u9000\u5316\n        Modulo& degenerate(const\
-    \ int m){\n            a %= m; n = m;\n            return *this;\n        }\n\n\
-    \        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\n        bool invertible()\
-    \ const {\n            long long x = a, y = n;\n            while (y) { swap(x\
-    \ = x % y, y); }\n            return x == 1;\n        }\n\n        Modulo inverse()\
-    \ const{\n            long long s = 1, t = 0;\n            long long x = a, y\
-    \ = n;\n            while (y){\n                auto q = x / y;\n            \
-    \    swap(x -= q * y, y);\n                swap(s -= q * t, t);\n            }\n\
-    \n            return Modulo(s, n);\n        }\n\n        // include?\n       \
-    \ bool is_member(ll x) const { return safe_mod(x - a, n) == 0; }\n\n        bool\
-    \ is_zero() const { return is_member(0); }\n\n        // \u6BD4\u8F03\n      \
-    \  friend bool operator==(const Modulo &x, const Modulo &y) { return x.a==y.a;\
-    \ }\n        friend bool operator==(const Modulo &x, const long long &a) { return\
-    \ (x.a - a) % x.n == 0; }\n        friend bool operator==(const long long &a,\
-    \ const Modulo &x) { return (a - x.a) % x.n == 0; }\n\n        friend bool operator!=(const\
-    \ Modulo &x, const Modulo &y) { return x.a != y.a; }\n        friend bool operator!=(const\
-    \ Modulo &x, const long long &a) { return (x.a - a)% x.n != 0; }\n        friend\
-    \ bool operator!=(const long long &a, const Modulo &x) { return (a - x.a)% x.n\
-    \ != 0; }\n\n        // \u5165\u529B\n        friend istream &operator>>(istream\
-    \ &is, Modulo &x) {\n            long long b, m;\n            is >> b >> m;\n\
-    \            x = Modulo(b, m);\n            return (is);\n        }\n\n      \
-    \  // \u51FA\u529B\n        friend ostream &operator<<(ostream &os, const Modulo\
-    \ &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n    };\n\n    Modulo\
-    \ pow(Modulo x, long long n) {\n        if (n < 0) { return pow(x, -n).inverse();\
-    \ }\n\n        return binary_power(x, n, Modulo(1, x.n));\n    }\n}\n#line 6 \"\
-    Modulo/Sqrt.hpp\"\n\nnamespace modulo {\n    /// @brief Legendre \u8A18\u53F7\
-    \ (A/p) \u3092\u6C42\u3081\u308B.\n    /// @param A\n    /// @return A = 0 \u306A\
+    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n\n  \
+    \          if (a >= y.a) { a -= y.a; }\n            else { a += n - y.a; }\n \
+    \           return *this;\n        }\n\n        Modulo& operator-=(const long\
+    \ long &y) { return (*this) -= Modulo(y, n); }\n\n        friend Modulo operator-(const\
+    \ Modulo &x, const Modulo &y) { return Modulo(x) -= y; }\n        friend Modulo\
+    \ operator-(const Modulo &x, const long long &a) { return x - Modulo(a, x.n);\
+    \ }\n        friend Modulo operator-(const long long &a, const Modulo &x) { return\
+    \ Modulo(a, x.n) - x; }\n\n        // \u4E57\u6CD5\n        Modulo& operator*=(const\
+    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n\n  \
+    \          a = mul_mod(a, y.a, n);\n            return *this;\n        }\n\n \
+    \       Modulo& operator*=(const long long &y) { return (*this) *= Modulo(y, n);\
+    \ }\n\n        friend Modulo operator*(const Modulo &x, const Modulo &y) { return\
+    \ Modulo(x) *= y; }\n        friend Modulo operator*(const Modulo &x, const long\
+    \ long &a) { return x * Modulo(a, x.n); }\n        friend Modulo operator*(const\
+    \ long long &a, const Modulo &x) { return Modulo(a, x.n) * x; }\n\n        //\
+    \ \u9664\u6CD5\n        Modulo& operator/=(const Modulo &y) {\n            if\
+    \ (n != y.n) { throw DifferentModulus(); }\n            return (*this) *= y.inverse();\n\
+    \        }\n\n        Modulo& operator/=(const long long &y) { return (*this)\
+    \ /= Modulo(y, n); }\n\n        friend Modulo operator/(const Modulo &x, const\
+    \ Modulo &y) { return Modulo(x) /= y; }\n        friend Modulo operator/(const\
+    \ Modulo &x, const long long &a) { return x / Modulo(a, x.n); }\n        friend\
+    \ Modulo operator/(const long long &a, const Modulo &x) { return Modulo(a, x.n)\
+    \ / x; }\n\n        // \u9000\u5316: \u6CD5\u3092 n \u306E\u7D04\u6570 m \u306B\
+    \u843D\u3068\u3059.\n        Modulo& degenerate(const long long m) {\n       \
+    \     assert(m > 0 && n % m == 0);\n\n            a %= m; n = m;\n           \
+    \ return *this;\n        }\n\n        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\
+    \n        bool invertible() const { return gcd(a, n) == 1; }\n\n        Modulo\
+    \ inverse() const {\n            unless (invertible()) { throw NotInvertible();\
+    \ }\n\n            const auto [s, _, g] = Extended_Euclid(a, n);\n           \
+    \ return Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\
+    \u985E\u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const\
+    \ { return safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a ==\
+    \ 0; }\n\n        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\
+    \u3048\u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\
+    \u51FA\u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const\
+    \ Modulo &y) = default;\n        friend bool operator==(const Modulo &x, const\
+    \ long long &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n      \
+    \  friend istream &operator>>(istream &is, Modulo &x) {\n            long long\
+    \ b, m;\n            is >> b >> m;\n            x = Modulo(b, m);\n          \
+    \  return is;\n        }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
+    \ &os, const Modulo &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n\
+    \    };\n\n    Modulo pow(const Modulo &x, const long long n) {\n        if (n\
+    \ < 0) { return pow(x.inverse(), -n); }\n\n        return binary_power(x, n, Modulo(1,\
+    \ x.n));\n    }\n}\n#line 6 \"Modulo/Sqrt.hpp\"\n\nnamespace modulo {\n    ///\
+    \ @brief Legendre \u8A18\u53F7 (A/p) \u3092\u6C42\u3081\u308B. \u305F\u3060\u3057\
+    , \u6CD5 p = A.n \u306F\u7D20\u6570\u3068\u3059\u308B.\n    /// @param A\n   \
+    \ /// @return A = 0 \u306A\u3089\u3070 0, A \u304C\u5E73\u65B9\u5270\u4F59\u306A\
+    \u3089\u3070 1, A \u304C\u5E73\u65B9\u975E\u5270\u4F59\u306A\u3089\u3070 -1.\n\
+    \    int Legendre(const Modulo &A) {\n        if (A.is_zero()) return 0;\n\n \
+    \       return pow(A, (A.n - 1) / 2).is_member(1) ? 1 : -1;\n    }\n\n    ///\
+    \ @brief X * X = A \u3092\u6E80\u305F\u3059 X \u3092 1 \u3064\u6C42\u3081\u308B\
+    . \u305F\u3060\u3057, \u6CD5 p = A.n \u306F\u7D20\u6570\u3068\u3059\u308B.\n \
+    \   /// @param A\n    /// @return X * X = A \u3092\u6E80\u305F\u3059 X \u306E\u3069\
+    \u308C\u304B 1 \u3064. \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F nullopt.\n\
+    \    optional<Modulo> Sqrt(const Modulo &A) {\n        if (Legendre(A) == -1)\
+    \ return nullopt;\n\n        const ll p = A.n;\n        if (A.is_zero()) return\
+    \ A;\n        else if (p == 2) return A;\n        else if (p % 4 == 3) return\
+    \ pow(A, (p + 1) / 4);\n        else if (p % 8 == 5) {\n            if (pow(A,\
+    \ (p - 1) / 4).is_member(1)) return pow(A, (p + 3) / 8);\n            else return\
+    \ pow(Modulo(2, p), (p - 1) / 4) * pow(A, (p + 3) / 8);\n        }\n\n       \
+    \ ll q = p - 1, s = 0;\n        while (is_even(q)) { q >>= 1; s++; }\n\n     \
+    \   random_device device;\n        Modulo z;\n        while (true) {\n       \
+    \     z = Modulo(device(), p);\n            if (Legendre(z) == -1) break;\n  \
+    \      }\n\n        int m = s;\n        Modulo c = pow(z, q), t = pow(A, q), x\
+    \ = pow(A, (q + 1) / 2);\n        while (m > 1) {\n            unless (pow(t,\
+    \ intpow(2, m - 2)).is_member(1)) {\n                tie (t, x) = make_pair(c\
+    \ * c * t, c * x);\n            }\n\n            c *= c;\n            m --;\n\
+    \        }\n\n        return x;\n    }\n}\n"
+  code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Sqrt.hpp\n\
+    \n#include\"Modulo.hpp\"\n\nnamespace modulo {\n    /// @brief Legendre \u8A18\
+    \u53F7 (A/p) \u3092\u6C42\u3081\u308B. \u305F\u3060\u3057, \u6CD5 p = A.n \u306F\
+    \u7D20\u6570\u3068\u3059\u308B.\n    /// @param A\n    /// @return A = 0 \u306A\
     \u3089\u3070 0, A \u304C\u5E73\u65B9\u5270\u4F59\u306A\u3089\u3070 1, A \u304C\
     \u5E73\u65B9\u975E\u5270\u4F59\u306A\u3089\u3070 -1.\n    int Legendre(const Modulo\
     \ &A) {\n        if (A.is_zero()) return 0;\n\n        return pow(A, (A.n - 1)\
     \ / 2).is_member(1) ? 1 : -1;\n    }\n\n    /// @brief X * X = A \u3092\u6E80\u305F\
-    \u3059 Y \u3092 1 \u3064\u6C42\u3081\u308B. \u5B58\u5728\u3057\u306A\u3044\u5834\
-    \u5408\u306F NotExist \u4F8B\u5916\u3092 raise.\n    /// @param A\n    /// @return\
-    \ X * X = A \u3092\u6E80\u305F\u3059 Y \u306E\u3069\u308C\u304B 1 \u3064\n   \
-    \ optional<Modulo> Sqrt(const Modulo &A) {\n        if (Legendre(A) == -1) return\
-    \ nullopt;\n\n        ll p = A.n;\n        if (A.is_zero()) return A;\n      \
-    \  else if (p == 2) return A;\n        else if (p % 4 == 3) return pow(A, (p +\
-    \ 1) / 4);\n        else if (p % 8 == 5) {\n            if (pow(A, (p - 1) / 4).is_member(1))\
-    \ return pow(A, (p + 3) / 8);\n            else return pow(Modulo(2, p), (p -\
-    \ 1) / 4) * pow(A, (p + 3) / 8);\n        }\n\n        ll q = p - 1, s = 0;\n\
-    \        while (safe_mod(q, 2) == 0) { q >>= 1; s++; }\n\n        random_device\
-    \ device;\n        Modulo z;\n        while (true) {\n            z = Modulo(device(),\
-    \ p);\n            if (Legendre(z) == -1) break;\n        }\n\n        int m =\
-    \ s;\n        Modulo c = pow(z, q), t = pow(A, q), x = pow(A, (q + 1) / 2);\n\
-    \        while (m > 1) {\n            unless (pow(t, intpow(2, m - 2)).is_member(1))\
-    \ {\n                tie (t, x) = make_pair(c * c * t, c * x);\n            }\n\
-    \n            c *= c;\n            m --;\n        }\n\n        return x;\n   \
-    \ }\n}\n"
-  code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Sqrt.hpp\n\
-    \n#include\"Modulo.hpp\"\n\nnamespace modulo {\n    /// @brief Legendre \u8A18\
-    \u53F7 (A/p) \u3092\u6C42\u3081\u308B.\n    /// @param A\n    /// @return A =\
-    \ 0 \u306A\u3089\u3070 0, A \u304C\u5E73\u65B9\u5270\u4F59\u306A\u3089\u3070 1,\
-    \ A \u304C\u5E73\u65B9\u975E\u5270\u4F59\u306A\u3089\u3070 -1.\n    int Legendre(const\
-    \ Modulo &A) {\n        if (A.is_zero()) return 0;\n\n        return pow(A, (A.n\
-    \ - 1) / 2).is_member(1) ? 1 : -1;\n    }\n\n    /// @brief X * X = A \u3092\u6E80\
-    \u305F\u3059 Y \u3092 1 \u3064\u6C42\u3081\u308B. \u5B58\u5728\u3057\u306A\u3044\
-    \u5834\u5408\u306F NotExist \u4F8B\u5916\u3092 raise.\n    /// @param A\n    ///\
-    \ @return X * X = A \u3092\u6E80\u305F\u3059 Y \u306E\u3069\u308C\u304B 1 \u3064\
-    \n    optional<Modulo> Sqrt(const Modulo &A) {\n        if (Legendre(A) == -1)\
-    \ return nullopt;\n\n        ll p = A.n;\n        if (A.is_zero()) return A;\n\
-    \        else if (p == 2) return A;\n        else if (p % 4 == 3) return pow(A,\
-    \ (p + 1) / 4);\n        else if (p % 8 == 5) {\n            if (pow(A, (p - 1)\
-    \ / 4).is_member(1)) return pow(A, (p + 3) / 8);\n            else return pow(Modulo(2,\
-    \ p), (p - 1) / 4) * pow(A, (p + 3) / 8);\n        }\n\n        ll q = p - 1,\
-    \ s = 0;\n        while (safe_mod(q, 2) == 0) { q >>= 1; s++; }\n\n        random_device\
-    \ device;\n        Modulo z;\n        while (true) {\n            z = Modulo(device(),\
-    \ p);\n            if (Legendre(z) == -1) break;\n        }\n\n        int m =\
-    \ s;\n        Modulo c = pow(z, q), t = pow(A, q), x = pow(A, (q + 1) / 2);\n\
-    \        while (m > 1) {\n            unless (pow(t, intpow(2, m - 2)).is_member(1))\
-    \ {\n                tie (t, x) = make_pair(c * c * t, c * x);\n            }\n\
-    \n            c *= c;\n            m --;\n        }\n\n        return x;\n   \
-    \ }\n}\n"
+    \u3059 X \u3092 1 \u3064\u6C42\u3081\u308B. \u305F\u3060\u3057, \u6CD5 p = A.n\
+    \ \u306F\u7D20\u6570\u3068\u3059\u308B.\n    /// @param A\n    /// @return X *\
+    \ X = A \u3092\u6E80\u305F\u3059 X \u306E\u3069\u308C\u304B 1 \u3064. \u5B58\u5728\
+    \u3057\u306A\u3044\u5834\u5408\u306F nullopt.\n    optional<Modulo> Sqrt(const\
+    \ Modulo &A) {\n        if (Legendre(A) == -1) return nullopt;\n\n        const\
+    \ ll p = A.n;\n        if (A.is_zero()) return A;\n        else if (p == 2) return\
+    \ A;\n        else if (p % 4 == 3) return pow(A, (p + 1) / 4);\n        else if\
+    \ (p % 8 == 5) {\n            if (pow(A, (p - 1) / 4).is_member(1)) return pow(A,\
+    \ (p + 3) / 8);\n            else return pow(Modulo(2, p), (p - 1) / 4) * pow(A,\
+    \ (p + 3) / 8);\n        }\n\n        ll q = p - 1, s = 0;\n        while (is_even(q))\
+    \ { q >>= 1; s++; }\n\n        random_device device;\n        Modulo z;\n    \
+    \    while (true) {\n            z = Modulo(device(), p);\n            if (Legendre(z)\
+    \ == -1) break;\n        }\n\n        int m = s;\n        Modulo c = pow(z, q),\
+    \ t = pow(A, q), x = pow(A, (q + 1) / 2);\n        while (m > 1) {\n         \
+    \   unless (pow(t, intpow(2, m - 2)).is_member(1)) {\n                tie (t,\
+    \ x) = make_pair(c * c * t, c * x);\n            }\n\n            c *= c;\n  \
+    \          m --;\n        }\n\n        return x;\n    }\n}\n"
   dependsOn:
   - Modulo/Modulo.hpp
   - template/template.hpp
@@ -377,13 +413,15 @@ data:
   - template/macro.hpp
   - template/bitop.hpp
   - template/exception.hpp
+  - Math/Extended_Euclid.hpp
   isVerificationFile: false
   path: Modulo/Sqrt.hpp
   requiredBy: []
-  timestamp: '2026-12-31 11:09:14+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  timestamp: '2026-12-31 11:32:43+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
+  - verify/original/Modulo.test.cpp
 documentation_of: Modulo/Sqrt.hpp
 layout: document
 title: "\u5E73\u65B9\u6839 mod"
@@ -408,9 +446,24 @@ int Legendre(const Modulo &A)
     * $A = 0$ のときは $\left(\frac{a}{P}\right) = 0$.
     * $A \neq 0$ かつ, $A$ が平方剰余のときは $\left(\frac{a}{P}\right) = 1$.
     * $A$ が平方非剰余のときは $\left(\frac{a}{P}\right) = -1$.
+* **制約**
+    * $A$ の法 $P$ は素数.
+* **計算量**: $O(\log P)$ 時間.
+
+### Sqrt
+
+```cpp
+optional<Modulo> Sqrt(const Modulo &A)
+```
+
+* $X^2 = A$ を満たす $X \in \mathbb{Z}/P\mathbb{Z}$ を $1$ つ求める. 存在しない場合は `nullopt` を返す.
+* **制約**
+    * $A$ の法 $P$ は素数.
+* **計算量**: $P - 1 = 2^s q ~ (q \text{ は奇数})$ として, 期待 $O(s^2 + \log P)$ 時間.
 
 ## History
 
 |日付|内容|
 |:---:|:---:|
+|2026/12/21| `Sqrt` の説明を追加 |
 |2026/01/01|Sqrt 関連メソッド実装|

@@ -1,47 +1,50 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
+    path: Math/Extended_Euclid.hpp
+    title: "\u62E1\u5F35 Euclid \u306E\u4E92\u9664\u6CD5"
+  - icon: ':heavy_check_mark:'
     path: template/bitop.hpp
     title: template/bitop.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/exception.hpp
     title: template/exception.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/inout.hpp
     title: template/inout.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/macro.hpp
     title: template/macro.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/math.hpp
     title: template/math.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/template.hpp
     title: template/template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Modulo/Composite.hpp
     title: "\u5270\u4F59\u985E\u306E\u5408\u6210"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Modulo/Discrete_Log.hpp
     title: "\u96E2\u6563\u5BFE\u6570\u554F\u984C"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Modulo/Garner.hpp
     title: Garner
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Modulo/Order.hpp
     title: "\u5270\u4F59\u985E\u306E\u6307\u6570"
   - icon: ':warning:'
     path: Modulo/Solve.hpp
     title: "\u5408\u540C\u65B9\u7A0B\u5F0F"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Modulo/Sqrt.hpp
     title: "\u5E73\u65B9\u6839 mod"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: Modulo/Tower.hpp
     title: "\u6307\u6570\u30BF\u30EF\u30FC"
   _extendedVerifiedWith:
@@ -49,29 +52,32 @@ data:
     path: verify/original/Composite.test.cpp
     title: verify/original/Composite.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Modulo.test.cpp
+    title: verify/original/Modulo.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/original/Tower.test.cpp
     title: verify/original/Tower.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
     title: verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
     title: verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
     title: verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/187.test.cpp
     title: verify/yukicoder/187.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/2558.test.cpp
     title: verify/yukicoder/2558.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/Modulo_Order.test.cpp
     title: verify/yukicoder/Modulo_Order.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Modulo.hpp
@@ -296,131 +302,169 @@ data:
     \  public:\n    NotExist() : message(\"\u6C42\u3081\u3088\u3046\u3068\u3057\u3066\
     \u3044\u305F\u3082\u306E\u306F\u5B58\u5728\u3057\u307E\u305B\u3093.\") {}\n\n\
     \    const char* what() const noexcept override {\n        return message.c_str();\n\
-    \    }\n};\n#line 6 \"Modulo/Modulo.hpp\"\n\nnamespace modulo {\n    class DifferentModulus\
-    \ : public exception {\n        public: // public\u306B\u6307\u5B9A\n        const\
-    \ char* what() const noexcept override { return \"\u7570\u306A\u308B\u6CD5\u540C\
-    \u58EB\u306E\u56DB\u5247\u6F14\u7B97\u3067\u3059\"; }\n    };\n\n    struct Modulo\
-    \ {\n        long long a, n;\n\n        public:\n        // \u521D\u671F\u5316\
-    \n        Modulo(): a(0), n(1) {}\n        Modulo(long long a, long long n): a((a\
-    \ % n + n) % n), n(n) {}\n\n        // \u30DE\u30A4\u30CA\u30B9\u5143\n      \
-    \  Modulo operator-() const { return Modulo(-a, n); }\n\n        // \u52A0\u6CD5\
-    \n        Modulo& operator+=(const Modulo &y) {\n            if (n != y.n) { throw\
-    \ DifferentModulus(); }\n    \n            if ((a += y.a) >= n) a -= n;\n    \
-    \        return *this;\n        }\n\n        Modulo& operator+=(const long long\
-    \ &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
-    \ Modulo &x, const Modulo &y) { return Modulo(x) += y ; }\n        friend Modulo\
+    \    }\n};\n#line 2 \"Math/Extended_Euclid.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Math/Extended_Euclid.hpp\n\
+    \n#line 6 \"Math/Extended_Euclid.hpp\"\n\n// a x + b y = gcd(a, b) \u3092\u6E80\
+    \u305F\u3059\u6574\u6570\u306E\u7D44 (x, y) \u3068 gcd(a, b) (>= 0) \u3092, \u62E1\
+    \u5F35 Euclid \u306E\u4E92\u9664\u6CD5\u306B\u3088\u308A\u6C42\u3081\u308B. \u8FD4\
+    \u308A\u5024\u306F (x, y, gcd(a, b)).\n// T \u306F\u7B26\u53F7\u4ED8\u304D\u6574\
+    \u6570\u578B\u3067, a, b \u306F T \u306E\u6700\u5C0F\u5024\u3067\u306F\u306A\u3044\
+    \u3068\u3059\u308B.\ntemplate<integral T>\ntuple<T, T, T> Extended_Euclid(T a,\
+    \ T b) {\n    // |a|, |b| \u306B\u5BFE\u3057\u3066\u8A08\u7B97\u3057, \u6700\u5F8C\
+    \u306B x, y \u306E\u7B26\u53F7\u3092 a, b \u306E\u7B26\u53F7\u306B\u5408\u308F\
+    \u305B\u308B.\n    const bool a_negative = is_negative(a), b_negative = is_negative(b);\n\
+    \    if (a_negative) { a = -a; }\n    if (b_negative) { b = -b; }\n\n    // \u4E0D\
+    \u5909\u6761\u4EF6: (\u5143\u306E |a|) * s + (\u5143\u306E |b|) * u = a, (\u5143\
+    \u306E |a|) * t + (\u5143\u306E |b|) * v = b.\n    T s = 1, t = 0, u = 0, v =\
+    \ 1;\n    while (b) {\n        T q = a / b;\n        tie(a, b) = make_pair(b,\
+    \ a - q * b);\n        tie(s, t) = make_pair(t, s - q * t);\n        tie(u, v)\
+    \ = make_pair(v, u - q * v);\n    }\n\n    if (a_negative) { s = -s; }\n    if\
+    \ (b_negative) { u = -u; }\n\n    return make_tuple(s, u, a);\n}\n#line 7 \"Modulo/Modulo.hpp\"\
+    \n\nnamespace modulo {\n    class DifferentModulus : public exception {\n    \
+    \    public:\n        const char* what() const noexcept override { return \"\u7570\
+    \u306A\u308B\u6CD5\u540C\u58EB\u306E\u56DB\u5247\u6F14\u7B97\u3067\u3059\"; }\n\
+    \    };\n\n    class NotInvertible : public exception {\n        public:\n   \
+    \     const char* what() const noexcept override { return \"\u53EF\u9006\u3067\
+    \u306F\u306A\u3044\u5143\u306E\u9006\u5143\u3092\u6C42\u3081\u3088\u3046\u3068\
+    \u3057\u307E\u3057\u305F\"; }\n    };\n\n    // a * b \u3092 m \u3067\u5272\u3063\
+    \u305F\u4F59\u308A\u3092\u6C42\u3081\u308B (0 <= a, b < m < 2^63).\n    ll mul_mod(const\
+    \ ll a, const ll b, const ll m) {\n        // a, b < m <= 2^32 \u306A\u3089\u3070\
+    \u7A4D\u304C 64 bit \u306B\u53CE\u307E\u308B\u306E\u3067, \u9045\u3044 128 bit\
+    \ \u306E\u5270\u4F59\u3092\u907F\u3051\u308B.\n        if (m <= (1LL << 32)) {\
+    \ return static_cast<ll>(static_cast<uint64_t>(a) * static_cast<uint64_t>(b) %\
+    \ static_cast<uint64_t>(m)); }\n\n        return static_cast<ll>(static_cast<__int128>(a)\
+    \ * b % m);\n    }\n\n    struct Modulo {\n        long long a, n;\n\n       \
+    \ // \u521D\u671F\u5316\n        Modulo(): a(0), n(1) {}\n        explicit Modulo(long\
+    \ long a, long long n): a(safe_mod(a, n)), n(n) {}\n\n        // \u30DE\u30A4\u30CA\
+    \u30B9\u5143\n        Modulo operator-() const { return Modulo(0, n) -= *this;\
+    \ }\n\n        // \u52A0\u6CD5\n        Modulo& operator+=(const Modulo &y) {\n\
+    \            if (n != y.n) { throw DifferentModulus(); }\n\n            // a +\
+    \ y.a \u306F n \u304C\u5927\u304D\u3044\u3068\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\
+    \u30FC\u3059\u308B\u306E\u3067, n - y.a \u3068\u6BD4\u8F03\u3059\u308B.\n    \
+    \        if (a >= n - y.a) { a -= n - y.a; }\n            else { a += y.a; }\n\
+    \            return *this;\n        }\n\n        Modulo& operator+=(const long\
+    \ long &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
+    \ Modulo &x, const Modulo &y) { return Modulo(x) += y; }\n        friend Modulo\
     \ operator+(const Modulo &x, const long long &a) { return x + Modulo(a, x.n);\
     \ }\n        friend Modulo operator+(const long long &a, const Modulo &x) { return\
     \ Modulo(a, x.n) + x; }\n\n        // \u6E1B\u6CD5\n        Modulo& operator-=(const\
-    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n    \
-    \        if ((a += (n - y.a)) >= n) a -= n;\n            return *this;\n     \
-    \   }\n\n        Modulo& operator-=(const long long &y) { return (*this) -= Modulo(y,\
-    \ n); }\n\n        friend Modulo operator-(const Modulo &x, const Modulo &y) {\
-    \ return Modulo(x) -= y; }\n        friend Modulo operator-(const Modulo &x, const\
-    \ long long &a) { return x - Modulo(a, x.n); }\n        friend Modulo operator-(const\
-    \ long long &a, const Modulo &x) { return Modulo(a, x.n) - x; }\n\n        //\
-    \ \u4E57\u6CD5\n        Modulo& operator*=(const Modulo &y) {\n            if\
-    \ (n != y.n) { throw DifferentModulus(); }\n            (a *= y.a) %= n;\n   \
-    \         return *this;\n        }\n\n        Modulo& operator*=(const long long\
-    \ &y){return (*this) *= Modulo(y, n); }\n\n        friend Modulo operator*(const\
-    \ Modulo &x, const Modulo &y) { return Modulo(x) *= y; }\n        friend Modulo\
-    \ operator*(const Modulo &x, const long long &a) { return x * Modulo(a,x.n); }\n\
-    \        friend Modulo operator*(const long long &a, const Modulo &x) { return\
-    \ Modulo(a, x.n) * x; }\n\n        // \u9664\u6CD5\n        Modulo& operator/=(const\
-    \ Modulo &y){\n            if (n != y.n) { throw DifferentModulus(); }\n     \
-    \       return (*this) *= y.inverse();\n        }\n\n        Modulo& operator/=(const\
-    \ long long &y) {return (*this ) /= Modulo(y, n); }\n\n        friend Modulo operator/(const\
-    \ Modulo &x, const Modulo &y) { return Modulo(x) /= y; }\n        friend Modulo\
-    \ operator/(const Modulo &x, const long long &a) { return x / Modulo(a, x.n);\
-    \ }\n        friend Modulo operator/(const long long &a, const Modulo &x) { return\
-    \ Modulo(a, x.n) / x; }\n\n        // \u9000\u5316\n        Modulo& degenerate(const\
-    \ int m){\n            a %= m; n = m;\n            return *this;\n        }\n\n\
-    \        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\n        bool invertible()\
-    \ const {\n            long long x = a, y = n;\n            while (y) { swap(x\
-    \ = x % y, y); }\n            return x == 1;\n        }\n\n        Modulo inverse()\
-    \ const{\n            long long s = 1, t = 0;\n            long long x = a, y\
-    \ = n;\n            while (y){\n                auto q = x / y;\n            \
-    \    swap(x -= q * y, y);\n                swap(s -= q * t, t);\n            }\n\
-    \n            return Modulo(s, n);\n        }\n\n        // include?\n       \
-    \ bool is_member(ll x) const { return safe_mod(x - a, n) == 0; }\n\n        bool\
-    \ is_zero() const { return is_member(0); }\n\n        // \u6BD4\u8F03\n      \
-    \  friend bool operator==(const Modulo &x, const Modulo &y) { return x.a==y.a;\
-    \ }\n        friend bool operator==(const Modulo &x, const long long &a) { return\
-    \ (x.a - a) % x.n == 0; }\n        friend bool operator==(const long long &a,\
-    \ const Modulo &x) { return (a - x.a) % x.n == 0; }\n\n        friend bool operator!=(const\
-    \ Modulo &x, const Modulo &y) { return x.a != y.a; }\n        friend bool operator!=(const\
-    \ Modulo &x, const long long &a) { return (x.a - a)% x.n != 0; }\n        friend\
-    \ bool operator!=(const long long &a, const Modulo &x) { return (a - x.a)% x.n\
-    \ != 0; }\n\n        // \u5165\u529B\n        friend istream &operator>>(istream\
-    \ &is, Modulo &x) {\n            long long b, m;\n            is >> b >> m;\n\
-    \            x = Modulo(b, m);\n            return (is);\n        }\n\n      \
-    \  // \u51FA\u529B\n        friend ostream &operator<<(ostream &os, const Modulo\
-    \ &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n    };\n\n    Modulo\
-    \ pow(Modulo x, long long n) {\n        if (n < 0) { return pow(x, -n).inverse();\
-    \ }\n\n        return binary_power(x, n, Modulo(1, x.n));\n    }\n}\n"
+    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n\n  \
+    \          if (a >= y.a) { a -= y.a; }\n            else { a += n - y.a; }\n \
+    \           return *this;\n        }\n\n        Modulo& operator-=(const long\
+    \ long &y) { return (*this) -= Modulo(y, n); }\n\n        friend Modulo operator-(const\
+    \ Modulo &x, const Modulo &y) { return Modulo(x) -= y; }\n        friend Modulo\
+    \ operator-(const Modulo &x, const long long &a) { return x - Modulo(a, x.n);\
+    \ }\n        friend Modulo operator-(const long long &a, const Modulo &x) { return\
+    \ Modulo(a, x.n) - x; }\n\n        // \u4E57\u6CD5\n        Modulo& operator*=(const\
+    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n\n  \
+    \          a = mul_mod(a, y.a, n);\n            return *this;\n        }\n\n \
+    \       Modulo& operator*=(const long long &y) { return (*this) *= Modulo(y, n);\
+    \ }\n\n        friend Modulo operator*(const Modulo &x, const Modulo &y) { return\
+    \ Modulo(x) *= y; }\n        friend Modulo operator*(const Modulo &x, const long\
+    \ long &a) { return x * Modulo(a, x.n); }\n        friend Modulo operator*(const\
+    \ long long &a, const Modulo &x) { return Modulo(a, x.n) * x; }\n\n        //\
+    \ \u9664\u6CD5\n        Modulo& operator/=(const Modulo &y) {\n            if\
+    \ (n != y.n) { throw DifferentModulus(); }\n            return (*this) *= y.inverse();\n\
+    \        }\n\n        Modulo& operator/=(const long long &y) { return (*this)\
+    \ /= Modulo(y, n); }\n\n        friend Modulo operator/(const Modulo &x, const\
+    \ Modulo &y) { return Modulo(x) /= y; }\n        friend Modulo operator/(const\
+    \ Modulo &x, const long long &a) { return x / Modulo(a, x.n); }\n        friend\
+    \ Modulo operator/(const long long &a, const Modulo &x) { return Modulo(a, x.n)\
+    \ / x; }\n\n        // \u9000\u5316: \u6CD5\u3092 n \u306E\u7D04\u6570 m \u306B\
+    \u843D\u3068\u3059.\n        Modulo& degenerate(const long long m) {\n       \
+    \     assert(m > 0 && n % m == 0);\n\n            a %= m; n = m;\n           \
+    \ return *this;\n        }\n\n        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\
+    \n        bool invertible() const { return gcd(a, n) == 1; }\n\n        Modulo\
+    \ inverse() const {\n            unless (invertible()) { throw NotInvertible();\
+    \ }\n\n            const auto [s, _, g] = Extended_Euclid(a, n);\n           \
+    \ return Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\
+    \u985E\u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const\
+    \ { return safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a ==\
+    \ 0; }\n\n        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\
+    \u3048\u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\
+    \u51FA\u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const\
+    \ Modulo &y) = default;\n        friend bool operator==(const Modulo &x, const\
+    \ long long &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n      \
+    \  friend istream &operator>>(istream &is, Modulo &x) {\n            long long\
+    \ b, m;\n            is >> b >> m;\n            x = Modulo(b, m);\n          \
+    \  return is;\n        }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
+    \ &os, const Modulo &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n\
+    \    };\n\n    Modulo pow(const Modulo &x, const long long n) {\n        if (n\
+    \ < 0) { return pow(x.inverse(), -n); }\n\n        return binary_power(x, n, Modulo(1,\
+    \ x.n));\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Modulo.hpp\n\
-    \n#include\"../template/template.hpp\"\n\nnamespace modulo {\n    class DifferentModulus\
-    \ : public exception {\n        public: // public\u306B\u6307\u5B9A\n        const\
-    \ char* what() const noexcept override { return \"\u7570\u306A\u308B\u6CD5\u540C\
-    \u58EB\u306E\u56DB\u5247\u6F14\u7B97\u3067\u3059\"; }\n    };\n\n    struct Modulo\
-    \ {\n        long long a, n;\n\n        public:\n        // \u521D\u671F\u5316\
-    \n        Modulo(): a(0), n(1) {}\n        Modulo(long long a, long long n): a((a\
-    \ % n + n) % n), n(n) {}\n\n        // \u30DE\u30A4\u30CA\u30B9\u5143\n      \
-    \  Modulo operator-() const { return Modulo(-a, n); }\n\n        // \u52A0\u6CD5\
-    \n        Modulo& operator+=(const Modulo &y) {\n            if (n != y.n) { throw\
-    \ DifferentModulus(); }\n    \n            if ((a += y.a) >= n) a -= n;\n    \
-    \        return *this;\n        }\n\n        Modulo& operator+=(const long long\
-    \ &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
-    \ Modulo &x, const Modulo &y) { return Modulo(x) += y ; }\n        friend Modulo\
+    \n#include\"../template/template.hpp\"\n#include \"../Math/Extended_Euclid.hpp\"\
+    \n\nnamespace modulo {\n    class DifferentModulus : public exception {\n    \
+    \    public:\n        const char* what() const noexcept override { return \"\u7570\
+    \u306A\u308B\u6CD5\u540C\u58EB\u306E\u56DB\u5247\u6F14\u7B97\u3067\u3059\"; }\n\
+    \    };\n\n    class NotInvertible : public exception {\n        public:\n   \
+    \     const char* what() const noexcept override { return \"\u53EF\u9006\u3067\
+    \u306F\u306A\u3044\u5143\u306E\u9006\u5143\u3092\u6C42\u3081\u3088\u3046\u3068\
+    \u3057\u307E\u3057\u305F\"; }\n    };\n\n    // a * b \u3092 m \u3067\u5272\u3063\
+    \u305F\u4F59\u308A\u3092\u6C42\u3081\u308B (0 <= a, b < m < 2^63).\n    ll mul_mod(const\
+    \ ll a, const ll b, const ll m) {\n        // a, b < m <= 2^32 \u306A\u3089\u3070\
+    \u7A4D\u304C 64 bit \u306B\u53CE\u307E\u308B\u306E\u3067, \u9045\u3044 128 bit\
+    \ \u306E\u5270\u4F59\u3092\u907F\u3051\u308B.\n        if (m <= (1LL << 32)) {\
+    \ return static_cast<ll>(static_cast<uint64_t>(a) * static_cast<uint64_t>(b) %\
+    \ static_cast<uint64_t>(m)); }\n\n        return static_cast<ll>(static_cast<__int128>(a)\
+    \ * b % m);\n    }\n\n    struct Modulo {\n        long long a, n;\n\n       \
+    \ // \u521D\u671F\u5316\n        Modulo(): a(0), n(1) {}\n        explicit Modulo(long\
+    \ long a, long long n): a(safe_mod(a, n)), n(n) {}\n\n        // \u30DE\u30A4\u30CA\
+    \u30B9\u5143\n        Modulo operator-() const { return Modulo(0, n) -= *this;\
+    \ }\n\n        // \u52A0\u6CD5\n        Modulo& operator+=(const Modulo &y) {\n\
+    \            if (n != y.n) { throw DifferentModulus(); }\n\n            // a +\
+    \ y.a \u306F n \u304C\u5927\u304D\u3044\u3068\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\
+    \u30FC\u3059\u308B\u306E\u3067, n - y.a \u3068\u6BD4\u8F03\u3059\u308B.\n    \
+    \        if (a >= n - y.a) { a -= n - y.a; }\n            else { a += y.a; }\n\
+    \            return *this;\n        }\n\n        Modulo& operator+=(const long\
+    \ long &y) { return (*this) += Modulo(y, n); }\n\n        friend Modulo operator+(const\
+    \ Modulo &x, const Modulo &y) { return Modulo(x) += y; }\n        friend Modulo\
     \ operator+(const Modulo &x, const long long &a) { return x + Modulo(a, x.n);\
     \ }\n        friend Modulo operator+(const long long &a, const Modulo &x) { return\
     \ Modulo(a, x.n) + x; }\n\n        // \u6E1B\u6CD5\n        Modulo& operator-=(const\
-    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n    \
-    \        if ((a += (n - y.a)) >= n) a -= n;\n            return *this;\n     \
-    \   }\n\n        Modulo& operator-=(const long long &y) { return (*this) -= Modulo(y,\
-    \ n); }\n\n        friend Modulo operator-(const Modulo &x, const Modulo &y) {\
-    \ return Modulo(x) -= y; }\n        friend Modulo operator-(const Modulo &x, const\
-    \ long long &a) { return x - Modulo(a, x.n); }\n        friend Modulo operator-(const\
-    \ long long &a, const Modulo &x) { return Modulo(a, x.n) - x; }\n\n        //\
-    \ \u4E57\u6CD5\n        Modulo& operator*=(const Modulo &y) {\n            if\
-    \ (n != y.n) { throw DifferentModulus(); }\n            (a *= y.a) %= n;\n   \
-    \         return *this;\n        }\n\n        Modulo& operator*=(const long long\
-    \ &y){return (*this) *= Modulo(y, n); }\n\n        friend Modulo operator*(const\
-    \ Modulo &x, const Modulo &y) { return Modulo(x) *= y; }\n        friend Modulo\
-    \ operator*(const Modulo &x, const long long &a) { return x * Modulo(a,x.n); }\n\
-    \        friend Modulo operator*(const long long &a, const Modulo &x) { return\
-    \ Modulo(a, x.n) * x; }\n\n        // \u9664\u6CD5\n        Modulo& operator/=(const\
-    \ Modulo &y){\n            if (n != y.n) { throw DifferentModulus(); }\n     \
-    \       return (*this) *= y.inverse();\n        }\n\n        Modulo& operator/=(const\
-    \ long long &y) {return (*this ) /= Modulo(y, n); }\n\n        friend Modulo operator/(const\
-    \ Modulo &x, const Modulo &y) { return Modulo(x) /= y; }\n        friend Modulo\
-    \ operator/(const Modulo &x, const long long &a) { return x / Modulo(a, x.n);\
-    \ }\n        friend Modulo operator/(const long long &a, const Modulo &x) { return\
-    \ Modulo(a, x.n) / x; }\n\n        // \u9000\u5316\n        Modulo& degenerate(const\
-    \ int m){\n            a %= m; n = m;\n            return *this;\n        }\n\n\
-    \        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\n        bool invertible()\
-    \ const {\n            long long x = a, y = n;\n            while (y) { swap(x\
-    \ = x % y, y); }\n            return x == 1;\n        }\n\n        Modulo inverse()\
-    \ const{\n            long long s = 1, t = 0;\n            long long x = a, y\
-    \ = n;\n            while (y){\n                auto q = x / y;\n            \
-    \    swap(x -= q * y, y);\n                swap(s -= q * t, t);\n            }\n\
-    \n            return Modulo(s, n);\n        }\n\n        // include?\n       \
-    \ bool is_member(ll x) const { return safe_mod(x - a, n) == 0; }\n\n        bool\
-    \ is_zero() const { return is_member(0); }\n\n        // \u6BD4\u8F03\n      \
-    \  friend bool operator==(const Modulo &x, const Modulo &y) { return x.a==y.a;\
-    \ }\n        friend bool operator==(const Modulo &x, const long long &a) { return\
-    \ (x.a - a) % x.n == 0; }\n        friend bool operator==(const long long &a,\
-    \ const Modulo &x) { return (a - x.a) % x.n == 0; }\n\n        friend bool operator!=(const\
-    \ Modulo &x, const Modulo &y) { return x.a != y.a; }\n        friend bool operator!=(const\
-    \ Modulo &x, const long long &a) { return (x.a - a)% x.n != 0; }\n        friend\
-    \ bool operator!=(const long long &a, const Modulo &x) { return (a - x.a)% x.n\
-    \ != 0; }\n\n        // \u5165\u529B\n        friend istream &operator>>(istream\
-    \ &is, Modulo &x) {\n            long long b, m;\n            is >> b >> m;\n\
-    \            x = Modulo(b, m);\n            return (is);\n        }\n\n      \
-    \  // \u51FA\u529B\n        friend ostream &operator<<(ostream &os, const Modulo\
-    \ &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n    };\n\n    Modulo\
-    \ pow(Modulo x, long long n) {\n        if (n < 0) { return pow(x, -n).inverse();\
-    \ }\n\n        return binary_power(x, n, Modulo(1, x.n));\n    }\n}\n"
+    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n\n  \
+    \          if (a >= y.a) { a -= y.a; }\n            else { a += n - y.a; }\n \
+    \           return *this;\n        }\n\n        Modulo& operator-=(const long\
+    \ long &y) { return (*this) -= Modulo(y, n); }\n\n        friend Modulo operator-(const\
+    \ Modulo &x, const Modulo &y) { return Modulo(x) -= y; }\n        friend Modulo\
+    \ operator-(const Modulo &x, const long long &a) { return x - Modulo(a, x.n);\
+    \ }\n        friend Modulo operator-(const long long &a, const Modulo &x) { return\
+    \ Modulo(a, x.n) - x; }\n\n        // \u4E57\u6CD5\n        Modulo& operator*=(const\
+    \ Modulo &y) {\n            if (n != y.n) { throw DifferentModulus(); }\n\n  \
+    \          a = mul_mod(a, y.a, n);\n            return *this;\n        }\n\n \
+    \       Modulo& operator*=(const long long &y) { return (*this) *= Modulo(y, n);\
+    \ }\n\n        friend Modulo operator*(const Modulo &x, const Modulo &y) { return\
+    \ Modulo(x) *= y; }\n        friend Modulo operator*(const Modulo &x, const long\
+    \ long &a) { return x * Modulo(a, x.n); }\n        friend Modulo operator*(const\
+    \ long long &a, const Modulo &x) { return Modulo(a, x.n) * x; }\n\n        //\
+    \ \u9664\u6CD5\n        Modulo& operator/=(const Modulo &y) {\n            if\
+    \ (n != y.n) { throw DifferentModulus(); }\n            return (*this) *= y.inverse();\n\
+    \        }\n\n        Modulo& operator/=(const long long &y) { return (*this)\
+    \ /= Modulo(y, n); }\n\n        friend Modulo operator/(const Modulo &x, const\
+    \ Modulo &y) { return Modulo(x) /= y; }\n        friend Modulo operator/(const\
+    \ Modulo &x, const long long &a) { return x / Modulo(a, x.n); }\n        friend\
+    \ Modulo operator/(const long long &a, const Modulo &x) { return Modulo(a, x.n)\
+    \ / x; }\n\n        // \u9000\u5316: \u6CD5\u3092 n \u306E\u7D04\u6570 m \u306B\
+    \u843D\u3068\u3059.\n        Modulo& degenerate(const long long m) {\n       \
+    \     assert(m > 0 && n % m == 0);\n\n            a %= m; n = m;\n           \
+    \ return *this;\n        }\n\n        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\
+    \n        bool invertible() const { return gcd(a, n) == 1; }\n\n        Modulo\
+    \ inverse() const {\n            unless (invertible()) { throw NotInvertible();\
+    \ }\n\n            const auto [s, _, g] = Extended_Euclid(a, n);\n           \
+    \ return Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\
+    \u985E\u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const\
+    \ { return safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a ==\
+    \ 0; }\n\n        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\
+    \u3048\u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\
+    \u51FA\u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const\
+    \ Modulo &y) = default;\n        friend bool operator==(const Modulo &x, const\
+    \ long long &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n      \
+    \  friend istream &operator>>(istream &is, Modulo &x) {\n            long long\
+    \ b, m;\n            is >> b >> m;\n            x = Modulo(b, m);\n          \
+    \  return is;\n        }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
+    \ &os, const Modulo &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n\
+    \    };\n\n    Modulo pow(const Modulo &x, const long long n) {\n        if (n\
+    \ < 0) { return pow(x.inverse(), -n); }\n\n        return binary_power(x, n, Modulo(1,\
+    \ x.n));\n    }\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -429,6 +473,7 @@ data:
   - template/macro.hpp
   - template/bitop.hpp
   - template/exception.hpp
+  - Math/Extended_Euclid.hpp
   isVerificationFile: false
   path: Modulo/Modulo.hpp
   requiredBy:
@@ -439,12 +484,13 @@ data:
   - Modulo/Sqrt.hpp
   - Modulo/Order.hpp
   - Modulo/Composite.hpp
-  timestamp: '2026-12-31 11:09:14+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  timestamp: '2026-12-31 11:32:43+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
   - verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
   - verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
+  - verify/original/Modulo.test.cpp
   - verify/original/Composite.test.cpp
   - verify/original/Tower.test.cpp
   - verify/yukicoder/187.test.cpp
@@ -452,8 +498,238 @@ data:
   - verify/yukicoder/2558.test.cpp
 documentation_of: Modulo/Modulo.hpp
 layout: document
-redirect_from:
-- /library/Modulo/Modulo.hpp
-- /library/Modulo/Modulo.hpp.html
-title: Modulo/Modulo.hpp
+title: "\u5270\u4F59\u985E"
 ---
+
+## Outline
+
+正の整数 $n$ と整数 $a$ に対して, 剰余類 $a + n \mathbb{Z} \in \mathbb{Z}/n\mathbb{Z}$ を表す型 `Modulo` を提供する.
+
+`modint` と異なり, 法 $n$ を値ごとに持つ. 法の異なる値どうしの演算は例外を送出する. 四則演算の途中の積は `__int128` で計算するので, $n \lt 2^{63}$ の範囲で正しく動作する.
+
+## Theory
+
+<div class="definition" markdown="1">
+
+定義 1
+---
+
+$n$ を正の整数とする. 整数 $x, y$ について, $x - y$ が $n$ の倍数であるとき, $x \equiv y \pmod{n}$ と書く. これは $\mathbb{Z}$ 上の同値関係であり, その同値類
+
+$$ a + n \mathbb{Z} := \lbrace a + nk \mid k \in \mathbb{Z} \rbrace $$
+
+を **剰余類** という. 剰余類全体の集合を $\mathbb{Z}/n\mathbb{Z}$ と書く.
+
+</div>
+
+<div class="proposition" markdown="1">
+
+命題 2
+---
+
+$n$ を正の整数とする.
+
+* (1) 任意の整数 $a$ に対して, $a + n \mathbb{Z} = r + n \mathbb{Z}$ を満たす整数 $r ~(0 \leq r \lt n)$ がただ一つ存在する.
+* (2) $\mathbb{Z}/n\mathbb{Z}$ 上の加法・乗法を
+
+$$ (a + n \mathbb{Z}) + (b + n \mathbb{Z}) := (a + b) + n \mathbb{Z}, \quad (a + n \mathbb{Z})(b + n \mathbb{Z}) := ab + n \mathbb{Z} $$
+
+で定めると, これらは代表元 $a, b$ の取り方によらない.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+* (1)
+
+$a$ を $n$ で割った商を $q$, 余りを $r$ とすると, $a = qn + r, ~ 0 \leq r \lt n$ であるから, $a \equiv r \pmod{n}$ である.
+
+また, $0 \leq r, r' \lt n$ かつ $r \equiv r' \pmod{n}$ ならば, $\lvert r - r' \rvert \lt n$ かつ $r - r'$ は $n$ の倍数であるから, $r = r'$ である.
+
+* (2)
+
+$a \equiv a', b \equiv b' \pmod{n}$ とすると, 整数 $s, t$ を用いて $a' = a + sn, b' = b + tn$ と書ける. このとき,
+
+$$ \begin{align*} a' + b' &= (a + b) + (s + t) n \\ a' b' &= ab + (at + bs + stn) n \end{align*} $$
+
+であるから, $a' + b' \equiv a + b, ~ a' b' \equiv ab \pmod{n}$ である.
+
+</div>
+
+命題 2 (1) の $r$ を剰余類 $a + n \mathbb{Z}$ の代表元として保持する.
+
+<div class="proposition" markdown="1">
+
+命題 3
+---
+
+$n$ を正の整数, $a$ を整数とする. 以下は同値である.
+
+* (a) $(a + n \mathbb{Z})(x + n \mathbb{Z}) = 1 + n \mathbb{Z}$ を満たす整数 $x$ が存在する.
+* (b) $\gcd(a, n) = 1$ である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+* (a) ならば (b)
+
+$ax \equiv 1 \pmod{n}$ より, 整数 $y$ を用いて $ax + ny = 1$ と書ける. $\gcd(a, n)$ は左辺を割り切るので, $1$ も割り切る. よって, $\gcd(a, n) = 1$ である.
+
+* (b) ならば (a)
+
+Bézout の等式より, $ax + ny = \gcd(a, n) = 1$ を満たす整数 $x, y$ が存在する. このとき, $ax \equiv 1 \pmod{n}$ である.
+
+</div>
+
+命題 3 の (b) ならば (a) の証明から, 逆元は拡張 Euclid の互除法で $ax + ny = 1$ を満たす $x$ を求めることで計算できる. この計算は $O(\log n)$ 時間である.
+
+法を小さくする操作 (退化) が意味を持つ条件は, 次の命題で与えられる.
+
+<div class="proposition" markdown="1">
+
+命題 4
+---
+
+$n, m$ を正の整数とする. 以下は同値である.
+
+* (a) 任意の整数 $a$ に対して, $a + n \mathbb{Z} \subset a + m \mathbb{Z}$ である.
+* (b) 写像 $\mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/m\mathbb{Z}, ~ a + n \mathbb{Z} \mapsto a + m \mathbb{Z}$ が代表元 $a$ の取り方によらずに定まる. 即ち, 任意の整数 $a, a'$ に対して, $a \equiv a' \pmod{n}$ ならば $a \equiv a' \pmod{m}$ である.
+* (c) $m \mid n$ である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+* (a) ならば (b)
+
+$a \equiv a' \pmod{n}$ とすると, $a' \in a + n \mathbb{Z}$ である. (a) より $a' \in a + m \mathbb{Z}$ であるから, $a \equiv a' \pmod{m}$ である.
+
+* (b) ならば (c)
+
+$n \equiv 0 \pmod{n}$ であるから, (b) より $n \equiv 0 \pmod{m}$ である. 即ち, $m \mid n$ である.
+
+* (c) ならば (a)
+
+$n = mq$ を満たす整数 $q$ をとる. $x \in a + n \mathbb{Z}$ とすると, 整数 $k$ を用いて $x = a + nk = a + m(qk)$ と書けるので, $x \in a + m \mathbb{Z}$ である.
+
+</div>
+
+命題 4 (b) より, $m \mid n$ のとき, $a + n \mathbb{Z}$ の代表元 $a ~ (0 \leq a \lt n)$ を $m$ で割った余りが $a + m \mathbb{Z}$ の代表元になる. また, $m \mid n$ でないときは, 代表元の取り方によって結果が変わるので, 退化は定まらない.
+
+## Contents
+
+以下, `Modulo` の値 $a + n \mathbb{Z}$ について, 代表元 $a ~ (0 \leq a \lt n)$ をメンバ `a` に, 法 $n$ をメンバ `n` に持つ.
+
+### コンストラクタ
+
+```cpp
+Modulo()
+explicit Modulo(long long a, long long n)
+```
+
+* 引数なしの場合, $0 + 1 \mathbb{Z}$ を表す.
+* 引数ありの場合, $a + n \mathbb{Z}$ を表す. $a$ は負でもよい.
+* **制約**
+    * $n \geq 1$
+* **計算量**: $O(1)$ 時間.
+
+### 四則演算
+
+```cpp
+Modulo operator-() const
+Modulo operator+(const Modulo &x, const Modulo &y)
+Modulo operator-(const Modulo &x, const Modulo &y)
+Modulo operator*(const Modulo &x, const Modulo &y)
+Modulo operator/(const Modulo &x, const Modulo &y)
+```
+
+* 命題 2 (2) で定めた演算を行う. 除算 $x / y$ は $x \cdot y^{-1}$ である.
+* 片方が `long long` の場合, それを同じ法の剰余類とみなして計算する. 複合代入演算子 (`+=` など) も同様.
+* **制約**
+    * $x, y$ の法が異なる場合, 例外 `DifferentModulus` を送出する.
+    * 除算で $y$ が可逆でない場合, 例外 `NotInvertible` を送出する.
+* **計算量**: 除算以外は $O(1)$ 時間. 除算は $O(\log n)$ 時間.
+
+### degenerate
+
+```cpp
+Modulo& degenerate(const long long m)
+```
+
+* 法を $n$ の約数 $m$ に落とす. 即ち, $a + n \mathbb{Z}$ を $a + m \mathbb{Z}$ に置き換える. 命題 4 より, 置き換えた後の剰余類は元の剰余類を含む.
+* **制約**
+    * $m \geq 1$ かつ $m \mid n$ (満たさない場合は `assert` で停止する). $m \mid n$ は, 退化が定まるための必要十分条件である (命題 4).
+* **計算量**: $O(1)$ 時間.
+
+### invertible, inverse
+
+```cpp
+bool invertible() const
+Modulo inverse() const
+```
+
+* `invertible` は $a + n \mathbb{Z}$ が可逆かどうか, 即ち $\gcd(a, n) = 1$ かどうか (命題 3) を判定する.
+* `inverse` は $a + n \mathbb{Z}$ の逆元を求める.
+* **制約**
+    * `inverse` は, 可逆でない場合に例外 `NotInvertible` を送出する.
+* **計算量**: $O(\log n)$ 時間.
+
+### is_member, is_zero
+
+```cpp
+bool is_member(const ll x) const
+bool is_zero() const
+```
+
+* `is_member` は整数 $x$ が $a + n \mathbb{Z}$ に属するかどうかを判定する.
+* `is_zero` は $a + n \mathbb{Z} = 0 + n \mathbb{Z}$ かどうかを判定する.
+* **計算量**: $O(1)$ 時間.
+
+### 比較
+
+```cpp
+bool operator==(const Modulo &x, const Modulo &y)
+bool operator==(const Modulo &x, const long long &a)
+```
+
+* `Modulo` どうしの比較は, 代表元と法がともに等しいときに `true` を返す. 法が異なる場合は例外を送出せず `false` を返す.
+* `long long` との比較は `x.is_member(a)` と同じ.
+* `!=` と, 左右を入れ替えた比較 (`a == x`) も使える.
+* **計算量**: $O(1)$ 時間.
+
+### pow
+
+```cpp
+Modulo pow(const Modulo &x, const long long k)
+```
+
+* $x^k$ を求める. $k \lt 0$ の場合は $(x^{-1})^{-k}$ を求める.
+* **制約**
+    * $k \lt 0$ で $x$ が可逆でない場合, 例外 `NotInvertible` を送出する.
+* **計算量**: $O(\log \lvert k \rvert + \log n)$ 時間.
+
+### 入出力
+
+```cpp
+istream &operator>>(istream &is, Modulo &x)
+ostream &operator<<(ostream &os, const Modulo &x)
+```
+
+* 入力は $a, n$ の順に読む.
+* 出力は `a (mod n)` の形式.
+
+## History
+
+|日付|内容|
+|:---:|:---:|
+|2026/12/21| 法が大きいときのオーバーフロー, `degenerate` の引数の切り捨て, `==` が法を比較しない不具合を修正. 逆元が存在しない場合に `NotInvertible` を送出するように変更. document 作成 |
