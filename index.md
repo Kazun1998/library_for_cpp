@@ -605,7 +605,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Modulo/Order.hpp
       title: "\u5270\u4F59\u985E\u306E\u6307\u6570"
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: Modulo/Solve.hpp
       title: "\u5408\u540C\u65B9\u7A0B\u5F0F"
     - icon: ':heavy_check_mark:'
@@ -1140,6 +1140,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/original/Segment_Tree.test.cpp
       title: verify/original/Segment_Tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/original/Solve_Congruence.test.cpp
+      title: verify/original/Solve_Congruence.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/original/Stern_Brocot_Tree.test.cpp
       title: verify/original/Stern_Brocot_Tree.test.cpp

@@ -2,9 +2,6 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Integer/Divisors.hpp
-    title: Integer/Divisors.hpp
-  - icon: ':heavy_check_mark:'
     path: Integer/Euler_Totient.hpp
     title: "Euler's Totient \u95A2\u6570"
   - icon: ':heavy_check_mark:'
@@ -361,19 +358,19 @@ data:
     \     assert(m > 0 && n % m == 0);\n\n            a %= m; n = m;\n           \
     \ return *this;\n        }\n\n        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\
     \n        bool invertible() const { return gcd(a, n) == 1; }\n\n        Modulo\
-    \ inverse() const {\n            unless (invertible()) { throw NotInvertible();\
-    \ }\n\n            const auto [s, _, g] = Extended_Euclid(a, n);\n           \
-    \ return Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\
-    \u985E\u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const\
-    \ { return safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a ==\
-    \ 0; }\n\n        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\
-    \u3048\u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\
-    \u51FA\u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const\
-    \ Modulo &y) = default;\n        friend bool operator==(const Modulo &x, const\
-    \ long long &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n      \
-    \  friend istream &operator>>(istream &is, Modulo &x) {\n            long long\
-    \ b, m;\n            is >> b >> m;\n            x = Modulo(b, m);\n          \
-    \  return is;\n        }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
+    \ inverse() const {\n            const auto [s, _, g] = Extended_Euclid(a, n);\n\
+    \            unless (g == 1) { throw NotInvertible(); }\n\n            return\
+    \ Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\u985E\
+    \u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const { return\
+    \ safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a == 0; }\n\n\
+    \        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\u3048\
+    \u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\u51FA\
+    \u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const Modulo\
+    \ &y) = default;\n        friend bool operator==(const Modulo &x, const long long\
+    \ &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n        friend istream\
+    \ &operator>>(istream &is, Modulo &x) {\n            long long b, m;\n       \
+    \     is >> b >> m;\n            x = Modulo(b, m);\n            return is;\n \
+    \       }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
     \ &os, const Modulo &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n\
     \    };\n\n    Modulo pow(const Modulo &x, const long long n) {\n        if (n\
     \ < 0) { return pow(x.inverse(), -n); }\n\n        return binary_power(x, n, Modulo(1,\
@@ -442,26 +439,30 @@ data:
     \u306B\u7D20\u306B\u306A\u308B\u3088\u3046\u306B\u524D\u51E6\u7406\u3057\u305F\
     \u9023\u7ACB\u5408\u540C\u5F0F\n        const auto &Y = *preprocessed;\n\n   \
     \     const auto s = Garner_Base(Y);\n        const int n = Y.size();\n\n    \
-    \    if (positive && ranges::count(s, 0) == n) {\n            ll res = 1;\n  \
-    \          for (const auto &y: Y) res = mul_mod(res, safe_mod(y.n, R), R);\n\n\
-    \            return res;\n        }\n\n        ll res = 0;\n        for (int i\
-    \ = n - 1; i >=0 ; --i) {\n            res = (Modulo(mul_mod(safe_mod(Y[i].n,\
+    \    if (positive && ranges::count(s, 0) == n) {\n            ll res = 1 % R;\n\
+    \            for (const auto &y: Y) res = mul_mod(res, safe_mod(y.n, R), R);\n\
+    \n            return res;\n        }\n\n        ll res = 0;\n        for (int\
+    \ i = n - 1; i >=0 ; --i) {\n            res = (Modulo(mul_mod(safe_mod(Y[i].n,\
     \ R), res, R), R) + s[i]).a;\n        }\n\n        return res;\n    }\n}\n#line\
     \ 2 \"Modulo/Discrete_Log.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Discrete_Log.hpp\n\
-    \n#line 6 \"Modulo/Discrete_Log.hpp\"\n\nnamespace modulo {\n    long long Discrete_Log(const\
-    \ Modulo &X, const Modulo &Y, const long long not_exist = -1) {\n        assert(X.n\
-    \ == Y.n);\n\n        long long m = 0;\n        for (; m * m < X.n; m++) {}\n\n\
-    \        auto y = Modulo(Y);\n        unordered_set<long long> st;\n        for\
-    \ (long long i = 0; i < m; i++) {\n            y *= X;\n            st.insert(y.a);\n\
-    \        }\n\n        const auto step = pow(X, m);\n        auto head = Modulo(1,\
-    \ X.n);\n        int count = 0;\n\n        for (long long k = 1; k <= m; k++)\
-    \ {\n            const auto tail = head;\n            head *= step;\n        \
-    \    unless (st.contains(head.a)) { continue; }\n\n            auto body = tail;\n\
-    \            for (long long n = (k - 1) * m; n < k * m; n++) {\n             \
-    \   if (body == Y) { return n; }\n\n                body *= X;\n            }\n\
-    \n            count++;\n\n            if (count == 2) { return not_exist; }\n\
-    \        }\n\n        return not_exist;\n    }\n}\n#line 2 \"Modulo/Sqrt.hpp\"\
-    \n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Sqrt.hpp\n\
+    \n#line 6 \"Modulo/Discrete_Log.hpp\"\n\nnamespace modulo {\n    /// @brief X^K\
+    \ = Y \u3092\u6E80\u305F\u3059\u6700\u5C0F\u306E\u975E\u8CA0\u6574\u6570 K \u3092\
+    \u6C42\u3081\u308B.\n    /// @return \u6700\u5C0F\u306E\u975E\u8CA0\u6574\u6570\
+    \ K. \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F nullopt.\n    /// @throw\
+    \ DifferentModulus X \u3068 Y \u306E\u6CD5\u304C\u7570\u306A\u308B\u3068\u304D\
+    .\n    optional<long long> Discrete_Log(const Modulo &X, const Modulo &Y) {\n\
+    \        unless (X.n == Y.n) { throw DifferentModulus(); }\n\n        long long\
+    \ m = 0;\n        for (; m * m < X.n; m++) {}\n\n        auto y = Modulo(Y);\n\
+    \        unordered_set<long long> st;\n        for (long long i = 0; i < m; i++)\
+    \ {\n            y *= X;\n            st.insert(y.a);\n        }\n\n        const\
+    \ auto step = pow(X, m);\n        auto head = Modulo(1, X.n);\n        int count\
+    \ = 0;\n\n        for (long long k = 1; k <= m; k++) {\n            const auto\
+    \ tail = head;\n            head *= step;\n            unless (st.contains(head.a))\
+    \ { continue; }\n\n            auto body = tail;\n            for (long long n\
+    \ = (k - 1) * m; n < k * m; n++) {\n                if (body == Y) { return n;\
+    \ }\n\n                body *= X;\n            }\n\n            count++;\n\n \
+    \           if (count == 2) { return nullopt; }\n        }\n\n        return nullopt;\n\
+    \    }\n}\n#line 2 \"Modulo/Sqrt.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Sqrt.hpp\n\
     \n#line 6 \"Modulo/Sqrt.hpp\"\n\nnamespace modulo {\n    /// @brief Legendre \u8A18\
     \u53F7 (A/p) \u3092\u6C42\u3081\u308B. \u305F\u3060\u3057, \u6CD5 p = A.n \u306F\
     \u7D20\u6570\u3068\u3059\u308B.\n    /// @param A\n    /// @return A = 0 \u306A\
@@ -479,37 +480,32 @@ data:
     \ (p % 8 == 5) {\n            if (pow(A, (p - 1) / 4).is_member(1)) return pow(A,\
     \ (p + 3) / 8);\n            else return pow(Modulo(2, p), (p - 1) / 4) * pow(A,\
     \ (p + 3) / 8);\n        }\n\n        ll q = p - 1, s = 0;\n        while (is_even(q))\
-    \ { q >>= 1; s++; }\n\n        random_device device;\n        Modulo z;\n    \
-    \    while (true) {\n            z = Modulo(device(), p);\n            if (Legendre(z)\
-    \ == -1) break;\n        }\n\n        int m = s;\n        Modulo c = pow(z, q),\
-    \ t = pow(A, q), x = pow(A, (q + 1) / 2);\n        while (m > 1) {\n         \
-    \   unless (pow(t, intpow(2, m - 2)).is_member(1)) {\n                tie (t,\
-    \ x) = make_pair(c * c * t, c * x);\n            }\n\n            c *= c;\n  \
-    \          m --;\n        }\n\n        return x;\n    }\n}\n#line 2 \"Modulo/Order.hpp\"\
-    \n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Order.hpp\n\
+    \ { q >>= 1; s++; }\n\n        static mt19937_64 rng(random_device{}());\n   \
+    \     Modulo z;\n        while (true) {\n            z = Modulo(rng(), p);\n \
+    \           if (Legendre(z) == -1) break;\n        }\n\n        int m = s;\n \
+    \       Modulo c = pow(z, q), t = pow(A, q), x = pow(A, (q + 1) / 2);\n      \
+    \  while (m > 1) {\n            unless (pow(t, intpow(2, m - 2)).is_member(1))\
+    \ {\n                tie (t, x) = make_pair(c * c * t, c * x);\n            }\n\
+    \n            c *= c;\n            m --;\n        }\n\n        return x;\n   \
+    \ }\n}\n#line 2 \"Modulo/Order.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Order.hpp\n\
     \n#line 2 \"Integer/Euler_Totient.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Euler_Totient.hpp\n\
     \n#line 6 \"Integer/Euler_Totient.hpp\"\n\nlong long Euler_Totient(long long N,\
     \ bool mode = true) {\n    if (N == 1) { return mode ? 1 : 0; }\n\n    long long\
     \ phi = 1;\n    for (auto &&[p, e]: prime::prime_factorization(N)) {\n       \
     \ phi *= p - 1;\n        for (int k = 0; k < e - 1; k++) { phi *= p; }\n    }\n\
-    \n    return phi;\n}\n#line 2 \"Integer/Divisors.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Divisors.hpp\n\
-    \n#line 6 \"Integer/Divisors.hpp\"\n\n// N \u4EE5\u4E0B\u306E\u7D04\u6570\u3092\
-    \u5217\u6319\nvector<ll> Divisors(ll N) {\n    vector<ll> small, large;\n    for\
-    \ (ll x = 1; x * x <= N; x++){\n        unless(N % x == 0) { continue; }\n\n \
-    \       small.emplace_back(x);\n        if (N / x != x) { large.emplace_back(N\
-    \ / x); }\n    }\n\n    // small \u306F\u6607\u9806, large \u306F\u964D\u9806\u306A\
-    \u306E\u3067, large \u3092\u9006\u9806\u306B\u9023\u7D50\u3059\u308C\u3070\u6574\
-    \u5217\u6E08\u307F\n    small.insert(small.end(), large.rbegin(), large.rend());\n\
-    \n    return small;\n}\n#line 8 \"Modulo/Order.hpp\"\n\nnamespace modulo {\n \
-    \   // X \u306E\u4F4D\u6570\u3092\u6C42\u3081\u308B\n    ll Order(const Modulo\
-    \ &X, const ll irreversible = -1) {\n        const ll phi = Euler_Totient(X.n);\n\
-    \n        ll a = X.n + 1;\n        for (ll k = 1; k * k <= phi; k++) {\n     \
-    \       unless(phi % k == 0) { continue; }\n\n            if (k < a && pow(X,\
-    \ k).is_member(1)) { return k; }\n\n            if (phi / k < a && pow(X, phi\
-    \ / k).is_member(1)) { a = phi / k; }\n        }\n\n        return a < X.n + 1\
-    \ ? a : irreversible;\n    }\n}\n#line 9 \"verify/original/Modulo.test.cpp\"\n\
-    \nusing namespace modulo;\n\nll mod128(__int128 x, ll n) {\n    __int128 r = x\
-    \ % n;\n    if (r < 0) r += n;\n    return static_cast<ll>(r);\n}\n\nvoid verify_string()\
+    \n    return phi;\n}\n#line 8 \"Modulo/Order.hpp\"\n\nnamespace modulo {\n   \
+    \ /// @brief X \u306E\u4F4D\u6570, \u3059\u306A\u308F\u3061 X^K = 1 \u3092\u6E80\
+    \u305F\u3059\u6700\u5C0F\u306E\u6B63\u306E\u6574\u6570 K \u3092\u6C42\u3081\u308B\
+    .\n    /// @return X \u306E\u4F4D\u6570. X \u304C\u53EF\u9006\u3067\u306A\u3044\
+    \u5834\u5408\u306F nullopt.\n    optional<ll> Order(const Modulo &X) {\n     \
+    \   unless (X.invertible()) return nullopt;\n\n        // X^order = 1 \u3092\u4FDD\
+    \u3063\u305F\u307E\u307E, order \u3092\u7D20\u56E0\u6570\u3067\u5272\u308C\u308B\
+    \u3060\u3051\u5272\u308B.\n        ll order = Euler_Totient(X.n);\n        for\
+    \ (const auto &[p, e]: prime::prime_factorization(order)) {\n            while\
+    \ (order % p == 0 && pow(X, order / p).is_member(1)) { order /= p; }\n       \
+    \ }\n\n        return order;\n    }\n}\n#line 9 \"verify/original/Modulo.test.cpp\"\
+    \n\nusing namespace modulo;\n\nll mod128(__int128 x, ll n) {\n    __int128 r =\
+    \ x % n;\n    if (r < 0) r += n;\n    return static_cast<ll>(r);\n}\n\nvoid verify_string()\
     \ {\n    mt19937_64 rng(20261231);\n    for (ll n: vector<ll>{1, 2, 7, 10, 1000000007,\
     \ (1LL << 62) + 135, LLONG_MAX}) {\n        for (ll x: vector<ll>{0, 1, -1, 9,\
     \ 10, -10, LLONG_MAX, LLONG_MIN}) { assert(Modulo(to_string(x), n) == Modulo(x,\
@@ -578,15 +574,20 @@ data:
     \ 4294967311LL, Q = 1000000007LL, S = (1LL << 61) - 1;\n    for (int trial = 0;\
     \ trial < 100; ++trial) {\n        ll x = rng() % (2 * P * Q);\n        vector<Modulo>\
     \ X = {Modulo(x, 2 * P), Modulo(x, 2 * Q)};\n        assert(First_Garner(X, S)\
-    \ == x % S);\n        assert(First_Garner(X, 7) == x % 7);\n    }\n}\n\nvoid verify_discrete_log()\
-    \ {\n    for (ll M = 1; M <= 60; ++M) {\n        for (ll x = 0; x < M; ++x) {\n\
-    \            for (ll y = 0; y < M; ++y) {\n                ll expected = -1;\n\
-    \                Modulo Z(1, M);\n                for (ll k = 0; k <= 2 * M; ++k)\
-    \ {\n                    if (Z == Modulo(y, M)) { expected = k; break; }\n   \
-    \                 Z *= Modulo(x, M);\n                }\n\n                assert(Discrete_Log(Modulo(x,\
-    \ M), Modulo(y, M)) == expected);\n            }\n        }\n    }\n}\n\nvoid\
-    \ verify_sqrt() {\n    for (ll p: {2, 3, 5, 7, 13, 17, 41, 97, 113, 257, 1009})\
-    \ {\n        for (ll a = 0; a < p; ++a) {\n            bool exists = false;\n\
+    \ == x % S);\n        assert(First_Garner(X, 7) == x % 7);\n    }\n\n    // \u7A7A\
+    \u306E\u9023\u7ACB\u5408\u540C\u5F0F\n    assert(First_Garner({}, 7) == 0 && First_Garner({},\
+    \ 7, true) == 1);\n    assert(First_Garner({}, 1) == 0 && First_Garner({}, 1,\
+    \ true) == 0);\n}\n\nvoid verify_discrete_log() {\n    for (ll M = 1; M <= 60;\
+    \ ++M) {\n        for (ll x = 0; x < M; ++x) {\n            for (ll y = 0; y <\
+    \ M; ++y) {\n                optional<ll> expected;\n                Modulo Z(1,\
+    \ M);\n                for (ll k = 0; k <= 2 * M; ++k) {\n                   \
+    \ if (Z == Modulo(y, M)) { expected = k; break; }\n                    Z *= Modulo(x,\
+    \ M);\n                }\n\n                assert(Discrete_Log(Modulo(x, M),\
+    \ Modulo(y, M)) == expected);\n            }\n        }\n    }\n}\n\nvoid verify_discrete_log_modulus()\
+    \ {\n    bool thrown = false;\n    try { Discrete_Log(Modulo(1, 3), Modulo(1,\
+    \ 5)); } catch (const DifferentModulus&) { thrown = true; }\n    assert(thrown);\n\
+    }\n\nvoid verify_sqrt() {\n    for (ll p: {2, 3, 5, 7, 13, 17, 41, 97, 113, 257,\
+    \ 1009}) {\n        for (ll a = 0; a < p; ++a) {\n            bool exists = false;\n\
     \            for (ll x = 0; x < p; ++x) { exists |= (x * x % p == a); }\n\n  \
     \          auto X = Sqrt(Modulo(a, p));\n            assert(X.has_value() == exists);\n\
     \            if (X) { assert(*X * *X == Modulo(a, p)); }\n\n            assert(Legendre(Modulo(a,\
@@ -595,13 +596,20 @@ data:
     \ const ll p = 998244353;\n    for (ll a = 1; a <= 1000; ++a) {\n        auto\
     \ X = Sqrt(Modulo(a * a, p));\n        assert(X && (*X * *X) == Modulo(a * a,\
     \ p));\n    }\n}\n\nvoid verify_order() {\n    for (ll M = 1; M <= 100; ++M) {\n\
-    \        for (ll x = 0; x < M; ++x) {\n            ll expected = -1;\n       \
-    \     Modulo Z(x, M);\n            for (ll k = 1; k <= M; ++k) {\n           \
-    \     if (Z.is_member(1)) { expected = k; break; }\n                Z *= Modulo(x,\
-    \ M);\n            }\n\n            assert(Order(Modulo(x, M)) == expected);\n\
-    \        }\n    }\n}\n\nint main() {\n    verify_string();\n    verify_arithmetic();\n\
-    \    verify_garner();\n    verify_discrete_log();\n    verify_sqrt();\n    verify_order();\n\
-    \    cout << \"Hello World\" << endl;\n}\n"
+    \        for (ll x = 0; x < M; ++x) {\n            optional<ll> expected;\n  \
+    \          Modulo Z(x, M);\n            for (ll k = 1; k <= M; ++k) {\n      \
+    \          if (Z.is_member(1)) { expected = k; break; }\n                Z *=\
+    \ Modulo(x, M);\n            }\n\n            assert(Order(Modulo(x, M)) == expected);\n\
+    \        }\n    }\n\n    // \u5927\u304D\u3044\u7D20\u6570\u3092\u6CD5\u3068\u3059\
+    \u308B\u3068\u304D, \u547D\u984C 2 \u306E\u6761\u4EF6\u3092\u6E80\u305F\u3059\u3053\
+    \u3068\u3092\u78BA\u304B\u3081\u308B.\n    const ll p = 1000000000039LL;\n   \
+    \ for (ll x = 1; x <= 20; ++x) {\n        const Modulo X(x, p);\n        const\
+    \ ll K = *Order(X);\n        assert(pow(X, K).is_member(1));\n        for (const\
+    \ auto &[q, e]: prime::prime_factorization(K)) { assert(!pow(X, K / q).is_member(1));\
+    \ }\n    }\n}\n\nint main() {\n    verify_string();\n    verify_arithmetic();\n\
+    \    verify_garner();\n    verify_discrete_log();\n    verify_discrete_log_modulus();\n\
+    \    verify_sqrt();\n    verify_order();\n    cout << \"Hello World\" << endl;\n\
+    }\n"
   code: "#define PROBLEM \"https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n\n#include \"../../template/template.hpp\"\n#include \"../../Modulo/Modulo.hpp\"\
     \n#include \"../../Modulo/Garner.hpp\"\n#include \"../../Modulo/Discrete_Log.hpp\"\
@@ -676,15 +684,20 @@ data:
     \ 4294967311LL, Q = 1000000007LL, S = (1LL << 61) - 1;\n    for (int trial = 0;\
     \ trial < 100; ++trial) {\n        ll x = rng() % (2 * P * Q);\n        vector<Modulo>\
     \ X = {Modulo(x, 2 * P), Modulo(x, 2 * Q)};\n        assert(First_Garner(X, S)\
-    \ == x % S);\n        assert(First_Garner(X, 7) == x % 7);\n    }\n}\n\nvoid verify_discrete_log()\
-    \ {\n    for (ll M = 1; M <= 60; ++M) {\n        for (ll x = 0; x < M; ++x) {\n\
-    \            for (ll y = 0; y < M; ++y) {\n                ll expected = -1;\n\
-    \                Modulo Z(1, M);\n                for (ll k = 0; k <= 2 * M; ++k)\
-    \ {\n                    if (Z == Modulo(y, M)) { expected = k; break; }\n   \
-    \                 Z *= Modulo(x, M);\n                }\n\n                assert(Discrete_Log(Modulo(x,\
-    \ M), Modulo(y, M)) == expected);\n            }\n        }\n    }\n}\n\nvoid\
-    \ verify_sqrt() {\n    for (ll p: {2, 3, 5, 7, 13, 17, 41, 97, 113, 257, 1009})\
-    \ {\n        for (ll a = 0; a < p; ++a) {\n            bool exists = false;\n\
+    \ == x % S);\n        assert(First_Garner(X, 7) == x % 7);\n    }\n\n    // \u7A7A\
+    \u306E\u9023\u7ACB\u5408\u540C\u5F0F\n    assert(First_Garner({}, 7) == 0 && First_Garner({},\
+    \ 7, true) == 1);\n    assert(First_Garner({}, 1) == 0 && First_Garner({}, 1,\
+    \ true) == 0);\n}\n\nvoid verify_discrete_log() {\n    for (ll M = 1; M <= 60;\
+    \ ++M) {\n        for (ll x = 0; x < M; ++x) {\n            for (ll y = 0; y <\
+    \ M; ++y) {\n                optional<ll> expected;\n                Modulo Z(1,\
+    \ M);\n                for (ll k = 0; k <= 2 * M; ++k) {\n                   \
+    \ if (Z == Modulo(y, M)) { expected = k; break; }\n                    Z *= Modulo(x,\
+    \ M);\n                }\n\n                assert(Discrete_Log(Modulo(x, M),\
+    \ Modulo(y, M)) == expected);\n            }\n        }\n    }\n}\n\nvoid verify_discrete_log_modulus()\
+    \ {\n    bool thrown = false;\n    try { Discrete_Log(Modulo(1, 3), Modulo(1,\
+    \ 5)); } catch (const DifferentModulus&) { thrown = true; }\n    assert(thrown);\n\
+    }\n\nvoid verify_sqrt() {\n    for (ll p: {2, 3, 5, 7, 13, 17, 41, 97, 113, 257,\
+    \ 1009}) {\n        for (ll a = 0; a < p; ++a) {\n            bool exists = false;\n\
     \            for (ll x = 0; x < p; ++x) { exists |= (x * x % p == a); }\n\n  \
     \          auto X = Sqrt(Modulo(a, p));\n            assert(X.has_value() == exists);\n\
     \            if (X) { assert(*X * *X == Modulo(a, p)); }\n\n            assert(Legendre(Modulo(a,\
@@ -693,13 +706,20 @@ data:
     \ const ll p = 998244353;\n    for (ll a = 1; a <= 1000; ++a) {\n        auto\
     \ X = Sqrt(Modulo(a * a, p));\n        assert(X && (*X * *X) == Modulo(a * a,\
     \ p));\n    }\n}\n\nvoid verify_order() {\n    for (ll M = 1; M <= 100; ++M) {\n\
-    \        for (ll x = 0; x < M; ++x) {\n            ll expected = -1;\n       \
-    \     Modulo Z(x, M);\n            for (ll k = 1; k <= M; ++k) {\n           \
-    \     if (Z.is_member(1)) { expected = k; break; }\n                Z *= Modulo(x,\
-    \ M);\n            }\n\n            assert(Order(Modulo(x, M)) == expected);\n\
-    \        }\n    }\n}\n\nint main() {\n    verify_string();\n    verify_arithmetic();\n\
-    \    verify_garner();\n    verify_discrete_log();\n    verify_sqrt();\n    verify_order();\n\
-    \    cout << \"Hello World\" << endl;\n}\n"
+    \        for (ll x = 0; x < M; ++x) {\n            optional<ll> expected;\n  \
+    \          Modulo Z(x, M);\n            for (ll k = 1; k <= M; ++k) {\n      \
+    \          if (Z.is_member(1)) { expected = k; break; }\n                Z *=\
+    \ Modulo(x, M);\n            }\n\n            assert(Order(Modulo(x, M)) == expected);\n\
+    \        }\n    }\n\n    // \u5927\u304D\u3044\u7D20\u6570\u3092\u6CD5\u3068\u3059\
+    \u308B\u3068\u304D, \u547D\u984C 2 \u306E\u6761\u4EF6\u3092\u6E80\u305F\u3059\u3053\
+    \u3068\u3092\u78BA\u304B\u3081\u308B.\n    const ll p = 1000000000039LL;\n   \
+    \ for (ll x = 1; x <= 20; ++x) {\n        const Modulo X(x, p);\n        const\
+    \ ll K = *Order(X);\n        assert(pow(X, K).is_member(1));\n        for (const\
+    \ auto &[q, e]: prime::prime_factorization(K)) { assert(!pow(X, K / q).is_member(1));\
+    \ }\n    }\n}\n\nint main() {\n    verify_string();\n    verify_arithmetic();\n\
+    \    verify_garner();\n    verify_discrete_log();\n    verify_discrete_log_modulus();\n\
+    \    verify_sqrt();\n    verify_order();\n    cout << \"Hello World\" << endl;\n\
+    }\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -716,11 +736,10 @@ data:
   - Modulo/Sqrt.hpp
   - Modulo/Order.hpp
   - Integer/Euler_Totient.hpp
-  - Integer/Divisors.hpp
   isVerificationFile: true
   path: verify/original/Modulo.test.cpp
   requiredBy: []
-  timestamp: '2026-12-31 12:30:00+09:00'
+  timestamp: '2027-01-01 23:42:13+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/original/Modulo.test.cpp

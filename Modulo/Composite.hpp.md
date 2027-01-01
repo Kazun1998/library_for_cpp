@@ -29,7 +29,7 @@ data:
     path: template/utility.hpp
     title: template/utility.hpp
   _extendedRequiredBy:
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: Modulo/Solve.hpp
     title: "\u5408\u540C\u65B9\u7A0B\u5F0F"
   _extendedVerifiedWith:
@@ -37,12 +37,17 @@ data:
     path: verify/original/Composite.test.cpp
     title: verify/original/Composite.test.cpp
   - icon: ':heavy_check_mark:'
+    path: verify/original/Solve_Congruence.test.cpp
+    title: verify/original/Solve_Congruence.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/yukicoder/2558.test.cpp
     title: verify/yukicoder/2558.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
+    document_title: "2 \u3064\u306E\u5270\u4F59\u985E A, B \u306E\u5171\u901A\u90E8\
+      \u5206\u3092\u6C42\u3081\u308B."
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Composite.hpp
   bundledCode: "#line 2 \"Modulo/Composite.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Composite.hpp\n\
@@ -347,57 +352,78 @@ data:
     \     assert(m > 0 && n % m == 0);\n\n            a %= m; n = m;\n           \
     \ return *this;\n        }\n\n        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\
     \n        bool invertible() const { return gcd(a, n) == 1; }\n\n        Modulo\
-    \ inverse() const {\n            unless (invertible()) { throw NotInvertible();\
-    \ }\n\n            const auto [s, _, g] = Extended_Euclid(a, n);\n           \
-    \ return Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\
-    \u985E\u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const\
-    \ { return safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a ==\
-    \ 0; }\n\n        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\
-    \u3048\u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\
-    \u51FA\u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const\
-    \ Modulo &y) = default;\n        friend bool operator==(const Modulo &x, const\
-    \ long long &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n      \
-    \  friend istream &operator>>(istream &is, Modulo &x) {\n            long long\
-    \ b, m;\n            is >> b >> m;\n            x = Modulo(b, m);\n          \
-    \  return is;\n        }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
+    \ inverse() const {\n            const auto [s, _, g] = Extended_Euclid(a, n);\n\
+    \            unless (g == 1) { throw NotInvertible(); }\n\n            return\
+    \ Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\u985E\
+    \u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const { return\
+    \ safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a == 0; }\n\n\
+    \        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\u3048\
+    \u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\u51FA\
+    \u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const Modulo\
+    \ &y) = default;\n        friend bool operator==(const Modulo &x, const long long\
+    \ &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n        friend istream\
+    \ &operator>>(istream &is, Modulo &x) {\n            long long b, m;\n       \
+    \     is >> b >> m;\n            x = Modulo(b, m);\n            return is;\n \
+    \       }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
     \ &os, const Modulo &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n\
     \    };\n\n    Modulo pow(const Modulo &x, const long long n) {\n        if (n\
     \ < 0) { return pow(x.inverse(), -n); }\n\n        return binary_power(x, n, Modulo(1,\
     \ x.n));\n    }\n}\n#line 6 \"Modulo/Composite.hpp\"\n\nnamespace modulo {\n \
-    \   class IncompatibleModuloComposite : public std::exception {\n        public:\n\
-    \        const char* what() const noexcept override { return \"\u5408\u6210\u304C\
-    \u5B58\u5728\u3057\u307E\u305B\u3093\"; }\n    };\n\n    Modulo Composite(const\
-    \ Modulo &A, const Modulo &B) {\n        const ll a = A.a, b = B.a;\n        ll\
-    \ n = A.n, m = B.n;\n        ll d = b - a;\n        const ll g = gcd(n, m);\n\n\
-    \        if (d % g) { throw IncompatibleModuloComposite(); }\n\n        n /= g;\
-    \ m /= g; d /= g;\n\n        const ll s = Modulo(n, m).inverse().a;\n\n      \
-    \  // x = a + (n g) t (t = d s mod m) \u3068\u3059\u308B\u3068, 0 <= x < n m g\
-    \ \u306A\u306E\u3067, \u6CD5 n m g \u3067\u306E\u5270\u4F59\u306F\u4E0D\u8981\
+    \   /// @brief 2 \u3064\u306E\u5270\u4F59\u985E A, B \u306E\u5171\u901A\u90E8\u5206\
+    \u3092\u6C42\u3081\u308B.\n    /// @return A \u3068 B \u306E\u5171\u901A\u90E8\
+    \u5206. \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F nullopt.\n    optional<Modulo>\
+    \ Composite(const Modulo &A, const Modulo &B) {\n        const ll a = A.a, b =\
+    \ B.a;\n        ll n = A.n, m = B.n;\n        ll d = b - a;\n        const ll\
+    \ g = gcd(n, m);\n\n        unless (d % g == 0) return nullopt;\n\n        n /=\
+    \ g; m /= g; d /= g;\n\n        const ll s = Modulo(n, m).inverse().a;\n\n   \
+    \     // x = a + (n g) t (t = d s mod m) \u3068\u3059\u308B\u3068, 0 <= x < n\
+    \ m g \u306A\u306E\u3067, \u6CD5 n m g \u3067\u306E\u5270\u4F59\u306F\u4E0D\u8981\
     .\n        const ll t = safe_mod(static_cast<ll>(static_cast<__int128>(d) * s\
     \ % m), m);\n\n        return Modulo(a + (n * g) * t, n * m * g);\n    }\n\n \
-    \   Modulo Composite() { return Modulo(0, 1); }\n\n    template <typename T, typename...\
-    \ Args>\n    Modulo Composite(const T& first, const Args&... rest) {\n       \
-    \ return Composite(first, Composite(rest...));\n    }\n\n    Modulo Composite(const\
-    \ vector<Modulo> &As) {\n        auto res = Modulo(0, 1);\n        for (const\
-    \ auto &A: As) { res = Composite(res, A); }\n\n        return res;\n    }\n}\n"
+    \   /// @brief \u5270\u4F59\u985E\u306E\u5217 As \u306E\u5171\u901A\u90E8\u5206\
+    \u3092\u6C42\u3081\u308B.\n    /// @return As \u306E\u5171\u901A\u90E8\u5206 (\u7A7A\
+    \u5217\u306E\u3068\u304D\u306F\u6574\u6570\u5168\u4F53). \u5B58\u5728\u3057\u306A\
+    \u3044\u5834\u5408\u306F nullopt.\n    optional<Modulo> Composite(const vector<Modulo>\
+    \ &As) {\n        Modulo res(0, 1);\n        for (const auto &A: As) {\n     \
+    \       const auto next = Composite(res, A);\n            unless (next) return\
+    \ nullopt;\n\n            res = *next;\n        }\n\n        return res;\n   \
+    \ }\n\n    /// @brief 0 \u500B\u306E\u5270\u4F59\u985E\u306E\u5171\u901A\u90E8\
+    \u5206, \u3059\u306A\u308F\u3061\u6574\u6570\u5168\u4F53\u3092\u8FD4\u3059.\n\
+    \    optional<Modulo> Composite() { return Modulo(0, 1); }\n\n    /// @brief \u5F15\
+    \u6570\u3067\u4E0E\u3048\u305F\u5270\u4F59\u985E\u5168\u3066\u306E\u5171\u901A\
+    \u90E8\u5206\u3092\u6C42\u3081\u308B.\n    /// @return \u5171\u901A\u90E8\u5206\
+    . \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F nullopt.\n    template <typename\
+    \ T, typename... Args>\n    optional<Modulo> Composite(const T& first, const Args&...\
+    \ rest) {\n        return Composite(vector<Modulo>{first, rest...});\n    }\n\
+    }\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Composite.hpp\n\
-    \n#include\"Modulo.hpp\"\n\nnamespace modulo {\n    class IncompatibleModuloComposite\
-    \ : public std::exception {\n        public:\n        const char* what() const\
-    \ noexcept override { return \"\u5408\u6210\u304C\u5B58\u5728\u3057\u307E\u305B\
-    \u3093\"; }\n    };\n\n    Modulo Composite(const Modulo &A, const Modulo &B)\
-    \ {\n        const ll a = A.a, b = B.a;\n        ll n = A.n, m = B.n;\n      \
-    \  ll d = b - a;\n        const ll g = gcd(n, m);\n\n        if (d % g) { throw\
-    \ IncompatibleModuloComposite(); }\n\n        n /= g; m /= g; d /= g;\n\n    \
-    \    const ll s = Modulo(n, m).inverse().a;\n\n        // x = a + (n g) t (t =\
-    \ d s mod m) \u3068\u3059\u308B\u3068, 0 <= x < n m g \u306A\u306E\u3067, \u6CD5\
+    \n#include\"Modulo.hpp\"\n\nnamespace modulo {\n    /// @brief 2 \u3064\u306E\u5270\
+    \u4F59\u985E A, B \u306E\u5171\u901A\u90E8\u5206\u3092\u6C42\u3081\u308B.\n  \
+    \  /// @return A \u3068 B \u306E\u5171\u901A\u90E8\u5206. \u5B58\u5728\u3057\u306A\
+    \u3044\u5834\u5408\u306F nullopt.\n    optional<Modulo> Composite(const Modulo\
+    \ &A, const Modulo &B) {\n        const ll a = A.a, b = B.a;\n        ll n = A.n,\
+    \ m = B.n;\n        ll d = b - a;\n        const ll g = gcd(n, m);\n\n       \
+    \ unless (d % g == 0) return nullopt;\n\n        n /= g; m /= g; d /= g;\n\n \
+    \       const ll s = Modulo(n, m).inverse().a;\n\n        // x = a + (n g) t (t\
+    \ = d s mod m) \u3068\u3059\u308B\u3068, 0 <= x < n m g \u306A\u306E\u3067, \u6CD5\
     \ n m g \u3067\u306E\u5270\u4F59\u306F\u4E0D\u8981.\n        const ll t = safe_mod(static_cast<ll>(static_cast<__int128>(d)\
     \ * s % m), m);\n\n        return Modulo(a + (n * g) * t, n * m * g);\n    }\n\
-    \n    Modulo Composite() { return Modulo(0, 1); }\n\n    template <typename T,\
-    \ typename... Args>\n    Modulo Composite(const T& first, const Args&... rest)\
-    \ {\n        return Composite(first, Composite(rest...));\n    }\n\n    Modulo\
-    \ Composite(const vector<Modulo> &As) {\n        auto res = Modulo(0, 1);\n  \
-    \      for (const auto &A: As) { res = Composite(res, A); }\n\n        return\
-    \ res;\n    }\n}\n"
+    \n    /// @brief \u5270\u4F59\u985E\u306E\u5217 As \u306E\u5171\u901A\u90E8\u5206\
+    \u3092\u6C42\u3081\u308B.\n    /// @return As \u306E\u5171\u901A\u90E8\u5206 (\u7A7A\
+    \u5217\u306E\u3068\u304D\u306F\u6574\u6570\u5168\u4F53). \u5B58\u5728\u3057\u306A\
+    \u3044\u5834\u5408\u306F nullopt.\n    optional<Modulo> Composite(const vector<Modulo>\
+    \ &As) {\n        Modulo res(0, 1);\n        for (const auto &A: As) {\n     \
+    \       const auto next = Composite(res, A);\n            unless (next) return\
+    \ nullopt;\n\n            res = *next;\n        }\n\n        return res;\n   \
+    \ }\n\n    /// @brief 0 \u500B\u306E\u5270\u4F59\u985E\u306E\u5171\u901A\u90E8\
+    \u5206, \u3059\u306A\u308F\u3061\u6574\u6570\u5168\u4F53\u3092\u8FD4\u3059.\n\
+    \    optional<Modulo> Composite() { return Modulo(0, 1); }\n\n    /// @brief \u5F15\
+    \u6570\u3067\u4E0E\u3048\u305F\u5270\u4F59\u985E\u5168\u3066\u306E\u5171\u901A\
+    \u90E8\u5206\u3092\u6C42\u3081\u308B.\n    /// @return \u5171\u901A\u90E8\u5206\
+    . \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F nullopt.\n    template <typename\
+    \ T, typename... Args>\n    optional<Modulo> Composite(const T& first, const Args&...\
+    \ rest) {\n        return Composite(vector<Modulo>{first, rest...});\n    }\n\
+    }\n"
   dependsOn:
   - Modulo/Modulo.hpp
   - template/template.hpp
@@ -412,11 +438,12 @@ data:
   path: Modulo/Composite.hpp
   requiredBy:
   - Modulo/Solve.hpp
-  timestamp: '2026-12-31 12:30:00+09:00'
+  timestamp: '2027-01-01 23:42:13+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Composite.test.cpp
   - verify/yukicoder/2558.test.cpp
+  - verify/original/Composite.test.cpp
+  - verify/original/Solve_Congruence.test.cpp
 documentation_of: Modulo/Composite.hpp
 layout: document
 title: "\u5270\u4F59\u985E\u306E\u5408\u6210"
@@ -520,41 +547,42 @@ $$ x \equiv a + mc'p_0 \pmod{\operatorname{lcm}(m, n)} $$
 
 #### 2 要素版
 ```cpp
-Modulo Composite(const Modulo &A, const Modulo &B)
+optional<Modulo> Composite(const Modulo &A, const Modulo &B)
 ```
 
 * 剰余類 $A, B$ の共通部分を求める.
-* 解が存在しない場合: 例外 `IncompatibleModuloComposite` を送出する.
+* 共通部分が存在しない場合は `nullopt` を返す.
 * **計算量**: $A, B$ の法を $m, n$ としたとき, $O(\log(\min(m, n)))$ 時間.
 
 
 #### 任意個要素版
 
 ```cpp
-Modulo Composite()
+optional<Modulo> Composite()
 ```
 
 * 引数無しの場合, 恒等的に成り立つ剰余類 $\mathbb{Z} = 0 + 1\mathbb{Z}$ を返す.
 
 ```cpp
-Modulo Composite(const T& first, const Args&... rest)
+optional<Modulo> Composite(const T& first, const Args&... rest)
 ```
 
 * $3$ つ以上の `Modulo` を可変長引数として受け取り, それらすべてを満たす合同式を先頭から順に合成して返す.
-* 途中で合成できない組が現れた場合, 例外 `IncompatibleModuloComposite` を送出する.
+* 共通部分が存在しない場合は `nullopt` を返す.
 
 ```cpp
-Modulo Composite(const vector<Modulo> &As)
+optional<Modulo> Composite(const vector<Modulo> &As)
 ```
 
 * `Modulo` の列 `As` を先頭から順に合成し, それらの共通部分の剰余類を求める.
-* 途中で合成できない組が現れた場合, 例外 `IncompatibleModuloComposite` を送出する.
+* 共通部分が存在しない場合は `nullopt` を返す.
 * **計算量**: $n$ を剰余類の数, $i$ 番目の剰余類における法を $m_i$ として, $O(n \log \max(m_0, \dots, m_{n-1}))$ 時間.
 
 ## History
 
 |日付|内容|
 |:---:|:---:|
+|2027/01/01| 共通部分が存在しない場合に, 例外を送出する代わりに `nullopt` を返すように変更 |
 |2026/12/21| 列版の引数を const 参照に変更 |
 |2026/12/13| 法の最小公倍数が大きいときにオーバーフローする不具合を修正 |
 |2026/08/19| document 作成 |

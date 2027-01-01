@@ -44,7 +44,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Modulo/Order.hpp
     title: "\u5270\u4F59\u985E\u306E\u6307\u6570"
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: Modulo/Solve.hpp
     title: "\u5408\u540C\u65B9\u7A0B\u5F0F"
   - icon: ':heavy_check_mark:'
@@ -69,6 +69,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/original/Modulo.test.cpp
     title: verify/original/Modulo.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/original/Solve_Congruence.test.cpp
+    title: verify/original/Solve_Congruence.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/original/Tower.test.cpp
     title: verify/original/Tower.test.cpp
@@ -365,32 +368,33 @@ data:
   isVerificationFile: false
   path: Math/Extended_Euclid.hpp
   requiredBy:
-  - Math/Equation.hpp
   - Math/Bezout.hpp
-  - Modulo/Discrete_Log.hpp
+  - Math/Equation.hpp
+  - Modulo/Composite.hpp
   - Modulo/Garner.hpp
   - Modulo/Solve.hpp
   - Modulo/Tower.hpp
+  - Modulo/Order.hpp
   - Modulo/Modulo.hpp
   - Modulo/Sqrt.hpp
-  - Modulo/Order.hpp
-  - Modulo/Composite.hpp
+  - Modulo/Discrete_Log.hpp
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/aizu_online_judge/ntl/1E.test.cpp
-  - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
-  - verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
-  - verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
-  - verify/original/Modulo.test.cpp
-  - verify/original/Composite.test.cpp
-  - verify/original/Extended_Euclid.test.cpp
-  - verify/original/Equation.test.cpp
-  - verify/original/Tower.test.cpp
   - verify/yukicoder/187.test.cpp
   - verify/yukicoder/Modulo_Order.test.cpp
-  - verify/yukicoder/2558.test.cpp
   - verify/yukicoder/1358.test.cpp
+  - verify/yukicoder/2558.test.cpp
+  - verify/aizu_online_judge/ntl/1E.test.cpp
+  - verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
+  - verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
+  - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
+  - verify/original/Composite.test.cpp
+  - verify/original/Solve_Congruence.test.cpp
+  - verify/original/Extended_Euclid.test.cpp
+  - verify/original/Equation.test.cpp
+  - verify/original/Modulo.test.cpp
+  - verify/original/Tower.test.cpp
 documentation_of: Math/Extended_Euclid.hpp
 layout: document
 title: "\u62E1\u5F35 Euclid \u306E\u4E92\u9664\u6CD5"

@@ -2,9 +2,6 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: Integer/Divisors.hpp
-    title: Integer/Divisors.hpp
-  - icon: ':heavy_check_mark:'
     path: Integer/Euler_Totient.hpp
     title: "Euler's Totient \u95A2\u6570"
   - icon: ':heavy_check_mark:'
@@ -49,6 +46,9 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
+    document_title: "X \u306E\u4F4D\u6570, \u3059\u306A\u308F\u3061 X^K = 1 \u3092\
+      \u6E80\u305F\u3059\u6700\u5C0F\u306E\u6B63\u306E\u6574\u6570 K \u3092\u6C42\u3081\
+      \u308B."
     links:
     - https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Order.hpp
   bundledCode: "#line 2 \"Modulo/Order.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Order.hpp\n\
@@ -353,19 +353,19 @@ data:
     \     assert(m > 0 && n % m == 0);\n\n            a %= m; n = m;\n           \
     \ return *this;\n        }\n\n        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\
     \n        bool invertible() const { return gcd(a, n) == 1; }\n\n        Modulo\
-    \ inverse() const {\n            unless (invertible()) { throw NotInvertible();\
-    \ }\n\n            const auto [s, _, g] = Extended_Euclid(a, n);\n           \
-    \ return Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\
-    \u985E\u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const\
-    \ { return safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a ==\
-    \ 0; }\n\n        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\
-    \u3048\u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\
-    \u51FA\u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const\
-    \ Modulo &y) = default;\n        friend bool operator==(const Modulo &x, const\
-    \ long long &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n      \
-    \  friend istream &operator>>(istream &is, Modulo &x) {\n            long long\
-    \ b, m;\n            is >> b >> m;\n            x = Modulo(b, m);\n          \
-    \  return is;\n        }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
+    \ inverse() const {\n            const auto [s, _, g] = Extended_Euclid(a, n);\n\
+    \            unless (g == 1) { throw NotInvertible(); }\n\n            return\
+    \ Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\u985E\
+    \u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const { return\
+    \ safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a == 0; }\n\n\
+    \        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\u3048\
+    \u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\u51FA\
+    \u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const Modulo\
+    \ &y) = default;\n        friend bool operator==(const Modulo &x, const long long\
+    \ &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n        friend istream\
+    \ &operator>>(istream &is, Modulo &x) {\n            long long b, m;\n       \
+    \     is >> b >> m;\n            x = Modulo(b, m);\n            return is;\n \
+    \       }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
     \ &os, const Modulo &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n\
     \    };\n\n    Modulo pow(const Modulo &x, const long long n) {\n        if (n\
     \ < 0) { return pow(x.inverse(), -n); }\n\n        return binary_power(x, n, Modulo(1,\
@@ -411,33 +411,29 @@ data:
     \n\nlong long Euler_Totient(long long N, bool mode = true) {\n    if (N == 1)\
     \ { return mode ? 1 : 0; }\n\n    long long phi = 1;\n    for (auto &&[p, e]:\
     \ prime::prime_factorization(N)) {\n        phi *= p - 1;\n        for (int k\
-    \ = 0; k < e - 1; k++) { phi *= p; }\n    }\n\n    return phi;\n}\n#line 2 \"\
-    Integer/Divisors.hpp\"\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Integer/Divisors.hpp\n\
-    \n#line 6 \"Integer/Divisors.hpp\"\n\n// N \u4EE5\u4E0B\u306E\u7D04\u6570\u3092\
-    \u5217\u6319\nvector<ll> Divisors(ll N) {\n    vector<ll> small, large;\n    for\
-    \ (ll x = 1; x * x <= N; x++){\n        unless(N % x == 0) { continue; }\n\n \
-    \       small.emplace_back(x);\n        if (N / x != x) { large.emplace_back(N\
-    \ / x); }\n    }\n\n    // small \u306F\u6607\u9806, large \u306F\u964D\u9806\u306A\
-    \u306E\u3067, large \u3092\u9006\u9806\u306B\u9023\u7D50\u3059\u308C\u3070\u6574\
-    \u5217\u6E08\u307F\n    small.insert(small.end(), large.rbegin(), large.rend());\n\
-    \n    return small;\n}\n#line 8 \"Modulo/Order.hpp\"\n\nnamespace modulo {\n \
-    \   // X \u306E\u4F4D\u6570\u3092\u6C42\u3081\u308B\n    ll Order(const Modulo\
-    \ &X, const ll irreversible = -1) {\n        const ll phi = Euler_Totient(X.n);\n\
-    \n        ll a = X.n + 1;\n        for (ll k = 1; k * k <= phi; k++) {\n     \
-    \       unless(phi % k == 0) { continue; }\n\n            if (k < a && pow(X,\
-    \ k).is_member(1)) { return k; }\n\n            if (phi / k < a && pow(X, phi\
-    \ / k).is_member(1)) { a = phi / k; }\n        }\n\n        return a < X.n + 1\
-    \ ? a : irreversible;\n    }\n}\n"
+    \ = 0; k < e - 1; k++) { phi *= p; }\n    }\n\n    return phi;\n}\n#line 8 \"\
+    Modulo/Order.hpp\"\n\nnamespace modulo {\n    /// @brief X \u306E\u4F4D\u6570\
+    , \u3059\u306A\u308F\u3061 X^K = 1 \u3092\u6E80\u305F\u3059\u6700\u5C0F\u306E\u6B63\
+    \u306E\u6574\u6570 K \u3092\u6C42\u3081\u308B.\n    /// @return X \u306E\u4F4D\
+    \u6570. X \u304C\u53EF\u9006\u3067\u306A\u3044\u5834\u5408\u306F nullopt.\n  \
+    \  optional<ll> Order(const Modulo &X) {\n        unless (X.invertible()) return\
+    \ nullopt;\n\n        // X^order = 1 \u3092\u4FDD\u3063\u305F\u307E\u307E, order\
+    \ \u3092\u7D20\u56E0\u6570\u3067\u5272\u308C\u308B\u3060\u3051\u5272\u308B.\n\
+    \        ll order = Euler_Totient(X.n);\n        for (const auto &[p, e]: prime::prime_factorization(order))\
+    \ {\n            while (order % p == 0 && pow(X, order / p).is_member(1)) { order\
+    \ /= p; }\n        }\n\n        return order;\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Order.hpp\n\
     \n#include\"Modulo.hpp\"\n#include\"../Integer/Euler_Totient.hpp\"\n#include\"\
-    ../Integer/Divisors.hpp\"\n\nnamespace modulo {\n    // X \u306E\u4F4D\u6570\u3092\
-    \u6C42\u3081\u308B\n    ll Order(const Modulo &X, const ll irreversible = -1)\
-    \ {\n        const ll phi = Euler_Totient(X.n);\n\n        ll a = X.n + 1;\n \
-    \       for (ll k = 1; k * k <= phi; k++) {\n            unless(phi % k == 0)\
-    \ { continue; }\n\n            if (k < a && pow(X, k).is_member(1)) { return k;\
-    \ }\n\n            if (phi / k < a && pow(X, phi / k).is_member(1)) { a = phi\
-    \ / k; }\n        }\n\n        return a < X.n + 1 ? a : irreversible;\n    }\n\
-    }\n"
+    ../Integer/Prime.hpp\"\n\nnamespace modulo {\n    /// @brief X \u306E\u4F4D\u6570\
+    , \u3059\u306A\u308F\u3061 X^K = 1 \u3092\u6E80\u305F\u3059\u6700\u5C0F\u306E\u6B63\
+    \u306E\u6574\u6570 K \u3092\u6C42\u3081\u308B.\n    /// @return X \u306E\u4F4D\
+    \u6570. X \u304C\u53EF\u9006\u3067\u306A\u3044\u5834\u5408\u306F nullopt.\n  \
+    \  optional<ll> Order(const Modulo &X) {\n        unless (X.invertible()) return\
+    \ nullopt;\n\n        // X^order = 1 \u3092\u4FDD\u3063\u305F\u307E\u307E, order\
+    \ \u3092\u7D20\u56E0\u6570\u3067\u5272\u308C\u308B\u3060\u3051\u5272\u308B.\n\
+    \        ll order = Euler_Totient(X.n);\n        for (const auto &[p, e]: prime::prime_factorization(order))\
+    \ {\n            while (order % p == 0 && pow(X, order / p).is_member(1)) { order\
+    \ /= p; }\n        }\n\n        return order;\n    }\n}\n"
   dependsOn:
   - Modulo/Modulo.hpp
   - template/template.hpp
@@ -450,15 +446,14 @@ data:
   - Math/Extended_Euclid.hpp
   - Integer/Euler_Totient.hpp
   - Integer/Prime.hpp
-  - Integer/Divisors.hpp
   isVerificationFile: false
   path: Modulo/Order.hpp
   requiredBy: []
-  timestamp: '2026-12-31 12:30:00+09:00'
+  timestamp: '2027-01-01 23:42:13+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Modulo.test.cpp
   - verify/yukicoder/Modulo_Order.test.cpp
+  - verify/original/Modulo.test.cpp
 documentation_of: Modulo/Order.hpp
 layout: document
 title: "\u5270\u4F59\u985E\u306E\u6307\u6570"
@@ -515,18 +510,47 @@ $\mathbb{Z}/M \mathbb{Z}$ における可逆元からなる集合 $G := (\mathbb
 
 以上から, $\operatorname{ord}_G(X)$ は $\varphi(M)$ の約数である.
 
+そこで, $X^K = 1$ を満たす $K = \varphi(M)$ から始めて, $K$ を素因数で割っていくことで位数を求める.
+
+<div class="proposition" markdown="1">
+
+命題 2
+---
+
+$K$ を $X^K = 1$ を満たす正の整数とする. $K$ の任意の素因数 $p$ に対して $X^{K/p} \neq 1$ であるならば, $K$ は $X$ の位数である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$X$ の位数を $d$ とする. $X^K = 1$ より, $d$ は $K$ の約数である. $d \neq K$ と仮定すると, $K/d$ は $2$ 以上の整数なので素因数 $p$ を持つ. このとき, $K/p$ は $d$ の倍数であるから, $X^{K/p} = 1$ となり, 仮定に矛盾する. よって, $d = K$ である.
+
+</div>
+
+$\varphi(M)$ の各素因数 $p$ について, $p \mid K$ かつ $X^{K/p} = 1$ である限り $K$ を $K/p$ に置き換える. $X^{K/p} \neq 1$ であれば, $K$ をその約数 $K'$ に置き換えたあとも, $p \mid K'$ ならば $X^{K'/p} \neq 1$ である ($K/p$ は $K'/p$ の倍数であるため). よって, 全ての素因数について操作を終えたとき, $K$ は命題 2 の仮定を満たす.
+
 ボトルネックとなるパートの計算量は以下である.
 
 * $\varphi(M)$ の計算: $O \left(\sqrt{M} \right)$ 時間.
-* $\varphi(M)$ の約数列挙: $O \left(\sqrt{\varphi(M)} \right)$ 時間.
-* $\varphi(M)$ の各約数 $k$ に対して, $X^k$ の計算に $O(\log M)$ 時間かかる
+* $\varphi(M)$ の素因数分解: $O \left(\sqrt{\varphi(M)} \right)$ 時間.
+* $X^{K/p}$ の計算: $1$ 回あたり $O(\log M)$ 時間. $\varphi(M)$ の重複を込めた素因数の個数は $O(\log M)$ 個なので, 計算は $O(\log M)$ 回である.
 
-よって, 位数の存在判定と最小値を求めるための計算量は $M$ の約数の個数を $d(M)$ として, $O\left(\sqrt{M} + d(M) \log M \right)$ 時間である.
+よって, 位数の存在判定と最小値を求めるための計算量は $O\left(\sqrt{M} + \log^2 M \right) = O\left(\sqrt{M} \right)$ 時間である.
 
 ## Contents
 
 ```cpp
-ll Order(const Modulo &X, const ll irreversible = -1)
+optional<ll> Order(const Modulo &X)
 ```
-* $X \in \mathbb{Z}/M \mathbb{Z}$ の位数を求める. $X$ が非可逆の場合, 返り値は `irreversible` となる.
-* **計算量** : $O\left(\sqrt{M} + d(M) \log M \right)$ 時間.
+* $X \in \mathbb{Z}/M \mathbb{Z}$ の位数を求める. $X$ が非可逆の場合は `nullopt` を返す.
+* **計算量** : $O\left(\sqrt{M} \right)$ 時間.
+
+## History
+
+|日付|内容|
+|:---:|:---:|
+|2027/01/01| 約数を全て調べる代わりに, 素因数で割っていく方法に変更 |
+|2027/01/01| 引数 `irreversible` を廃止し, 非可逆の場合に `nullopt` を返すように変更 |

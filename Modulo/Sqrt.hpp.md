@@ -346,19 +346,19 @@ data:
     \     assert(m > 0 && n % m == 0);\n\n            a %= m; n = m;\n           \
     \ return *this;\n        }\n\n        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\
     \n        bool invertible() const { return gcd(a, n) == 1; }\n\n        Modulo\
-    \ inverse() const {\n            unless (invertible()) { throw NotInvertible();\
-    \ }\n\n            const auto [s, _, g] = Extended_Euclid(a, n);\n           \
-    \ return Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\
-    \u985E\u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const\
-    \ { return safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a ==\
-    \ 0; }\n\n        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\
-    \u3048\u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\
-    \u51FA\u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const\
-    \ Modulo &y) = default;\n        friend bool operator==(const Modulo &x, const\
-    \ long long &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n      \
-    \  friend istream &operator>>(istream &is, Modulo &x) {\n            long long\
-    \ b, m;\n            is >> b >> m;\n            x = Modulo(b, m);\n          \
-    \  return is;\n        }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
+    \ inverse() const {\n            const auto [s, _, g] = Extended_Euclid(a, n);\n\
+    \            unless (g == 1) { throw NotInvertible(); }\n\n            return\
+    \ Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\u985E\
+    \u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const { return\
+    \ safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a == 0; }\n\n\
+    \        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\u3048\
+    \u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\u51FA\
+    \u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const Modulo\
+    \ &y) = default;\n        friend bool operator==(const Modulo &x, const long long\
+    \ &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n        friend istream\
+    \ &operator>>(istream &is, Modulo &x) {\n            long long b, m;\n       \
+    \     is >> b >> m;\n            x = Modulo(b, m);\n            return is;\n \
+    \       }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
     \ &os, const Modulo &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n\
     \    };\n\n    Modulo pow(const Modulo &x, const long long n) {\n        if (n\
     \ < 0) { return pow(x.inverse(), -n); }\n\n        return binary_power(x, n, Modulo(1,\
@@ -380,13 +380,13 @@ data:
     \ (p - 1) / 4).is_member(1)) return pow(A, (p + 3) / 8);\n            else return\
     \ pow(Modulo(2, p), (p - 1) / 4) * pow(A, (p + 3) / 8);\n        }\n\n       \
     \ ll q = p - 1, s = 0;\n        while (is_even(q)) { q >>= 1; s++; }\n\n     \
-    \   random_device device;\n        Modulo z;\n        while (true) {\n       \
-    \     z = Modulo(device(), p);\n            if (Legendre(z) == -1) break;\n  \
-    \      }\n\n        int m = s;\n        Modulo c = pow(z, q), t = pow(A, q), x\
-    \ = pow(A, (q + 1) / 2);\n        while (m > 1) {\n            unless (pow(t,\
-    \ intpow(2, m - 2)).is_member(1)) {\n                tie (t, x) = make_pair(c\
-    \ * c * t, c * x);\n            }\n\n            c *= c;\n            m --;\n\
-    \        }\n\n        return x;\n    }\n}\n"
+    \   static mt19937_64 rng(random_device{}());\n        Modulo z;\n        while\
+    \ (true) {\n            z = Modulo(rng(), p);\n            if (Legendre(z) ==\
+    \ -1) break;\n        }\n\n        int m = s;\n        Modulo c = pow(z, q), t\
+    \ = pow(A, q), x = pow(A, (q + 1) / 2);\n        while (m > 1) {\n           \
+    \ unless (pow(t, intpow(2, m - 2)).is_member(1)) {\n                tie (t, x)\
+    \ = make_pair(c * c * t, c * x);\n            }\n\n            c *= c;\n     \
+    \       m --;\n        }\n\n        return x;\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Sqrt.hpp\n\
     \n#include\"Modulo.hpp\"\n\nnamespace modulo {\n    /// @brief Legendre \u8A18\
     \u53F7 (A/p) \u3092\u6C42\u3081\u308B. \u305F\u3060\u3057, \u6CD5 p = A.n \u306F\
@@ -405,13 +405,14 @@ data:
     \ (p % 8 == 5) {\n            if (pow(A, (p - 1) / 4).is_member(1)) return pow(A,\
     \ (p + 3) / 8);\n            else return pow(Modulo(2, p), (p - 1) / 4) * pow(A,\
     \ (p + 3) / 8);\n        }\n\n        ll q = p - 1, s = 0;\n        while (is_even(q))\
-    \ { q >>= 1; s++; }\n\n        random_device device;\n        Modulo z;\n    \
-    \    while (true) {\n            z = Modulo(device(), p);\n            if (Legendre(z)\
-    \ == -1) break;\n        }\n\n        int m = s;\n        Modulo c = pow(z, q),\
-    \ t = pow(A, q), x = pow(A, (q + 1) / 2);\n        while (m > 1) {\n         \
-    \   unless (pow(t, intpow(2, m - 2)).is_member(1)) {\n                tie (t,\
-    \ x) = make_pair(c * c * t, c * x);\n            }\n\n            c *= c;\n  \
-    \          m --;\n        }\n\n        return x;\n    }\n}\n"
+    \ { q >>= 1; s++; }\n\n        static mt19937_64 rng(random_device{}());\n   \
+    \     Modulo z;\n        while (true) {\n            z = Modulo(rng(), p);\n \
+    \           if (Legendre(z) == -1) break;\n        }\n\n        int m = s;\n \
+    \       Modulo c = pow(z, q), t = pow(A, q), x = pow(A, (q + 1) / 2);\n      \
+    \  while (m > 1) {\n            unless (pow(t, intpow(2, m - 2)).is_member(1))\
+    \ {\n                tie (t, x) = make_pair(c * c * t, c * x);\n            }\n\
+    \n            c *= c;\n            m --;\n        }\n\n        return x;\n   \
+    \ }\n}\n"
   dependsOn:
   - Modulo/Modulo.hpp
   - template/template.hpp
@@ -425,7 +426,7 @@ data:
   isVerificationFile: false
   path: Modulo/Sqrt.hpp
   requiredBy: []
-  timestamp: '2026-12-31 12:30:00+09:00'
+  timestamp: '2027-01-01 23:42:13+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/number_theory/Sqrt_Mod.test.cpp
@@ -473,5 +474,6 @@ optional<Modulo> Sqrt(const Modulo &A)
 
 |日付|内容|
 |:---:|:---:|
+|2027/01/01| 呼び出しごとに乱数生成器を初期化しないように変更 |
 |2026/12/21| `Sqrt` の説明を追加 |
 |2026/01/01|Sqrt 関連メソッド実装|

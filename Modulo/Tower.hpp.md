@@ -350,19 +350,19 @@ data:
     \     assert(m > 0 && n % m == 0);\n\n            a %= m; n = m;\n           \
     \ return *this;\n        }\n\n        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\
     \n        bool invertible() const { return gcd(a, n) == 1; }\n\n        Modulo\
-    \ inverse() const {\n            unless (invertible()) { throw NotInvertible();\
-    \ }\n\n            const auto [s, _, g] = Extended_Euclid(a, n);\n           \
-    \ return Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\
-    \u985E\u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const\
-    \ { return safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a ==\
-    \ 0; }\n\n        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\
-    \u3048\u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\
-    \u51FA\u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const\
-    \ Modulo &y) = default;\n        friend bool operator==(const Modulo &x, const\
-    \ long long &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n      \
-    \  friend istream &operator>>(istream &is, Modulo &x) {\n            long long\
-    \ b, m;\n            is >> b >> m;\n            x = Modulo(b, m);\n          \
-    \  return is;\n        }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
+    \ inverse() const {\n            const auto [s, _, g] = Extended_Euclid(a, n);\n\
+    \            unless (g == 1) { throw NotInvertible(); }\n\n            return\
+    \ Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\u985E\
+    \u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const { return\
+    \ safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a == 0; }\n\n\
+    \        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\u3048\
+    \u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\u51FA\
+    \u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const Modulo\
+    \ &y) = default;\n        friend bool operator==(const Modulo &x, const long long\
+    \ &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n        friend istream\
+    \ &operator>>(istream &is, Modulo &x) {\n            long long b, m;\n       \
+    \     is >> b >> m;\n            x = Modulo(b, m);\n            return is;\n \
+    \       }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
     \ &os, const Modulo &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n\
     \    };\n\n    Modulo pow(const Modulo &x, const long long n) {\n        if (n\
     \ < 0) { return pow(x.inverse(), -n); }\n\n        return binary_power(x, n, Modulo(1,\
@@ -410,77 +410,95 @@ data:
     \ prime::prime_factorization(N)) {\n        phi *= p - 1;\n        for (int k\
     \ = 0; k < e - 1; k++) { phi *= p; }\n    }\n\n    return phi;\n}\n#line 8 \"\
     Modulo/Tower.hpp\"\n\nnamespace modulo {\n    Modulo Power_Tower(const vector<ll>\
-    \ &tower, const ll m) {\n        auto helper_mod = [](const ll a, const ll m)\
-    \ -> ll { return a < 2 * m ? a : safe_mod(a, m) + m; };\n        auto helper_mul\
-    \ = [](const ll a, const ll b, const ll m) -> ll {\n            const __int128\
-    \ c = static_cast<__int128>(a) * b;\n            return c < 2 * m ? static_cast<ll>(c)\
-    \ : static_cast<ll>(c % m) + m;\n        };\n        auto helper_power = [&helper_mul](const\
-    \ ll a, const ll k, const ll m) -> ll {\n            return binary_power(a, k,\
-    \ 1ll, [&helper_mul, m](const ll x, const ll y) { return helper_mul(x, y, m);\
-    \ });\n        };\n\n        // \u518D\u5E30\u30E9\u30E0\u30C0 (C++23 \u306E\u578B\
-    \u63A8\u8AD6\u3092\u5229\u7528)\n        auto solve = [&](auto self, const size_t\
-    \ idx, const ll current_m) -> ll {\n            // \u57FA\u5E95\u6761\u4EF61:\
-    \ \u6CD5\u304C1\u306B\u306A\u308C\u3070\u3001\u62E1\u5F35\u30AA\u30A4\u30E9\u30FC\
-    \u306E\u6027\u8CEA\u4E0A\u3001\u4EE5\u964D\u306E\u5024\u306F\u5E38\u306B\u300C\
-    mod 1 + 1 = 1\u300D\u6271\u3044\n            // \u305F\u3060\u3057, \u5024\u304C\
-    \ 0 \u304B\u3069\u3046\u304B\u306F\u89AA\u306E\u7D50\u679C\u306B\u5F71\u97FF\u3059\
-    \u308B\u306E\u3067\u533A\u5225\u3059\u308B.\n            if (current_m == 1) {\n\
-    \                bool zero = false;\n                for (size_t i = tower.size();\
-    \ i-- > idx;) { zero = (tower[i] == 0 && !zero); }\n                return zero\
-    \ ? 0 : 1;\n            }\n            \n            // \u57FA\u5E95\u6761\u4EF6\
-    2: \u30BF\u30EF\u30FC\u306E\u6700\u4E0A\u6BB5\u306B\u5230\u9054\n            if\
-    \ (idx == tower.size() - 1) return helper_mod(tower[idx], current_m);\n\n    \
-    \        // \u518D\u5E30\u30B9\u30C6\u30C3\u30D7:\n            // \u4E00\u3064\
-    \u4E0A\u306E\u968E\u5C64\uFF08\u6307\u6570\u90E8\u5206\uFF09\u3092\u3001phi(current_m)\
-    \ \u3092\u6CD5\u3068\u3057\u3066\u8A08\u7B97\n            const ll phi = Euler_Totient(current_m);\n\
-    \            const ll exponent = self(self, idx + 1, phi);\n            \n   \
-    \         // \u73FE\u5728\u306E\u5E95\u3092\u8A08\u7B97\u3057\u305F\u6307\u6570\
-    \u3067\u7D2F\u4E57\u3059\u308B\n            return helper_power(tower[idx], exponent,\
-    \ current_m);\n        };\n\n        if (tower.empty()) return Modulo(0, m); //\
-    \ \u30AC\u30FC\u30C9\u53E5\n        \n        // \u6700\u7D42\u7684\u306A\u7D50\
-    \u679C\u306F\u901A\u5E38\u306E mod m \u3067\u8FD4\u3059\n        return Modulo(solve(solve,\
-    \ 0, m), m);\n    }\n\n    Modulo Tetration(const ll a, ll k, const ll m) {\n\
-    \        // \u7279\u5225\u30B1\u30FC\u30B9\n        if (k == 0) return Modulo(1,\
-    \ m);\n        if (a == 0) return is_even(k) ? Modulo(1, m) : Modulo(0, m);\n\n\
-    \        k = min<ll>(k, ceil_log2(m) + 1);\n        return Power_Tower(vector<ll>(k,\
-    \ a), m);\n    }\n}\n"
+    \ &tower, const ll m) {\n        // \u5024 x \u3092, x < 2m \u306A\u3089\u3070\
+    \ x \u81EA\u8EAB, \u305D\u3046\u3067\u306A\u3051\u308C\u3070 m \u4EE5\u4E0A 2m\
+    \ \u672A\u6E80\u306E\u5408\u540C\u306A\u5024\u3067\u8868\u3059.\n        // 2m\
+    \ \u306F long long \u306B\u53CE\u307E\u3089\u306A\u3044\u3053\u3068\u304C\u3042\
+    \u308B\u306E\u3067, \u7B26\u53F7\u306A\u3057\u6574\u6570\u3067\u8A08\u7B97\u3059\
+    \u308B.\n        auto helper_mod = [](const ll a, const ll m) -> uint64_t {\n\
+    \            if (a >= 0 && static_cast<uint64_t>(a) < 2 * static_cast<uint64_t>(m))\
+    \ { return a; }\n\n            return static_cast<uint64_t>(safe_mod(a, m)) +\
+    \ m;\n        };\n        auto helper_mul = [](const uint64_t a, const uint64_t\
+    \ b, const ll m) -> uint64_t {\n            const unsigned __int128 c = static_cast<unsigned\
+    \ __int128>(a) * b;\n            return c < 2 * static_cast<uint64_t>(m) ? static_cast<uint64_t>(c)\
+    \ : static_cast<uint64_t>(c % m) + m;\n        };\n        auto helper_power =\
+    \ [&helper_mul](const uint64_t a, const uint64_t k, const ll m) -> uint64_t {\n\
+    \            return binary_power(a, k, uint64_t(1), [&helper_mul, m](const uint64_t\
+    \ x, const uint64_t y) { return helper_mul(x, y, m); });\n        };\n\n     \
+    \   // \u518D\u5E30\u30E9\u30E0\u30C0 (C++23 \u306E\u578B\u63A8\u8AD6\u3092\u5229\
+    \u7528)\n        auto solve = [&](auto self, const size_t idx, const ll current_m)\
+    \ -> uint64_t {\n            // \u57FA\u5E95\u6761\u4EF61: \u6CD5\u304C1\u306B\
+    \u306A\u308C\u3070\u3001\u62E1\u5F35\u30AA\u30A4\u30E9\u30FC\u306E\u6027\u8CEA\
+    \u4E0A\u3001\u4EE5\u964D\u306E\u5024\u306F\u5E38\u306B\u300Cmod 1 + 1 = 1\u300D\
+    \u6271\u3044\n            // \u305F\u3060\u3057, \u5024\u304C 0 \u304B\u3069\u3046\
+    \u304B\u306F\u89AA\u306E\u7D50\u679C\u306B\u5F71\u97FF\u3059\u308B\u306E\u3067\
+    \u533A\u5225\u3059\u308B.\n            if (current_m == 1) {\n               \
+    \ bool zero = false;\n                for (size_t i = tower.size(); i-- > idx;)\
+    \ { zero = (tower[i] == 0 && !zero); }\n                return zero ? 0 : 1;\n\
+    \            }\n\n            // \u57FA\u5E95\u6761\u4EF62: \u30BF\u30EF\u30FC\
+    \u306E\u6700\u4E0A\u6BB5\u306B\u5230\u9054\n            if (idx == tower.size()\
+    \ - 1) return helper_mod(tower[idx], current_m);\n\n            // \u518D\u5E30\
+    \u30B9\u30C6\u30C3\u30D7:\n            // \u4E00\u3064\u4E0A\u306E\u968E\u5C64\
+    \uFF08\u6307\u6570\u90E8\u5206\uFF09\u3092\u3001phi(current_m) \u3092\u6CD5\u3068\
+    \u3057\u3066\u8A08\u7B97\n            const ll phi = Euler_Totient(current_m);\n\
+    \            const uint64_t exponent = self(self, idx + 1, phi);\n\n         \
+    \   // \u73FE\u5728\u306E\u5E95\u3092\u8A08\u7B97\u3057\u305F\u6307\u6570\u3067\
+    \u7D2F\u4E57\u3059\u308B\n            return helper_power(helper_mod(tower[idx],\
+    \ current_m), exponent, current_m);\n        };\n\n        if (tower.empty())\
+    \ return Modulo(1, m); // \u7A7A\u306E\u30BF\u30EF\u30FC\u306F 1 \u3068\u3059\u308B\
+    \ (Tetration \u306E k = 0 \u3068\u540C\u3058)\n\n        // \u6700\u7D42\u7684\
+    \u306A\u7D50\u679C\u306F\u901A\u5E38\u306E mod m \u3067\u8FD4\u3059\n        return\
+    \ Modulo(static_cast<ll>(solve(solve, 0, m) % m), m);\n    }\n\n    Modulo Tetration(const\
+    \ ll a, ll k, const ll m) {\n        // \u7279\u5225\u30B1\u30FC\u30B9\n     \
+    \   if (k == 0) return Modulo(1, m);\n        if (a == 0) return is_even(k) ?\
+    \ Modulo(1, m) : Modulo(0, m);\n\n        k = min<ll>(k, ceil_log2(m) + 1);\n\
+    \        return Power_Tower(vector<ll>(k, a), m);\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Tower.hpp\n\
     \n#include \"../template/template.hpp\"\n#include \"Modulo.hpp\"\n#include \"\
     ../Integer/Euler_Totient.hpp\"\n\nnamespace modulo {\n    Modulo Power_Tower(const\
-    \ vector<ll> &tower, const ll m) {\n        auto helper_mod = [](const ll a, const\
-    \ ll m) -> ll { return a < 2 * m ? a : safe_mod(a, m) + m; };\n        auto helper_mul\
-    \ = [](const ll a, const ll b, const ll m) -> ll {\n            const __int128\
-    \ c = static_cast<__int128>(a) * b;\n            return c < 2 * m ? static_cast<ll>(c)\
-    \ : static_cast<ll>(c % m) + m;\n        };\n        auto helper_power = [&helper_mul](const\
-    \ ll a, const ll k, const ll m) -> ll {\n            return binary_power(a, k,\
-    \ 1ll, [&helper_mul, m](const ll x, const ll y) { return helper_mul(x, y, m);\
-    \ });\n        };\n\n        // \u518D\u5E30\u30E9\u30E0\u30C0 (C++23 \u306E\u578B\
-    \u63A8\u8AD6\u3092\u5229\u7528)\n        auto solve = [&](auto self, const size_t\
-    \ idx, const ll current_m) -> ll {\n            // \u57FA\u5E95\u6761\u4EF61:\
-    \ \u6CD5\u304C1\u306B\u306A\u308C\u3070\u3001\u62E1\u5F35\u30AA\u30A4\u30E9\u30FC\
-    \u306E\u6027\u8CEA\u4E0A\u3001\u4EE5\u964D\u306E\u5024\u306F\u5E38\u306B\u300C\
-    mod 1 + 1 = 1\u300D\u6271\u3044\n            // \u305F\u3060\u3057, \u5024\u304C\
-    \ 0 \u304B\u3069\u3046\u304B\u306F\u89AA\u306E\u7D50\u679C\u306B\u5F71\u97FF\u3059\
-    \u308B\u306E\u3067\u533A\u5225\u3059\u308B.\n            if (current_m == 1) {\n\
-    \                bool zero = false;\n                for (size_t i = tower.size();\
-    \ i-- > idx;) { zero = (tower[i] == 0 && !zero); }\n                return zero\
-    \ ? 0 : 1;\n            }\n            \n            // \u57FA\u5E95\u6761\u4EF6\
-    2: \u30BF\u30EF\u30FC\u306E\u6700\u4E0A\u6BB5\u306B\u5230\u9054\n            if\
-    \ (idx == tower.size() - 1) return helper_mod(tower[idx], current_m);\n\n    \
-    \        // \u518D\u5E30\u30B9\u30C6\u30C3\u30D7:\n            // \u4E00\u3064\
-    \u4E0A\u306E\u968E\u5C64\uFF08\u6307\u6570\u90E8\u5206\uFF09\u3092\u3001phi(current_m)\
-    \ \u3092\u6CD5\u3068\u3057\u3066\u8A08\u7B97\n            const ll phi = Euler_Totient(current_m);\n\
-    \            const ll exponent = self(self, idx + 1, phi);\n            \n   \
-    \         // \u73FE\u5728\u306E\u5E95\u3092\u8A08\u7B97\u3057\u305F\u6307\u6570\
-    \u3067\u7D2F\u4E57\u3059\u308B\n            return helper_power(tower[idx], exponent,\
-    \ current_m);\n        };\n\n        if (tower.empty()) return Modulo(0, m); //\
-    \ \u30AC\u30FC\u30C9\u53E5\n        \n        // \u6700\u7D42\u7684\u306A\u7D50\
-    \u679C\u306F\u901A\u5E38\u306E mod m \u3067\u8FD4\u3059\n        return Modulo(solve(solve,\
-    \ 0, m), m);\n    }\n\n    Modulo Tetration(const ll a, ll k, const ll m) {\n\
-    \        // \u7279\u5225\u30B1\u30FC\u30B9\n        if (k == 0) return Modulo(1,\
-    \ m);\n        if (a == 0) return is_even(k) ? Modulo(1, m) : Modulo(0, m);\n\n\
-    \        k = min<ll>(k, ceil_log2(m) + 1);\n        return Power_Tower(vector<ll>(k,\
-    \ a), m);\n    }\n}\n"
+    \ vector<ll> &tower, const ll m) {\n        // \u5024 x \u3092, x < 2m \u306A\u3089\
+    \u3070 x \u81EA\u8EAB, \u305D\u3046\u3067\u306A\u3051\u308C\u3070 m \u4EE5\u4E0A\
+    \ 2m \u672A\u6E80\u306E\u5408\u540C\u306A\u5024\u3067\u8868\u3059.\n        //\
+    \ 2m \u306F long long \u306B\u53CE\u307E\u3089\u306A\u3044\u3053\u3068\u304C\u3042\
+    \u308B\u306E\u3067, \u7B26\u53F7\u306A\u3057\u6574\u6570\u3067\u8A08\u7B97\u3059\
+    \u308B.\n        auto helper_mod = [](const ll a, const ll m) -> uint64_t {\n\
+    \            if (a >= 0 && static_cast<uint64_t>(a) < 2 * static_cast<uint64_t>(m))\
+    \ { return a; }\n\n            return static_cast<uint64_t>(safe_mod(a, m)) +\
+    \ m;\n        };\n        auto helper_mul = [](const uint64_t a, const uint64_t\
+    \ b, const ll m) -> uint64_t {\n            const unsigned __int128 c = static_cast<unsigned\
+    \ __int128>(a) * b;\n            return c < 2 * static_cast<uint64_t>(m) ? static_cast<uint64_t>(c)\
+    \ : static_cast<uint64_t>(c % m) + m;\n        };\n        auto helper_power =\
+    \ [&helper_mul](const uint64_t a, const uint64_t k, const ll m) -> uint64_t {\n\
+    \            return binary_power(a, k, uint64_t(1), [&helper_mul, m](const uint64_t\
+    \ x, const uint64_t y) { return helper_mul(x, y, m); });\n        };\n\n     \
+    \   // \u518D\u5E30\u30E9\u30E0\u30C0 (C++23 \u306E\u578B\u63A8\u8AD6\u3092\u5229\
+    \u7528)\n        auto solve = [&](auto self, const size_t idx, const ll current_m)\
+    \ -> uint64_t {\n            // \u57FA\u5E95\u6761\u4EF61: \u6CD5\u304C1\u306B\
+    \u306A\u308C\u3070\u3001\u62E1\u5F35\u30AA\u30A4\u30E9\u30FC\u306E\u6027\u8CEA\
+    \u4E0A\u3001\u4EE5\u964D\u306E\u5024\u306F\u5E38\u306B\u300Cmod 1 + 1 = 1\u300D\
+    \u6271\u3044\n            // \u305F\u3060\u3057, \u5024\u304C 0 \u304B\u3069\u3046\
+    \u304B\u306F\u89AA\u306E\u7D50\u679C\u306B\u5F71\u97FF\u3059\u308B\u306E\u3067\
+    \u533A\u5225\u3059\u308B.\n            if (current_m == 1) {\n               \
+    \ bool zero = false;\n                for (size_t i = tower.size(); i-- > idx;)\
+    \ { zero = (tower[i] == 0 && !zero); }\n                return zero ? 0 : 1;\n\
+    \            }\n\n            // \u57FA\u5E95\u6761\u4EF62: \u30BF\u30EF\u30FC\
+    \u306E\u6700\u4E0A\u6BB5\u306B\u5230\u9054\n            if (idx == tower.size()\
+    \ - 1) return helper_mod(tower[idx], current_m);\n\n            // \u518D\u5E30\
+    \u30B9\u30C6\u30C3\u30D7:\n            // \u4E00\u3064\u4E0A\u306E\u968E\u5C64\
+    \uFF08\u6307\u6570\u90E8\u5206\uFF09\u3092\u3001phi(current_m) \u3092\u6CD5\u3068\
+    \u3057\u3066\u8A08\u7B97\n            const ll phi = Euler_Totient(current_m);\n\
+    \            const uint64_t exponent = self(self, idx + 1, phi);\n\n         \
+    \   // \u73FE\u5728\u306E\u5E95\u3092\u8A08\u7B97\u3057\u305F\u6307\u6570\u3067\
+    \u7D2F\u4E57\u3059\u308B\n            return helper_power(helper_mod(tower[idx],\
+    \ current_m), exponent, current_m);\n        };\n\n        if (tower.empty())\
+    \ return Modulo(1, m); // \u7A7A\u306E\u30BF\u30EF\u30FC\u306F 1 \u3068\u3059\u308B\
+    \ (Tetration \u306E k = 0 \u3068\u540C\u3058)\n\n        // \u6700\u7D42\u7684\
+    \u306A\u7D50\u679C\u306F\u901A\u5E38\u306E mod m \u3067\u8FD4\u3059\n        return\
+    \ Modulo(static_cast<ll>(solve(solve, 0, m) % m), m);\n    }\n\n    Modulo Tetration(const\
+    \ ll a, ll k, const ll m) {\n        // \u7279\u5225\u30B1\u30FC\u30B9\n     \
+    \   if (k == 0) return Modulo(1, m);\n        if (a == 0) return is_even(k) ?\
+    \ Modulo(1, m) : Modulo(0, m);\n\n        k = min<ll>(k, ceil_log2(m) + 1);\n\
+    \        return Power_Tower(vector<ll>(k, a), m);\n    }\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -496,7 +514,7 @@ data:
   isVerificationFile: false
   path: Modulo/Tower.hpp
   requiredBy: []
-  timestamp: '2026-12-31 12:30:00+09:00'
+  timestamp: '2027-01-01 23:42:13+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/yosupo_library_checker/number_theory/Tetration_Mod.test.cpp
@@ -518,8 +536,11 @@ title: "\u6307\u6570\u30BF\u30EF\u30FC"
 Modulo Power_Tower(const vector<ll> &tower, const ll m)
 ```
 
-* `tower` を $(a_0, a_1, \dots, a_{n-1})$ とする. このとき, ${a_0}^{a_1^{\dots^{a_{k-1}}}}$ を $m$ で割った余りを求める.
-* **計算量**: $O(\sqrt{M} + \min(k, \log m) \log m)$ 時間.
+* `tower` を $(a_0, a_1, \dots, a_{n-1})$ とする. このとき, ${a_0}^{a_1^{\dots^{a_{n-1}}}}$ を $m$ で割った余りを求める. ただし, $0^0 = 1$ とし, `tower` が空のときのタワーの値は $1$ とする.
+* **制約**
+    * $m \geq 1$
+    * $a_1, \dots, a_{n-1} \geq 0$
+* **計算量**: $O(\sqrt{m} + \min(n, \log m) \log m)$ 時間.
 
 ### Tetration
 
@@ -528,12 +549,17 @@ Modulo Tetration(const ll a, ll k, const ll m)
 ```
 
 * Tetration $a \uparrow\uparrow k$ を $m$ で割った余りを求める. ただし, $a \uparrow\uparrow k = \underbrace{a^{a^{\dots^{a}}}}_{k} $ である.
-* **計算量**: $O(\sqrt{M} + \min(k, \log m) \log m)$ 時間.
+* **制約**
+    * $m \geq 1$
+    * $a, k \geq 0$
+* **計算量**: $O(\sqrt{m} + \min(k, \log m) \log m)$ 時間.
 
 ## History
 
 |日付|内容|
 |:---:|:---:|
+|2027/01/01| `Power_Tower` に空列を渡したときの値を $0$ から $1$ に変更 |
+|2027/01/01| `Power_Tower` が $2^{62}$ 以上の法で誤る不具合を修正 |
 |2026/12/21| `Tetoration` を `Tetration` に改名 |
 |2026/12/13| `Power_Tower` が 0 を含むときに誤る不具合と, 大きい法でオーバーフローする不具合を修正 |
 |2026/03/01| Power_Tower, Tetration の実装 |

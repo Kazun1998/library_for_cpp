@@ -345,44 +345,50 @@ data:
     \     assert(m > 0 && n % m == 0);\n\n            a %= m; n = m;\n           \
     \ return *this;\n        }\n\n        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\
     \n        bool invertible() const { return gcd(a, n) == 1; }\n\n        Modulo\
-    \ inverse() const {\n            unless (invertible()) { throw NotInvertible();\
-    \ }\n\n            const auto [s, _, g] = Extended_Euclid(a, n);\n           \
-    \ return Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\
-    \u985E\u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const\
-    \ { return safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a ==\
-    \ 0; }\n\n        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\
-    \u3048\u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\
-    \u51FA\u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const\
-    \ Modulo &y) = default;\n        friend bool operator==(const Modulo &x, const\
-    \ long long &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n      \
-    \  friend istream &operator>>(istream &is, Modulo &x) {\n            long long\
-    \ b, m;\n            is >> b >> m;\n            x = Modulo(b, m);\n          \
-    \  return is;\n        }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
+    \ inverse() const {\n            const auto [s, _, g] = Extended_Euclid(a, n);\n\
+    \            unless (g == 1) { throw NotInvertible(); }\n\n            return\
+    \ Modulo(s, n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\u985E\
+    \u306B\u5C5E\u3059\u308B\u304B?\n        bool is_member(const ll x) const { return\
+    \ safe_mod(x, n) == a; }\n\n        bool is_zero() const { return a == 0; }\n\n\
+    \        // \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\u3048\
+    \u305F\u6BD4\u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\u51FA\
+    \u3055\u308C\u308B)\n        friend bool operator==(const Modulo &x, const Modulo\
+    \ &y) = default;\n        friend bool operator==(const Modulo &x, const long long\
+    \ &a) { return x.is_member(a); }\n\n        // \u5165\u529B\n        friend istream\
+    \ &operator>>(istream &is, Modulo &x) {\n            long long b, m;\n       \
+    \     is >> b >> m;\n            x = Modulo(b, m);\n            return is;\n \
+    \       }\n\n        // \u51FA\u529B\n        friend ostream &operator<<(ostream\
     \ &os, const Modulo &x) { return os << x.a << \" (mod \" << x.n << \")\"; }\n\
     \    };\n\n    Modulo pow(const Modulo &x, const long long n) {\n        if (n\
     \ < 0) { return pow(x.inverse(), -n); }\n\n        return binary_power(x, n, Modulo(1,\
     \ x.n));\n    }\n}\n#line 6 \"Modulo/Discrete_Log.hpp\"\n\nnamespace modulo {\n\
-    \    long long Discrete_Log(const Modulo &X, const Modulo &Y, const long long\
-    \ not_exist = -1) {\n        assert(X.n == Y.n);\n\n        long long m = 0;\n\
-    \        for (; m * m < X.n; m++) {}\n\n        auto y = Modulo(Y);\n        unordered_set<long\
-    \ long> st;\n        for (long long i = 0; i < m; i++) {\n            y *= X;\n\
-    \            st.insert(y.a);\n        }\n\n        const auto step = pow(X, m);\n\
-    \        auto head = Modulo(1, X.n);\n        int count = 0;\n\n        for (long\
-    \ long k = 1; k <= m; k++) {\n            const auto tail = head;\n          \
-    \  head *= step;\n            unless (st.contains(head.a)) { continue; }\n\n \
-    \           auto body = tail;\n            for (long long n = (k - 1) * m; n <\
-    \ k * m; n++) {\n                if (body == Y) { return n; }\n\n            \
-    \    body *= X;\n            }\n\n            count++;\n\n            if (count\
-    \ == 2) { return not_exist; }\n        }\n\n        return not_exist;\n    }\n\
-    }\n#line 5 \"verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp\"\
+    \    /// @brief X^K = Y \u3092\u6E80\u305F\u3059\u6700\u5C0F\u306E\u975E\u8CA0\
+    \u6574\u6570 K \u3092\u6C42\u3081\u308B.\n    /// @return \u6700\u5C0F\u306E\u975E\
+    \u8CA0\u6574\u6570 K. \u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u306F nullopt.\n\
+    \    /// @throw DifferentModulus X \u3068 Y \u306E\u6CD5\u304C\u7570\u306A\u308B\
+    \u3068\u304D.\n    optional<long long> Discrete_Log(const Modulo &X, const Modulo\
+    \ &Y) {\n        unless (X.n == Y.n) { throw DifferentModulus(); }\n\n       \
+    \ long long m = 0;\n        for (; m * m < X.n; m++) {}\n\n        auto y = Modulo(Y);\n\
+    \        unordered_set<long long> st;\n        for (long long i = 0; i < m; i++)\
+    \ {\n            y *= X;\n            st.insert(y.a);\n        }\n\n        const\
+    \ auto step = pow(X, m);\n        auto head = Modulo(1, X.n);\n        int count\
+    \ = 0;\n\n        for (long long k = 1; k <= m; k++) {\n            const auto\
+    \ tail = head;\n            head *= step;\n            unless (st.contains(head.a))\
+    \ { continue; }\n\n            auto body = tail;\n            for (long long n\
+    \ = (k - 1) * m; n < k * m; n++) {\n                if (body == Y) { return n;\
+    \ }\n\n                body *= X;\n            }\n\n            count++;\n\n \
+    \           if (count == 2) { return nullopt; }\n        }\n\n        return nullopt;\n\
+    \    }\n}\n#line 5 \"verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp\"\
     \n\nusing namespace modulo;\n\nint main() {\n  int T; cin >> T;\n  for (int t\
     \ = 1; t <= T; t++) {\n    int X, Y, M; cin >> X >> Y >> M;\n    auto A = Modulo(X,\
-    \ M), B = Modulo(Y, M);\n\n    cout << Discrete_Log(A, B) << endl;\n  }\n}\n"
+    \ M), B = Modulo(Y, M);\n\n    cout << Discrete_Log(A, B).value_or(-1) << endl;\n\
+    \  }\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/discrete_logarithm_mod\"\
     \n\n#include\"../../../template/template.hpp\"\n#include\"../../../Modulo/Discrete_Log.hpp\"\
     \n\nusing namespace modulo;\n\nint main() {\n  int T; cin >> T;\n  for (int t\
     \ = 1; t <= T; t++) {\n    int X, Y, M; cin >> X >> Y >> M;\n    auto A = Modulo(X,\
-    \ M), B = Modulo(Y, M);\n\n    cout << Discrete_Log(A, B) << endl;\n  }\n}\n"
+    \ M), B = Modulo(Y, M);\n\n    cout << Discrete_Log(A, B).value_or(-1) << endl;\n\
+    \  }\n}\n"
   dependsOn:
   - template/template.hpp
   - template/utility.hpp
@@ -397,7 +403,7 @@ data:
   isVerificationFile: true
   path: verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp
   requiredBy: []
-  timestamp: '2026-12-31 12:30:00+09:00'
+  timestamp: '2027-01-01 23:42:13+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/yosupo_library_checker/number_theory/Discrete_Log.test.cpp

@@ -386,14 +386,14 @@ data:
     \ n % m == 0);\n\n            a %= m; n = m;\n            return *this;\n    \
     \    }\n\n        // \u30E2\u30B8\u30E5\u30E9\u30FC\u9006\u5143\n        bool\
     \ invertible() const { return gcd(a, n) == 1; }\n\n        Modulo inverse() const\
-    \ {\n            unless (invertible()) { throw NotInvertible(); }\n\n        \
-    \    const auto [s, _, g] = Extended_Euclid(a, n);\n            return Modulo(s,\
-    \ n);\n        }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\u985E\u306B\u5C5E\
-    \u3059\u308B\u304B?\n        bool is_member(const ll x) const { return safe_mod(x,\
-    \ n) == a; }\n\n        bool is_zero() const { return a == 0; }\n\n        //\
-    \ \u6BD4\u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\u3048\u305F\u6BD4\
-    \u8F03\u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\u51FA\u3055\u308C\
-    \u308B)\n        friend bool operator==(const Modulo &x, const Modulo &y) = default;\n\
+    \ {\n            const auto [s, _, g] = Extended_Euclid(a, n);\n            unless\
+    \ (g == 1) { throw NotInvertible(); }\n\n            return Modulo(s, n);\n  \
+    \      }\n\n        // x \u304C\u3053\u306E\u5270\u4F59\u985E\u306B\u5C5E\u3059\
+    \u308B\u304B?\n        bool is_member(const ll x) const { return safe_mod(x, n)\
+    \ == a; }\n\n        bool is_zero() const { return a == 0; }\n\n        // \u6BD4\
+    \u8F03 (!= \u3068, \u5DE6\u53F3\u3092\u5165\u308C\u66FF\u3048\u305F\u6BD4\u8F03\
+    \u306F C++20 \u306E\u66F8\u304D\u63DB\u3048\u3067\u5C0E\u51FA\u3055\u308C\u308B\
+    )\n        friend bool operator==(const Modulo &x, const Modulo &y) = default;\n\
     \        friend bool operator==(const Modulo &x, const long long &a) { return\
     \ x.is_member(a); }\n\n        // \u5165\u529B\n        friend istream &operator>>(istream\
     \ &is, Modulo &x) {\n            long long b, m;\n            is >> b >> m;\n\
@@ -428,10 +428,10 @@ data:
     \u306B\u7D20\u306B\u306A\u308B\u3088\u3046\u306B\u524D\u51E6\u7406\u3057\u305F\
     \u9023\u7ACB\u5408\u540C\u5F0F\n        const auto &Y = *preprocessed;\n\n   \
     \     const auto s = Garner_Base(Y);\n        const int n = Y.size();\n\n    \
-    \    if (positive && ranges::count(s, 0) == n) {\n            ll res = 1;\n  \
-    \          for (const auto &y: Y) res = mul_mod(res, safe_mod(y.n, R), R);\n\n\
-    \            return res;\n        }\n\n        ll res = 0;\n        for (int i\
-    \ = n - 1; i >=0 ; --i) {\n            res = (Modulo(mul_mod(safe_mod(Y[i].n,\
+    \    if (positive && ranges::count(s, 0) == n) {\n            ll res = 1 % R;\n\
+    \            for (const auto &y: Y) res = mul_mod(res, safe_mod(y.n, R), R);\n\
+    \n            return res;\n        }\n\n        ll res = 0;\n        for (int\
+    \ i = n - 1; i >=0 ; --i) {\n            res = (Modulo(mul_mod(safe_mod(Y[i].n,\
     \ R), res, R), R) + s[i]).a;\n        }\n\n        return res;\n    }\n}\n"
   code: "#pragma once\n\n// Source: https://github.com/Kazun1998/library_for_cpp/blob/main/Modulo/Garner.hpp\n\
     \n#include \"../template/template.hpp\"\n#include \"../Integer/Prime.hpp\"\n#include\
@@ -461,10 +461,10 @@ data:
     \u306B\u7D20\u306B\u306A\u308B\u3088\u3046\u306B\u524D\u51E6\u7406\u3057\u305F\
     \u9023\u7ACB\u5408\u540C\u5F0F\n        const auto &Y = *preprocessed;\n\n   \
     \     const auto s = Garner_Base(Y);\n        const int n = Y.size();\n\n    \
-    \    if (positive && ranges::count(s, 0) == n) {\n            ll res = 1;\n  \
-    \          for (const auto &y: Y) res = mul_mod(res, safe_mod(y.n, R), R);\n\n\
-    \            return res;\n        }\n\n        ll res = 0;\n        for (int i\
-    \ = n - 1; i >=0 ; --i) {\n            res = (Modulo(mul_mod(safe_mod(Y[i].n,\
+    \    if (positive && ranges::count(s, 0) == n) {\n            ll res = 1 % R;\n\
+    \            for (const auto &y: Y) res = mul_mod(res, safe_mod(y.n, R), R);\n\
+    \n            return res;\n        }\n\n        ll res = 0;\n        for (int\
+    \ i = n - 1; i >=0 ; --i) {\n            res = (Modulo(mul_mod(safe_mod(Y[i].n,\
     \ R), res, R), R) + s[i]).a;\n        }\n\n        return res;\n    }\n}\n"
   dependsOn:
   - template/template.hpp
@@ -480,11 +480,11 @@ data:
   isVerificationFile: false
   path: Modulo/Garner.hpp
   requiredBy: []
-  timestamp: '2026-12-31 12:30:00+09:00'
+  timestamp: '2027-01-01 23:42:13+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/original/Modulo.test.cpp
   - verify/yukicoder/187.test.cpp
+  - verify/original/Modulo.test.cpp
 documentation_of: Modulo/Garner.hpp
 layout: document
 title: Garner
@@ -574,13 +574,21 @@ $$ x \equiv t_0 + m_0 t_1 + \dots + m_0 \dots m_{n-2} t_{n-1} \pmod{m_0 \dots m_
 
 * **計算量**: $O(n^2 + n \log \max(m_0, \dots, m_{n-1}))$ 時間.
 
+### Preprocess_Garner
+
+```cpp
+optional<vector<Modulo>> Preprocess_Garner(vector<Modulo> X)
+```
+
+* $X$ と解の全体が等しく, 法がどの $2$ つも互いに素であるような連立合同式を求める. $X$ を全て満たす整数が存在しない場合は `nullopt` を返す.
+
 ### First_Garner
 
 ```cpp
 optional<ll> First_Garner(const vector<Modulo> &X, const ll R, const bool positive = false)
 ```
 
-* $X$ を全て満たす非負整数 $x_0$ を $R$ で割った余りを求める.
+* $X$ を全て満たす非負整数 $x_0$ を $R$ で割った余りを求める. そのような整数が存在しない場合は `nullopt` を返す.
 * **引数**
     * `positive`: `true` にすると, 非負整数が正の整数になる.
 * **計算量**: $O(n^2 + n \sqrt{\max(m_0, \dots, m_{n-1})})$ 時間.
@@ -589,5 +597,6 @@ optional<ll> First_Garner(const vector<Modulo> &X, const ll R, const bool positi
 
 |日付|内容|
 |:---:|:---:|
+|2027/01/01| $X$ が空で $R = 1$, `positive` が `true` のときに $1$ を返す不具合を修正 |
 |2026/12/21| 法が $2^{31}$ を超えるときに誤る不具合と, 途中の積がオーバーフローする不具合を修正 |
 |2026/03/15| Garner のアルゴリズム実装 |

@@ -357,8 +357,8 @@ data:
   isVerificationFile: false
   path: Graph/Weighted_Graph/Minimum_Spanning_Tree.hpp
   requiredBy:
-  - Graph/Weighted_Graph/Kruskal.hpp
   - Graph/Weighted_Graph/Prim.hpp
+  - Graph/Weighted_Graph/Kruskal.hpp
   timestamp: '2026-12-31 11:09:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

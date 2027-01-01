@@ -351,8 +351,8 @@ data:
   verifiedWith:
   - verify/aizu_online_judge/dpl1/1G.test.cpp
   - verify/aizu_online_judge/dpl1/1B.test.cpp
-  - verify/original/Knapsack_01.test.cpp
   - verify/original/Knapsack_Limitation.test.cpp
+  - verify/original/Knapsack_01.test.cpp
 documentation_of: Knapsack/Knapsack_01_by_Weight.hpp
 layout: document
 title: "0-1 Knapsack \u554F\u984C (\u5BB9\u91CF\u306B\u7740\u76EE\u3057\u305F\u52D5\
