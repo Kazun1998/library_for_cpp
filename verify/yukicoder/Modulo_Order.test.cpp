@@ -10,6 +10,6 @@ int main() {
 
     for (int t = 1; t <= T; t++) {
         ll N; cin >> N;
-        cout << Order(Modulo(2, 2 * N - 1)) << endl;
+        cout << *Order(Modulo(2, 2 * N - 1)) << endl;
     }
 }

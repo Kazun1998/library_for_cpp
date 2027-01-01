@@ -5,8 +5,11 @@
 #include"Modulo.hpp"
 
 namespace modulo {
-    long long Discrete_Log(const Modulo &X, const Modulo &Y, const long long not_exist = -1) {
-        assert(X.n == Y.n);
+    /// @brief X^K = Y を満たす最小の非負整数 K を求める.
+    /// @return 最小の非負整数 K. 存在しない場合は nullopt.
+    /// @throw DifferentModulus X と Y の法が異なるとき.
+    optional<long long> Discrete_Log(const Modulo &X, const Modulo &Y) {
+        unless (X.n == Y.n) { throw DifferentModulus(); }
 
         long long m = 0;
         for (; m * m < X.n; m++) {}
@@ -36,9 +39,9 @@ namespace modulo {
 
             count++;
 
-            if (count == 2) { return not_exist; }
+            if (count == 2) { return nullopt; }
         }
 
-        return not_exist;
+        return nullopt;
     }
 }

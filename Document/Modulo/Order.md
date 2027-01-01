@@ -54,18 +54,47 @@ $\mathbb{Z}/M \mathbb{Z}$ における可逆元からなる集合 $G := (\mathbb
 
 以上から, $\operatorname{ord}_G(X)$ は $\varphi(M)$ の約数である.
 
+そこで, $X^K = 1$ を満たす $K = \varphi(M)$ から始めて, $K$ を素因数で割っていくことで位数を求める.
+
+<div class="proposition" markdown="1">
+
+命題 2
+---
+
+$K$ を $X^K = 1$ を満たす正の整数とする. $K$ の任意の素因数 $p$ に対して $X^{K/p} \neq 1$ であるならば, $K$ は $X$ の位数である.
+
+</div>
+
+<div class="proof" markdown="1">
+
+証明
+---
+
+$X$ の位数を $d$ とする. $X^K = 1$ より, $d$ は $K$ の約数である. $d \neq K$ と仮定すると, $K/d$ は $2$ 以上の整数なので素因数 $p$ を持つ. このとき, $K/p$ は $d$ の倍数であるから, $X^{K/p} = 1$ となり, 仮定に矛盾する. よって, $d = K$ である.
+
+</div>
+
+$\varphi(M)$ の各素因数 $p$ について, $p \mid K$ かつ $X^{K/p} = 1$ である限り $K$ を $K/p$ に置き換える. $X^{K/p} \neq 1$ であれば, $K$ をその約数 $K'$ に置き換えたあとも, $p \mid K'$ ならば $X^{K'/p} \neq 1$ である ($K/p$ は $K'/p$ の倍数であるため). よって, 全ての素因数について操作を終えたとき, $K$ は命題 2 の仮定を満たす.
+
 ボトルネックとなるパートの計算量は以下である.
 
 * $\varphi(M)$ の計算: $O \left(\sqrt{M} \right)$ 時間.
-* $\varphi(M)$ の約数列挙: $O \left(\sqrt{\varphi(M)} \right)$ 時間.
-* $\varphi(M)$ の各約数 $k$ に対して, $X^k$ の計算に $O(\log M)$ 時間かかる
+* $\varphi(M)$ の素因数分解: $O \left(\sqrt{\varphi(M)} \right)$ 時間.
+* $X^{K/p}$ の計算: $1$ 回あたり $O(\log M)$ 時間. $\varphi(M)$ の重複を込めた素因数の個数は $O(\log M)$ 個なので, 計算は $O(\log M)$ 回である.
 
-よって, 位数の存在判定と最小値を求めるための計算量は $M$ の約数の個数を $d(M)$ として, $O\left(\sqrt{M} + d(M) \log M \right)$ 時間である.
+よって, 位数の存在判定と最小値を求めるための計算量は $O\left(\sqrt{M} + \log^2 M \right) = O\left(\sqrt{M} \right)$ 時間である.
 
 ## Contents
 
 ```cpp
-ll Order(const Modulo &X, const ll irreversible = -1)
+optional<ll> Order(const Modulo &X)
 ```
-* $X \in \mathbb{Z}/M \mathbb{Z}$ の位数を求める. $X$ が非可逆の場合, 返り値は `irreversible` となる.
-* **計算量** : $O\left(\sqrt{M} + d(M) \log M \right)$ 時間.
+* $X \in \mathbb{Z}/M \mathbb{Z}$ の位数を求める. $X$ が非可逆の場合は `nullopt` を返す.
+* **計算量** : $O\left(\sqrt{M} \right)$ 時間.
+
+## History
+
+|日付|内容|
+|:---:|:---:|
+|2027/01/01| 約数を全て調べる代わりに, 素因数で割っていく方法に変更 |
+|2027/01/01| 引数 `irreversible` を廃止し, 非可逆の場合に `nullopt` を返すように変更 |

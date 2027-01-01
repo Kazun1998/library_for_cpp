@@ -87,13 +87,21 @@ $$ x \equiv t_0 + m_0 t_1 + \dots + m_0 \dots m_{n-2} t_{n-1} \pmod{m_0 \dots m_
 
 * **計算量**: $O(n^2 + n \log \max(m_0, \dots, m_{n-1}))$ 時間.
 
+### Preprocess_Garner
+
+```cpp
+optional<vector<Modulo>> Preprocess_Garner(vector<Modulo> X)
+```
+
+* $X$ と解の全体が等しく, 法がどの $2$ つも互いに素であるような連立合同式を求める. $X$ を全て満たす整数が存在しない場合は `nullopt` を返す.
+
 ### First_Garner
 
 ```cpp
 optional<ll> First_Garner(const vector<Modulo> &X, const ll R, const bool positive = false)
 ```
 
-* $X$ を全て満たす非負整数 $x_0$ を $R$ で割った余りを求める.
+* $X$ を全て満たす非負整数 $x_0$ を $R$ で割った余りを求める. そのような整数が存在しない場合は `nullopt` を返す.
 * **引数**
     * `positive`: `true` にすると, 非負整数が正の整数になる.
 * **計算量**: $O(n^2 + n \sqrt{\max(m_0, \dots, m_{n-1})})$ 時間.
@@ -102,5 +110,6 @@ optional<ll> First_Garner(const vector<Modulo> &X, const ll R, const bool positi
 
 |日付|内容|
 |:---:|:---:|
+|2027/01/01| $X$ が空で $R = 1$, `positive` が `true` のときに $1$ を返す不具合を修正 |
 |2026/12/21| 法が $2^{31}$ を超えるときに誤る不具合と, 途中の積がオーバーフローする不具合を修正 |
 |2026/03/15| Garner のアルゴリズム実装 |

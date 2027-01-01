@@ -101,41 +101,42 @@ $$ x \equiv a + mc'p_0 \pmod{\operatorname{lcm}(m, n)} $$
 
 #### 2 要素版
 ```cpp
-Modulo Composite(const Modulo &A, const Modulo &B)
+optional<Modulo> Composite(const Modulo &A, const Modulo &B)
 ```
 
 * 剰余類 $A, B$ の共通部分を求める.
-* 解が存在しない場合: 例外 `IncompatibleModuloComposite` を送出する.
+* 共通部分が存在しない場合は `nullopt` を返す.
 * **計算量**: $A, B$ の法を $m, n$ としたとき, $O(\log(\min(m, n)))$ 時間.
 
 
 #### 任意個要素版
 
 ```cpp
-Modulo Composite()
+optional<Modulo> Composite()
 ```
 
 * 引数無しの場合, 恒等的に成り立つ剰余類 $\mathbb{Z} = 0 + 1\mathbb{Z}$ を返す.
 
 ```cpp
-Modulo Composite(const T& first, const Args&... rest)
+optional<Modulo> Composite(const T& first, const Args&... rest)
 ```
 
 * $3$ つ以上の `Modulo` を可変長引数として受け取り, それらすべてを満たす合同式を先頭から順に合成して返す.
-* 途中で合成できない組が現れた場合, 例外 `IncompatibleModuloComposite` を送出する.
+* 共通部分が存在しない場合は `nullopt` を返す.
 
 ```cpp
-Modulo Composite(const vector<Modulo> &As)
+optional<Modulo> Composite(const vector<Modulo> &As)
 ```
 
 * `Modulo` の列 `As` を先頭から順に合成し, それらの共通部分の剰余類を求める.
-* 途中で合成できない組が現れた場合, 例外 `IncompatibleModuloComposite` を送出する.
+* 共通部分が存在しない場合は `nullopt` を返す.
 * **計算量**: $n$ を剰余類の数, $i$ 番目の剰余類における法を $m_i$ として, $O(n \log \max(m_0, \dots, m_{n-1}))$ 時間.
 
 ## History
 
 |日付|内容|
 |:---:|:---:|
+|2027/01/01| 共通部分が存在しない場合に, 例外を送出する代わりに `nullopt` を返すように変更 |
 |2026/12/21| 列版の引数を const 参照に変更 |
 |2026/12/13| 法の最小公倍数が大きいときにオーバーフローする不具合を修正 |
 |2026/08/19| document 作成 |
