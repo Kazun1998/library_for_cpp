@@ -72,7 +72,7 @@ namespace modulo {
         const int n = Y.size();
 
         if (positive && ranges::count(s, 0) == n) {
-            ll res = 1;
+            ll res = 1 % R;
             for (const auto &y: Y) res = mul_mod(res, safe_mod(y.n, R), R);
 
             return res;
