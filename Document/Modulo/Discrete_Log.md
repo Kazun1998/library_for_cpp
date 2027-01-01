@@ -5,7 +5,7 @@ documentation_of: //Modulo/Discrete_Log.hpp
 
 ## Outline
 
-$X,Y \in \mathbb{Z}/M\mathbb{Z}$ に対して, $X^K = Y$ を満たす最小の非負整数 $K$ を求める。.
+$X,Y \in \mathbb{Z}/M\mathbb{Z}$ に対して, $X^K = Y$ を満たす最小の非負整数 $K$ を求める.
 
 ## Theory
 
@@ -34,17 +34,19 @@ $pq \geq M$ の条件下では, $p = q = \left \lceil \sqrt{M} \right \rceil$ �
 ## Contents
 
 ```cpp
-long long Discrete_Log(const Modulo &X, const Modulo &Y, const long long not_exist = -1)
+optional<long long> Discrete_Log(const Modulo &X, const Modulo &Y)
 ```
 
-* $X^K = Y$ を満たす最小の非負整数 $K$ を求める. ただし, そのような $K$ が存在しない場合は `not_exist` を返り値とする.
+* $X^K = Y$ を満たす最小の非負整数 $K$ を求める. ただし, そのような $K$ が存在しない場合は `nullopt` を返す.
 * **注意**
-  * $X, Y$ の剰余は同じでなくてはならない.
+  * $X, Y$ の法が異なる場合, 例外 `DifferentModulus` を送出する.
   * $0^0 = 1$ とする.
-* **計算量** : $X, Y$ の剰余を $M$ としたとき, $O(\sqrt{M})$ 時間.
+* **計算量** : $X, Y$ の法を $M$ としたとき, $O(\sqrt{M})$ 時間.
 
 ## History
 
 |日付|内容|
 |:---:|:---:|
+|2027/01/01| 法が異なる場合に, `assert` で停止する代わりに `DifferentModulus` を送出するように変更 |
+|2027/01/01| 引数 `not_exist` を廃止し, 存在しない場合に `nullopt` を返すように変更 |
 |2026/12/21| 引数を const 参照に変更 |
