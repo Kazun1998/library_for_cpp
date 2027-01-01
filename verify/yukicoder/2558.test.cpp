@@ -8,6 +8,6 @@ using namespace modulo;
 int main() {
     Modulo X, Y;
     cin >> X.n >> Y.n >> X.a >> Y.a;
-    Modulo Z = Composite(X, Y);
+    Modulo Z = *Composite(X, Y);
     cout << Z.a << endl;
 }

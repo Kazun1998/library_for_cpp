@@ -11,6 +11,6 @@ int main() {
     int X, Y, M; cin >> X >> Y >> M;
     auto A = Modulo(X, M), B = Modulo(Y, M);
 
-    cout << Discrete_Log(A, B) << endl;
+    cout << Discrete_Log(A, B).value_or(-1) << endl;
   }
 }

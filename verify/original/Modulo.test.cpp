@@ -130,13 +130,17 @@ void verify_garner() {
         assert(First_Garner(X, S) == x % S);
         assert(First_Garner(X, 7) == x % 7);
     }
+
+    // 空の連立合同式
+    assert(First_Garner({}, 7) == 0 && First_Garner({}, 7, true) == 1);
+    assert(First_Garner({}, 1) == 0 && First_Garner({}, 1, true) == 0);
 }
 
 void verify_discrete_log() {
     for (ll M = 1; M <= 60; ++M) {
         for (ll x = 0; x < M; ++x) {
             for (ll y = 0; y < M; ++y) {
-                ll expected = -1;
+                optional<ll> expected;
                 Modulo Z(1, M);
                 for (ll k = 0; k <= 2 * M; ++k) {
                     if (Z == Modulo(y, M)) { expected = k; break; }
@@ -147,6 +151,12 @@ void verify_discrete_log() {
             }
         }
     }
+}
+
+void verify_discrete_log_modulus() {
+    bool thrown = false;
+    try { Discrete_Log(Modulo(1, 3), Modulo(1, 5)); } catch (const DifferentModulus&) { thrown = true; }
+    assert(thrown);
 }
 
 void verify_sqrt() {
@@ -174,7 +184,7 @@ void verify_sqrt() {
 void verify_order() {
     for (ll M = 1; M <= 100; ++M) {
         for (ll x = 0; x < M; ++x) {
-            ll expected = -1;
+            optional<ll> expected;
             Modulo Z(x, M);
             for (ll k = 1; k <= M; ++k) {
                 if (Z.is_member(1)) { expected = k; break; }
@@ -184,6 +194,15 @@ void verify_order() {
             assert(Order(Modulo(x, M)) == expected);
         }
     }
+
+    // 大きい素数を法とするとき, 命題 2 の条件を満たすことを確かめる.
+    const ll p = 1000000000039LL;
+    for (ll x = 1; x <= 20; ++x) {
+        const Modulo X(x, p);
+        const ll K = *Order(X);
+        assert(pow(X, K).is_member(1));
+        for (const auto &[q, e]: prime::prime_factorization(K)) { assert(!pow(X, K / q).is_member(1)); }
+    }
 }
 
 int main() {
@@ -191,6 +210,7 @@ int main() {
     verify_arithmetic();
     verify_garner();
     verify_discrete_log();
+    verify_discrete_log_modulus();
     verify_sqrt();
     verify_order();
     cout << "Hello World" << endl;
