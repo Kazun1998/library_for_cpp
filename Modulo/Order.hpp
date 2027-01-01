@@ -4,22 +4,20 @@
 
 #include"Modulo.hpp"
 #include"../Integer/Euler_Totient.hpp"
-#include"../Integer/Divisors.hpp"
+#include"../Integer/Prime.hpp"
 
 namespace modulo {
-    // X の位数を求める
-    ll Order(const Modulo &X, const ll irreversible = -1) {
-        const ll phi = Euler_Totient(X.n);
+    /// @brief X の位数, すなわち X^K = 1 を満たす最小の正の整数 K を求める.
+    /// @return X の位数. X が可逆でない場合は nullopt.
+    optional<ll> Order(const Modulo &X) {
+        unless (X.invertible()) return nullopt;
 
-        ll a = X.n + 1;
-        for (ll k = 1; k * k <= phi; k++) {
-            unless(phi % k == 0) { continue; }
-
-            if (k < a && pow(X, k).is_member(1)) { return k; }
-
-            if (phi / k < a && pow(X, phi / k).is_member(1)) { a = phi / k; }
+        // X^order = 1 を保ったまま, order を素因数で割れるだけ割る.
+        ll order = Euler_Totient(X.n);
+        for (const auto &[p, e]: prime::prime_factorization(order)) {
+            while (order % p == 0 && pow(X, order / p).is_member(1)) { order /= p; }
         }
 
-        return a < X.n + 1 ? a : irreversible;
+        return order;
     }
 }
