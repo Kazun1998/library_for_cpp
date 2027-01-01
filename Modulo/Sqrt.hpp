@@ -32,10 +32,10 @@ namespace modulo {
         ll q = p - 1, s = 0;
         while (is_even(q)) { q >>= 1; s++; }
 
-        random_device device;
+        static mt19937_64 rng(random_device{}());
         Modulo z;
         while (true) {
-            z = Modulo(device(), p);
+            z = Modulo(rng(), p);
             if (Legendre(z) == -1) break;
         }
 

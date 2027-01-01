@@ -112,9 +112,9 @@ namespace modulo {
         bool invertible() const { return gcd(a, n) == 1; }
 
         Modulo inverse() const {
-            unless (invertible()) { throw NotInvertible(); }
-
             const auto [s, _, g] = Extended_Euclid(a, n);
+            unless (g == 1) { throw NotInvertible(); }
+
             return Modulo(s, n);
         }
 
